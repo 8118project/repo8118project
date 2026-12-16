@@ -1,0 +1,404 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\Athlete;
+use App\Models\Event;
+use App\Models\LiveMatch;
+use App\Models\NewsArticle;
+use App\Models\Registration;
+use App\Models\VarLog;
+use Illuminate\Database\Seeder;
+
+class DatabaseSeeder extends Seeder
+{
+    public function run(): void
+    {
+        \Illuminate\Support\Facades\DB::beginTransaction();
+        try {
+            $this->seedAll();
+            \Illuminate\Support\Facades\DB::commit();
+        } catch (\Throwable $e) {
+            \Illuminate\Support\Facades\DB::rollBack();
+            throw $e;
+        }
+    }
+
+    private function seedAll(): void
+    {
+        // 1. Events — Upcoming Official Event with Proposal (Kejurnas 3 Merpati Putih 2026)
+        $events = [
+            [
+                'slug' => 'kejurnas-3-merpati-putih-2026',
+                'title' => 'KEJURNAS 3 ANTAR PELAJAR & MAHASISWA PPS BETAKO MERPATI PUTIH 2026',
+                'organizer' => 'Pengurus Pusat PPS Betako Merpati Putih & Pengda Jawa Barat',
+                'level' => 'Nasional · Pelajar & Mahasiswa',
+                'status' => 'upcoming',
+                'status_label' => 'Akan Datang',
+                'date_display' => '10 – 13 Desember 2026',
+                'reg_deadline' => '2026-12-10 08:00:00',
+                'reg_deadline_display' => '5 Desember 2026',
+                'tm_date' => '9 Desember 2026',
+                'venue' => 'Bandung Arena — Jl. Cikutra No. 278, Kota Bandung, Jawa Barat',
+                'city' => 'Bandung',
+                'athletes_count' => 1500,
+                'contingents_count' => 120,
+                'arenas' => 4,
+                'rules' => 'Digital Scoring & VAR 818project',
+                'fee_tanding' => 300000,
+                'fee_seni' => 350000,
+                'fee_kontingen' => 0,
+                'bank_name' => 'BRI Virtual Account',
+                'bank_acc' => '146030200009',
+                'bank_holder' => 'PENDAFTARAN KEJURNAS 3 – 2026',
+                'poster_accent' => 'linear-gradient(135deg, #1e3a8a 0%, #0f172a 55%, #b45309 100%)',
+                'excerpt' => 'Membangun dan Memperkuat Persaudaraan, Melahirkan Atlet Berprestasi. Target 1.500 pesilat se-Indonesia di GOR Bandung Arena (10 – 13 Desember 2026).',
+                'description' => 'Kejuaraan Nasional 3 Antar Pelajar dan Mahasiswa PPS Betako Merpati Putih Tahun 2026 merupakan agenda Pengurus Pusat PPS Betako Merpati Putih yang diselenggarakan oleh Pengda Jawa Barat di Bandung Arena, Kota Bandung (10 – 13 Desember 2026).',
+                'documents' => [
+                    'proposal_info' => [
+                        'theme' => 'Membangun dan Memperkuat Persaudaraan, Melahirkan Atlet Berprestasi',
+                        'poster_path' => 'assets/img/events/kejurnas-3-merpati-putih-2026-poster.jpg',
+                        'proposal_pdf' => 'assets/docs/proposal-kejurnas-3-mp-2026.pdf',
+                        'reg_url' => 'https://hobisilat.com',
+                        'chairman' => 'Erwin Jaya Zuchri, S.T',
+                        'secretariat' => 'Jalan Belitung No. 2A, Merdeka, Kec. Sumur Bandung, Kota Bandung, Jawa Barat 40113',
+                        'timeline' => [
+                            ['label' => 'Pendaftaran Online', 'date' => '1 Oktober – 5 Desember 2026', 'note' => 'Melalui portal pendaftaran online'],
+                            ['label' => 'Drawing & Undian Bagan', 'date' => 'Minggu, 6 Desember 2026', 'note' => 'Online via Zoom'],
+                            ['label' => 'Technical Meeting (TM)', 'date' => 'Rabu, 9 Desember 2026', 'note' => 'Lokasi & waktu diinformasikan panitia'],
+                            ['label' => 'Pelaksanaan Pertandingan', 'date' => 'Kamis – Minggu, 10 – 13 Desember 2026', 'note' => 'Bandung Arena, Kota Bandung (08.00 – 20.00 WIB)'],
+                        ],
+                        'categories' => [
+                            ['name' => 'Tanding (Laga / Fight)', 'detail' => 'Pemasalan Versi IPSI (Usia Dini 1, Usia Dini 2, Pra Remaja, Remaja) & Prestasi Versi MP (Remaja, Dewasa/Mahasiswa).'],
+                            ['name' => 'Rangkaian Gerak Terikat (RGT)', 'detail' => 'Tingkat Tunas, Balik 1 (SMP, SMA, Mahasiswa), dan Balik 2 (SMA, Mahasiswa) — Putra & Putri (Regu 3 orang).'],
+                            ['name' => 'Rangkaian Gerak Bebas (RGB)', 'detail' => 'Tingkat SMP, SMA, dan Mahasiswa — Putra & Putri (gerak dasar, praktis, tangkap kunci + senjata kudi).'],
+                            ['name' => 'Stamina & Tenaga (STAGA)', 'detail' => 'Kategori Pelajar (SMA), Mahasiswa, dan Umum/Eksibisi — Tingkat Balik, Kombinasi, dan Khusus (pematahan sasaran).'],
+                            ['name' => 'Getaran (Prestasi)', 'detail' => 'Tingkat Usia 16 Tahun ke atas (minimal Balik 1) — Putra & Putri format sportainment.'],
+                            ['name' => 'MP Street Fighter (Eksibisi)', 'detail' => 'Pertarungan eksibisi pembukaan usia 18 – 25 tahun (Fly Weight, Bantam, Feather Putra & 52–56,6 kg Putri).'],
+                        ],
+                        'fees' => [
+                            ['kategori' => 'Tanding Pemasalan', 'biaya' => 'Rp 300.000 / Atlet'],
+                            ['kategori' => 'Tanding Prestasi', 'biaya' => 'Rp 300.000 / Atlet'],
+                            ['kategori' => 'Rangkaian Gerak Terikat (RGT)', 'biaya' => 'Rp 350.000 / Regu'],
+                            ['kategori' => 'Rangkaian Gerak Bebas (RGB)', 'biaya' => 'Rp 250.000 / Atlet'],
+                            ['kategori' => 'Stamina Tenaga Tingkat Balik', 'biaya' => 'Rp 300.000 / Atlet'],
+                            ['kategori' => 'Stamina Tenaga Tingkat Kombinasi', 'biaya' => 'Rp 400.000 / Atlet'],
+                            ['kategori' => 'Stamina Tenaga Tingkat Khusus', 'biaya' => 'Rp 500.000 / Atlet'],
+                            ['kategori' => 'Getaran', 'biaya' => 'Rp 250.000 / Atlet'],
+                        ],
+                        'contacts' => [
+                            ['role' => 'Pendaftaran', 'name' => 'Mas Tikno', 'phone' => '0823-2405-1902'],
+                            ['role' => 'Pendaftaran', 'name' => 'Mas Kamal', 'phone' => '0896-7125-1196'],
+                            ['role' => 'Laga & Tata Gerak', 'name' => 'Mbak Diah', 'phone' => '0813-2470-4428'],
+                            ['role' => 'Stamina Tenaga', 'name' => 'Mas Tunjung', 'phone' => '0877-7792-5169'],
+                            ['role' => 'Getaran', 'name' => 'Mas Joni P.', 'phone' => '0813-1159-7686'],
+                        ],
+                    ],
+                ],
+                'requirements' => [
+                    'Pas foto berwarna berseragam Perguruan MP berlisensi MPOM',
+                    'Salinan KIA / KTP / Kartu Pelajar / KTM & Akta Kelahiran + Kartu Keluarga (KK)',
+                    'Salinan E-KTA aktif & Sertifikat/Ijazah Tingkatan yang sah',
+                    'Surat Rekomendasi Pengcab/Pengda (serta rekomendasi Kampus bagi Mahasiswa)',
+                    'Surat Keterangan Sehat dari Dokter/Puskesmas & Surat Izin Orang Tua/Wali',
+                ],
+            ],
+            [
+                'slug' => 'ganesha-cup-iv-salatiga-2026',
+                'title' => 'GANESHA CUP IV – PIALA KETUA DPRD KOTA SALATIGA',
+                'organizer' => 'Ikatan Pencak Silat Indonesia (IPSI) Kota Salatiga',
+                'level' => 'Eks-Karesidenan Semarang',
+                'status' => 'upcoming',
+                'status_label' => 'Akan Datang',
+                'date_display' => '12 – 13 Desember 2026',
+                'reg_deadline' => '2026-11-30 23:59:59',
+                'reg_deadline_display' => '30 November 2026',
+                'tm_date' => '11 Desember 2026',
+                'venue' => 'GOR Tennis Indoor Kridanggo, Kota Salatiga',
+                'city' => 'Salatiga',
+                'athletes_count' => 0,
+                'contingents_count' => 0,
+                'arenas' => 2,
+                'rules' => 'Peraturan Pertandingan Pencak Silat IPSI',
+                'fee_tanding' => 225000,
+                'fee_seni' => 225000,
+                'fee_kontingen' => 0,
+                'bank_name' => 'Bank Syariah Indonesia (BSI)',
+                'bank_acc' => '7343436968',
+                'bank_holder' => 'Nur Athia Azmi',
+                'poster_accent' => 'linear-gradient(135deg, #0f294a 0%, #1e3a8a 55%, #b45309 100%)',
+                'excerpt' => 'Kejuaraan pencak silat tingkat Eks-Karesidenan Semarang bertema "Tangguh untuk Indonesia" untuk kelompok usia Dini 1, Dini 2, Pra Remaja, Remaja, dan Dewasa.',
+                'description' => 'Ganesha Cup IV – Piala Ketua DPRD Kota Salatiga merupakan kejuaraan pencak silat tingkat Eks-Karesidenan Semarang yang diselenggarakan oleh Ikatan Pencak Silat Indonesia (IPSI) Kota Salatiga pada 12 – 13 Desember 2026 di GOR Tennis Indoor Kridanggo, Kota Salatiga dengan tema "Tangguh untuk Indonesia".',
+                'documents' => [
+                    'proposal_info' => [
+                        'theme' => 'Tangguh untuk Indonesia',
+                        'poster_path' => 'assets/img/events/ganesha-cup-iv-salatiga-2026-poster.png',
+                        'proposal_pdf' => 'assets/docs/proposal-ganesha-cup-iv-2026.pdf',
+                        'reg_url' => 'https://bit.ly/GaneshaCup4',
+                        'secretariat' => 'Jalan Veteran No. 45, Kelurahan Gendongan, Kecamatan Tingkir, Kota Salatiga, Jawa Tengah 50732',
+                        'timeline' => [
+                            ['label' => 'Batas Waktu Pendaftaran Online', 'date' => 's.d. 30 November 2026', 'note' => 'Kolektif melalui https://bit.ly/GaneshaCup4'],
+                            ['label' => 'Technical Meeting (TM)', 'date' => '11 Desember 2026', 'note' => 'Waktu & lokasi diinformasikan via WhatsApp Group Official'],
+                            ['label' => 'Pertandingan Hari Pertama', 'date' => 'Sabtu, 12 Desember 2026', 'note' => 'GOR Tennis Indoor Kridanggo, Kota Salatiga (06.00 – 17.00)'],
+                            ['label' => 'Pertandingan Hari Kedua & Penutupan', 'date' => 'Minggu, 13 Desember 2026', 'note' => 'GOR Tennis Indoor Kridanggo, Kota Salatiga (06.00 – 17.15)'],
+                        ],
+                        'categories' => [
+                            ['name' => 'Kategori Tanding', 'detail' => 'Kelompok Usia Dini 1 (UD1), Usia Dini 2 (UD2), Pra Remaja, Remaja, dan Dewasa (Putra & Putri).'],
+                            ['name' => 'Kategori Seni', 'detail' => 'Seni Tunggal Tangan Kosong, Seni Tunggal Bersenjata, Seni Tunggal Lengkap, Seni Ganda, Seni Regu, Solo Kreatif, dan Festival (maks. 8 pesilat/tim).'],
+                        ],
+                        'fees' => [
+                            ['kategori' => 'Tanding', 'biaya' => 'Rp 225.000 / Atlet'],
+                            ['kategori' => 'Seni Tunggal', 'biaya' => 'Rp 225.000 / Nomor'],
+                            ['kategori' => 'Seni Ganda', 'biaya' => 'Rp 300.000 / Nomor'],
+                            ['kategori' => 'Seni Regu', 'biaya' => 'Rp 300.000 / Tim'],
+                            ['kategori' => 'Festival', 'biaya' => 'Rp 500.000 / Tim (maks. 8 atlet)'],
+                        ],
+                        'contacts' => [
+                            ['role' => 'Admin Pendaftaran', 'name' => 'Afifah', 'phone' => '081578265576'],
+                            ['role' => 'Bendahara', 'name' => 'Azmi', 'phone' => '+62 856-4001-8852'],
+                        ],
+                    ],
+                ],
+                'requirements' => [
+                    'Formulir pendaftaran atlet (online via https://bit.ly/GaneshaCup4)',
+                    'Salinan akta kelahiran atau kartu identitas resmi / kartu keluarga',
+                    'Surat keterangan sehat dari dokter atau fasilitas pelayanan kesehatan',
+                    'Surat izin orang tua/wali bagi peserta yang belum dewasa',
+                    'Surat mandat kolektif kontingen yang ditandatangani pimpinan perguruan/klub/sekolah',
+                ],
+            ],
+            [
+                'slug' => 'malang-series-1-2026',
+                'title' => 'KEJUARAAN PENCAK SILAT MALANG SERIES 1 (PIALA KONI & IPSI KOTA MALANG)',
+                'organizer' => 'PT. RBS Management / RBS Event Organizer, KONI & IPSI Kota Malang',
+                'level' => 'Nasional · Prestasi & Pemasalan',
+                'status' => 'upcoming',
+                'status_label' => 'Akan Datang',
+                'date_display' => '11 – 13 Desember 2026',
+                'reg_deadline' => '2026-11-11 23:59:59',
+                'reg_deadline_display' => '11 November 2026',
+                'tm_date' => '11 Desember 2026 (15.30 WIB)',
+                'venue' => 'GOR Ken Arok, Kota Malang',
+                'city' => 'Malang',
+                'athletes_count' => 0,
+                'contingents_count' => 0,
+                'arenas' => 4,
+                'rules' => 'Peraturan IPSI Tahun 2026 · Digital Scoring',
+                'fee_tanding' => 350000,
+                'fee_seni' => 350000,
+                'fee_kontingen' => 0,
+                'bank_name' => 'Bank BRI',
+                'bank_acc' => '006901116118505',
+                'bank_holder' => 'MAYASARI',
+                'poster_accent' => 'linear-gradient(135deg, #1d4ed8 0%, #0f172a 55%, #b45309 100%)',
+                'excerpt' => 'Memperebutkan Piala KONI Kota Malang & Piala IPSI Kota Malang di GOR Ken Arok Kota Malang (11 – 13 Desember 2026). Kategori Usia Dini hingga Dewasa (Prestasi & Pemasalan).',
+                'description' => 'Kejuaraan Pencak Silat Malang Series 1 Tahun 2026 diselenggarakan oleh PT. RBS Management / RBS Event Organizer dengan rekomendasi KONI Kota Malang, IPSI Kota Malang, dan Pengprov IPSI Jawa Timur pada 11 – 13 Desember 2026 di GOR Ken Arok, Kota Malang. Seluruh peserta diasuransikan BPJS Ketenagakerjaan (syarat & ketentuan berlaku).',
+                'documents' => [
+                    'proposal_info' => [
+                        'theme' => 'Satu Jiwa Satu Prestasi — Prestasi Membentuk Generasi Maju',
+                        'poster_path' => 'assets/img/events/malang-series-1-2026-poster.png',
+                        'proposal_pdf' => 'assets/docs/proposal-malang-series-1-2026.pdf',
+                        'chairman' => 'Aryo Buwono S.',
+                        'timeline' => [
+                            ['label' => 'Pendaftaran Online', 'date' => '1 September – 11 November 2026', 'note' => 'Pendaftaran dilakukan secara online melalui link/nomor panitia (kuota terbatas)'],
+                            ['label' => 'Technical Meeting (TM)', 'date' => 'Jumat, 11 Desember 2026 (15.30 WIB)', 'note' => 'Wajib diikuti oleh perwakilan kontingen'],
+                            ['label' => 'Pelaksanaan Pertandingan', 'date' => '11 – 13 Desember 2026', 'note' => 'GOR Ken Arok, Kota Malang'],
+                        ],
+                        'categories' => [
+                            ['name' => 'Kategori Tanding', 'detail' => 'Usia Dini 1 (5–6 th), Usia Dini 2A (7–9 th), Usia Dini 2B (10–12 th), Pra Remaja (12–14 th), Remaja (14–17 th), dan Dewasa/Mahasiswa (18+ th).'],
+                            ['name' => 'Kategori Seni TGR', 'detail' => 'Tunggal Tangan Kosong, Tunggal Bersenjata, Ganda Tangan Kosong, Ganda Senjata, dan Beregu (Usia Dini 1A s.d. Dewasa/Umum/Mahasiswa).'],
+                            ['name' => 'Kategori Festival', 'detail' => 'Perorangan (Tunggal Bebas), Berpasangan (Ganda Bebas), dan Beregu (Regu Bebas) dengan senjata Nusantara (maks. 3 senjata) & musik MP3 minus one.'],
+                        ],
+                        'fees' => [
+                            ['kategori' => 'Festival', 'biaya' => 'Rp 350.000 / Atlet'],
+                            ['kategori' => 'Tanding', 'biaya' => 'Rp 350.000 / Atlet'],
+                            ['kategori' => 'Seni Tunggal', 'biaya' => 'Rp 350.000 / Atlet'],
+                            ['kategori' => 'Seni Ganda', 'biaya' => 'Rp 550.000'],
+                            ['kategori' => 'Seni Regu', 'biaya' => 'Rp 750.000'],
+                        ],
+                        'contacts' => [
+                            ['role' => 'Pendaftaran & Pembayaran', 'name' => 'Lala', 'phone' => '088212806360'],
+                            ['role' => 'Hotel & Akomodasi', 'name' => 'Herlin (RedDoorz)', 'phone' => '0856-4837-9539'],
+                            ['role' => 'Konsumsi / Catering', 'name' => 'Maya', 'phone' => '0895-4164-81359'],
+                            ['role' => 'Stand & Merchandise', 'name' => 'Nana', 'phone' => '0852-1668-4829'],
+                        ],
+                    ],
+                ],
+                'requirements' => [
+                    'Fotocopy Akta Kelahiran',
+                    'Fotocopy KTP/KIA atau Kartu Pelajar/Mahasiswa/Keanggotaan',
+                    'Pas foto 3x4 cm 2 pcs dengan background polos warna bebas',
+                    'Printout/scan bukti transfer uang pendaftaran beserta daftar nama seluruh peserta dan kontingen',
+                    'Surat kesehatan dari dokter/puskesmas/klinik (mencatat tinggi badan, berat badan, dan kondisi kesehatan atlet)',
+                    'Surat izin pernyataan orang tua/wali bertanda tangan di atas meterai Rp10.000',
+                ],
+            ],
+        ];
+        foreach ($events as $ev) {
+            Event::updateOrCreate(['slug' => $ev['slug']], $ev);
+        }
+
+        // 2. Athletes
+        $athletes = [
+            ['name' => 'Ardian Kusuma Putra', 'contingent' => 'Kontingen 818 Nusantara', 'school' => 'SMA Negeri 8 Jakarta', 'category' => 'tanding', 'gold' => 8, 'silver' => 2, 'bronze' => 1, 'events_count' => 11, 'points' => 29, 'history' => [['event' => 'Jatim International Silat Series 2026', 'kategori' => 'Tanding', 'kelas' => 'Kelas E Putra - Pool 1', 'kelompok' => 'REMAJA - PUTRA', 'kontingen' => 'Kontingen 818 Nusantara', 'medali' => 'Emas']]],
+            ['name' => 'Nadia Kusuma Putri', 'contingent' => 'SMI Fighter Bekasi', 'school' => 'Universitas Negeri Jakarta', 'category' => 'seni', 'gold' => 7, 'silver' => 3, 'bronze' => 0, 'events_count' => 10, 'points' => 27, 'history' => [['event' => 'Jatim International Silat Series 2026', 'kategori' => 'Seni', 'kelas' => 'Tunggal IPSI Putri - Pool 1', 'kelompok' => 'DEWASA - PUTRI', 'kontingen' => 'SMI Fighter Bekasi', 'medali' => 'Emas']]],
+            ['name' => 'Bagas Mahendra Putra', 'contingent' => 'PSHT Cabang Surabaya', 'school' => 'Universitas Airlangga', 'category' => 'tanding', 'gold' => 7, 'silver' => 2, 'bronze' => 1, 'events_count' => 10, 'points' => 26, 'history' => [['event' => 'Jatim International Silat Series 2026', 'kategori' => 'Tanding', 'kelas' => 'Kelas C Putra - Pool 1', 'kelompok' => 'DEWASA - PUTRA', 'kontingen' => 'PSHT Cabang Surabaya', 'medali' => 'Emas']]],
+            ['name' => 'Aulia Rahmawati', 'contingent' => 'Tapak Suci Pimda Sleman', 'school' => 'SMA Muhammadiyah 1 Yogyakarta', 'category' => 'tanding', 'gold' => 6, 'silver' => 2, 'bronze' => 2, 'events_count' => 10, 'points' => 24, 'history' => []],
+            ['name' => 'Dimas Arya Nugroho', 'contingent' => 'Merpati Putih Bandung', 'school' => 'UPI Bandung', 'category' => 'seni', 'gold' => 6, 'silver' => 1, 'bronze' => 3, 'events_count' => 10, 'points' => 23, 'history' => []],
+            ['name' => 'Fajar Ramadhan', 'contingent' => 'IKSPI Kera Sakti Madiun', 'school' => 'SMK Negeri 1 Madiun', 'category' => 'tanding', 'gold' => 5, 'silver' => 3, 'bronze' => 1, 'events_count' => 9, 'points' => 22, 'history' => []],
+            ['name' => 'Siti Nurhaliza Zahra', 'contingent' => 'Perisai Diri Bali', 'school' => 'Universitas Udayana', 'category' => 'seni', 'gold' => 5, 'silver' => 2, 'bronze' => 2, 'events_count' => 9, 'points' => 21, 'history' => []],
+            ['name' => 'M. Iqbal Maulana', 'contingent' => 'Pagar Nusa Semarang', 'school' => 'MAN 1 Semarang', 'category' => 'tanding', 'gold' => 5, 'silver' => 2, 'bronze' => 1, 'events_count' => 8, 'points' => 20, 'history' => []],
+        ];
+        foreach ($athletes as $a) {
+            Athlete::updateOrCreate(['name' => $a['name']], $a);
+        }
+
+        // 3. News
+        $news = [
+            [
+                'slug' => 'implementasi-var-4-kamera-pb-ipsi-persilat-terbaru-di-818project',
+                'title' => 'Implementasi VAR 4-Kamera & Digital Scoring sesuai peraturan dan regulasi PB IPSI dan PERSILAT terbaru di 818project',
+                'category' => 'Teknologi VAR',
+                'date_label' => '04 Desember 2026',
+                'read_time' => '3 menit membaca',
+                'author' => 'Tim Teknis 818project',
+                'accent' => 'linear-gradient(135deg, #991b1b 0%, #0f172a 100%)',
+                'excerpt' => 'Sistem Video Assistant Referee (VAR) multi-sudut terintegrasi langsung dengan konsol Dewan dan layar arena untuk menjamin keputusan sah dalam hitungan detik.',
+                'content' => [
+                    'Perkembangan olahraga Pencak Silat modern menuntut tingkat transparansi dan akurasi penilaian yang setara dengan cabang olahraga internasional lainnya.',
+                    '818project Pencak Silat Scoring dan VAR menghadirkan 4 kamera sudut gelanggang, kontrol slow-motion 0.25x, serta sinkronisasi real-time ke website publik melalui REST API Laravel.',
+                ],
+            ],
+            [
+                'slug' => 'sinkronisasi-live-match-schedule-arena-ke-web-818project',
+                'title' => 'Sinkronisasi Real-Time Live Match Schedule & Skor Multi-Gelanggang ke Portal 818project',
+                'category' => 'Integrasi API',
+                'date_label' => '05 Desember 2026',
+                'read_time' => '2 menit membaca',
+                'author' => 'Tim Engineering 818project',
+                'accent' => 'linear-gradient(135deg, #1d4ed8 0%, #0f172a 100%)',
+                'excerpt' => 'Pelatih, atlet, dan penonton kini dapat memantau antrean partai dan skor langsung dari seluruh gelanggang lewat HP secara real-time.',
+                'content' => [
+                    'Melalui API Sync v1 di 818project, aplikasi scoring lokal di GOR (Tanding, Seni/Jurus, dan Drawing Bagan) mengirimkan update partai berjalan dan hasil akhir secara otomatis.',
+                    'Seluruh proses di gelanggang tetap berjalan aman di jaringan lokal LAN tanpa ketergantungan internet venue.',
+                ],
+            ],
+        ];
+        foreach ($news as $n) {
+            NewsArticle::updateOrCreate(['slug' => $n['slug']], $n);
+        }
+
+        // 4. Live Match Schedule (Real event matches imported below)
+        $matches = [];
+        foreach ($matches as $m) {
+            LiveMatch::updateOrCreate(['match_key' => $m['match_key']], $m);
+        }
+
+        // 4b. Import Real PORPROV JAWA TENGAH XVII 2026 SEMARANG RAYA from drowing818 JSON
+        $porprovPath = database_path('seeders/porprov_jateng_2026.json');
+        if (file_exists($porprovPath)) {
+            $porprov = json_decode(file_get_contents($porprovPath), true);
+            if (is_array($porprov) && isset($porprov['event'])) {
+                $evData = $porprov['event'];
+                $evData['documents'] = [
+                    'archive_stats' => $porprov['stats'] ?? [],
+                    'archive_winners' => $porprov['winners'] ?? [],
+                    'archive_medals' => $porprov['medals'] ?? [],
+                    'archive_brackets_tree' => $porprov['brackets_tree'] ?? [],
+                ];
+                $evData['requirements'] = ['Kejuaraan PORPROV XVII Jawa Tengah 2026 telah selesai dilaksanakan.'];
+                Event::updateOrCreate(['slug' => $evData['slug']], $evData);
+
+                foreach (($porprov['matches'] ?? []) as $pm) {
+                    LiveMatch::updateOrCreate(['match_key' => $pm['match_key']], $pm);
+                }
+            }
+        }
+
+        // 4c. Import Real 4 Events (Purwokerto, Gedungsongo, UIN Gusdur, Piala Walikota)
+        $rekap4Path = database_path('seeders/rekap_4_events_2026.json');
+        if (file_exists($rekap4Path)) {
+            $rekapEvents = json_decode(file_get_contents($rekap4Path), true);
+            if (is_array($rekapEvents)) {
+                foreach ($rekapEvents as $re) {
+                    if (!isset($re['event'])) continue;
+                    $evData = $re['event'];
+                    $evData['documents'] = [
+                        'archive_stats' => $re['stats'] ?? [],
+                        'archive_winners' => $re['winners'] ?? [],
+                        'archive_medals' => $re['medals'] ?? [],
+                    ];
+                    $evData['requirements'] = ['Kejuaraan telah selesai dilaksanakan.'];
+                    Event::updateOrCreate(['slug' => $evData['slug']], $evData);
+
+                    foreach (($re['matches'] ?? []) as $rm) {
+                        LiveMatch::updateOrCreate(['match_key' => $rm['match_key']], $rm);
+                    }
+                }
+            }
+        }
+
+        // 4d. Import Real DANDIM CUP JEPARA II TAHUN 2026 (Pendaftaran Ditutup, Menunggu Pelaksanaan)
+        $dandimPath = database_path('seeders/dandim_cup_jepara_2026.json');
+        if (file_exists($dandimPath)) {
+            $dandim = json_decode(file_get_contents($dandimPath), true);
+            if (is_array($dandim) && isset($dandim['event'])) {
+                $evData = $dandim['event'];
+                $evData['documents'] = [
+                    'upcoming_stats' => $dandim['stats'] ?? [],
+                    'upcoming_contingents' => $dandim['contingents'] ?? [],
+                    'upcoming_categories' => $dandim['categories'] ?? [],
+                ];
+                $evData['requirements'] = [
+                    'Pendaftaran resmi telah ditutup.',
+                    'Menunggu pelaksanaan tanggal 27 – 29 Desember 2026 di Gedung Wanita, Kabupaten Jepara.',
+                    'Technical Meeting: 26 Desember 2026 bersama Technical Delegate IPSI Kab. Jepara.',
+                ];
+                Event::updateOrCreate(['slug' => $evData['slug']], $evData);
+
+                foreach (($dandim['matches'] ?? []) as $dm) {
+                    LiveMatch::updateOrCreate(['match_key' => $dm['match_key']], $dm);
+                }
+            }
+        }
+
+        // 4e. Import 12 Real Finished Championships from Official PDF Reports
+        $pdfArchivePath = database_path('seeders/archive_pdf_events_2026.json');
+        if (file_exists($pdfArchivePath)) {
+            $pdfEvents = json_decode(file_get_contents($pdfArchivePath), true);
+            if (is_array($pdfEvents)) {
+                foreach ($pdfEvents as $pe) {
+                    if (!isset($pe['event'])) continue;
+                    $evData = $pe['event'];
+                    $evData['fee_tanding'] = $evData['fee_tanding'] ?? 0;
+                    $evData['fee_seni'] = $evData['fee_seni'] ?? 0;
+                    $evData['fee_kontingen'] = $evData['fee_kontingen'] ?? 0;
+                    $evData['bank_name'] = $evData['bank_name'] ?? 'Resmi Event';
+                    $evData['bank_acc'] = $evData['bank_acc'] ?? '-';
+                    $evData['bank_holder'] = $evData['bank_holder'] ?? $evData['title'];
+                    $evData['documents'] = [
+                        'archive_report' => $pe['report'] ?? [],
+                    ];
+                    $evData['requirements'] = ['Kejuaraan telah selesai dilaksanakan.'];
+                    Event::updateOrCreate(['slug' => $evData['slug']], $evData);
+                }
+            }
+        }
+
+        // 5. Akun Portal (RBAC): Super Admin, Admin 1 Event, Official — GANTI KATA SANDI SEBELUM PRODUKSI!
+        $accounts = [
+            ['name' => 'Super Admin 818', 'email' => 'superadmin@818project.com', 'password' => 'Super818#2026', 'role' => 'super_admin', 'phone' => '081575998118'],
+            ['name' => 'Admin Event Kejurnas 3', 'email' => 'admin.kejurnas3@818project.com', 'password' => 'Admin818#2026', 'role' => 'event_admin', 'assigned_event_slug' => 'kejurnas-3-merpati-putih-2026'],
+            ['name' => 'Official Demo Kontingen', 'email' => 'official@818project.com', 'password' => 'Official818#2026', 'role' => 'official', 'contingent' => 'KONTINGEN DEMO 818'],
+        ];
+        foreach ($accounts as $acc) {
+            \App\Models\User::updateOrCreate(['email' => $acc['email']], $acc + ['password' => $acc['password']]);
+        }
+
+        // 6. VAR Logs
+        if (VarLog::count() === 0) {
+            VarLog::create(['logged_time' => '12:40:18', 'arena' => 'Arena A · Partai 024', 'cam' => 'CAM 1 + CAM 3', 'incident' => 'Verifikasi Jatuhan Sudut Biru (Ronde 2)', 'decision' => 'SAH (+3 Poin Biru)', 'status' => 'valid']);
+            VarLog::create(['logged_time' => '12:34:05', 'arena' => 'Arena A · Partai 024', 'cam' => 'CAM 2 Sudut Biru', 'incident' => 'Dugaan Tendangan Masuk Saat Aba-Aba Berhenti', 'decision' => 'BATAL / TIDAK SAH', 'status' => 'invalid']);
+        }
+    }
+}

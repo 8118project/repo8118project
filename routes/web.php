@@ -1,0 +1,38 @@
+<?php
+
+use App\Http\Controllers\PortalController;
+use App\Http\Controllers\WebController;
+use Illuminate\Support\Facades\Route;
+
+Route::get('/', [WebController::class, 'home'])->name('home');
+Route::get('/fitur', [WebController::class, 'fitur'])->name('fitur');
+Route::get('/scoring', [WebController::class, 'scoring'])->name('scoring');
+Route::get('/live-schedule', [WebController::class, 'liveSchedule'])->name('live-schedule');
+Route::get('/live-schedule/{slug}', [WebController::class, 'liveScheduleEvent'])->name('live-schedule.event');
+Route::get('/kejuaraan', [WebController::class, 'kejuaraan'])->name('kejuaraan');
+Route::get('/kejuaraan/{slug}', [WebController::class, 'eventDetail'])->name('event.detail');
+Route::get('/peringkat', [WebController::class, 'peringkat'])->name('peringkat');
+Route::get('/peringkat/atlet/{id}', [WebController::class, 'atletDetail'])->name('atlet.detail');
+Route::get('/berita', [WebController::class, 'berita'])->name('berita');
+Route::get('/berita/{slug}', [WebController::class, 'beritaDetail'])->name('berita.detail');
+Route::get('/tentang', [WebController::class, 'tentang'])->name('tentang');
+
+// Portal Terpadu (Super Admin, Admin 1 Event, Official Kontingen)
+Route::get('/login', [PortalController::class, 'showLogin'])->name('login');
+Route::post('/login', [PortalController::class, 'login'])->name('login.post');
+Route::get('/register', [PortalController::class, 'showRegister'])->name('register');
+Route::post('/register', [PortalController::class, 'register'])->name('register.post');
+Route::get('/logout', [PortalController::class, 'logout'])->name('logout');
+
+Route::get('/dashboard', [PortalController::class, 'dashboard'])->name('dashboard');
+Route::post('/dashboard/athletes', [PortalController::class, 'storeAthlete'])->name('dashboard.athletes.store');
+Route::patch('/dashboard/athletes/{id}/verify', [PortalController::class, 'verifyAthlete'])->name('dashboard.athletes.verify');
+Route::delete('/dashboard/athletes/{id}', [PortalController::class, 'deleteAthlete'])->name('dashboard.athletes.destroy');
+Route::get('/dashboard/export-csv', [PortalController::class, 'exportCsv'])->name('dashboard.export.csv');
+
+// Super Admin Only: Event Management & User/Role Management
+Route::post('/dashboard/events', [PortalController::class, 'storeEvent'])->name('dashboard.events.store');
+Route::patch('/dashboard/events/{id}/status', [PortalController::class, 'updateEventStatus'])->name('dashboard.events.status');
+Route::delete('/dashboard/events/{id}', [PortalController::class, 'deleteEvent'])->name('dashboard.events.destroy');
+Route::post('/dashboard/users', [PortalController::class, 'storeUser'])->name('dashboard.users.store');
+Route::delete('/dashboard/users/{id}', [PortalController::class, 'deleteUser'])->name('dashboard.users.destroy');

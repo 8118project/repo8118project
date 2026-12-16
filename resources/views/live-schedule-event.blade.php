@@ -1,0 +1,145 @@
+@extends('layouts.app')
+@section('title', 'Live Schedule — ' . $event->title)
+
+@section('content')
+<section class="py-4">
+    <div class="container">
+        <!-- Back + Multi-Event Quick Switcher -->
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <a href="{{ route('live-schedule') }}" class="text-muted-custom text-decoration-none small font-mono">
+                <i class="fa-solid fa-arrow-left me-1"></i> Kembali ke Daftar Event Live &amp; History
+            </a>
+            <div class="d-flex flex-wrap gap-2 align-items-center">
+                <span class="small text-muted-custom font-mono">Event Live Lainnya:</span>
+                @foreach ($otherLiveEvents as $oe)
+                    <a href="{{ route('live-schedule.event', $oe->slug) }}" class="btn btn-sm {{ $oe->slug === $event->slug ? 'btn-crimson' : 'btn-outline-light-custom' }} rounded-3 py-1 px-3" style="font-size:0.75rem;">
+                        <span class="live-dot me-1"></span>{{ \Illuminate\Support\Str::limit($oe->title, 26) }}
+                    </a>
+                @endforeach
+            </div>
+        </div>
+
+        <!-- Event Live Header Banner -->
+        <div class="bento-card p-4 mb-4 text-white" style="background: {{ $event->poster_accent }};">
+            <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3">
+                <div>
+                    <span class="badge bg-danger rounded-pill px-3 py-2 font-mono mb-2">
+                        <span class="live-dot me-2" style="background:#fff"></span>SEDANG BERJALAN &middot; AUTO-SYNC 5 DETIK
+                    </span>
+                    <h1 class="font-combat fw-bold display-6 mb-1">{{ $event->title }}</h1>
+                    <div class="small opacity-75"><i class="fa-solid fa-location-dot text-gold me-1"></i>{{ $event->venue }} &middot; {{ $event->date_display }}</div>
+                </div>
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                    <select id="arenaFilter" class="form-select form-select-sm bg-dark text-white border-secondary rounded-3 px-3" style="width:auto;">
+                        <option value="all">Semua Gelanggang ({{ $event->arenas }} Mat)</option>
+                        <option value="Arena A">Arena A</option>
+                        <option value="Arena B">Arena B</option>
+                        <option value="Arena C">Arena C</option>
+                        <option value="Arena D">Arena D</option>
+                    </select>
+                    <span class="badge bg-dark border border-success text-success font-mono py-2 px-3" id="lastSyncBadge">Sync: {{ now()->format('H:i:s') }}</span>
+                    <button type="button" class="btn btn-gold btn-sm rounded-3 px-3 fw-bold" id="btnTestPushSync">
+                        <i class="fa-solid fa-bolt me-1"></i>Simulasi Push Skor
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Live Match Grid -->
+        <div class="row g-3 mb-5" id="liveScheduleGrid">
+            @foreach ($matches as $m)
+                <div class="col-md-6 col-lg-4">
+                    <div class="bento-card glass-card-hover p-3 h-100">
+                        <div class="d-flex justify-content-between align-items-center mb-2 small font-mono">
+                            <span class="badge bg-dark border border-secondary">{{ $m->arena }} · PARTAI #{{ $m->match_number }}</span>
+                            <span class="badge {{ $m->status === 'live' ? 'bg-danger' : ($m->status === 'next' ? 'bg-warning text-dark' : 'bg-success') }} text-uppercase">{{ $m->status }}</span>
+                        </div>
+                        <div class="small fw-semibold mb-1">{{ $m->class_name }} <span class="text-muted-custom">· {{ $m->stage }}</span></div>
+                        <div class="small font-mono text-gold mb-2">Babak {{ $m->round }} · Timer {{ $m->timer_display }} · {{ $m->source_app }}</div>
+                        <div class="d-flex justify-content-between align-items-center p-2 rounded bg-primary bg-opacity-10 border-start border-4 border-primary mb-1 small">
+                            <div><div class="fw-bold">{{ $m->blue_name }}</div><div class="text-muted-custom" style="font-size:11px">{{ $m->blue_contingent }}</div></div>
+                            <span class="font-mono fw-bold fs-4 text-info">{{ $m->blue_score }}</span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center p-2 rounded bg-danger bg-opacity-10 border-start border-4 border-danger small">
+                            <div><div class="fw-bold">{{ $m->red_name }}</div><div class="text-muted-custom" style="font-size:11px">{{ $m->red_contingent }}</div></div>
+                            <span class="font-mono fw-bold fs-4 text-danger">{{ $m->red_score }}</span>
+                        </div>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+
+        <!-- Event-Specific API Sync Box -->
+        <div class="bento-card p-4">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+                <h5 class="font-combat fw-bold fs-4 mb-0">INTEGRASI API SINKRONISASI UNTUK EVENT INI</h5>
+                <button type="button" class="btn btn-sm btn-outline-light-custom rounded-3 px-3" data-copy-text="{{ $apiKey }}">Salin API Key</button>
+            </div>
+            <div class="small font-mono text-muted-custom mb-2">Kirim <code>event_slug: "{{ $event->slug }}"</code> dari aplikasi scoring lokal ke <code>POST {{ url('/api/v1/sync/schedule') }}</code> atau <code>POST {{ url('/api/v1/sync/score') }}</code>.</div>
+        </div>
+    </div>
+</section>
+@endsection
+
+@push('scripts')
+<script>
+(function () {
+    var eventSlug = @json($event->slug);
+    var firstMatchKey = @json(optional($matches->first())->match_key ?? 'PANGLIMA-A-024');
+    var grid = document.getElementById('liveScheduleGrid');
+    var badge = document.getElementById('lastSyncBadge');
+    var filter = document.getElementById('arenaFilter');
+
+    function renderMatches(list) {
+        if (!grid) return;
+        if (!list.length) {
+            grid.innerHTML = '<div class="col-12"><div class="bento-card p-4 text-center text-muted-custom">Belum ada partai di gelanggang yang dipilih.</div></div>';
+            return;
+        }
+        grid.innerHTML = list.map(function (m) {
+            var bCls = m.status === 'live' ? 'bg-danger' : (m.status === 'next' ? 'bg-warning text-dark' : 'bg-success');
+            return '<div class="col-md-6 col-lg-4"><div class="bento-card glass-card-hover p-3 h-100">' +
+                '<div class="d-flex justify-content-between align-items-center mb-2 small font-mono">' +
+                '<span class="badge bg-dark border border-secondary">' + m.arena + ' · PARTAI #' + m.match_number + '</span>' +
+                '<span class="badge ' + bCls + ' text-uppercase">' + m.status + '</span></div>' +
+                '<div class="small fw-semibold mb-1">' + m.class_name + ' <span class="text-muted-custom">· ' + m.stage + '</span></div>' +
+                '<div class="small font-mono text-gold mb-2">Babak ' + m.round + ' · Timer ' + m.timer_display + ' · ' + m.source_app + '</div>' +
+                '<div class="d-flex justify-content-between align-items-center p-2 rounded bg-primary bg-opacity-10 border-start border-4 border-primary mb-1 small">' +
+                '<div><div class="fw-bold">' + m.blue_name + '</div><div class="text-muted-custom" style="font-size:11px">' + m.blue_contingent + '</div></div>' +
+                '<span class="font-mono fw-bold fs-4 text-info">' + m.blue_score + '</span></div>' +
+                '<div class="d-flex justify-content-between align-items-center p-2 rounded bg-danger bg-opacity-10 border-start border-4 border-danger small">' +
+                '<div><div class="fw-bold">' + m.red_name + '</div><div class="text-muted-custom" style="font-size:11px">' + m.red_contingent + '</div></div>' +
+                '<span class="font-mono fw-bold fs-4 text-danger">' + m.red_score + '</span></div></div></div>';
+        }).join('');
+    }
+
+    function pollSchedule() {
+        var arena = filter ? filter.value : 'all';
+        fetch((window.APP_BASE_URL || '') + '/api/v1/live-schedule?event=' + encodeURIComponent(eventSlug) + '&arena=' + encodeURIComponent(arena))
+            .then(function (r) { return r.json(); })
+            .then(function (res) {
+                if (res && res.ok) {
+                    renderMatches(res.matches);
+                    if (badge) badge.textContent = 'Sync: ' + res.server_time;
+                }
+            });
+    }
+
+    if (filter) filter.addEventListener('change', pollSchedule);
+    setInterval(pollSchedule, 5000);
+
+    var demoBlue = 24, demoRed = 21;
+    document.getElementById('btnTestPushSync').addEventListener('click', function () {
+        demoBlue += 2; demoRed += 1;
+        fetch((window.APP_BASE_URL || '') + '/api/v1/sync/score', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-API-KEY': @json($apiKey) },
+            body: JSON.stringify({ match_key: firstMatchKey, round: 2, status: 'live', blue_score: demoBlue, red_score: demoRed, timer_display: '01:08' })
+        }).then(function () {
+            pollSchedule();
+            showToast818('Push API sukses untuk ' + firstMatchKey + ' (' + demoBlue + ' - ' + demoRed + ')');
+        });
+    });
+})();
+</script>
+@endpush

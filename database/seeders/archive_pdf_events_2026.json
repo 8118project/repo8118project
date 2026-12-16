@@ -1,0 +1,1880 @@
+[
+    {
+        "event": {
+            "slug": "irj-championship-2026",
+            "title": "KEJUARAAN PENCAK SILAT IRJ CHAMPIONSHIP 2026",
+            "organizer": "Panitia IRJ Championship & 818project",
+            "level": "Nasional \/ Open",
+            "status": "finished",
+            "status_label": "Selesai",
+            "date_display": "23 – 25 September 2026",
+            "reg_deadline": "2026-09-19 23:59:59",
+            "reg_deadline_display": "Selesai",
+            "tm_date": "22 September 2026",
+            "venue": "GOR Ken Arok, Kota Malang",
+            "city": "Malang",
+            "athletes_count": 1577,
+            "contingents_count": 165,
+            "arenas": 4,
+            "rules": "Digital Scoring & VAR 818project",
+            "poster_accent": "linear-gradient(135deg, #1e3a8a 0%, #0f172a 58%, #b45309 100%)",
+            "excerpt": "Diikuti 1.577 pesilat (954 Putra, 623 Putri) dari 165 kontingen dalam 162 kategori di GOR Ken Arok Kota Malang.",
+            "description": "Kejuaraan Pencak Silat IRJ Championship 2026 di GOR Ken Arok Kota Malang (23 – 25 September 2026) diikuti 1.577 pesilat (954 Putra, 623 Putri) dari 165 kontingen, mempertandingkan 162 kategori Tanding & Jurus."
+        },
+        "report": {
+            "athletes": 1577,
+            "putra": 954,
+            "putri": 623,
+            "contingents": 165,
+            "categories": 162,
+            "total_matches": 1247,
+            "arenas": 4,
+            "tanding": 1026,
+            "seni": 551,
+            "by_type": [
+                {
+                    "label": "Pemasalan (Pemula)",
+                    "kelas": 107,
+                    "peserta": 926,
+                    "pct": 58.7
+                },
+                {
+                    "label": "Jurus (Bagan\/Pool)",
+                    "kelas": 25,
+                    "peserta": 551,
+                    "pct": 34.9
+                },
+                {
+                    "label": "Tanding (Prestasi)",
+                    "kelas": 30,
+                    "peserta": 100,
+                    "pct": 6.3
+                }
+            ],
+            "by_age": [
+                {
+                    "label": "Usia Dini 1 (SD 7-9 Thn)",
+                    "kelas": 5,
+                    "peserta": 18,
+                    "pct": 0.9
+                },
+                {
+                    "label": "Usia Dini 2 (SD 10-12 Thn)",
+                    "kelas": 35,
+                    "peserta": 332,
+                    "pct": 21.1
+                },
+                {
+                    "label": "Pra Remaja (SMP)",
+                    "kelas": 36,
+                    "peserta": 457,
+                    "pct": 29
+                },
+                {
+                    "label": "Remaja (SMA)",
+                    "kelas": 50,
+                    "peserta": 538,
+                    "pct": 34.1
+                },
+                {
+                    "label": "Dewasa (Mahasiswa\/Umum)",
+                    "kelas": 41,
+                    "peserta": 250,
+                    "pct": 15.9
+                }
+            ],
+            "top_contingents": [
+                {
+                    "name": "PAMUR MALANG",
+                    "putra": 25,
+                    "putri": 33,
+                    "total": 58
+                },
+                {
+                    "name": "PADEPOKAN HIZBULLAH",
+                    "putra": 40,
+                    "putri": 9,
+                    "total": 49
+                },
+                {
+                    "name": "BINA SATRIA NAWASENA",
+                    "putra": 34,
+                    "putri": 12,
+                    "total": 46
+                },
+                {
+                    "name": "GOLDEN TRISULA ACADEMY",
+                    "putra": 26,
+                    "putri": 12,
+                    "total": 38
+                },
+                {
+                    "name": "AWS FIGHTER KERTOSONO",
+                    "putra": 21,
+                    "putri": 14,
+                    "total": 35
+                },
+                {
+                    "name": "SEPANDE CLUB",
+                    "putra": 20,
+                    "putri": 14,
+                    "total": 34
+                },
+                {
+                    "name": "SPELFAD",
+                    "putra": 15,
+                    "putri": 19,
+                    "total": 34
+                },
+                {
+                    "name": "ARSHIP KOTA MALANG",
+                    "putra": 19,
+                    "putri": 14,
+                    "total": 33
+                },
+                {
+                    "name": "PERISAI DIRI 19 SURABAYA",
+                    "putra": 16,
+                    "putri": 17,
+                    "total": 33
+                },
+                {
+                    "name": "MI KHADIJAH MALANG",
+                    "putra": 19,
+                    "putri": 13,
+                    "total": 32
+                },
+                {
+                    "name": "SILATS JUARA",
+                    "putra": 17,
+                    "putri": 15,
+                    "total": 32
+                },
+                {
+                    "name": "POLDA JATIM",
+                    "putra": 20,
+                    "putri": 11,
+                    "total": 31
+                },
+                {
+                    "name": "SMA NEGERI 1 SIMO",
+                    "putra": 22,
+                    "putri": 8,
+                    "total": 30
+                },
+                {
+                    "name": "PADEPOKAN HARIMAU NU",
+                    "putra": 20,
+                    "putri": 8,
+                    "total": 28
+                },
+                {
+                    "name": "UIN SYEKH WASIL FIGHTER CLUB (USFC)",
+                    "putra": 14,
+                    "putri": 13,
+                    "total": 27
+                }
+            ]
+        }
+    },
+    {
+        "event": {
+            "slug": "malang-championship-6-2026",
+            "title": "MALANG CHAMPIONSHIP 6 2026",
+            "organizer": "Panitia Malang Championship & 818project",
+            "level": "Nasional \/ Open",
+            "status": "finished",
+            "status_label": "Selesai",
+            "date_display": "25 – 26 Juli 2026",
+            "reg_deadline": "2026-07-20 23:59:59",
+            "reg_deadline_display": "Selesai",
+            "tm_date": "24 Juli 2026",
+            "venue": "GOR Ken Arok, Kota Malang",
+            "city": "Malang",
+            "athletes_count": 2077,
+            "contingents_count": 165,
+            "arenas": 4,
+            "rules": "Digital Scoring & VAR 818project",
+            "poster_accent": "linear-gradient(135deg, #1e3a8a 0%, #0f172a 58%, #991b1b 100%)",
+            "excerpt": "Ajang besar di GOR Ken Arok Kota Malang dengan 2.077 pesilat (1.197 Putra, 880 Putri) dari 165 kontingen dalam 151 kategori.",
+            "description": "Malang Championship 6 Tahun 2026 sukses digelar di GOR Ken Arok Kota Malang pada 25 – 26 Juli 2026, menghadirkan 2.077 pesilat dari 165 kontingen lintas daerah dalam 151 kategori Tanding Pemasalan, Tanding Prestasi, dan Seni."
+        },
+        "report": {
+            "athletes": 2077,
+            "putra": 1197,
+            "putri": 880,
+            "contingents": 165,
+            "categories": 151,
+            "total_matches": 1450,
+            "arenas": 4,
+            "tanding": 1478,
+            "seni": 599,
+            "by_type": [
+                {
+                    "label": "Pemasalan (Pemula)",
+                    "kelas": 100,
+                    "peserta": 1275,
+                    "pct": 61.4
+                },
+                {
+                    "label": "Seni (Bagan\/Pool)",
+                    "kelas": 31,
+                    "peserta": 599,
+                    "pct": 28.8
+                },
+                {
+                    "label": "Tanding (Prestasi)",
+                    "kelas": 20,
+                    "peserta": 203,
+                    "pct": 9.8
+                }
+            ],
+            "by_age": [
+                {
+                    "label": "Usia Dini 1 (SD 7-9 Thn)",
+                    "kelas": 10,
+                    "peserta": 24,
+                    "pct": 1.2
+                },
+                {
+                    "label": "Usia Dini 2 (SD 10-12 Thn)",
+                    "kelas": 45,
+                    "peserta": 584,
+                    "pct": 28.1
+                },
+                {
+                    "label": "Pra Remaja (SMP)",
+                    "kelas": 37,
+                    "peserta": 625,
+                    "pct": 30.1
+                },
+                {
+                    "label": "Remaja (SMA)",
+                    "kelas": 31,
+                    "peserta": 584,
+                    "pct": 28.1
+                },
+                {
+                    "label": "Dewasa (Mahasiswa\/Umum)",
+                    "kelas": 28,
+                    "peserta": 260,
+                    "pct": 12.5
+                }
+            ],
+            "top_contingents": [
+                {
+                    "name": "TAPAK SUCI AREMA",
+                    "putra": 119,
+                    "putri": 52,
+                    "total": 171
+                },
+                {
+                    "name": "PAC PAGAR NUSA GRESIK",
+                    "putra": 36,
+                    "putri": 50,
+                    "total": 86
+                },
+                {
+                    "name": "TAPAK SUCI ALS",
+                    "putra": 77,
+                    "putri": 0,
+                    "total": 77
+                },
+                {
+                    "name": "PERISAI DIRI CJI JATIM",
+                    "putra": 35,
+                    "putri": 25,
+                    "total": 60
+                },
+                {
+                    "name": "PERISAI DIRI GARUDA EMAS",
+                    "putra": 23,
+                    "putri": 33,
+                    "total": 56
+                },
+                {
+                    "name": "PIMDA 072 KOTA PROBOLINGGO",
+                    "putra": 19,
+                    "putri": 33,
+                    "total": 52
+                },
+                {
+                    "name": "PAGAR NUSA GRESIK",
+                    "putra": 30,
+                    "putri": 19,
+                    "total": 49
+                },
+                {
+                    "name": "UMM",
+                    "putra": 34,
+                    "putri": 14,
+                    "total": 48
+                },
+                {
+                    "name": "PAGAR NUSA BANTUR",
+                    "putra": 19,
+                    "putri": 28,
+                    "total": 47
+                },
+                {
+                    "name": "PPS JOKOTOLE",
+                    "putra": 26,
+                    "putri": 19,
+                    "total": 45
+                },
+                {
+                    "name": "DINOYO SURABAYA",
+                    "putra": 17,
+                    "putri": 22,
+                    "total": 39
+                },
+                {
+                    "name": "DAARUL UKHUWWAH",
+                    "putra": 36,
+                    "putri": 0,
+                    "total": 36
+                },
+                {
+                    "name": "UNITOMO",
+                    "putra": 17,
+                    "putri": 14,
+                    "total": 31
+                },
+                {
+                    "name": "WALET PUTI",
+                    "putra": 16,
+                    "putri": 15,
+                    "total": 31
+                }
+            ]
+        }
+    },
+    {
+        "event": {
+            "slug": "piala-panglima-2026",
+            "title": "KEJUARAAN PENCAK SILAT PIALA PANGLIMA 2026",
+            "organizer": "TNI & Panpel Piala Panglima Surakarta",
+            "level": "Nasional \/ TNI-Polri & Umum",
+            "status": "finished",
+            "status_label": "Selesai",
+            "date_display": "11 – 13 September 2026",
+            "reg_deadline": "2026-09-08 23:59:59",
+            "reg_deadline_display": "Selesai",
+            "tm_date": "10 September 2026",
+            "venue": "GOR Manahan, Surakarta",
+            "city": "Surakarta",
+            "athletes_count": 1780,
+            "contingents_count": 242,
+            "arenas": 6,
+            "rules": "Digital Scoring & VAR 818project",
+            "poster_accent": "linear-gradient(135deg, #991b1b 0%, #1e1b4b 58%, #b45309 100%)",
+            "excerpt": "Diikuti 1.780 pesilat dari 242 kontingen (Umum, Pelajar & TNI-Polri) dalam 203 kategori di 6 gelanggang GOR Manahan Surakarta.",
+            "description": "Kejuaraan Pencak Silat Piala Panglima 2026 di GOR Manahan Surakarta (11 – 13 September 2026) mempertemukan 1.780 pesilat dari 242 kontingen se-Indonesia di 6 gelanggang termasuk kategori Dewasa Umum-TNI-Polri (632 pesilat)."
+        },
+        "report": {
+            "athletes": 1780,
+            "putra": 1190,
+            "putri": 590,
+            "contingents": 242,
+            "categories": 203,
+            "total_matches": 1260,
+            "arenas": 6,
+            "tanding": 1461,
+            "seni": 319,
+            "by_type": [
+                {
+                    "label": "Tanding (Prestasi)",
+                    "kelas": 86,
+                    "peserta": 852,
+                    "pct": 47.9
+                },
+                {
+                    "label": "Pemasalan (Pemula)",
+                    "kelas": 107,
+                    "peserta": 609,
+                    "pct": 34.2
+                },
+                {
+                    "label": "Jurus (Bagan\/Pool)",
+                    "kelas": 10,
+                    "peserta": 319,
+                    "pct": 17.9
+                }
+            ],
+            "by_age": [
+                {
+                    "label": "Pra Usia Dini (TK)",
+                    "kelas": 2,
+                    "peserta": 4,
+                    "pct": 0.2
+                },
+                {
+                    "label": "Usia Dini 1 (SD 7-9 Thn)",
+                    "kelas": 15,
+                    "peserta": 62,
+                    "pct": 3.5
+                },
+                {
+                    "label": "Usia Dini 2 (SD 10-12 Thn)",
+                    "kelas": 43,
+                    "peserta": 182,
+                    "pct": 10.2
+                },
+                {
+                    "label": "Pra Remaja (SMP)",
+                    "kelas": 55,
+                    "peserta": 442,
+                    "pct": 24.8
+                },
+                {
+                    "label": "Remaja (SMA)",
+                    "kelas": 51,
+                    "peserta": 462,
+                    "pct": 26
+                },
+                {
+                    "label": "Dewasa (UMUM-TNI-POLRI)",
+                    "kelas": 39,
+                    "peserta": 632,
+                    "pct": 35.5
+                }
+            ],
+            "top_contingents": [
+                {
+                    "name": "PANGLIMA KUMBANG",
+                    "putra": 49,
+                    "putri": 77,
+                    "total": 126
+                },
+                {
+                    "name": "PPSAU",
+                    "putra": 38,
+                    "putri": 42,
+                    "total": 80
+                },
+                {
+                    "name": "SMAGAS FIGHTER MAGETAN",
+                    "putra": 36,
+                    "putri": 34,
+                    "total": 70
+                },
+                {
+                    "name": "PSHT PUSAT MADIUN",
+                    "putra": 39,
+                    "putri": 27,
+                    "total": 66
+                },
+                {
+                    "name": "DEWO AMRAL",
+                    "putra": 31,
+                    "putri": 19,
+                    "total": 50
+                },
+                {
+                    "name": "KRADENAN FIGHTER CLUB",
+                    "putra": 22,
+                    "putri": 19,
+                    "total": 41
+                },
+                {
+                    "name": "TEAM GARUDA TNI AD",
+                    "putra": 30,
+                    "putri": 6,
+                    "total": 36
+                },
+                {
+                    "name": "TAPAK SUCI SURAKARTA",
+                    "putra": 22,
+                    "putri": 11,
+                    "total": 33
+                },
+                {
+                    "name": "PSHT SOLO RAYA",
+                    "putra": 19,
+                    "putri": 12,
+                    "total": 31
+                },
+                {
+                    "name": "SATRIA KRIDA MANGGALA",
+                    "putra": 17,
+                    "putri": 13,
+                    "total": 30
+                },
+                {
+                    "name": "PONPES AGRO NUR EL-FALAH SALATIGA",
+                    "putra": 12,
+                    "putri": 17,
+                    "total": 29
+                },
+                {
+                    "name": "GSA 864",
+                    "putra": 20,
+                    "putri": 7,
+                    "total": 27
+                },
+                {
+                    "name": "LASKAR PANDANARAN",
+                    "putra": 15,
+                    "putri": 12,
+                    "total": 27
+                },
+                {
+                    "name": "TEAM NOEHAS",
+                    "putra": 25,
+                    "putri": 0,
+                    "total": 25
+                }
+            ]
+        }
+    },
+    {
+        "event": {
+            "slug": "batu-championship-3-2026",
+            "title": "KEJUARAAN PENCAK SILAT BATU CHAMPIONSHIP 3 TAHUN 2026",
+            "organizer": "IPSI Kota Batu & IPSI Jawa Timur",
+            "level": "Nasional \/ Open",
+            "status": "finished",
+            "status_label": "Selesai",
+            "date_display": "23 – 25 Oktober 2026",
+            "reg_deadline": "2026-10-19 23:59:59",
+            "reg_deadline_display": "Selesai",
+            "tm_date": "22 Oktober 2026",
+            "venue": "GOR Gadjahmada, Kota Batu",
+            "city": "Kota Batu",
+            "athletes_count": 1604,
+            "contingents_count": 106,
+            "arenas": 4,
+            "rules": "Digital Scoring & VAR 818project",
+            "poster_accent": "linear-gradient(135deg, #0369a1 0%, #0f172a 58%, #1d4ed8 100%)",
+            "excerpt": "Diikuti 1.604 pesilat (987 Putra, 617 Putri) dari 106 kontingen dalam 134 kategori di GOR Gadjahmada Kota Batu.",
+            "description": "Kejuaraan Pencak Silat Batu Championship 3 Tahun 2026 diselenggarakan di GOR Gadjahmada Kota Batu pada 23 – 25 Oktober 2026 bersama IPSI Kota Batu & Pengprov IPSI Jawa Timur dengan total 1.604 pesilat dari 106 kontingen."
+        },
+        "report": {
+            "athletes": 1604,
+            "putra": 987,
+            "putri": 617,
+            "contingents": 106,
+            "categories": 134,
+            "total_matches": 1120,
+            "arenas": 4,
+            "tanding": 1277,
+            "seni": 327,
+            "by_type": [
+                {
+                    "label": "Pemasalan (Pemula)",
+                    "kelas": 106,
+                    "peserta": 1181,
+                    "pct": 73.6
+                },
+                {
+                    "label": "Jurus (Bagan\/Pool)",
+                    "kelas": 10,
+                    "peserta": 327,
+                    "pct": 20.4
+                },
+                {
+                    "label": "Tanding (Prestasi)",
+                    "kelas": 18,
+                    "peserta": 96,
+                    "pct": 6
+                }
+            ],
+            "by_age": [
+                {
+                    "label": "Usia Dini 1 (SD 7-9 Thn)",
+                    "kelas": 12,
+                    "peserta": 42,
+                    "pct": 2.6
+                },
+                {
+                    "label": "Usia Dini 2 (SD 10-12 Thn)",
+                    "kelas": 40,
+                    "peserta": 439,
+                    "pct": 27.4
+                },
+                {
+                    "label": "Pra Remaja (SMP)",
+                    "kelas": 36,
+                    "peserta": 577,
+                    "pct": 36
+                },
+                {
+                    "label": "Remaja (SMA)",
+                    "kelas": 28,
+                    "peserta": 413,
+                    "pct": 25.7
+                },
+                {
+                    "label": "Dewasa (Mahasiswa\/Umum)",
+                    "kelas": 18,
+                    "peserta": 133,
+                    "pct": 8.3
+                }
+            ],
+            "top_contingents": [
+                {
+                    "name": "TAPAK SUCI AL IZZAH",
+                    "putra": 133,
+                    "putri": 0,
+                    "total": 133
+                },
+                {
+                    "name": "SD MUHAMMADIYAH 4 KOTA BATU",
+                    "putra": 40,
+                    "putri": 38,
+                    "total": 78
+                },
+                {
+                    "name": "TAPAK SUCI SPARTA",
+                    "putra": 64,
+                    "putri": 0,
+                    "total": 64
+                },
+                {
+                    "name": "TRAINING CENTER SILAT CLUB (TCSC) KOTA BATU",
+                    "putra": 29,
+                    "putri": 34,
+                    "total": 63
+                },
+                {
+                    "name": "MERPATI PUTIH KOTA BATU",
+                    "putra": 27,
+                    "putri": 33,
+                    "total": 60
+                },
+                {
+                    "name": "SMPM 12 PACIRAN",
+                    "putra": 30,
+                    "putri": 22,
+                    "total": 52
+                },
+                {
+                    "name": "PNC BATU",
+                    "putra": 25,
+                    "putri": 23,
+                    "total": 48
+                },
+                {
+                    "name": "MIM KANDAT",
+                    "putra": 25,
+                    "putri": 19,
+                    "total": 44
+                },
+                {
+                    "name": "UKM PN UIN MALANG",
+                    "putra": 24,
+                    "putri": 18,
+                    "total": 42
+                },
+                {
+                    "name": "EXTRA PRESTASI KERTOSONO",
+                    "putra": 19,
+                    "putri": 20,
+                    "total": 39
+                },
+                {
+                    "name": "RAJAWALI FIGHTER",
+                    "putra": 17,
+                    "putri": 18,
+                    "total": 35
+                },
+                {
+                    "name": "RF",
+                    "putra": 11,
+                    "putri": 22,
+                    "total": 33
+                }
+            ]
+        }
+    },
+    {
+        "event": {
+            "slug": "surabaya-championship-2-2026",
+            "title": "SURABAYA CHAMPIONSHIP 2 2026",
+            "organizer": "Panitia Surabaya Championship & 818project",
+            "level": "Nasional \/ Open",
+            "status": "finished",
+            "status_label": "Selesai",
+            "date_display": "12 – 13 September 2026",
+            "reg_deadline": "2026-09-06 23:59:59",
+            "reg_deadline_display": "Selesai",
+            "tm_date": "11 September 2026",
+            "venue": "Surabaya, Jawa Timur",
+            "city": "Surabaya",
+            "athletes_count": 1234,
+            "contingents_count": 122,
+            "arenas": 4,
+            "rules": "Digital Scoring & VAR 818project",
+            "poster_accent": "linear-gradient(135deg, #065f46 0%, #0f172a 58%, #1d4ed8 100%)",
+            "excerpt": "Diikuti 1.234 pesilat (721 Putra, 513 Putri) dari 122 kontingen dalam 50 kategori Tanding & Seni di Surabaya.",
+            "description": "Surabaya Championship 2 Tahun 2026 digelar pada 12 – 13 September 2026 di Surabaya dengan partisipasi 1.234 pesilat dari 122 kontingen."
+        },
+        "report": {
+            "athletes": 1234,
+            "putra": 721,
+            "putri": 513,
+            "contingents": 122,
+            "categories": 50,
+            "total_matches": 860,
+            "arenas": 4,
+            "tanding": 956,
+            "seni": 278,
+            "by_type": [
+                {
+                    "label": "Pemasalan (Pemula)",
+                    "kelas": 10,
+                    "peserta": 956,
+                    "pct": 77.5
+                },
+                {
+                    "label": "Seni (Bagan\/Pool)",
+                    "kelas": 26,
+                    "peserta": 278,
+                    "pct": 22.5
+                },
+                {
+                    "label": "Tanding (Prestasi)",
+                    "kelas": 14,
+                    "peserta": 0,
+                    "pct": 0
+                }
+            ],
+            "by_age": [
+                {
+                    "label": "Usia Dini 1 (SD 7-9 Thn)",
+                    "kelas": 7,
+                    "peserta": 156,
+                    "pct": 12.6
+                },
+                {
+                    "label": "Usia Dini 2 (SD 10-12 Thn)",
+                    "kelas": 7,
+                    "peserta": 318,
+                    "pct": 25.8
+                },
+                {
+                    "label": "Pra Remaja (SMP)",
+                    "kelas": 16,
+                    "peserta": 327,
+                    "pct": 26.5
+                },
+                {
+                    "label": "Remaja (SMA)",
+                    "kelas": 15,
+                    "peserta": 323,
+                    "pct": 26.2
+                },
+                {
+                    "label": "Dewasa (Mahasiswa\/Umum)",
+                    "kelas": 5,
+                    "peserta": 110,
+                    "pct": 8.9
+                }
+            ],
+            "top_contingents": [
+                {
+                    "name": "CAKRA BUANA DAARUL UKHUWWAH",
+                    "putra": 63,
+                    "putri": 0,
+                    "total": 63
+                },
+                {
+                    "name": "TAPAK SUCI DINOYO",
+                    "putra": 34,
+                    "putri": 26,
+                    "total": 60
+                },
+                {
+                    "name": "PERISAI HATI",
+                    "putra": 33,
+                    "putri": 26,
+                    "total": 59
+                },
+                {
+                    "name": "BINPRES PSHT SURABAYA",
+                    "putra": 30,
+                    "putri": 16,
+                    "total": 46
+                },
+                {
+                    "name": "TIM BOLOPLEK",
+                    "putra": 13,
+                    "putri": 24,
+                    "total": 37
+                },
+                {
+                    "name": "TS TANDES 07",
+                    "putra": 19,
+                    "putri": 18,
+                    "total": 37
+                },
+                {
+                    "name": "MAUNG SILIWANGI",
+                    "putra": 17,
+                    "putri": 19,
+                    "total": 36
+                },
+                {
+                    "name": "TRISULA AL-AMANAH",
+                    "putra": 35,
+                    "putri": 0,
+                    "total": 35
+                },
+                {
+                    "name": "UNIVERSITAS AIRLANGGA",
+                    "putra": 13,
+                    "putri": 20,
+                    "total": 33
+                },
+                {
+                    "name": "NUR HARIAS SURABAYA",
+                    "putra": 12,
+                    "putri": 20,
+                    "total": 32
+                },
+                {
+                    "name": "SPELFAD",
+                    "putra": 12,
+                    "putri": 15,
+                    "total": 27
+                },
+                {
+                    "name": "MA ALISHLAH",
+                    "putra": 16,
+                    "putri": 9,
+                    "total": 25
+                }
+            ]
+        }
+    },
+    {
+        "event": {
+            "slug": "piala-walikota-surakarta-2026",
+            "title": "KEJUARAAN PENCAK PIALA WALIKOTA SURAKARTA 2026",
+            "organizer": "Pemkot Surakarta & IPSI Kota Surakarta",
+            "level": "Kota \/ Prestasi",
+            "status": "finished",
+            "status_label": "Selesai",
+            "date_display": "9 – 11 Oktober 2026",
+            "reg_deadline": "2026-10-08 23:59:59",
+            "reg_deadline_display": "Selesai",
+            "tm_date": "8 Oktober 2026",
+            "venue": "GOR Manahan, Surakarta",
+            "city": "Surakarta",
+            "athletes_count": 999,
+            "contingents_count": 127,
+            "arenas": 4,
+            "rules": "Digital Scoring & VAR 818project",
+            "poster_accent": "linear-gradient(135deg, #166534 0%, #0f172a 58%, #991b1b 100%)",
+            "excerpt": "Kejuaraan Prestasi di GOR Manahan Surakarta: 999 pesilat (611 Putra, 388 Putri) dari 127 kontingen dalam 129 kategori.",
+            "description": "Kejuaraan Pencak Silat Piala Walikota Surakarta 2026 berlangsung pada 9 – 11 Oktober 2026 di GOR Manahan Surakarta, diikuti 999 pesilat dari 127 kontingen dalam 129 kategori Tanding Prestasi & Jurus."
+        },
+        "report": {
+            "athletes": 999,
+            "putra": 611,
+            "putri": 388,
+            "contingents": 127,
+            "categories": 129,
+            "total_matches": 760,
+            "arenas": 4,
+            "tanding": 910,
+            "seni": 89,
+            "by_type": [
+                {
+                    "label": "Tanding (Prestasi)",
+                    "kelas": 116,
+                    "peserta": 910,
+                    "pct": 91.1
+                },
+                {
+                    "label": "Jurus (Bagan\/Pool)",
+                    "kelas": 13,
+                    "peserta": 89,
+                    "pct": 8.9
+                },
+                {
+                    "label": "Pemasalan (Pemula)",
+                    "kelas": 0,
+                    "peserta": 0,
+                    "pct": 0
+                }
+            ],
+            "by_age": [
+                {
+                    "label": "Usia Dini 1 (SD 7-9 Thn)",
+                    "kelas": 20,
+                    "peserta": 70,
+                    "pct": 7
+                },
+                {
+                    "label": "Usia Dini 2 (SD 10-12 Thn)",
+                    "kelas": 36,
+                    "peserta": 195,
+                    "pct": 19.5
+                },
+                {
+                    "label": "Pra Remaja (SMP)",
+                    "kelas": 32,
+                    "peserta": 308,
+                    "pct": 30.8
+                },
+                {
+                    "label": "Remaja (SMA)",
+                    "kelas": 24,
+                    "peserta": 345,
+                    "pct": 34.5
+                },
+                {
+                    "label": "Dewasa (Mahasiswa\/Umum)",
+                    "kelas": 17,
+                    "peserta": 81,
+                    "pct": 8.1
+                }
+            ],
+            "top_contingents": [
+                {
+                    "name": "SATRIA DEWA NAGA SILAT AKADEMI",
+                    "putra": 28,
+                    "putri": 17,
+                    "total": 45
+                },
+                {
+                    "name": "PERSINAS ASAD KOTA SURAKARTA",
+                    "putra": 32,
+                    "putri": 1,
+                    "total": 33
+                },
+                {
+                    "name": "TAPAK SUCI SUMBER",
+                    "putra": 18,
+                    "putri": 14,
+                    "total": 32
+                },
+                {
+                    "name": "MITRA JUARA INDONESIA",
+                    "putra": 17,
+                    "putri": 13,
+                    "total": 30
+                },
+                {
+                    "name": "PSHT PM KRATON SURAKARTA",
+                    "putra": 14,
+                    "putri": 15,
+                    "total": 29
+                },
+                {
+                    "name": "ACADEMY CAKRA WISESA",
+                    "putra": 12,
+                    "putri": 16,
+                    "total": 28
+                },
+                {
+                    "name": "AKADEMI ANGGA UTAMA YASA",
+                    "putra": 13,
+                    "putri": 14,
+                    "total": 27
+                },
+                {
+                    "name": "SD MUHAMMADIYAH 1 KETELAN SURAKARTA",
+                    "putra": 12,
+                    "putri": 15,
+                    "total": 27
+                },
+                {
+                    "name": "GSA PERISAI DIRI",
+                    "putra": 10,
+                    "putri": 13,
+                    "total": 23
+                },
+                {
+                    "name": "KELAS PRESTASI OLAHRAGA BUDI UTOMO SURAKARTA",
+                    "putra": 22,
+                    "putri": 1,
+                    "total": 23
+                }
+            ]
+        }
+    },
+    {
+        "event": {
+            "slug": "karawang-championship-2-2026",
+            "title": "KARAWANG CHAMPIONSHIP 2 2026",
+            "organizer": "Pengprov IPSI Jawa Barat & Panpel Karawang",
+            "level": "Nasional \/ Open",
+            "status": "finished",
+            "status_label": "Selesai",
+            "date_display": "6 – 8 November 2026",
+            "reg_deadline": "2026-11-02 23:59:59",
+            "reg_deadline_display": "Selesai",
+            "tm_date": "5 November 2026",
+            "venue": "GOR Adiarsa Sport Hall, Karawang",
+            "city": "Karawang",
+            "athletes_count": 935,
+            "contingents_count": 74,
+            "arenas": 3,
+            "rules": "Digital Scoring & VAR 818project",
+            "poster_accent": "linear-gradient(135deg, #15803d 0%, #0f172a 58%, #b45309 100%)",
+            "excerpt": "Diikuti 935 pesilat (485 Putra, 450 Putri) dari 74 kontingen dalam 127 kategori di GOR Adiarsa Sport Hall Karawang.",
+            "description": "Karawang Championship 2 Tahun 2026 digelar di GOR Adiarsa Sport Hall Karawang pada 6 – 8 November 2026 bersama Pengprov IPSI Jawa Barat dengan 935 pesilat dari 74 kontingen."
+        },
+        "report": {
+            "athletes": 935,
+            "putra": 485,
+            "putri": 450,
+            "contingents": 74,
+            "categories": 127,
+            "total_matches": 640,
+            "arenas": 3,
+            "tanding": 843,
+            "seni": 92,
+            "by_type": [
+                {
+                    "label": "Pemasalan (Pemula)",
+                    "kelas": 110,
+                    "peserta": 843,
+                    "pct": 90.2
+                },
+                {
+                    "label": "Jurus (Bagan\/Pool)",
+                    "kelas": 17,
+                    "peserta": 92,
+                    "pct": 9.8
+                },
+                {
+                    "label": "Tanding (Prestasi)",
+                    "kelas": 0,
+                    "peserta": 0,
+                    "pct": 0
+                }
+            ],
+            "by_age": [
+                {
+                    "label": "Usia Dini 1 (SD 7-9 Thn)",
+                    "kelas": 8,
+                    "peserta": 11,
+                    "pct": 1.2
+                },
+                {
+                    "label": "Usia Dini 2 (SD 10-12 Thn)",
+                    "kelas": 36,
+                    "peserta": 240,
+                    "pct": 25.7
+                },
+                {
+                    "label": "Pra Remaja (SMP)",
+                    "kelas": 39,
+                    "peserta": 319,
+                    "pct": 34.1
+                },
+                {
+                    "label": "Remaja (SMA)",
+                    "kelas": 28,
+                    "peserta": 298,
+                    "pct": 31.9
+                },
+                {
+                    "label": "Dewasa (Mahasiswa\/Umum)",
+                    "kelas": 16,
+                    "peserta": 67,
+                    "pct": 7.2
+                }
+            ],
+            "top_contingents": [
+                {
+                    "name": "TAPAK SUCI KARAWANG",
+                    "putra": 75,
+                    "putri": 73,
+                    "total": 148
+                },
+                {
+                    "name": "PSHT CABANG KARAWANG",
+                    "putra": 69,
+                    "putri": 55,
+                    "total": 124
+                },
+                {
+                    "name": "RBC 16",
+                    "putra": 35,
+                    "putri": 53,
+                    "total": 88
+                },
+                {
+                    "name": "BIMA SUCI PURWAKARTA",
+                    "putra": 15,
+                    "putri": 25,
+                    "total": 40
+                },
+                {
+                    "name": "PPS CEMPAKA SERA",
+                    "putra": 18,
+                    "putri": 16,
+                    "total": 34
+                },
+                {
+                    "name": "SMI CIMAHI PURWAKARTA",
+                    "putra": 23,
+                    "putri": 10,
+                    "total": 33
+                },
+                {
+                    "name": "PANJI ANOM",
+                    "putra": 9,
+                    "putri": 18,
+                    "total": 27
+                },
+                {
+                    "name": "KPSN KARAWANG",
+                    "putra": 15,
+                    "putri": 11,
+                    "total": 26
+                },
+                {
+                    "name": "UNIVERSITAS TRISAKTI",
+                    "putra": 16,
+                    "putri": 5,
+                    "total": 21
+                },
+                {
+                    "name": "PESILAT LIKAR",
+                    "putra": 7,
+                    "putri": 13,
+                    "total": 20
+                }
+            ]
+        }
+    },
+    {
+        "event": {
+            "slug": "uin-sunan-kalijaga-cup-v-2026",
+            "title": "KEJUARAAN PENCAK SILAT TINGKAT NASIONAL UIN SUNAN KALIJAGA CUP V 2026",
+            "organizer": "UIN Sunan Kalijaga & IPSI Pengda DIY",
+            "level": "Nasional \/ Pelajar & Mahasiswa",
+            "status": "finished",
+            "status_label": "Selesai",
+            "date_display": "26 – 28 Oktober 2026",
+            "reg_deadline": "2026-10-19 23:59:59",
+            "reg_deadline_display": "Selesai",
+            "tm_date": "25 Oktober 2026",
+            "venue": "Gedung Multi Purpose UIN Sunan Kalijaga, Yogyakarta",
+            "city": "Yogyakarta",
+            "athletes_count": 867,
+            "contingents_count": 118,
+            "arenas": 3,
+            "rules": "Digital Scoring & VAR 818project",
+            "poster_accent": "linear-gradient(135deg, #92400e 0%, #0f172a 58%, #991b1b 100%)",
+            "excerpt": "Kejuaraan Nasional di UIN Sunan Kalijaga Yogyakarta: 867 pesilat (531 Putra, 336 Putri) dari 118 kontingen dalam 173 kategori.",
+            "description": "Kejuaraan Pencak Silat Tingkat Nasional UIN Sunan Kalijaga Cup V 2026 digelar di Gedung Multi Purpose UIN Sunan Kalijaga Yogyakarta (26 – 28 Oktober 2026) bersama IPSI Pengda DIY, diikuti 867 pesilat dari 118 kontingen."
+        },
+        "report": {
+            "athletes": 867,
+            "putra": 531,
+            "putri": 336,
+            "contingents": 118,
+            "categories": 173,
+            "total_matches": 610,
+            "arenas": 3,
+            "tanding": 656,
+            "seni": 211,
+            "by_type": [
+                {
+                    "label": "Pemasalan (Pemula)",
+                    "kelas": 107,
+                    "peserta": 551,
+                    "pct": 63.6
+                },
+                {
+                    "label": "Jurus (Bagan\/Pool)",
+                    "kelas": 28,
+                    "peserta": 211,
+                    "pct": 24.3
+                },
+                {
+                    "label": "Tanding (Prestasi)",
+                    "kelas": 38,
+                    "peserta": 105,
+                    "pct": 12.1
+                }
+            ],
+            "by_age": [
+                {
+                    "label": "Usia Dini 1 (SD 7-9 Thn)",
+                    "kelas": 10,
+                    "peserta": 30,
+                    "pct": 3.5
+                },
+                {
+                    "label": "Usia Dini 2 (SD 10-12 Thn)",
+                    "kelas": 35,
+                    "peserta": 144,
+                    "pct": 16.6
+                },
+                {
+                    "label": "Pra Remaja (SMP)",
+                    "kelas": 57,
+                    "peserta": 305,
+                    "pct": 35.2
+                },
+                {
+                    "label": "Remaja (SMA)",
+                    "kelas": 44,
+                    "peserta": 224,
+                    "pct": 25.8
+                },
+                {
+                    "label": "Dewasa (Mahasiswa\/Umum)",
+                    "kelas": 27,
+                    "peserta": 164,
+                    "pct": 18.9
+                }
+            ],
+            "top_contingents": [
+                {
+                    "name": "PAMUR RASIO MUTIARA",
+                    "putra": 64,
+                    "putri": 65,
+                    "total": 129
+                },
+                {
+                    "name": "MTSS AFKAARUNA ISLAMIC SCHOOL",
+                    "putra": 14,
+                    "putri": 25,
+                    "total": 39
+                },
+                {
+                    "name": "BINA MENTAL",
+                    "putra": 13,
+                    "putri": 18,
+                    "total": 31
+                },
+                {
+                    "name": "TAPAK SUCI MUALLIMIN",
+                    "putra": 31,
+                    "putri": 0,
+                    "total": 31
+                },
+                {
+                    "name": "PAB CEPEDI",
+                    "putra": 17,
+                    "putri": 10,
+                    "total": 27
+                },
+                {
+                    "name": "UNIVERSITAS NEGERI YOGYAKARTA",
+                    "putra": 13,
+                    "putri": 14,
+                    "total": 27
+                },
+                {
+                    "name": "SD AISYIYAH UNGGULAN SUMBERLAWANG",
+                    "putra": 13,
+                    "putri": 12,
+                    "total": 25
+                },
+                {
+                    "name": "HUSNUL KHOTIMAH KUNINGAN",
+                    "putra": 24,
+                    "putri": 0,
+                    "total": 24
+                },
+                {
+                    "name": "ALMAZ UZMAA TEAM",
+                    "putra": 12,
+                    "putri": 9,
+                    "total": 21
+                },
+                {
+                    "name": "BANTUL BOXER CAMP",
+                    "putra": 8,
+                    "putri": 12,
+                    "total": 20
+                }
+            ]
+        }
+    },
+    {
+        "event": {
+            "slug": "ciamis-championship-2026",
+            "title": "KEJUARAAN PENCAK CIAMIS CHAMPIONSHIP 2026",
+            "organizer": "Panitia Ciamis Championship & 818project",
+            "level": "Nasional \/ Open",
+            "status": "finished",
+            "status_label": "Selesai",
+            "date_display": "2 – 4 Oktober 2026",
+            "reg_deadline": "2026-09-29 23:59:59",
+            "reg_deadline_display": "Selesai",
+            "tm_date": "1 Oktober 2026",
+            "venue": "Gelanggang Galuh Taruna, Ciamis",
+            "city": "Ciamis",
+            "athletes_count": 836,
+            "contingents_count": 66,
+            "arenas": 3,
+            "rules": "Digital Scoring & VAR 818project",
+            "poster_accent": "linear-gradient(135deg, #581c87 0%, #0f172a 58%, #15803d 100%)",
+            "excerpt": "Diikuti 836 pesilat (423 Putra, 413 Putri) dari 66 kontingen dalam 114 kategori di Gelanggang Galuh Taruna Ciamis.",
+            "description": "Kejuaraan Pencak Silat Ciamis Championship 2026 sukses digelar di Gelanggang Galuh Taruna Ciamis pada 2 – 4 Oktober 2026 dengan partisipasi 836 pesilat dari 66 kontingen."
+        },
+        "report": {
+            "athletes": 836,
+            "putra": 423,
+            "putri": 413,
+            "contingents": 66,
+            "categories": 114,
+            "total_matches": 580,
+            "arenas": 3,
+            "tanding": 694,
+            "seni": 142,
+            "by_type": [
+                {
+                    "label": "Pemasalan (Pemula)",
+                    "kelas": 105,
+                    "peserta": 694,
+                    "pct": 83
+                },
+                {
+                    "label": "Jurus (Bagan\/Pool)",
+                    "kelas": 9,
+                    "peserta": 142,
+                    "pct": 17
+                },
+                {
+                    "label": "Tanding (Prestasi)",
+                    "kelas": 0,
+                    "peserta": 0,
+                    "pct": 0
+                }
+            ],
+            "by_age": [
+                {
+                    "label": "Usia Dini 1 (SD 7-9 Thn)",
+                    "kelas": 7,
+                    "peserta": 13,
+                    "pct": 1.6
+                },
+                {
+                    "label": "Usia Dini 2 (SD 10-12 Thn)",
+                    "kelas": 33,
+                    "peserta": 213,
+                    "pct": 25.5
+                },
+                {
+                    "label": "Pra Remaja (SMP)",
+                    "kelas": 33,
+                    "peserta": 279,
+                    "pct": 33.4
+                },
+                {
+                    "label": "Remaja (SMA)",
+                    "kelas": 23,
+                    "peserta": 290,
+                    "pct": 34.7
+                },
+                {
+                    "label": "Dewasa (Mahasiswa\/Umum)",
+                    "kelas": 18,
+                    "peserta": 41,
+                    "pct": 4.9
+                }
+            ],
+            "top_contingents": [
+                {
+                    "name": "PD CIAMIS",
+                    "putra": 55,
+                    "putri": 53,
+                    "total": 108
+                },
+                {
+                    "name": "SMI LANGKAPLANCAR",
+                    "putra": 23,
+                    "putri": 37,
+                    "total": 60
+                },
+                {
+                    "name": "PPS ITSBATUL HUSNA",
+                    "putra": 26,
+                    "putri": 33,
+                    "total": 59
+                },
+                {
+                    "name": "TS KUNINGAN",
+                    "putra": 27,
+                    "putri": 32,
+                    "total": 59
+                },
+                {
+                    "name": "CIUNG WANARA PUTRA GALUH",
+                    "putra": 27,
+                    "putri": 28,
+                    "total": 55
+                },
+                {
+                    "name": "TAPAK SUCI BANJARSARI",
+                    "putra": 33,
+                    "putri": 8,
+                    "total": 41
+                },
+                {
+                    "name": "SANCA PUTIH",
+                    "putra": 22,
+                    "putri": 12,
+                    "total": 34
+                },
+                {
+                    "name": "TAPAK SUCI AT-TAJDID",
+                    "putra": 15,
+                    "putri": 11,
+                    "total": 26
+                },
+                {
+                    "name": "PSTD CIAMIS",
+                    "putra": 7,
+                    "putri": 17,
+                    "total": 24
+                },
+                {
+                    "name": "SILAT STAR FIGHTER",
+                    "putra": 11,
+                    "putri": 13,
+                    "total": 24
+                }
+            ]
+        }
+    },
+    {
+        "event": {
+            "slug": "bandung-bedas-2-2026",
+            "title": "KEJUARAAN PENCAK SILAT BANDUNG BEDAS 2 TH 2026",
+            "organizer": "Pengprov IPSI Jawa Barat & Kab. Bandung",
+            "level": "Provinsi \/ Open",
+            "status": "finished",
+            "status_label": "Selesai",
+            "date_display": "22 – 25 Oktober 2026",
+            "reg_deadline": "2026-10-17 23:59:59",
+            "reg_deadline_display": "Selesai",
+            "tm_date": "21 Oktober 2026",
+            "venue": "GOR Indoor Jalak Harupat, Kab. Bandung",
+            "city": "Kab. Bandung",
+            "athletes_count": 795,
+            "contingents_count": 93,
+            "arenas": 3,
+            "rules": "Digital Scoring & VAR 818project",
+            "poster_accent": "linear-gradient(135deg, #166534 0%, #0f172a 58%, #dc2626 100%)",
+            "excerpt": "Diikuti 795 pesilat (425 Putra, 370 Putri) dari 93 kontingen dalam 128 kategori di GOR Indoor Jalak Harupat.",
+            "description": "Kejuaraan Pencak Silat Bandung Bedas 2 Tahun 2026 diselenggarakan di GOR Indoor Jalak Harupat Kab. Bandung (22 – 25 Oktober 2026) bersama Pengprov IPSI Jawa Barat dengan 795 pesilat dari 93 kontingen."
+        },
+        "report": {
+            "athletes": 795,
+            "putra": 425,
+            "putri": 370,
+            "contingents": 93,
+            "categories": 128,
+            "total_matches": 560,
+            "arenas": 3,
+            "tanding": 648,
+            "seni": 147,
+            "by_type": [
+                {
+                    "label": "Pemasalan (Pemula)",
+                    "kelas": 111,
+                    "peserta": 648,
+                    "pct": 81.5
+                },
+                {
+                    "label": "Jurus (Bagan\/Pool)",
+                    "kelas": 17,
+                    "peserta": 147,
+                    "pct": 18.5
+                },
+                {
+                    "label": "Tanding (Prestasi)",
+                    "kelas": 0,
+                    "peserta": 0,
+                    "pct": 0
+                }
+            ],
+            "by_age": [
+                {
+                    "label": "Usia Dini 1 (SD 7-9 Thn)",
+                    "kelas": 18,
+                    "peserta": 95,
+                    "pct": 11.9
+                },
+                {
+                    "label": "Usia Dini 2 (SD 10-12 Thn)",
+                    "kelas": 29,
+                    "peserta": 150,
+                    "pct": 18.9
+                },
+                {
+                    "label": "Pra Remaja (SMP)",
+                    "kelas": 34,
+                    "peserta": 229,
+                    "pct": 28.8
+                },
+                {
+                    "label": "Remaja (SMA)",
+                    "kelas": 28,
+                    "peserta": 225,
+                    "pct": 28.3
+                },
+                {
+                    "label": "Dewasa (Mahasiswa\/Umum)",
+                    "kelas": 19,
+                    "peserta": 96,
+                    "pct": 12.1
+                }
+            ],
+            "top_contingents": [
+                {
+                    "name": "PERISAI DIRI PELOPOR",
+                    "putra": 38,
+                    "putri": 27,
+                    "total": 65
+                },
+                {
+                    "name": "PANGLIPUR SARI PUTRA",
+                    "putra": 9,
+                    "putri": 29,
+                    "total": 38
+                },
+                {
+                    "name": "PD BANSEL",
+                    "putra": 17,
+                    "putri": 16,
+                    "total": 33
+                },
+                {
+                    "name": "TADJIMALELA DHARMA AMANAH",
+                    "putra": 13,
+                    "putri": 14,
+                    "total": 27
+                },
+                {
+                    "name": "NAWASENA FIGHTER",
+                    "putra": 15,
+                    "putri": 10,
+                    "total": 25
+                },
+                {
+                    "name": "UIN RADEN MAS SAID SURAKARTA",
+                    "putra": 16,
+                    "putri": 9,
+                    "total": 25
+                },
+                {
+                    "name": "SILAT KRIDA UTAMA CLUB (SKUC)",
+                    "putra": 13,
+                    "putri": 10,
+                    "total": 23
+                },
+                {
+                    "name": "SMAN 1 SOREANG",
+                    "putra": 6,
+                    "putri": 17,
+                    "total": 23
+                },
+                {
+                    "name": "NIHIANG KARTA RASA KBB",
+                    "putra": 17,
+                    "putri": 5,
+                    "total": 22
+                },
+                {
+                    "name": "TADJIMALELA BANDUNG",
+                    "putra": 8,
+                    "putri": 13,
+                    "total": 21
+                }
+            ]
+        }
+    },
+    {
+        "event": {
+            "slug": "purbalingga-challenge-2026",
+            "title": "PURBALINGGA CHALLENGE 2026",
+            "organizer": "Panitia Purbalingga Challenge & 818project",
+            "level": "Provinsi \/ Open",
+            "status": "finished",
+            "status_label": "Selesai",
+            "date_display": "1 Agustus 2026",
+            "reg_deadline": "2026-07-26 23:59:59",
+            "reg_deadline_display": "Selesai",
+            "tm_date": "31 Juli 2026",
+            "venue": "GOR Perwira, Purbalingga",
+            "city": "Purbalingga",
+            "athletes_count": 511,
+            "contingents_count": 69,
+            "arenas": 2,
+            "rules": "Digital Scoring & VAR 818project",
+            "poster_accent": "linear-gradient(135deg, #9a3412 0%, #0f172a 58%, #1e40af 100%)",
+            "excerpt": "Diikuti 511 pesilat (232 Putra, 279 Putri) dari 69 kontingen dalam 102 kategori di GOR Perwira Purbalingga.",
+            "description": "Purbalingga Challenge 2026 diselenggarakan pada 1 Agustus 2026 di GOR Perwira Purbalingga dengan partisipasi 511 pesilat dari 69 kontingen (70.1% kategori Tanding Prestasi)."
+        },
+        "report": {
+            "athletes": 511,
+            "putra": 232,
+            "putri": 279,
+            "contingents": 69,
+            "categories": 102,
+            "total_matches": 370,
+            "arenas": 2,
+            "tanding": 431,
+            "seni": 80,
+            "by_type": [
+                {
+                    "label": "Tanding (Prestasi)",
+                    "kelas": 72,
+                    "peserta": 358,
+                    "pct": 70.1
+                },
+                {
+                    "label": "Seni (Bagan\/Pool)",
+                    "kelas": 8,
+                    "peserta": 80,
+                    "pct": 15.7
+                },
+                {
+                    "label": "Pemasalan (Pemula)",
+                    "kelas": 22,
+                    "peserta": 73,
+                    "pct": 14.3
+                }
+            ],
+            "by_age": [
+                {
+                    "label": "Usia Dini 1 (SD 7-9 Thn)",
+                    "kelas": 7,
+                    "peserta": 25,
+                    "pct": 4.9
+                },
+                {
+                    "label": "Usia Dini 2 (SD 10-12 Thn)",
+                    "kelas": 29,
+                    "peserta": 156,
+                    "pct": 30.5
+                },
+                {
+                    "label": "Pra Remaja (SMP)",
+                    "kelas": 30,
+                    "peserta": 205,
+                    "pct": 40.1
+                },
+                {
+                    "label": "Remaja (SMA)",
+                    "kelas": 36,
+                    "peserta": 125,
+                    "pct": 24.5
+                }
+            ],
+            "top_contingents": [
+                {
+                    "name": "AKADEMI SILAT KUDUS BANGAU RUYUNG",
+                    "putra": 30,
+                    "putri": 28,
+                    "total": 58
+                },
+                {
+                    "name": "TAPAK SUCI PURIKIDS JUARA",
+                    "putra": 20,
+                    "putri": 38,
+                    "total": 58
+                },
+                {
+                    "name": "AL IRSYAD AL ISLAMIYAH - MP CABANG BANYUMAS",
+                    "putra": 17,
+                    "putri": 34,
+                    "total": 51
+                },
+                {
+                    "name": "MANDALA FIGHTER PURBALINGGA",
+                    "putra": 8,
+                    "putri": 26,
+                    "total": 34
+                },
+                {
+                    "name": "BANJARNEGARA",
+                    "putra": 15,
+                    "putri": 14,
+                    "total": 29
+                },
+                {
+                    "name": "KKO MAN 2 WONOSOBO",
+                    "putra": 14,
+                    "putri": 12,
+                    "total": 26
+                },
+                {
+                    "name": "AKADEMI SILAT PRESTASI",
+                    "putra": 9,
+                    "putri": 9,
+                    "total": 18
+                },
+                {
+                    "name": "SD NU MASTER SOKARAJA",
+                    "putra": 10,
+                    "putri": 7,
+                    "total": 17
+                },
+                {
+                    "name": "SMPN 1 KALIMANAH",
+                    "putra": 7,
+                    "putri": 10,
+                    "total": 17
+                },
+                {
+                    "name": "PAGAR NUSA PURBALINGGA",
+                    "putra": 7,
+                    "putri": 9,
+                    "total": 16
+                }
+            ]
+        }
+    },
+    {
+        "event": {
+            "slug": "sulbar-championship-2026",
+            "title": "SULBAR CHAMPIONSHIP 2026",
+            "organizer": "Panitia Sulbar Championship & 818project",
+            "level": "Provinsi \/ Sulawesi Barat",
+            "status": "finished",
+            "status_label": "Selesai",
+            "date_display": "1 Agustus 2026",
+            "reg_deadline": "2026-07-28 23:59:59",
+            "reg_deadline_display": "Selesai",
+            "tm_date": "31 Juli 2026",
+            "venue": "GOR Mamuju, Sulawesi Barat",
+            "city": "Mamuju",
+            "athletes_count": 467,
+            "contingents_count": 27,
+            "arenas": 2,
+            "rules": "Digital Scoring & VAR 818project",
+            "poster_accent": "linear-gradient(135deg, #0f766e 0%, #0f172a 58%, #9a3412 100%)",
+            "excerpt": "Diikuti 467 pesilat (261 Putra, 206 Putri) dari 27 kontingen dalam 107 kategori di GOR Mamuju Sulawesi Barat.",
+            "description": "Sulbar Championship 2026 digelar di GOR Mamuju Sulawesi Barat pada 1 Agustus 2026 dengan partisipasi 467 pesilat dari 27 kontingen dalam 107 kategori Tanding & Seni."
+        },
+        "report": {
+            "athletes": 467,
+            "putra": 261,
+            "putri": 206,
+            "contingents": 27,
+            "categories": 107,
+            "total_matches": 340,
+            "arenas": 2,
+            "tanding": 330,
+            "seni": 137,
+            "by_type": [
+                {
+                    "label": "Pemasalan (Pemula)",
+                    "kelas": 68,
+                    "peserta": 255,
+                    "pct": 54.6
+                },
+                {
+                    "label": "Seni (Bagan\/Pool)",
+                    "kelas": 21,
+                    "peserta": 137,
+                    "pct": 29.3
+                },
+                {
+                    "label": "Tanding (Prestasi)",
+                    "kelas": 18,
+                    "peserta": 75,
+                    "pct": 16.1
+                }
+            ],
+            "by_age": [
+                {
+                    "label": "Usia Dini 1 (SD 7-9 Thn)",
+                    "kelas": 2,
+                    "peserta": 2,
+                    "pct": 0.4
+                },
+                {
+                    "label": "Usia Dini 2 (SD 10-12 Thn)",
+                    "kelas": 20,
+                    "peserta": 69,
+                    "pct": 14.8
+                },
+                {
+                    "label": "Pra Remaja (SMP)",
+                    "kelas": 25,
+                    "peserta": 97,
+                    "pct": 20.8
+                },
+                {
+                    "label": "Remaja (SMA)",
+                    "kelas": 22,
+                    "peserta": 134,
+                    "pct": 28.7
+                },
+                {
+                    "label": "Dewasa (Mahasiswa\/Umum)",
+                    "kelas": 38,
+                    "peserta": 165,
+                    "pct": 35.3
+                }
+            ],
+            "top_contingents": [
+                {
+                    "name": "PIMDA 182 MAMUJU",
+                    "putra": 74,
+                    "putri": 92,
+                    "total": 166
+                },
+                {
+                    "name": "PSS AL-ARASY MATENG",
+                    "putra": 33,
+                    "putri": 23,
+                    "total": 56
+                },
+                {
+                    "name": "PIMDA 181 MAJENE",
+                    "putra": 12,
+                    "putri": 15,
+                    "total": 27
+                },
+                {
+                    "name": "SMI KOMDA SULTENG",
+                    "putra": 17,
+                    "putri": 6,
+                    "total": 23
+                },
+                {
+                    "name": "PSM 874 VOVASANGGAYU",
+                    "putra": 16,
+                    "putri": 0,
+                    "total": 16
+                },
+                {
+                    "name": "SMANOR TADULAKO",
+                    "putra": 6,
+                    "putri": 9,
+                    "total": 15
+                },
+                {
+                    "name": "IPSI KUTAI TIMUR",
+                    "putra": 10,
+                    "putri": 4,
+                    "total": 14
+                },
+                {
+                    "name": "PPS MR PALU",
+                    "putra": 10,
+                    "putri": 4,
+                    "total": 14
+                },
+                {
+                    "name": "UKM PENCAK SILAT UNSULBAR",
+                    "putra": 5,
+                    "putri": 9,
+                    "total": 14
+                },
+                {
+                    "name": "MATAKALI",
+                    "putra": 3,
+                    "putri": 10,
+                    "total": 13
+                }
+            ]
+        }
+    }
+]
