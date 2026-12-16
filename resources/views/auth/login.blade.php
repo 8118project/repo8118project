@@ -7,8 +7,8 @@
         <div class="glass-card p-4 p-md-5">
             <div class="text-center mb-4">
                 <img src="{{ asset('assets/img/logo-818project.png') }}" alt="Logo 818project" class="brand-logo-auth mb-3">
-                <div><span class="badge bg-warning text-dark font-mono px-3 py-1 mb-2">PORTAL PENDAFTARAN &amp; PANITIA</span></div>
-                <h1 class="font-display fw-extrabold fs-2 mb-1">MASUK PORTAL 818</h1>
+                <div><span class="badge bg-warning text-dark font-mono px-3 py-1 mb-2">LOGIN PENDAFTARAN &amp; REGISTRASI</span></div>
+                <h1 class="font-display fw-extrabold fs-2 mb-1">818-PROJECT.COM</h1>
                 <p class="small text-muted-custom mb-0">Super Admin · Admin Event · Official Kontingen</p>
             </div>
 
