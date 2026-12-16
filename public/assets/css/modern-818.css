@@ -315,13 +315,19 @@ body::before {
     text-decoration: none;
     font-size: 0.86rem;
     font-weight: 500;
-    padding: 7px 12px;
+    padding: 7px 11px;
     border-radius: 10px;
     white-space: nowrap;
     display: inline-flex;
     align-items: center;
     gap: 6px;
     transition: color 0.18s ease, background-color 0.18s ease;
+}
+@media (min-width: 1200px) and (max-width: 1360px) {
+    .nav-item-link {
+        padding: 6px 8px;
+        font-size: 0.82rem;
+    }
 }
 .nav-item-link:hover {
     color: var(--text-primary);
@@ -714,6 +720,29 @@ body::before {
     box-shadow: 0 10px 25px rgba(225, 29, 72, 0.45);
 }
 .btn-back-top.show { display: flex; }
+
+.form-control,
+.form-select {
+    color: var(--text-primary);
+    background-color: var(--bg-subtle);
+    border-color: var(--border-hover);
+    border-radius: 10px;
+}
+.form-control::placeholder {
+    color: var(--text-secondary) !important;
+    opacity: 0.78 !important;
+}
+.form-control:focus,
+.form-select:focus {
+    color: var(--text-primary);
+    background-color: var(--bg-elevated);
+    border-color: var(--brand-red);
+    box-shadow: 0 0 0 0.2rem rgba(225, 29, 72, 0.2);
+}
+.form-select option {
+    background-color: var(--bg-card-solid);
+    color: var(--text-primary);
+}
 
 .reveal-item {
     opacity: 0;

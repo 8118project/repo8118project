@@ -8,7 +8,7 @@
             <div class="text-center mb-4">
                 <img src="{{ asset('assets/img/logo-818project.png') }}" alt="Logo 818project" class="brand-logo-auth mb-3">
                 <div><span class="badge bg-warning text-dark font-mono px-3 py-1 mb-2">PORTAL PENDAFTARAN &amp; PANITIA</span></div>
-                <h1 class="font-display fw-extrabold display-5 mb-1">MASUK PORTAL 818</h1>
+                <h1 class="font-display fw-extrabold fs-2 mb-1">MASUK PORTAL 818</h1>
                 <p class="small text-muted-custom mb-0">Super Admin · Admin Event · Official Kontingen</p>
             </div>
 
@@ -21,8 +21,8 @@
 
             <form method="post" action="{{ route('login.post') }}" class="d-grid gap-3 mb-3">
                 @csrf
-                <input type="email" name="email" value="{{ old('email') }}" required class="form-control bg-transparent text-reset border-secondary border-opacity-50" placeholder="Email akun">
-                <input type="password" name="password" required class="form-control bg-transparent text-reset border-secondary border-opacity-50" placeholder="Kata sandi">
+                <input type="email" name="email" value="{{ old('email') }}" required class="form-control py-2 px-3" placeholder="Email akun">
+                <input type="password" name="password" required class="form-control py-2 px-3" placeholder="Kata sandi">
                 <button type="submit" class="btn btn-crimson rounded-pill fw-bold">Masuk ke Dashboard &rarr;</button>
             </form>
 

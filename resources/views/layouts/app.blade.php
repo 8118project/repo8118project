@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="dark">
+<html lang="id" data-theme="dark" data-bs-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,11 +12,13 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Rajdhani:wght@600;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
-    <link href="{{ asset('assets/css/modern-818.css?v=20261206b') }}" rel="stylesheet">
+    <link href="{{ asset('assets/css/modern-818.css?v=20261217a') }}" rel="stylesheet">
     <script>
         window.APP_BASE_URL = @json(url('/'));
         (function () {
-            document.documentElement.setAttribute('data-theme', localStorage.getItem('theme_818') || 'dark');
+            var t = localStorage.getItem('theme_818') || 'dark';
+            document.documentElement.setAttribute('data-theme', t);
+            document.documentElement.setAttribute('data-bs-theme', t);
         })();
     </script>
 </head>
@@ -30,7 +32,7 @@
 
 <!-- Full-Width Modern Frosted Sticky Navbar -->
 <header class="site-navbar fixed-top" id="siteNavbar">
-    <div class="container d-flex align-items-center justify-content-between gap-3">
+    <div class="container-1440 d-flex align-items-center justify-content-between gap-2 gap-xxl-3">
         <!-- Brand -->
         <a href="{{ route('home') }}" class="d-flex align-items-center gap-2 text-decoration-none flex-shrink-0">
             <img src="{{ asset('assets/img/logo-818project.png') }}" alt="818project" class="brand-logo-img">

@@ -10,6 +10,7 @@
     // 1. Theme Switcher
     function setTheme(theme) {
         document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.setAttribute('data-bs-theme', theme);
         localStorage.setItem('theme_818', theme);
     }
 
