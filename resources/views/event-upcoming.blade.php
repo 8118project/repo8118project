@@ -22,6 +22,9 @@
     $totPerakAll = array_sum(array_column($medaliJenjang, 'perak'));
     $totPerungguAll = array_sum(array_column($medaliJenjang, 'perunggu'));
     $totPoolAll = array_sum(array_column($medaliJenjang, 'pool'));
+    $catDisplayCount = count($categories) > 0 ? count($categories) : (int)($stats['categories'] ?? 0);
+    $matchDisplayCount = $matches->count() > 0 ? $matches->count() : (int)($stats['total_matches'] ?? 0);
+    $kontHasKategori = !empty($contingents) && array_key_exists('kategori', $contingents[0]);
 @endphp
 <section class="py-4">
     <div class="container-1440">
@@ -51,6 +54,20 @@
                                 <i class="fa-solid fa-calendar text-gold me-1"></i>{{ $event->date_display }} &middot;
                                 <i class="fa-solid fa-location-dot text-gold ms-2 me-1"></i>{{ $event->venue }}
                             </div>
+                            @if (!empty($proposal['proposal_pdf']) || !empty($proposal['report_pdf']))
+                                <div class="d-flex flex-wrap gap-2 mt-3">
+                                    @if (!empty($proposal['proposal_pdf']))
+                                        <a href="{{ asset($proposal['proposal_pdf']) }}" target="_blank" rel="noopener" class="btn btn-sm btn-crimson rounded-pill px-3 fw-semibold">
+                                            <i class="fa-solid fa-file-pdf me-1"></i>Proposal Resmi (PDF)
+                                        </a>
+                                    @endif
+                                    @if (!empty($proposal['report_pdf']))
+                                        <a href="{{ asset($proposal['report_pdf']) }}" target="_blank" rel="noopener" class="btn btn-sm btn-outline-light rounded-pill px-3 fw-semibold">
+                                            <i class="fa-solid fa-file-lines me-1"></i>Report Data &amp; Rekap (PDF)
+                                        </a>
+                                    @endif
+                                </div>
+                            @endif
                         </div>
                     </div>
                 </div>
@@ -67,12 +84,19 @@
             </div>
         </div>
 
-        <!-- 4 Navigation Tabs -->
+        <!-- Navigation Tabs -->
         <ul class="nav nav-pills gap-2 mb-4 flex-nowrap overflow-auto pb-2" role="tablist">
             <li class="nav-item"><button class="nav-link active rounded-3 px-3 text-nowrap" data-bs-toggle="pill" data-bs-target="#up-stats" type="button"><i class="fa-solid fa-chart-pie me-1"></i>1. Statistik Peserta</button></li>
             <li class="nav-item"><button class="nav-link rounded-3 px-3 text-nowrap" data-bs-toggle="pill" data-bs-target="#up-kontingen" type="button"><i class="fa-solid fa-users me-1"></i>2. Daftar Kontingen ({{ count($contingents) }})</button></li>
-            <li class="nav-item"><button class="nav-link rounded-3 px-3 text-nowrap" data-bs-toggle="pill" data-bs-target="#up-kelas" type="button"><i class="fa-solid fa-layer-group me-1"></i>3. Kelas &amp; Kategori ({{ count($categories) }})</button></li>
-            <li class="nav-item"><button class="nav-link rounded-3 px-3 text-nowrap" data-bs-toggle="pill" data-bs-target="#up-jadwal" type="button"><i class="fa-solid fa-calendar-days me-1"></i>4. Jadwal Partai ({{ $matches->count() }})</button></li>
+            @if (count($categories) > 0)
+                <li class="nav-item"><button class="nav-link rounded-3 px-3 text-nowrap" data-bs-toggle="pill" data-bs-target="#up-kelas" type="button"><i class="fa-solid fa-layer-group me-1"></i>3. Kelas &amp; Kategori ({{ count($categories) }})</button></li>
+            @endif
+            @if ($matches->count() > 0)
+                <li class="nav-item"><button class="nav-link rounded-3 px-3 text-nowrap" data-bs-toggle="pill" data-bs-target="#up-jadwal" type="button"><i class="fa-solid fa-calendar-days me-1"></i>4. Jadwal Partai ({{ $matches->count() }})</button></li>
+            @endif
+            @if (!empty($proposal))
+                <li class="nav-item"><button class="nav-link rounded-3 px-3 text-nowrap" data-bs-toggle="pill" data-bs-target="#up-proposal" type="button"><i class="fa-solid fa-file-contract me-1"></i>Proposal &amp; Info Panitia</button></li>
+            @endif
         </ul>
 
         <div class="tab-content">
@@ -81,10 +105,10 @@
                 <div class="row g-3 mb-4">
                     <div class="col-6 col-xl-2"><div class="bento-card p-3 text-center h-100"><div class="small font-mono text-muted-custom">TOTAL PESERTA</div><div class="font-combat fw-bold display-6 text-gold">{{ number_format($totAtlet) }}</div><div class="small text-muted-custom">Putra {{ number_format($putraCnt) }} · Putri {{ number_format($putriCnt) }}</div></div></div>
                     <div class="col-6 col-xl-2"><div class="bento-card p-3 text-center h-100"><div class="small font-mono text-muted-custom">KONTINGEN</div><div class="font-combat fw-bold display-6 text-info">{{ number_format(count($contingents)) }}</div><div class="small text-muted-custom">Perguruan Terdaftar</div></div></div>
-                    <div class="col-6 col-xl-2"><div class="bento-card p-3 text-center h-100"><div class="small font-mono text-muted-custom">KELAS / NOMOR</div><div class="font-combat fw-bold display-6 text-success">{{ number_format(count($categories)) }}</div><div class="small text-muted-custom">Tanding &amp; Jurus</div></div></div>
-                    <div class="col-6 col-xl-2"><div class="bento-card p-3 text-center h-100"><div class="small font-mono text-muted-custom">PARTAI TERJADWAL</div><div class="font-combat fw-bold display-6 text-crimson">{{ number_format($matches->count()) }}</div><div class="small text-muted-custom">{{ $event->arenas }} Gelanggang</div></div></div>
+                    <div class="col-6 col-xl-2"><div class="bento-card p-3 text-center h-100"><div class="small font-mono text-muted-custom">KELAS / NOMOR</div><div class="font-combat fw-bold display-6 text-success">{{ number_format($catDisplayCount) }}</div><div class="small text-muted-custom">Tanding &amp; Jurus</div></div></div>
+                    <div class="col-6 col-xl-2"><div class="bento-card p-3 text-center h-100"><div class="small font-mono text-muted-custom">TOTAL PARTAI</div><div class="font-combat fw-bold display-6 text-crimson">{{ number_format($matchDisplayCount) }}</div><div class="small text-muted-custom">{{ $event->arenas }} Gelanggang</div></div></div>
                     <div class="col-6 col-xl-2"><div class="bento-card p-3 text-center h-100"><div class="small font-mono text-muted-custom">TOTAL POOL</div><div class="font-combat fw-bold display-6 text-primary">{{ number_format($totPoolAll) }}</div><div class="small text-muted-custom">Pool Pertandingan</div></div></div>
-                    <div class="col-6 col-xl-2"><div class="bento-card p-3 text-center h-100"><div class="small font-mono text-muted-custom">PREDIKSI MEDALI</div><div class="font-combat fw-bold display-6 text-warning">{{ number_format($totMedaliAll) }}</div><div class="small text-muted-custom">E:{{ $totEmasAll }} · P:{{ $totPerakAll }} · Pr:{{ $totPerungguAll }}</div></div></div>
+                    <div class="col-6 col-xl-2"><div class="bento-card p-3 text-center h-100"><div class="small font-mono text-muted-custom">MEDALI DIPEREBUTKAN</div><div class="font-combat fw-bold display-6 text-warning">{{ number_format($totMedaliAll) }}</div><div class="small text-muted-custom">E:{{ $totEmasAll }} · P:{{ $totPerakAll }} · Pr:{{ $totPerungguAll }}</div></div></div>
                 </div>
 
                 <!-- 1. Rekapitulasi Peserta & Partai per Jenjang Usia -->
@@ -206,44 +230,62 @@
                     <div class="col-lg-6">
                         <div class="bento-card p-4 h-100">
                             <h5 class="font-combat fw-bold fs-4 mb-3"><i class="fa-solid fa-ring text-crimson me-2"></i>DISTRIBUSI BEBAN PER GELANGGANG</h5>
-                            <div class="table-responsive">
-                                <table class="table table-818 align-middle mb-0">
-                                    <thead>
-                                        <tr>
-                                            <th>Gelanggang</th>
-                                            <th class="text-center">Partai Tanding</th>
-                                            <th class="text-center">Partai Jurus</th>
-                                            <th class="text-center">Total Partai</th>
-                                            <th class="text-end">Estimasi Durasi</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        @php $sumGT=0; $sumGJ=0; $sumGAll=0; $sumGMin=0; @endphp
-                                        @foreach ($gelLoad as $gl)
-                                            @php
-                                                $sumGT += $gl['tanding_partai']; $sumGJ += $gl['jurus_partai'];
-                                                $sumGAll += $gl['total_partai']; $sumGMin += $gl['total_menit'];
-                                                $hrs = intdiv($gl['total_menit'], 60);
-                                                $mins = $gl['total_menit'] % 60;
-                                            @endphp
+                            @if (!empty($gelLoad))
+                                <div class="table-responsive">
+                                    <table class="table table-818 align-middle mb-0">
+                                        <thead>
                                             <tr>
-                                                <td class="fw-bold"><span class="badge bg-dark border border-secondary font-mono me-2">{{ $gl['kode'] }}</span>{{ $gl['nama'] }}</td>
-                                                <td class="text-center font-mono text-info">{{ number_format($gl['tanding_partai']) }}</td>
-                                                <td class="text-center font-mono text-warning">{{ number_format($gl['jurus_partai']) }}</td>
-                                                <td class="text-center font-mono fw-bold text-crimson">{{ number_format($gl['total_partai']) }}</td>
-                                                <td class="text-end font-mono small">{{ $hrs }}j {{ $mins }}m</td>
+                                                <th>Gelanggang</th>
+                                                <th class="text-center">Partai Tanding</th>
+                                                <th class="text-center">Partai Jurus</th>
+                                                <th class="text-center">Total Partai</th>
+                                                <th class="text-end">Estimasi Durasi</th>
                                             </tr>
-                                        @endforeach
-                                        <tr class="fw-bold" style="background: rgba(255,255,255,0.06);">
-                                            <td>TOTAL GELANGGANG</td>
-                                            <td class="text-center font-mono text-info">{{ number_format($sumGT) }}</td>
-                                            <td class="text-center font-mono text-warning">{{ number_format($sumGJ) }}</td>
-                                            <td class="text-center font-mono text-crimson">{{ number_format($sumGAll) }}</td>
-                                            <td class="text-end font-mono small">{{ intdiv($sumGMin, 60) }}j {{ $sumGMin % 60 }}m</td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
+                                        </thead>
+                                        <tbody>
+                                            @php $sumGT=0; $sumGJ=0; $sumGAll=0; $sumGMin=0; @endphp
+                                            @foreach ($gelLoad as $gl)
+                                                @php
+                                                    $sumGT += $gl['tanding_partai']; $sumGJ += $gl['jurus_partai'];
+                                                    $sumGAll += $gl['total_partai']; $sumGMin += $gl['total_menit'];
+                                                    $hrs = intdiv($gl['total_menit'], 60);
+                                                    $mins = $gl['total_menit'] % 60;
+                                                @endphp
+                                                <tr>
+                                                    <td class="fw-bold"><span class="badge bg-dark border border-secondary font-mono me-2">{{ $gl['kode'] }}</span>{{ $gl['nama'] }}</td>
+                                                    <td class="text-center font-mono text-info">{{ number_format($gl['tanding_partai']) }}</td>
+                                                    <td class="text-center font-mono text-warning">{{ number_format($gl['jurus_partai']) }}</td>
+                                                    <td class="text-center font-mono fw-bold text-crimson">{{ number_format($gl['total_partai']) }}</td>
+                                                    <td class="text-end font-mono small">{{ $hrs }}j {{ $mins }}m</td>
+                                                </tr>
+                                            @endforeach
+                                            <tr class="fw-bold" style="background: rgba(255,255,255,0.06);">
+                                                <td>TOTAL GELANGGANG</td>
+                                                <td class="text-center font-mono text-info">{{ number_format($sumGT) }}</td>
+                                                <td class="text-center font-mono text-warning">{{ number_format($sumGJ) }}</td>
+                                                <td class="text-center font-mono text-crimson">{{ number_format($sumGAll) }}</td>
+                                                <td class="text-end font-mono small">{{ intdiv($sumGMin, 60) }}j {{ $sumGMin % 60 }}m</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            @else
+                                @php
+                                    $pTanding = (int)($stats['partai_tanding'] ?? 0);
+                                    $pJurus = (int)($stats['partai_jurus'] ?? 0);
+                                    $pTot = max(1, $pTanding + $pJurus);
+                                    $pctPT = round(($pTanding / $pTot) * 100, 1);
+                                    $pctPJ = round(100 - $pctPT, 1);
+                                @endphp
+                                <div class="row g-3 mb-3">
+                                    <div class="col-4"><div class="p-3 rounded-3 text-center" style="background: rgba(15,23,42,0.55); border: 1px solid rgba(255,255,255,0.08);"><div class="small font-mono text-muted-custom">GELANGGANG</div><div class="font-combat fw-bold fs-2 text-gold">{{ $event->arenas }}</div><div class="small text-muted-custom">G1 – G{{ $event->arenas }}</div></div></div>
+                                    <div class="col-4"><div class="p-3 rounded-3 text-center" style="background: rgba(15,23,42,0.55); border: 1px solid rgba(255,255,255,0.08);"><div class="small font-mono text-muted-custom">PARTAI TANDING</div><div class="font-combat fw-bold fs-2 text-info">{{ number_format($pTanding) }}</div><div class="small text-muted-custom">{{ $pctPT }}% partai</div></div></div>
+                                    <div class="col-4"><div class="p-3 rounded-3 text-center" style="background: rgba(15,23,42,0.55); border: 1px solid rgba(255,255,255,0.08);"><div class="small font-mono text-muted-custom">PARTAI JURUS</div><div class="font-combat fw-bold fs-2 text-warning">{{ number_format($pJurus) }}</div><div class="small text-muted-custom">{{ $pctPJ }}% partai</div></div></div>
+                                </div>
+                                <div class="small text-muted-custom p-3 rounded-3" style="background: rgba(56,189,248,0.08); border: 1px solid rgba(56,189,248,0.2);">
+                                    <i class="fa-solid fa-circle-info text-info me-1"></i>Sebaran detail partai per gelanggang (G1–G{{ $event->arenas }}) akan difinalisasi setelah Technical Meeting &amp; pengundian bagan resmi.
+                                </div>
+                            @endif
                         </div>
                     </div>
                 </div>
@@ -301,18 +343,27 @@
             <!-- TAB 2: DAFTAR KONTINGEN -->
             <div class="tab-pane fade" id="up-kontingen">
                 <div class="bento-card p-4">
-                    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
-                        <h4 class="font-combat fw-bold mb-0">DAFTAR KONTINGEN TERDAFTAR ({{ count($contingents) }})</h4>
-                        <span class="small font-mono text-muted-custom">Diurutkan berdasarkan jumlah atlet terbanyak</span>
+                    <div class="row g-2 align-items-center mb-3">
+                        <div class="col-md-7">
+                            <h4 class="font-combat fw-bold mb-0">DAFTAR KONTINGEN TERDAFTAR ({{ count($contingents) }})</h4>
+                            <span class="small font-mono text-muted-custom">Diurutkan berdasarkan jumlah atlet terbanyak</span>
+                        </div>
+                        <div class="col-md-5">
+                            <input type="text" id="upKontSearch" class="form-control form-control-sm bg-transparent text-reset border-secondary" placeholder="Cari nama kontingen / sekolah / perguruan...">
+                        </div>
                     </div>
                     <div class="table-responsive">
-                        <table class="table table-818 align-middle mb-0">
+                        <table class="table table-818 align-middle mb-0" id="upKontTable">
                             <thead>
                                 <tr>
                                     <th style="width:60px;">#</th>
                                     <th>Nama Kontingen</th>
-                                    <th class="text-center">Tanding</th>
-                                    <th class="text-center">Seni / Jurus</th>
+                                    @if ($kontHasKategori)
+                                        <th class="text-center">Kategori / Kelas</th>
+                                    @else
+                                        <th class="text-center">Tanding</th>
+                                        <th class="text-center">Seni / Jurus</th>
+                                    @endif
                                     <th class="text-center">Putra</th>
                                     <th class="text-center">Putri</th>
                                     <th class="text-center">Total Atlet</th>
@@ -320,11 +371,15 @@
                             </thead>
                             <tbody>
                                 @foreach ($contingents as $idx => $c)
-                                    <tr>
+                                    <tr data-text="{{ strtolower($c['name']) }}">
                                         <td class="font-mono text-muted-custom">{{ $idx + 1 }}</td>
                                         <td class="fw-semibold">{{ $c['name'] }}</td>
-                                        <td class="text-center font-mono text-primary">{{ number_format($c['tanding'] ?? 0) }}</td>
-                                        <td class="text-center font-mono text-warning">{{ number_format($c['seni'] ?? 0) }}</td>
+                                        @if ($kontHasKategori)
+                                            <td class="text-center font-mono text-info">{{ number_format($c['kategori'] ?? 0) }}</td>
+                                        @else
+                                            <td class="text-center font-mono text-primary">{{ number_format($c['tanding'] ?? 0) }}</td>
+                                            <td class="text-center font-mono text-warning">{{ number_format($c['seni'] ?? 0) }}</td>
+                                        @endif
                                         <td class="text-center font-mono" style="color:#38bdf8;">{{ number_format($c['putra']) }}</td>
                                         <td class="text-center font-mono" style="color:#f472b6;">{{ number_format($c['putri']) }}</td>
                                         <td class="text-center"><span class="badge bg-warning text-dark font-mono px-3 py-2">{{ number_format($c['athletes']) }} Atlet</span></td>
@@ -527,12 +582,113 @@
                     </div>
                 </div>
             </div>
+            @if (!empty($proposal))
+            <!-- TAB PROPOSAL & INFORMASI PANITIA -->
+            <div class="tab-pane fade" id="up-proposal">
+                <div class="row g-4">
+                    <div class="col-lg-7">
+                        @if (!empty($proposal['timeline']))
+                        <div class="bento-card p-4 mb-4">
+                            <h5 class="font-combat fw-bold fs-4 mb-3"><i class="fa-solid fa-timeline text-info me-2"></i>JADWAL &amp; TAHAPAN KEGIATAN</h5>
+                            <div class="row g-3">
+                                @foreach ($proposal['timeline'] as $idx => $tl)
+                                    <div class="col-md-6">
+                                        <div class="p-3 rounded-3 h-100" style="background: rgba(15,23,42,0.55); border: 1px solid rgba(255,255,255,0.08);">
+                                            <div class="small font-mono text-crimson fw-bold mb-1">0{{ $idx + 1 }} · {{ strtoupper($tl['label']) }}</div>
+                                            <div class="fw-bold mb-1">{{ $tl['date'] }}</div>
+                                            <div class="small text-muted-custom">{{ $tl['note'] }}</div>
+                                        </div>
+                                    </div>
+                                @endforeach
+                            </div>
+                        </div>
+                        @endif
+
+                        @if (!empty($proposal['fees']))
+                        <div class="bento-card p-4 mb-4">
+                            <h5 class="font-combat fw-bold fs-4 mb-3"><i class="fa-solid fa-receipt text-warning me-2"></i>BIAYA PENDAFTARAN &amp; REKENING</h5>
+                            <div class="table-responsive mb-3">
+                                <table class="table table-818 align-middle mb-0">
+                                    <thead>
+                                        <tr><th>Kategori Pertandingan</th><th class="text-end">Biaya</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach ($proposal['fees'] as $fee)
+                                            <tr>
+                                                <td class="fw-semibold">{{ $fee['kategori'] }}</td>
+                                                <td class="text-end font-mono fw-bold text-gold">{{ $fee['biaya'] }}</td>
+                                            </tr>
+                                        @endforeach
+                                    </tbody>
+                                </table>
+                            </div>
+                            @if (!empty($event->bank_acc))
+                                <div class="p-3 rounded-3 small font-mono" style="background: rgba(56,189,248,0.08); border: 1px solid rgba(56,189,248,0.28);">
+                                    <span class="text-info fw-bold">{{ $event->bank_name }}</span> &middot;
+                                    No. Rek: <strong class="text-white">{{ $event->bank_acc }}</strong> &middot;
+                                    a.n. {{ $event->bank_holder }}
+                                </div>
+                            @endif
+                        </div>
+                        @endif
+                    </div>
+
+                    <div class="col-lg-5">
+                        @if (!empty($proposal['contacts']))
+                        <div class="bento-card p-4 mb-4">
+                            <h5 class="font-combat fw-bold fs-4 mb-3"><i class="fa-brands fa-whatsapp text-success me-2"></i>KONTAK PANITIA</h5>
+                            <ul class="list-unstyled small mb-3 d-flex flex-column gap-2">
+                                @foreach ($proposal['contacts'] as $ct)
+                                    <li class="d-flex justify-content-between gap-2">
+                                        <span><strong class="text-white">{{ $ct['name'] }}</strong> <span class="text-muted-custom">({{ $ct['role'] }})</span></span>
+                                        <span class="font-mono text-info">{{ $ct['phone'] }}</span>
+                                    </li>
+                                @endforeach
+                            </ul>
+                            @if (!empty($proposal['secretariat']))
+                                <div class="small text-muted-custom pt-2 border-top border-secondary border-opacity-25">
+                                    <i class="fa-solid fa-location-dot text-crimson me-1"></i><strong>Sekretariat:</strong> {{ $proposal['secretariat'] }}
+                                </div>
+                            @endif
+                        </div>
+                        @endif
+
+                        <div class="bento-card p-4">
+                            <h5 class="font-combat fw-bold fs-4 mb-3"><i class="fa-solid fa-folder-open text-gold me-2"></i>DOKUMEN RESMI (PDF)</h5>
+                            <div class="d-grid gap-2">
+                                @if (!empty($proposal['proposal_pdf']))
+                                    <a href="{{ asset($proposal['proposal_pdf']) }}" target="_blank" rel="noopener" class="btn btn-crimson rounded-pill fw-semibold">
+                                        <i class="fa-solid fa-file-pdf me-2"></i>Unduh Proposal Kejuaraan (PDF)
+                                    </a>
+                                @endif
+                                @if (!empty($proposal['report_pdf']))
+                                    <a href="{{ asset($proposal['report_pdf']) }}" target="_blank" rel="noopener" class="btn btn-outline-info rounded-pill fw-semibold">
+                                        <i class="fa-solid fa-file-lines me-2"></i>Unduh Report Data &amp; Rekapitulasi (PDF)
+                                    </a>
+                                @endif
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @endif
         </div>
     </div>
 </section>
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
+    // Filter Kontingen
+    const kontSearch = document.getElementById('upKontSearch');
+    const kontRows = document.querySelectorAll('#upKontTable tbody tr');
+    if (kontSearch) {
+        kontSearch.addEventListener('input', function () {
+            const q = this.value.trim().toLowerCase();
+            kontRows.forEach(tr => {
+                tr.style.display = (!q || tr.dataset.text.includes(q)) ? '' : 'none';
+            });
+        });
+    }
     // Filter Kategori
     const katJenis = document.getElementById('upKatJenis');
     const katGender = document.getElementById('upKatGender');

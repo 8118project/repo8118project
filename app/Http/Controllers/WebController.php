@@ -294,7 +294,7 @@ class WebController extends Controller
         // Closed registration / upcoming events
         if ($ev->status === 'upcoming') {
             $docs = is_array($ev->documents) ? $ev->documents : [];
-            if (!empty($docs['proposal_info'])) {
+            if (!empty($docs['proposal_info']) && empty($docs['upcoming_stats'])) {
                 return view('event-proposal', [
                     'event' => $ev,
                     'info' => $docs['proposal_info'],
@@ -312,6 +312,7 @@ class WebController extends Controller
                 'stats' => $docs['upcoming_stats'] ?? [],
                 'contingents' => $docs['upcoming_contingents'] ?? [],
                 'categories' => $docs['upcoming_categories'] ?? [],
+                'proposal' => $docs['proposal_info'] ?? null,
                 'matches' => $matches,
                 'arenas' => $groupedSched['arenas'],
                 'tandingByArena' => $groupedSched['tandingByArena'],
