@@ -102,6 +102,24 @@ class WebController extends Controller
                 ]);
             }
 
+            // Finished event with full Executive Report + Contingents + Schedule (e.g. Malang Series 1 2026)
+            if (!empty($docs['upcoming_stats'])) {
+                $groupedSched = $this->groupMatchesForSchedule($matches);
+                return view('event-upcoming', [
+                    'event' => $event,
+                    'stats' => $docs['upcoming_stats'],
+                    'contingents' => $docs['upcoming_contingents'] ?? [],
+                    'categories' => $docs['upcoming_categories'] ?? [],
+                    'proposal' => $docs['proposal_info'] ?? null,
+                    'matches' => $matches,
+                    'arenas' => $groupedSched['arenas'],
+                    'tandingByArena' => $groupedSched['tandingByArena'],
+                    'jurusByArena' => $groupedSched['jurusByArena'],
+                    'tandingTotal' => $groupedSched['tandingTotal'],
+                    'jurusTotal' => $groupedSched['jurusTotal'],
+                ]);
+            }
+
             if (!empty($docs['archive_winners']) && !empty($docs['archive_medals'])) {
                 $st = $docs['archive_stats'] ?? [];
                 $tree = !empty($docs['archive_brackets_tree']) ? $docs['archive_brackets_tree'] : $bracketsByClass;

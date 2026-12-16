@@ -465,6 +465,38 @@ class DatabaseSeeder extends Seeder
             }
         }
 
+        // 4f. Import Real MALANG SERIES 1 2026 Report & 742 Matches
+        $ms1ReportPath = database_path('seeders/malang_series_1_2026_report.json');
+        if (file_exists($ms1ReportPath)) {
+            $ms1Report = json_decode(file_get_contents($ms1ReportPath), true);
+            $ms1Ev = Event::where('slug', 'malang-series-1-2026')->first();
+            if ($ms1Ev && is_array($ms1Report)) {
+                $docs = is_array($ms1Ev->documents) ? $ms1Ev->documents : [];
+                $docs['upcoming_stats'] = $ms1Report['upcoming_stats'] ?? [];
+                $docs['upcoming_contingents'] = $ms1Report['upcoming_contingents'] ?? [];
+                if (isset($docs['proposal_info']) && is_array($docs['proposal_info'])) {
+                    $docs['proposal_info']['report_pdf'] = 'assets/docs/report-malang-series-1-2026.pdf';
+                }
+                $ms1Ev->update([
+                    'status' => 'finished',
+                    'status_label' => 'Selesai',
+                    'athletes_count' => 943,
+                    'contingents_count' => 113,
+                    'arenas' => 3,
+                    'documents' => $docs,
+                ]);
+            }
+        }
+        $ms1MatchesPath = database_path('seeders/malang_series_1_2026_matches.json');
+        if (file_exists($ms1MatchesPath)) {
+            $ms1Matches = json_decode(file_get_contents($ms1MatchesPath), true);
+            if (is_array($ms1Matches)) {
+                foreach ($ms1Matches as $mm) {
+                    LiveMatch::updateOrCreate(['match_key' => $mm['match_key']], $mm);
+                }
+            }
+        }
+
         // 5. Akun Portal (RBAC): Super Admin, Admin 1 Event, Official — GANTI KATA SANDI SEBELUM PRODUKSI!
         $accounts = [
             ['name' => 'Super Admin 818', 'email' => 'superadmin@818project.com', 'password' => 'Super818#2026', 'role' => 'super_admin', 'phone' => '081575998118'],

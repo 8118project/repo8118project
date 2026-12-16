@@ -1,5 +1,6 @@
 @extends('layouts.app')
-@section('title', $event->title . ' — Pendaftaran Ditutup')
+@php $isFinished = ($event->status === 'finished'); @endphp
+@section('title', $event->title . ($isFinished ? ' — Laporan & Rekap Resmi' : ' — Pendaftaran Ditutup'))
 
 @section('content')
 @php
@@ -28,7 +29,7 @@
 @endphp
 <section class="py-4">
     <div class="container-1440">
-        <a href="{{ route('kejuaraan', ['status' => 'upcoming']) }}" class="text-muted-custom text-decoration-none small font-mono d-inline-block mb-3">
+        <a href="{{ route('kejuaraan', ['status' => $isFinished ? 'finished' : 'upcoming']) }}" class="text-muted-custom text-decoration-none small font-mono d-inline-block mb-3">
             <i class="fa-solid fa-arrow-left me-1"></i> Kembali ke Direktori Kejuaraan
         </a>
 
@@ -42,7 +43,11 @@
                         </div>
                         <div class="min-w-0">
                             <div class="d-flex flex-wrap gap-2 mb-2">
-                                <span class="badge bg-info text-dark rounded-pill px-3 py-1 font-mono fw-bold"><i class="fa-solid fa-lock me-1"></i>PENDAFTARAN DITUTUP · MENUNGGU PELAKSANAAN</span>
+                                @if ($isFinished)
+                                    <span class="badge bg-success rounded-pill px-3 py-1 font-mono fw-bold"><i class="fa-solid fa-flag-checkered me-1"></i>EVENT SELESAI · REPORT DATA &amp; REKAP RESMI</span>
+                                @else
+                                    <span class="badge bg-info text-dark rounded-pill px-3 py-1 font-mono fw-bold"><i class="fa-solid fa-lock me-1"></i>PENDAFTARAN DITUTUP · MENUNGGU PELAKSANAAN</span>
+                                @endif
                                 <span class="badge bg-dark bg-opacity-75 font-mono px-2 py-1">{{ $event->level }}</span>
                                 @if (!empty($stats['technical_delegate']))
                                     <span class="badge bg-warning text-dark font-mono px-2 py-1">TD: {{ $stats['technical_delegate'] }}</span>
@@ -73,12 +78,21 @@
                 </div>
                 <div class="col-lg-4">
                     <div class="p-3 rounded-4 bg-dark bg-opacity-50 border border-white border-opacity-25 text-center">
-                        <div class="small font-mono text-info fw-bold mb-1"><i class="fa-solid fa-clock me-1"></i>MENUJU HARI PELAKSANAAN</div>
-                        <div class="small opacity-75 mb-2">{{ $event->date_display }}</div>
-                        <div data-countdown="{{ $event->reg_deadline }}" class="mb-2"></div>
-                        <div class="small text-light opacity-75 mb-0">
-                            <i class="fa-solid fa-circle-info text-info me-1"></i>Pendaftaran ditutup. Jadwal &amp; kontingen siap dipantau.
-                        </div>
+                        @if ($isFinished)
+                            <div class="small font-mono text-success fw-bold mb-1"><i class="fa-solid fa-circle-check me-1"></i>SELESAI DILAKSANAKAN</div>
+                            <div class="small opacity-75 mb-2">{{ $event->date_display }}</div>
+                            <div class="font-combat fw-bold fs-2 text-gold mb-1">{{ number_format($totAtlet) }} PESILAT</div>
+                            <div class="small font-mono text-light opacity-75 mb-0">
+                                {{ number_format(count($contingents)) }} Kontingen &middot; {{ number_format($matchDisplayCount) }} Partai &middot; {{ $event->arenas }} Gelanggang
+                            </div>
+                        @else
+                            <div class="small font-mono text-info fw-bold mb-1"><i class="fa-solid fa-clock me-1"></i>MENUJU HARI PELAKSANAAN</div>
+                            <div class="small opacity-75 mb-2">{{ $event->date_display }}</div>
+                            <div data-countdown="{{ $event->reg_deadline }}" class="mb-2"></div>
+                            <div class="small text-light opacity-75 mb-0">
+                                <i class="fa-solid fa-circle-info text-info me-1"></i>Pendaftaran ditutup. Jadwal &amp; kontingen siap dipantau.
+                            </div>
+                        @endif
                     </div>
                 </div>
             </div>
