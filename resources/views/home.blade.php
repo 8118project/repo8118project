@@ -173,8 +173,8 @@
                             <div class="flex-shrink-0 d-flex align-items-center justify-content-center rounded-3" style="width:48px;height:48px;padding:4px;background:{{ $ev->has_custom_logo ? 'rgba(255,255,255,0.95)' : 'rgba(15,23,42,0.55)' }};">
                                 <img src="{{ $ev->logo_url }}" alt="{{ $ev->title }}" style="max-width:100%;max-height:100%;object-fit:contain;">
                             </div>
-                            <div class="min-w-0">
-                                <div class="fw-bold small text-truncate">{{ $ev->title }}</div>
+                            <div class="flex-grow-1 min-w-0 overflow-hidden">
+                                <div class="hero-crest-title">{{ $ev->title }}</div>
                                 <div class="font-mono text-muted-custom text-truncate" style="font-size:0.7rem;">
                                     {{ $ev->date_display }}@if ($ev->contingents_count > 0) &middot; {{ $ev->contingents_count }} Kontingen @endif
                                 </div>
