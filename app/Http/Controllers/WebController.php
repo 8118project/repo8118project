@@ -85,6 +85,15 @@ class WebController extends Controller
                 ]);
             }
 
+            // Finished event with official Multi-Jenjang Medal Rekap (e.g. Kejurnas 3 Merpati Putih 2026)
+            if (!empty($docs['archive_medal_rekap'])) {
+                return view('event-medal-rekap', [
+                    'event' => $event,
+                    'rekap' => $docs['archive_medal_rekap'],
+                    'proposal' => $docs['proposal_info'] ?? null,
+                ]);
+            }
+
             if (!empty($docs['archive_winners']) && !empty($docs['archive_medals'])) {
                 $st = $docs['archive_stats'] ?? [];
                 $tree = !empty($docs['archive_brackets_tree']) ? $docs['archive_brackets_tree'] : $bracketsByClass;

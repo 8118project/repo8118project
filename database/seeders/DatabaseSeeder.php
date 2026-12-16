@@ -26,23 +26,28 @@ class DatabaseSeeder extends Seeder
 
     private function seedAll(): void
     {
-        // 1. Events — Upcoming Official Event with Proposal (Kejurnas 3 Merpati Putih 2026)
+        // 1. Events — Kejurnas 3 Merpati Putih 2026 (Selesai · Rekap Medali Resmi 6 PDF) + Upcoming Events
+        $kejurnas3RekapPath = database_path('seeders/kejurnas_3_mp_2026_results.json');
+        $kejurnas3Rekap = file_exists($kejurnas3RekapPath)
+            ? json_decode(file_get_contents($kejurnas3RekapPath), true)
+            : null;
+
         $events = [
             [
                 'slug' => 'kejurnas-3-merpati-putih-2026',
                 'title' => 'KEJURNAS 3 ANTAR PELAJAR & MAHASISWA PPS BETAKO MERPATI PUTIH 2026',
                 'organizer' => 'Pengurus Pusat PPS Betako Merpati Putih & Pengda Jawa Barat',
                 'level' => 'Nasional · Pelajar & Mahasiswa',
-                'status' => 'upcoming',
-                'status_label' => 'Akan Datang',
-                'date_display' => '10 – 13 Desember 2026',
+                'status' => 'finished',
+                'status_label' => 'Selesai',
+                'date_display' => '11 – 13 Desember 2026',
                 'reg_deadline' => '2026-12-10 08:00:00',
                 'reg_deadline_display' => '5 Desember 2026',
                 'tm_date' => '9 Desember 2026',
                 'venue' => 'Bandung Arena — Jl. Cikutra No. 278, Kota Bandung, Jawa Barat',
                 'city' => 'Bandung',
                 'athletes_count' => 1500,
-                'contingents_count' => 120,
+                'contingents_count' => 59,
                 'arenas' => 4,
                 'rules' => 'Digital Scoring & VAR 818project',
                 'fee_tanding' => 300000,
@@ -52,9 +57,10 @@ class DatabaseSeeder extends Seeder
                 'bank_acc' => '146030200009',
                 'bank_holder' => 'PENDAFTARAN KEJURNAS 3 – 2026',
                 'poster_accent' => 'linear-gradient(135deg, #1e3a8a 0%, #0f172a 55%, #b45309 100%)',
-                'excerpt' => 'Membangun dan Memperkuat Persaudaraan, Melahirkan Atlet Berprestasi. Target 1.500 pesilat se-Indonesia di GOR Bandung Arena (10 – 13 Desember 2026).',
-                'description' => 'Kejuaraan Nasional 3 Antar Pelajar dan Mahasiswa PPS Betako Merpati Putih Tahun 2026 merupakan agenda Pengurus Pusat PPS Betako Merpati Putih yang diselenggarakan oleh Pengda Jawa Barat di Bandung Arena, Kota Bandung (10 – 13 Desember 2026).',
-                'documents' => [
+                'excerpt' => 'Kejuaraan Nasional 3 Antar Pelajar & Mahasiswa PPS Betako Merpati Putih 2026 di GOR Bandung Arena (11 – 13 Desember 2026). Juara Umum 1 Grand Champions: Cabang Cirebon (20 Emas, 13 Perak, 11 Perunggu).',
+                'description' => 'Kejuaraan Nasional 3 Antar Pelajar dan Mahasiswa PPS Betako Merpati Putih Tahun 2026 telah resmi selesai diselenggarakan oleh Pengurus Pusat PPS Betako Merpati Putih & Pengda Jawa Barat di GOR Bandung Arena, Kota Bandung pada 11 – 13 Desember 2026 meliputi 14 jenjang pertandingan.',
+                'documents' => array_filter([
+                    'archive_medal_rekap' => $kejurnas3Rekap,
                     'proposal_info' => [
                         'theme' => 'Membangun dan Memperkuat Persaudaraan, Melahirkan Atlet Berprestasi',
                         'poster_path' => 'assets/img/events/kejurnas-3-merpati-putih-2026-poster.jpg',
@@ -94,7 +100,7 @@ class DatabaseSeeder extends Seeder
                             ['role' => 'Getaran', 'name' => 'Mas Joni P.', 'phone' => '0813-1159-7686'],
                         ],
                     ],
-                ],
+                ]),
                 'requirements' => [
                     'Pas foto berwarna berseragam Perguruan MP berlisensi MPOM',
                     'Salinan KIA / KTP / Kartu Pelajar / KTM & Akta Kelahiran + Kartu Keluarga (KK)',
