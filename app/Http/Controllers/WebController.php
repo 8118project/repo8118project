@@ -36,7 +36,10 @@ class WebController extends Controller
     public function liveSchedule()
     {
         $liveEvents = Event::where('status', 'live')->orderBy('id')->get();
-        $historyEvents = Event::where('status', 'finished')->orderByDesc('id')->get();
+        $historyEvents = Event::where('status', 'finished')
+            ->get()
+            ->sortByDesc(fn (Event $e) => sprintf('%012d-%012d-%06d', $e->eventEndTimestamp(), $e->updated_at?->timestamp ?? 0, $e->id))
+            ->values();
 
         // Count live matches per event
         $matchCounts = LiveMatch::selectRaw('event_slug, COUNT(*) as total, SUM(CASE WHEN status = "live" THEN 1 ELSE 0 END) as running')
@@ -260,7 +263,9 @@ class WebController extends Controller
         $openEvents = $allMatching->where('status', 'open')->values();
         $upcomingEvents = $allMatching->where('status', 'upcoming')->values();
         $liveEvents = $allMatching->where('status', 'live')->values();
-        $finishedEvents = $allMatching->where('status', 'finished')->values();
+        $finishedEvents = $allMatching->where('status', 'finished')
+            ->sortByDesc(fn (Event $e) => sprintf('%012d-%012d-%06d', $e->eventEndTimestamp(), $e->updated_at?->timestamp ?? 0, $e->id))
+            ->values();
 
         return view('kejuaraan', [
             'openEvents' => $openEvents,
