@@ -15,10 +15,15 @@ class WebController extends Controller
     {
         $openEvents = Event::where('status', 'open')->orderBy('id')->get();
         $upcomingEvents = Event::where('status', 'upcoming')->orderBy('id')->get();
+        $recentFinishedEvents = Event::where('status', 'finished')
+            ->get()
+            ->sortByDesc(fn (Event $e) => sprintf('%012d-%012d-%06d', $e->eventEndTimestamp(), $e->updated_at?->timestamp ?? 0, $e->id))
+            ->take(8)
+            ->values();
         $totalEvents = Event::count();
         $liveEventsCount = Event::where('status', 'live')->count();
 
-        return view('home', compact('openEvents', 'upcomingEvents', 'totalEvents', 'liveEventsCount'));
+        return view('home', compact('openEvents', 'upcomingEvents', 'recentFinishedEvents', 'totalEvents', 'liveEventsCount'));
     }
 
     public function fitur()

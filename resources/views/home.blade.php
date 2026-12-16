@@ -164,27 +164,20 @@
         <div class="pt-4 border-top border-secondary border-opacity-25">
             <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
                 <span class="small font-mono text-muted-custom text-uppercase"><i class="fa-solid fa-trophy text-gold me-2"></i>Dipercaya Event Resmi &amp; Kejuaraan Besar</span>
-                <a href="{{ route('kejuaraan') }}" class="small font-mono text-info text-decoration-none">Lihat Semua Arsip Event &rarr;</a>
+                <a href="{{ route('kejuaraan', ['status' => 'finished']) }}" class="small font-mono text-info text-decoration-none">Lihat Semua Arsip Event &rarr;</a>
             </div>
             <div class="row g-3">
-                @foreach ([
-                    ['porprov-jateng-xvii-2026', 'porprov-jateng-xvii-2026.png', 'PORPROV XVII Jateng 2026', '35 Kab/Kota · 22 Kelas'],
-                    ['piala-panglima-2026', 'piala-panglima-2026.png', 'Piala Panglima 2026', '1.780 Atlet · 242 Kontingen'],
-                    ['batu-championship-3-2026', 'batu-championship-3-2026.png', 'Batu Championship 3', '1.604 Atlet · 106 Kontingen'],
-                    ['irj-championship-2026', 'irj-championship-2026.png', 'IRJ Championship 2026', '1.577 Atlet · 165 Kontingen'],
-                    ['surabaya-championship-2-2026', 'surabaya-championship-2-2026.jpg', 'Surabaya Championship 2', '1.234 Atlet · 122 Kontingen'],
-                    ['purwokerto-championship-4-2026', 'purwokerto-championship-4-2026.png', 'Purwokerto Championship 4', '1.189 Atlet · 130 Kontingen'],
-                    ['dandim-cup-jepara-ii-2026', 'dandim-cup-jepara-ii-2026.png', 'Dandim Cup Jepara II 2026', '1.164 Atlet · 861 Partai'],
-                    ['gedungsongo-championship-2026', 'gedungsongo-championship-2026.png', 'Gedungsongo Championship', '1.000 Atlet · 120 Kontingen'],
-                ] as $crest)
+                @foreach ($recentFinishedEvents as $ev)
                     <div class="col-sm-6 col-lg-3">
-                        <a href="{{ route('event.detail', $crest[0]) }}" class="hero-crest-pill h-100">
-                            <div class="flex-shrink-0 d-flex align-items-center justify-content-center rounded-3" style="width:48px;height:48px;padding:4px;background:rgba(255,255,255,0.95);">
-                                <img src="{{ asset('assets/img/events/' . $crest[1]) }}" alt="{{ $crest[2] }}" style="max-width:100%;max-height:100%;object-fit:contain;">
+                        <a href="{{ route('event.detail', $ev->slug) }}" class="hero-crest-pill h-100" title="{{ $ev->title }}">
+                            <div class="flex-shrink-0 d-flex align-items-center justify-content-center rounded-3" style="width:48px;height:48px;padding:4px;background:{{ $ev->has_custom_logo ? 'rgba(255,255,255,0.95)' : 'rgba(15,23,42,0.55)' }};">
+                                <img src="{{ $ev->logo_url }}" alt="{{ $ev->title }}" style="max-width:100%;max-height:100%;object-fit:contain;">
                             </div>
                             <div class="min-w-0">
-                                <div class="fw-bold small text-truncate">{{ $crest[2] }}</div>
-                                <div class="font-mono text-muted-custom" style="font-size:0.7rem;">{{ $crest[3] }}</div>
+                                <div class="fw-bold small text-truncate">{{ $ev->title }}</div>
+                                <div class="font-mono text-muted-custom text-truncate" style="font-size:0.7rem;">
+                                    {{ $ev->date_display }}@if ($ev->contingents_count > 0) &middot; {{ $ev->contingents_count }} Kontingen @endif
+                                </div>
                             </div>
                         </a>
                     </div>
