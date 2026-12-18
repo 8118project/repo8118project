@@ -12,7 +12,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@500;700&family=Source+Sans+3:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
-    <link href="{{ asset('assets/css/modern-818.css?v=20261218j') }}" rel="stylesheet">
+    <link href="{{ asset('assets/css/modern-818.css?v=20261218k') }}" rel="stylesheet">
     <script>
         window.APP_BASE_URL = @json(url('/'));
         (function () {
@@ -173,7 +173,10 @@
     </div>
 </footer>
 
-<button type="button" id="btnBackToTop" class="btn-back-top" title="Kembali ke atas" aria-label="Kembali ke atas"><i class="fa-solid fa-chevron-up" aria-hidden="true"></i></button>
+<div class="floating-nav-dock">
+    <a href="{{ route('home') }}" id="btnMobileHome" class="btn-mobile-home d-lg-none {{ request()->routeIs('home') ? '' : 'always-show show' }}" data-is-home="{{ request()->routeIs('home') ? '1' : '0' }}" title="Kembali ke Beranda" aria-label="Kembali ke Beranda"><i class="fa-solid fa-house" aria-hidden="true"></i></a>
+    <button type="button" id="btnBackToTop" class="btn-back-top" title="Kembali ke atas" aria-label="Kembali ke atas"><i class="fa-solid fa-chevron-up" aria-hidden="true"></i></button>
+</div>
 <div class="position-fixed bottom-0 start-50 translate-middle-x p-3" style="z-index: 1090;">
     <div id="globalToast" class="toast align-items-center text-bg-dark border border-danger border-opacity-50" role="alert">
         <div class="d-flex">
@@ -187,7 +190,7 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.29/dist/lenis.min.js"></script>
-<script src="{{ asset('assets/js/app.js?v=20261218j') }}"></script>
+<script src="{{ asset('assets/js/app.js?v=20261218k') }}"></script>
 <script type="module" src="{{ asset('assets/js/motion-cards.js?v=20261218i') }}"></script>
 @if (session('toast'))
 <script>document.addEventListener('DOMContentLoaded', function(){ showToast818(@json(session('toast'))); });</script>

@@ -32,6 +32,7 @@
     var progressBar = document.getElementById('scrollProgressBar');
     var navbarEl    = document.getElementById('siteNavbar');
     var backBtn     = document.getElementById('btnBackToTop');
+    var homeBtn     = document.getElementById('btnMobileHome');
     var lenis       = null;
     var hasGsap     = typeof window.gsap !== 'undefined';
     var hasST       = typeof window.ScrollTrigger !== 'undefined';
@@ -91,6 +92,18 @@
             if (scrollTop > 300) backBtn.classList.add('show');
             else backBtn.classList.remove('show');
         }
+        if (homeBtn && !homeBtn.classList.contains('always-show')) {
+            if (scrollTop > 240) homeBtn.classList.add('show');
+            else homeBtn.classList.remove('show');
+        }
+    }
+
+    if (homeBtn && homeBtn.getAttribute('data-is-home') === '1') {
+        homeBtn.addEventListener('click', function (e) {
+            e.preventDefault();
+            if (lenis) lenis.scrollTo(0, { duration: 1.0 });
+            else window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
     }
 
     if (lenis) {
