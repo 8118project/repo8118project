@@ -11,12 +11,13 @@
     <div class="container-1440 position-relative">
         <div class="row align-items-center g-4 g-lg-5">
             <div class="col-lg-7">
+                <div class="section-kicker mb-2"><i class="fa-solid fa-shield-halved text-crimson" aria-hidden="true"></i>DI BAWAH NAUNGAN PENGPROV IPSI JAWA TENGAH &middot; STANDAR PB IPSI 2022 &amp; REVISI 2025</div>
                 <h1 class="font-combat mb-3" style="font-size: clamp(3rem, 5.4vw, 4.75rem); line-height: 0.96; color: var(--text-primary);">
                     DIGITAL SCORING &amp; VAR PENCAK SILAT
                 </h1>
 
-                <p class="text-muted-custom mb-4" style="font-size: 1.08rem; line-height: 1.68; max-width: 58ch;">
-                    <strong>818project</strong> menyediakan perangkat lunak, jaringan LAN lokal, <strong>VAR 4-kamera 0.25x</strong>, dan tim operator onsite untuk menjalankan kejuaraan Pencak Silat sesuai regulasi PB IPSI dan PERSILAT.
+                <p class="text-muted-custom mb-4" style="font-size: 1.06rem; line-height: 1.68; max-width: 60ch;">
+                    <strong>818project</strong> menggantikan pencatatan kertas manual juri dengan <strong>tablet berbasis Windows</strong>, sinkronisasi server real-time (intranet/internet), <strong>layar skor LCD/TV</strong>, serta <strong>VAR 4-kamera 0.25x</strong> untuk kategori <strong>Tanding</strong> maupun <strong>Seni TGR</strong> (Tunggal, Ganda/Tunggal Bebas, Beregu) sesuai Peraturan Munas PB IPSI 2022 dan revisi terbaru 2025.
                 </p>
 
                 <div class="d-flex flex-wrap align-items-center gap-2 gap-sm-3 mb-5">
@@ -116,6 +117,45 @@
                     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pt-2 border-top small text-muted-custom" style="border-color: var(--border-hairline) !important;">
                         <span>Server LAN · Tablet Juri 1–3 · Overlay OBS</span>
                         <a href="{{ route('scoring') }}" class="text-crimson fw-semibold text-decoration-none">Buka Konsol Penuh &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 1B. PROLOG & KUALIFIKASI RESMI -->
+<section class="py-4" id="prolog-sistem">
+    <div class="container-1440">
+        <div class="bento-card p-4 p-lg-5">
+            <div class="row g-4 align-items-center">
+                <div class="col-lg-7">
+                    <div class="section-kicker mb-2"><i class="fa-solid fa-book-open text-gold" aria-hidden="true"></i>PROLOG &amp; KUALIFIKASI RESMI</div>
+                    <h2 class="font-combat fs-1 mb-2" style="color: var(--text-primary); line-height: 1.04;">
+                        OBJEKTIVITAS PENILAIAN REAL-TIME UNTUK TANDING &amp; SENI TGR
+                    </h2>
+                    <p class="text-muted-custom mb-3" style="font-size: 0.98rem; line-height: 1.68;">
+                        <strong>Digital Scoring System &amp; VAR 818project</strong> di bawah naungan <strong>Pengprov IPSI Jawa Tengah</strong> dirancang untuk meningkatkan profesionalitas dan transparansi perangkat pertandingan. Seluruh data atlet, wasit, dan juri tersinkronisasi real-time melalui database server sehingga histori skor dapat ditelusuri detail, ditampilkan langsung di layar TV/proyektor, dan diekspor ke <strong>rekapitulasi Dewan format PDF</strong>.
+                    </p>
+                    <div class="d-flex flex-wrap gap-2">
+                        <span class="bento-metric-pill"><i class="fa-solid fa-check text-success" aria-hidden="true"></i>Tanding (3 Juri) &amp; Seni TGR (4/6 Juri)</span>
+                        <span class="bento-metric-pill"><i class="fa-solid fa-file-pdf text-crimson" aria-hidden="true"></i>Rekap Dewan PDF</span>
+                        <span class="bento-metric-pill"><i class="fa-solid fa-microchip text-info" aria-hidden="true"></i>7 Tablet + Server + TV 43&quot; / Gelanggang</span>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <div class="p-3 p-md-4 rounded-3" style="background: var(--bg-subtle); border: 1px solid var(--border-hairline);">
+                        <div class="small font-mono text-gold fw-bold mb-2">REKAM JEJAK MULTI-EVENT NASIONAL &amp; INTERNASIONAL</div>
+                        <ul class="list-unstyled small text-muted-custom mb-3 d-grid gap-1" style="line-height: 1.5;">
+                            <li><i class="fa-solid fa-award text-crimson me-2" aria-hidden="true"></i><strong>PON Bela Diri Kudus 2025</strong> &amp; <strong>PON Aceh–Sumut 2024</strong></li>
+                            <li><i class="fa-solid fa-award text-crimson me-2" aria-hidden="true"></i><strong>POMNAS 2025 (UMS Surakarta)</strong> &amp; <strong>POMNAS Sumbar 2022</strong></li>
+                            <li><i class="fa-solid fa-award text-crimson me-2" aria-hidden="true"></i><strong>Kejurnas Remaja TMII 2025</strong> &amp; <strong>BK Porprov Jateng 2025</strong></li>
+                            <li><i class="fa-solid fa-award text-crimson me-2" aria-hidden="true"></i><strong>Porprov Bali 2025</strong>, <strong>Piala KASAD 2023</strong> &amp; <strong>Indonesia Open TMII</strong></li>
+                            <li><i class="fa-solid fa-award text-crimson me-2" aria-hidden="true"></i><strong>Prapopnas Kemenpora Zona II &amp; III 2024</strong> &amp; <strong>ASG 2019</strong></li>
+                        </ul>
+                        <a href="{{ route('tentang') }}#kualifikasi" class="small fw-semibold text-crimson text-decoration-none">
+                            Lihat Kualifikasi Lengkap &amp; Paket Perangkat Gelanggang &rarr;
+                        </a>
                     </div>
                 </div>
             </div>
