@@ -39,10 +39,10 @@
                             <th>#</th>
                             <th>Nama Atlet</th>
                             <th>Kontingen</th>
-                            <th>Kategori</th>
-                            <th class="text-center text-gold">Emas</th>
-                            <th class="text-center">Perak</th>
-                            <th class="text-center">Perunggu</th>
+                            <th class="d-none d-sm-table-cell">Kategori</th>
+                            <th class="text-center text-gold">E</th>
+                            <th class="text-center">P</th>
+                            <th class="text-center">Pr</th>
                             <th class="text-end">Poin</th>
                         </tr>
                     </thead>
@@ -52,7 +52,7 @@
                                 <td class="font-mono fw-bold">#{{ $idx + 1 }}</td>
                                 <td><a href="{{ route('atlet.detail', $a->id) }}" class="fw-semibold text-reset text-decoration-none">{{ $a->name }}</a></td>
                                 <td class="small text-muted-custom">{{ $a->contingent }}</td>
-                                <td><span class="px-2 py-1 rounded-2 small font-mono text-uppercase" style="background:var(--bg-subtle);border:1px solid var(--border-hairline);">{{ $a->category }}</span></td>
+                                <td class="d-none d-sm-table-cell"><span class="px-2 py-1 rounded-2 small font-mono text-uppercase" style="background:var(--bg-subtle);border:1px solid var(--border-hairline);">{{ $a->category }}</span></td>
                                 <td class="text-center font-mono text-gold fw-bold">{{ $a->gold }}</td>
                                 <td class="text-center font-mono">{{ $a->silver }}</td>
                                 <td class="text-center font-mono">{{ $a->bronze }}</td>

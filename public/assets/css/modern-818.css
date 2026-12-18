@@ -491,6 +491,16 @@ body::after {
     .hero-stat-strip {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+    .hero-stat-cell {
+        padding: 12px 12px;
+    }
+    .hero-stat-cell:nth-child(2n) {
+        border-right: none;
+    }
+    .hero-stat-cell:nth-child(1),
+    .hero-stat-cell:nth-child(2) {
+        border-bottom: 1px solid var(--border-hairline);
+    }
 }
 .hero-stat-cell {
     padding: 14px 16px;
@@ -533,6 +543,16 @@ body::after {
     border-radius: 10px;
     color: #ffffff;
     font-variant-numeric: tabular-nums;
+}
+.hero-demo-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+}
+@media (max-width: 575.98px) {
+    .hero-demo-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 .btn-demo-chip {
     background: var(--bg-subtle);
@@ -872,6 +892,59 @@ body::after {
 .form-select option {
     background-color: var(--bg-card-solid);
     color: var(--text-primary);
+}
+
+/* Mobile Responsive Polish (<= 575.98px) */
+.event-poster-box .badge,
+.bento-card .badge {
+    max-width: 100%;
+    white-space: normal;
+    text-align: left;
+    line-height: 1.25;
+}
+@media (max-width: 575.98px) {
+    section.py-5 {
+        padding-top: 2.25rem !important;
+        padding-bottom: 2.25rem !important;
+    }
+    .brand-logo-img {
+        height: 38px;
+    }
+    .hero-showcase-card {
+        padding: 1.15rem !important;
+    }
+    .hero-mini-board {
+        padding: 0.85rem !important;
+    }
+    .phase-card {
+        padding: 1.25rem;
+    }
+    .cta-arena-band {
+        padding: 1.5rem 1.25rem;
+    }
+    .editorial-cap-row {
+        grid-template-columns: 36px 1fr;
+        gap: 12px;
+        padding: 16px 0;
+    }
+    .editorial-cap-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 0.9rem;
+    }
+    .table-818 thead th,
+    .table-818 tbody td {
+        padding: 10px 8px;
+        font-size: 0.84rem;
+    }
+    .form-select {
+        max-width: 100% !important;
+        width: 100% !important;
+    }
+    .event-poster-box {
+        padding: 14px;
+        min-height: 148px;
+    }
 }
 
 .reveal-item {

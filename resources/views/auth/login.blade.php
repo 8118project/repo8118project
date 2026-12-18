@@ -35,10 +35,10 @@
                 <div class="small font-mono text-muted-custom text-center mb-2">AKSES CEPAT DEMO (APP_DEBUG=true)</div>
                 <div class="row g-2 mb-4">
                     @foreach ([['super_admin', 'Super Admin', 'btn-gold'], ['event_admin', 'Admin Event', 'btn-outline-light-custom'], ['official', 'Official', 'btn-outline-light-custom']] as $d)
-                        <div class="col-4">
-                            <form method="post" action="{{ route('login.post') }}">@csrf
+                        <div class="col-12 col-sm-4">
+                            <form method="post" action="{{ route('login.post') }}" class="h-100">@csrf
                                 <input type="hidden" name="demo_role" value="{{ $d[0] }}">
-                                <button type="submit" class="btn {{ $d[2] }} btn-sm w-100 rounded-3">{{ $d[1] }}</button>
+                                <button type="submit" class="btn {{ $d[2] }} btn-sm w-100 h-100 rounded-3 py-2">{{ $d[1] }}</button>
                             </form>
                         </div>
                     @endforeach

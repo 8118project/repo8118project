@@ -67,15 +67,15 @@
                                 <div class="font-display fw-bold small lh-1" style="color: var(--text-primary);">Simulasi Papan Skor Arena</div>
                                 <div class="font-mono text-muted-custom mt-1" style="font-size: 0.68rem;">CONTOH INTERAKTIF · GELANGGANG 1</div>
                             </div>
-                            <span class="font-mono px-2 py-1 rounded-2" id="heroVarBadge" style="font-size: 0.68rem; background: var(--bg-subtle); border: 1px solid var(--border-hairline); color: var(--text-secondary);">LAN READY</span>
+                            <span class="font-mono px-2 py-1 rounded-2 flex-shrink-0 text-nowrap" id="heroVarBadge" style="font-size: 0.68rem; background: var(--bg-subtle); border: 1px solid var(--border-hairline); color: var(--text-secondary);">LAN READY</span>
                         </div>
                     </div>
 
                     <div class="hero-mini-board p-3 mb-3">
-                        <div class="d-flex justify-content-between align-items-center mb-3 font-mono tabular-nums" style="font-size: 0.72rem;">
-                            <span style="color: #60a5fa; font-weight: 700;">SUDUT BIRU</span>
-                            <span class="px-2 py-1 rounded-2" style="background: var(--bg-subtle); color: var(--brand-gold); font-weight: 700;">BABAK 2 · 01:28</span>
-                            <span style="color: #f87171; font-weight: 700;">SUDUT MERAH</span>
+                        <div class="d-flex justify-content-between align-items-center gap-1 mb-3 font-mono tabular-nums" style="font-size: 0.68rem;">
+                            <span class="text-nowrap" style="color: #60a5fa; font-weight: 700;">SUDUT BIRU</span>
+                            <span class="px-2 py-1 rounded-2 text-nowrap" style="background: var(--bg-subtle); color: var(--brand-gold-text); font-weight: 700;">BABAK 2 · 01:28</span>
+                            <span class="text-nowrap" style="color: #f87171; font-weight: 700;">SUDUT MERAH</span>
                         </div>
 
                         <div class="row g-2 align-items-center text-center">
@@ -99,11 +99,11 @@
 
                     <!-- Interactive Demo Controls -->
                     <div class="d-grid gap-2 mb-3">
-                        <div class="d-flex gap-2">
-                            <button type="button" class="btn-demo-chip is-blue flex-fill" data-demo-score="blue" data-points="1" data-label="Pukulan +1 Biru">+1 Biru</button>
-                            <button type="button" class="btn-demo-chip is-blue flex-fill" data-demo-score="blue" data-points="2" data-label="Tendangan +2 Biru">+2 Biru</button>
-                            <button type="button" class="btn-demo-chip is-red flex-fill" data-demo-score="red" data-points="1" data-label="Pukulan +1 Merah">+1 Merah</button>
-                            <button type="button" class="btn-demo-chip is-red flex-fill" data-demo-score="red" data-points="2" data-label="Tendangan +2 Merah">+2 Merah</button>
+                        <div class="hero-demo-grid">
+                            <button type="button" class="btn-demo-chip is-blue" data-demo-score="blue" data-points="1" data-label="Pukulan +1 Biru">+1 Biru</button>
+                            <button type="button" class="btn-demo-chip is-blue" data-demo-score="blue" data-points="2" data-label="Tendangan +2 Biru">+2 Biru</button>
+                            <button type="button" class="btn-demo-chip is-red" data-demo-score="red" data-points="1" data-label="Pukulan +1 Merah">+1 Merah</button>
+                            <button type="button" class="btn-demo-chip is-red" data-demo-score="red" data-points="2" data-label="Tendangan +2 Merah">+2 Merah</button>
                         </div>
                         <div class="d-flex gap-2">
                             <button type="button" class="btn-demo-chip is-var flex-fill" id="heroVarToggle">
@@ -141,7 +141,7 @@
                 <div class="{{ $upColClass }}">
                     <article class="bento-card glass-card-hover h-100 d-flex flex-column overflow-hidden">
                         <div class="event-poster-box" style="background: {{ $ev->poster_accent }};">
-                            <div class="d-flex justify-content-between align-items-start gap-2">
+                            <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
                                 <span class="badge bg-dark bg-opacity-75 font-mono">{{ $ev->level }}</span>
                                 <span class="badge bg-light text-dark fw-semibold rounded-pill px-3 py-2">
                                     {{ $ev->status_label }}
@@ -343,7 +343,7 @@
                 <div class="col-md-6 col-lg-4">
                     <article class="bento-card glass-card-hover h-100 d-flex flex-column overflow-hidden">
                         <div class="event-poster-box" style="background: {{ $ev->poster_accent }};">
-                            <div class="d-flex justify-content-between align-items-start gap-2">
+                            <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
                                 <span class="badge bg-dark bg-opacity-75 font-mono">{{ $ev->level }}</span>
                                 <span class="badge bg-warning text-dark fw-bold rounded-pill px-3 py-2">
                                     {{ $ev->status_label }}

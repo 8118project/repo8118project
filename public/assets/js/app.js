@@ -165,21 +165,26 @@
             }
         }
 
-        // ScrollTrigger Section Headings Reveal
-        document.querySelectorAll('main section:not(:first-child) h2, main .section-heading').forEach(function (heading) {
-            gsap.from(heading, {
-                y: 24,
-                opacity: 0,
-                duration: 0.65,
-                ease: 'power2.out',
-                clearProps: 'transform,opacity',
-                scrollTrigger: {
-                    trigger: heading,
-                    start: 'top 88%',
-                    once: true
-                }
+        // ScrollTrigger Section Headings Reveal (from visible default so mobile scroll never looks dim)
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            document.querySelectorAll('main section:not(:first-child) h2, main .section-heading').forEach(function (heading) {
+                gsap.fromTo(heading,
+                    { y: 10, opacity: 0.9 },
+                    {
+                        y: 0,
+                        opacity: 1,
+                        duration: 0.45,
+                        ease: 'power2.out',
+                        clearProps: 'transform,opacity',
+                        scrollTrigger: {
+                            trigger: heading,
+                            start: 'top 92%',
+                            once: true
+                        }
+                    }
+                );
             });
-        });
+        }
 
         // ScrollTrigger Subtle Scrub Parallax on Arena Stages & Tablets below fold
         document.querySelectorAll('main section:not(:first-child) .arena-white-stage, .arena-black-tablet').forEach(function (stage) {

@@ -78,7 +78,7 @@
             @php $anyShown = true; @endphp
             <div id="section-open" class="mb-5">
                 <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pb-2 mb-4 border-bottom border-secondary border-opacity-25">
-                    <div class="d-flex align-items-center gap-2">
+                    <div class="d-flex flex-wrap align-items-center gap-2">
                         <span class="badge bg-warning text-dark rounded-pill px-3 py-2 fw-bold"><i class="fa-solid fa-clipboard-check me-1"></i> PENDAFTARAN DIBUKA</span>
                         <h2 class="font-display fw-bold fs-3 mb-0">Event Sedang Dibuka Pendaftaran</h2>
                     </div>
@@ -90,7 +90,7 @@
                         <div class="col-md-6 col-lg-4">
                             <div class="glass-card glass-card-hover h-100 d-flex flex-column overflow-hidden">
                                 <div class="event-poster-box" style="background: {{ $ev->poster_accent }};">
-                                    <div class="d-flex justify-content-between align-items-center">
+                                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
                                         <span class="badge bg-dark font-mono">{{ $ev->level }}</span>
                                         <span class="badge bg-warning text-dark rounded-pill fw-semibold"><i class="fa-solid fa-door-open me-1"></i>{{ $ev->status_label }}</span>
                                     </div>
@@ -130,7 +130,7 @@
             @php $anyShown = true; @endphp
             <div id="section-upcoming" class="mb-5">
                 <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pb-2 mb-4 border-bottom border-secondary border-opacity-25">
-                    <div class="d-flex align-items-center gap-2">
+                    <div class="d-flex flex-wrap align-items-center gap-2">
                         <span class="badge bg-info text-dark rounded-pill px-3 py-2 fw-bold"><i class="fa-solid fa-calendar-check me-1"></i> PENDAFTARAN DITUTUP</span>
                         <h2 class="font-display fw-bold fs-3 mb-0">Event Menunggu Pelaksanaan</h2>
                     </div>
@@ -142,7 +142,7 @@
                         <div class="col-md-6 col-lg-4">
                             <div class="glass-card glass-card-hover h-100 d-flex flex-column overflow-hidden border border-info border-opacity-50">
                                 <div class="event-poster-box" style="background: {{ $ev->poster_accent }};">
-                                    <div class="d-flex justify-content-between align-items-center">
+                                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
                                         <span class="badge bg-dark font-mono">{{ $ev->level }}</span>
                                         <span class="badge bg-info text-dark rounded-pill fw-semibold"><i class="fa-solid fa-lock me-1"></i>{{ $ev->status_label }}</span>
                                     </div>
@@ -192,7 +192,7 @@
                         <div class="col-md-6 col-lg-4">
                             <div class="glass-card glass-card-hover h-100 d-flex flex-column overflow-hidden border border-danger border-opacity-50">
                                 <div class="event-poster-box" style="background: {{ $ev->poster_accent }};">
-                                    <div class="d-flex justify-content-between align-items-center">
+                                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
                                         <span class="badge bg-dark font-mono">{{ $ev->level }}</span>
                                         <span class="badge bg-danger rounded-pill fw-semibold"><i class="fa-solid fa-circle fa-beat-fade me-1" style="font-size:0.55rem;"></i>{{ $ev->status_label }}</span>
                                     </div>
@@ -247,7 +247,7 @@
                         <div class="col-md-6 col-lg-4">
                             <div class="glass-card glass-card-hover h-100 d-flex flex-column overflow-hidden">
                                 <div class="event-poster-box" style="background: {{ $ev->poster_accent }};">
-                                    <div class="d-flex justify-content-between align-items-center">
+                                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
                                         <span class="badge bg-dark font-mono">{{ $ev->level }}</span>
                                         <span class="badge bg-success rounded-pill fw-semibold"><i class="fa-solid fa-check-circle me-1"></i>{{ $ev->status_label }}</span>
                                     </div>

@@ -35,7 +35,7 @@
                         <div class="col-md-6">
                             <a href="{{ route('live-schedule.event', $ev->slug) }}" class="bento-card glass-card-hover text-decoration-none text-reset d-flex flex-column h-100 overflow-hidden" style="border-color: rgba(225, 29, 72, 0.45);">
                                 <div class="p-4 text-white position-relative" style="background: {{ $ev->poster_accent }};">
-                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                                         <span class="badge bg-danger rounded-pill px-3 py-2 font-mono">
                                             <span class="live-dot me-2" style="background:#fff"></span>SEDANG BERJALAN
                                         </span>
@@ -83,7 +83,7 @@
                     <div class="col-md-6">
                         <a href="{{ route('live-schedule.event', $ev->slug) }}" class="bento-card glass-card-hover text-decoration-none text-reset d-flex flex-column h-100 overflow-hidden">
                             <div class="p-4 text-white" style="background: {{ $ev->poster_accent }};">
-                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
                                     <span class="badge bg-success rounded-pill px-3 py-1 font-mono"><i class="fa-solid fa-flag-checkered me-1"></i>SELESAI</span>
                                     <span class="badge bg-dark bg-opacity-75 font-mono">{{ $ev->level }}</span>
                                 </div>
