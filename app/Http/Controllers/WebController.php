@@ -13,8 +13,14 @@ class WebController extends Controller
 {
     public function home()
     {
-        $openEvents = Event::where('status', 'open')->orderBy('id')->get();
-        $upcomingEvents = Event::where('status', 'upcoming')->orderBy('id')->get();
+        $openEvents = Event::where('status', 'open')
+            ->get()
+            ->sortBy(fn (Event $e) => sprintf('%012d-%06d', $e->eventStartTimestamp(), $e->id))
+            ->values();
+        $upcomingEvents = Event::where('status', 'upcoming')
+            ->get()
+            ->sortBy(fn (Event $e) => sprintf('%012d-%06d', $e->eventStartTimestamp(), $e->id))
+            ->values();
         $recentFinishedEvents = Event::where('status', 'finished')
             ->get()
             ->sortByDesc(fn (Event $e) => sprintf('%012d-%012d-%06d', $e->eventEndTimestamp(), $e->updated_at?->timestamp ?? 0, $e->id))
@@ -286,8 +292,12 @@ class WebController extends Controller
 
         $allMatching = $baseQuery->orderByDesc('id')->get();
 
-        $openEvents = $allMatching->where('status', 'open')->values();
-        $upcomingEvents = $allMatching->where('status', 'upcoming')->values();
+        $openEvents = $allMatching->where('status', 'open')
+            ->sortBy(fn (Event $e) => sprintf('%012d-%06d', $e->eventStartTimestamp(), $e->id))
+            ->values();
+        $upcomingEvents = $allMatching->where('status', 'upcoming')
+            ->sortBy(fn (Event $e) => sprintf('%012d-%06d', $e->eventStartTimestamp(), $e->id))
+            ->values();
         $liveEvents = $allMatching->where('status', 'live')->values();
         $finishedEvents = $allMatching->where('status', 'finished')
             ->sortByDesc(fn (Event $e) => sprintf('%012d-%012d-%06d', $e->eventEndTimestamp(), $e->updated_at?->timestamp ?? 0, $e->id))
