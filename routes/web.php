@@ -36,6 +36,7 @@ Route::get('/dashboard/event-publisher', [EventPublisherController::class, 'inde
 Route::post('/dashboard/event-publisher/create', [EventPublisherController::class, 'storeEvent'])->name('dashboard.publisher.create');
 Route::post('/dashboard/event-publisher/publish-recap', [EventPublisherController::class, 'publishRecap'])->name('dashboard.publisher.recap');
 Route::post('/dashboard/event-publisher/preview-excel', [EventPublisherController::class, 'previewExcel'])->name('dashboard.publisher.preview');
+Route::post('/dashboard/event-publisher/auto-detect', [EventPublisherController::class, 'autoDetect'])->name('dashboard.publisher.autodetect');
 Route::post('/dashboard/events', [PortalController::class, 'storeEvent'])->name('dashboard.events.store');
 Route::patch('/dashboard/events/{id}/status', [PortalController::class, 'updateEventStatus'])->name('dashboard.events.status');
 Route::delete('/dashboard/events/{id}', [PortalController::class, 'deleteEvent'])->name('dashboard.events.destroy');

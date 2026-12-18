@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Event;
 use App\Models\User;
 use App\Services\MedalExcelParser;
+use App\Services\PdfEventParser;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
@@ -12,8 +13,10 @@ use Throwable;
 
 class EventPublisherController extends Controller
 {
-    public function __construct(private readonly MedalExcelParser $excelParser)
-    {
+    public function __construct(
+        private readonly MedalExcelParser $excelParser,
+        private readonly PdfEventParser $pdfParser,
+    ) {
     }
 
     private function requireSuperAdmin(): ?User
@@ -78,6 +81,24 @@ class EventPublisherController extends Controller
             'ok' => count($categories) > 0,
             'categories' => $this->excelParser->sortCategories($categories),
             'errors' => $errors,
+        ]);
+    }
+
+    public function autoDetect(Request $request)
+    {
+        if (!$this->requireSuperAdmin()) {
+            return response()->json(['ok' => false, 'message' => 'Akses ditolak.'], 403);
+        }
+
+        $proposalText = (string) $request->input('proposal_text', '');
+        $reportText = (string) $request->input('report_text', '');
+        $filename = (string) $request->input('filename', '');
+
+        $detected = $this->pdfParser->detectEventData($proposalText, $reportText, $filename);
+
+        return response()->json([
+            'ok' => true,
+            'data' => $detected,
         ]);
     }
 
@@ -183,14 +204,20 @@ class EventPublisherController extends Controller
                     'categories' => $medalCategories,
                 ];
             } elseif ($data['status'] === 'finished') {
+                $totAt = (int) ($data['athletes_count'] ?? 0);
+                $putra = (int) ($request->input('putra', 0));
+                $putri = (int) ($request->input('putri', 0));
+                $tanding = (int) ($request->input('tanding', 0));
+                $seni = (int) ($request->input('seni', 0));
+                $catCount = (int) ($request->input('categories_count', 0));
                 $docs['archive_report'] = [
-                    'athletes' => (int) ($data['athletes_count'] ?? 0),
+                    'athletes' => $totAt,
                     'contingents' => (int) ($data['contingents_count'] ?? 0),
-                    'categories' => 0,
-                    'putra' => 0,
-                    'putri' => 0,
-                    'tanding' => (int) ($data['athletes_count'] ?? 0),
-                    'seni' => 0,
+                    'categories' => $catCount,
+                    'putra' => $putra,
+                    'putri' => $putri,
+                    'tanding' => $tanding > 0 ? $tanding : $totAt,
+                    'seni' => $seni,
                     'by_type' => [],
                     'by_age' => [],
                     'top_contingents' => [],

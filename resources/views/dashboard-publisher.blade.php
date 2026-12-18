@@ -65,19 +65,72 @@
         <div class="tab-content">
             <!-- TAB 1: BUAT & PUBLISH EVENT BARU -->
             <div class="tab-pane fade {{ $activeTab === 'create' ? 'show active' : '' }}" id="pub-create">
-                <form method="post" action="{{ route('dashboard.publisher.create') }}" enctype="multipart/form-data" class="bento-card p-4">
+                <form method="post" action="{{ route('dashboard.publisher.create') }}" enctype="multipart/form-data" class="bento-card p-4" id="instantCreateForm">
                     @csrf
-                    <h2 class="font-combat fs-3 mb-1" style="color: var(--text-primary);">FORMULIR PUBLISH EVENT BARU</h2>
-                    <p class="small text-muted-custom mb-4">Isi data inti kejuaraan, unggah poster/logo/proposal PDF, lalu klik Publish — kartu poster 4:5 dan halaman detail langsung aktif.</p>
+                    <input type="hidden" name="categories_count" id="inpCategoriesCount" value="0">
+                    <input type="hidden" name="putra" id="inpPutra" value="0">
+                    <input type="hidden" name="putri" id="inpPutri" value="0">
+                    <input type="hidden" name="tanding" id="inpTanding" value="0">
+                    <input type="hidden" name="seni" id="inpSeni" value="0">
+
+                    <!-- INSTANT AUTO-DETECT DROPZONE -->
+                    <div class="p-3 p-md-4 rounded-4 mb-4" style="background: linear-gradient(135deg, rgba(220,38,38,0.12) 0%, rgba(16,20,29,0.85) 55%, rgba(37,99,235,0.12) 100%); border: 1px solid rgba(220,38,38,0.38);">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                            <div>
+                                <span class="badge bg-danger font-mono mb-1"><i class="fa-solid fa-bolt me-1" aria-hidden="true"></i>MODE UPLOAD INSTAN OTOMATIS</span>
+                                <h2 class="font-combat fs-2 mb-0" style="color: var(--text-primary);">UPLOAD PROPOSAL PDF &amp;/ATAU REPORT DATA PDF</h2>
+                                <div class="small text-muted-custom">Cukup pilih file PDF — sistem otomatis membaca judul, tanggal, venue, statistik atlet/kontingen, mengekstrak <strong>cover poster halaman 1</strong>, lalu siap diposting dalam 1 klik.</div>
+                            </div>
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" role="switch" id="autoPublishSwitch">
+                                <label class="form-check-label small fw-semibold text-gold" for="autoPublishSwitch">Auto-Publish langsung setelah terbaca</label>
+                            </div>
+                        </div>
+
+                        <div class="row g-3 align-items-start">
+                            <div class="col-md-4">
+                                <label class="form-label small fw-semibold"><i class="fa-solid fa-file-pdf text-danger me-1" aria-hidden="true"></i>Proposal Event (PDF)</label>
+                                <input type="file" name="proposal_pdf" id="inpProposalPdf" accept=".pdf" class="form-control">
+                                <div class="form-text text-muted-custom" style="font-size:0.72rem;">Otomatis deteksi info event &amp; cover poster halaman 1.</div>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small fw-semibold"><i class="fa-solid fa-chart-pie text-info me-1" aria-hidden="true"></i>Report Data Statistik (PDF)</label>
+                                <input type="file" name="report_pdf" id="inpReportPdf" accept=".pdf" class="form-control">
+                                <div class="form-text text-muted-custom" style="font-size:0.72rem;">Otomatis deteksi total peserta, kontingen &amp; status Selesai.</div>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small fw-semibold"><i class="fa-solid fa-file-excel text-success me-1" aria-hidden="true"></i>Excel Rekap Medali (<code>.xlsx</code>, opsional)</label>
+                                <input type="file" name="medal_files[]" accept=".xlsx" multiple class="form-control">
+                                <div class="form-text text-muted-custom" style="font-size:0.72rem;">Opsional: bisa pilih sekaligus semua jenjang.</div>
+                            </div>
+                        </div>
+
+                        <!-- Auto-Detect Status & Cover Preview -->
+                        <div class="mt-3 d-none" id="pdfDetectBox">
+                            <div class="p-3 rounded-3 d-flex flex-wrap align-items-center gap-3" style="background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.35);">
+                                <img id="autoPosterPreview" src="" alt="Preview Cover Poster" class="rounded-3 d-none" style="width:68px;height:86px;object-fit:cover;border:1px solid rgba(255,255,255,0.25);">
+                                <div class="flex-grow-1 min-w-0">
+                                    <div class="small font-mono fw-bold text-success" id="pdfDetectStatus"><i class="fa-solid fa-spinner fa-spin me-1"></i>Membaca PDF...</div>
+                                    <div class="small text-muted-custom mt-1" id="pdfDetectSummary"></div>
+                                </div>
+                                <button type="submit" class="btn btn-crimson btn-sm rounded-3 px-4 py-2 fw-semibold">
+                                    <i class="fa-solid fa-rocket me-1" aria-hidden="true"></i>Posting Sekarang
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3 class="font-combat fs-4 mb-1" style="color: var(--text-primary);">DATA EVENT (TERISI OTOMATIS / BISA DISESUAIKAN)</h3>
+                    <p class="small text-muted-custom mb-3">Semua kolom di bawah otomatis terisi dari PDF yang Anda unggah — Anda tetap bisa mengedit manual bila perlu.</p>
 
                     <div class="row g-3">
                         <div class="col-md-8">
                             <label class="form-label small fw-semibold">Nama Kejuaraan <span class="text-danger">*</span></label>
-                            <input type="text" name="title" value="{{ old('title') }}" required class="form-control" placeholder="Contoh: KEJUARAAN PENCAK SILAT SOLO OPEN 2026">
+                            <input type="text" name="title" id="inpTitle" value="{{ old('title') }}" required class="form-control" placeholder="Otomatis terisi dari PDF atau ketik manual...">
                         </div>
                         <div class="col-md-4">
                             <label class="form-label small fw-semibold">Status Tayang <span class="text-danger">*</span></label>
-                            <select name="status" class="form-select" required>
+                            <select name="status" id="inpStatus" class="form-select" required>
                                 <option value="open" @selected(old('status') === 'open')>Pendaftaran Dibuka (Open)</option>
                                 <option value="upcoming" @selected(old('status', 'upcoming') === 'upcoming')>Akan Datang / Pendaftaran Ditutup</option>
                                 <option value="live" @selected(old('status') === 'live')>Sedang Berlangsung (Live)</option>
@@ -87,11 +140,11 @@
 
                         <div class="col-md-4">
                             <label class="form-label small fw-semibold">Level / Kategori Event <span class="text-danger">*</span></label>
-                            <input type="text" name="level" value="{{ old('level', 'Nasional · Prestasi & Pemasalan') }}" required class="form-control" placeholder="Nasional / Provinsi / Kabupaten">
+                            <input type="text" name="level" id="inpLevel" value="{{ old('level', 'Nasional · Prestasi & Pemasalan') }}" required class="form-control" placeholder="Nasional / Provinsi / Kabupaten">
                         </div>
                         <div class="col-md-4">
                             <label class="form-label small fw-semibold">Tanggal Pelaksanaan <span class="text-danger">*</span></label>
-                            <input type="text" name="date_display" value="{{ old('date_display') }}" required class="form-control" placeholder="Contoh: 18 – 20 Desember 2026">
+                            <input type="text" name="date_display" id="inpDateDisplay" value="{{ old('date_display') }}" required class="form-control" placeholder="Contoh: 18 – 20 Desember 2026">
                         </div>
                         <div class="col-md-4">
                             <label class="form-label small fw-semibold">Batas Pendaftaran (opsional)</label>
@@ -100,24 +153,24 @@
 
                         <div class="col-md-6">
                             <label class="form-label small fw-semibold">Lokasi / GOR Venue <span class="text-danger">*</span></label>
-                            <input type="text" name="venue" value="{{ old('venue') }}" required class="form-control" placeholder="Contoh: GOR Sritex Arena, Kota Surakarta">
+                            <input type="text" name="venue" id="inpVenue" value="{{ old('venue') }}" required class="form-control" placeholder="Contoh: GOR Sritex Arena, Kota Surakarta">
                         </div>
                         <div class="col-md-6">
                             <label class="form-label small fw-semibold">Penyelenggara / Panitia</label>
-                            <input type="text" name="organizer" value="{{ old('organizer') }}" class="form-control" placeholder="Contoh: Pengkot IPSI Surakarta">
+                            <input type="text" name="organizer" id="inpOrganizer" value="{{ old('organizer') }}" class="form-control" placeholder="Contoh: Pengkot IPSI Surakarta">
                         </div>
 
                         <div class="col-4 col-md-2">
                             <label class="form-label small fw-semibold">Total Atlet</label>
-                            <input type="number" name="athletes_count" value="{{ old('athletes_count', 0) }}" min="0" class="form-control">
+                            <input type="number" name="athletes_count" id="inpAthletes" value="{{ old('athletes_count', 0) }}" min="0" class="form-control">
                         </div>
                         <div class="col-4 col-md-2">
                             <label class="form-label small fw-semibold">Kontingen</label>
-                            <input type="number" name="contingents_count" value="{{ old('contingents_count', 0) }}" min="0" class="form-control">
+                            <input type="number" name="contingents_count" id="inpContingents" value="{{ old('contingents_count', 0) }}" min="0" class="form-control">
                         </div>
                         <div class="col-4 col-md-2">
                             <label class="form-label small fw-semibold">Gelanggang</label>
-                            <input type="number" name="arenas" value="{{ old('arenas', 3) }}" min="1" max="20" class="form-control">
+                            <input type="number" name="arenas" id="inpArenas" value="{{ old('arenas', 3) }}" min="1" max="20" class="form-control">
                         </div>
                         <div class="col-md-3">
                             <label class="form-label small fw-semibold">Biaya Tanding (Rp)</label>
@@ -130,39 +183,23 @@
 
                         <div class="col-12">
                             <label class="form-label small fw-semibold">Ringkasan / Deskripsi Singkat</label>
-                            <textarea name="excerpt" rows="2" class="form-control" placeholder="Penjelasan singkat kejuaraan, jenjang yang dipertandingkan, dan info penting lainnya...">{{ old('excerpt') }}</textarea>
+                            <textarea name="excerpt" id="inpExcerpt" rows="2" class="form-control" placeholder="Otomatis terisi dari PDF atau tulis ringkasan singkat...">{{ old('excerpt') }}</textarea>
                         </div>
 
-                        <!-- Upload Files Box -->
+                        <!-- Optional Manual Cover / Logo Override -->
                         <div class="col-12">
-                            <div class="p-3 p-md-4 rounded-3" style="background: var(--bg-subtle); border: 1px dashed var(--border-hover);">
-                                <div class="font-mono small fw-bold text-gold mb-3">
-                                    <i class="fa-solid fa-cloud-arrow-up me-1" aria-hidden="true"></i>UPLOAD ASET VISUAL, PROPOSAL PDF &amp; EXCEL (OPSIONAL)
+                            <div class="p-3 rounded-3" style="background: var(--bg-subtle); border: 1px dashed var(--border-hover);">
+                                <div class="font-mono small fw-bold text-gold mb-2">
+                                    <i class="fa-solid fa-image me-1" aria-hidden="true"></i>COVER POSTER &amp; LOGO (OPSIONAL — COVER OTOMATIS DIAMBIL DARI HALAMAN 1 PROPOSAL PDF)
                                 </div>
                                 <div class="row g-3">
-                                    <div class="col-md-4">
-                                        <label class="form-label small fw-semibold">Cover Poster (JPG/PNG/WebP)</label>
-                                        <input type="file" name="poster_file" accept=".jpg,.jpeg,.png,.webp" class="form-control form-control-sm">
-                                        <div class="form-text text-muted-custom" style="font-size:0.72rem;">Rasio vertikal 4:5 (tampil penuh di kartu katalog).</div>
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-semibold">Cover Poster Manual (JPG/PNG/WebP)</label>
+                                        <input type="file" name="poster_file" id="inpPosterFile" accept=".jpg,.jpeg,.png,.webp" class="form-control form-control-sm">
                                     </div>
-                                    <div class="col-md-4">
+                                    <div class="col-md-6">
                                         <label class="form-label small fw-semibold">Logo Event (PNG/JPG)</label>
                                         <input type="file" name="logo_file" accept=".jpg,.jpeg,.png,.webp" class="form-control form-control-sm">
-                                        <div class="form-text text-muted-custom" style="font-size:0.72rem;">Tampil di kop detail event &amp; auto-poster.</div>
-                                    </div>
-                                    <div class="col-md-4">
-                                        <label class="form-label small fw-semibold">Proposal Resmi (PDF)</label>
-                                        <input type="file" name="proposal_pdf" accept=".pdf" class="form-control form-control-sm">
-                                        <div class="form-text text-muted-custom" style="font-size:0.72rem;">Maks. 25MB — otomatis jadi tombol Unduh Proposal.</div>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <label class="form-label small fw-semibold">Report Resmi (PDF — jika sudah selesai)</label>
-                                        <input type="file" name="report_pdf" accept=".pdf" class="form-control form-control-sm">
-                                    </div>
-                                    <div class="col-md-6">
-                                        <label class="form-label small fw-semibold">Excel Rekap Medali (<code>.xlsx</code>, bisa banyak file)</label>
-                                        <input type="file" name="medal_files[]" accept=".xlsx" multiple class="form-control form-control-sm">
-                                        <div class="form-text text-muted-custom" style="font-size:0.72rem;">Bisa pilih sekaligus: Juara Favorit, Usia Dini, Pra Remaja, Remaja, Dewasa.</div>
                                     </div>
                                 </div>
                             </div>
@@ -271,8 +308,140 @@
 @endsection
 
 @push('scripts')
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
 (function () {
+    // 1. Instant PDF Auto-Detect + Auto Cover Poster Renderer (pdf.js)
+    const propInput = document.getElementById('inpProposalPdf');
+    const repInput = document.getElementById('inpReportPdf');
+    const posterInput = document.getElementById('inpPosterFile');
+    const detectBox = document.getElementById('pdfDetectBox');
+    const detectStatus = document.getElementById('pdfDetectStatus');
+    const detectSummary = document.getElementById('pdfDetectSummary');
+    const posterPreview = document.getElementById('autoPosterPreview');
+    const autoPublishSwitch = document.getElementById('autoPublishSwitch');
+    const createForm = document.getElementById('instantCreateForm');
+
+    if (window.pdfjsLib) {
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+
+    async function readPdfText(file, maxPages = 8) {
+        if (!file || !window.pdfjsLib) return '';
+        const buf = await file.arrayBuffer();
+        const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+        const limit = Math.min(pdf.numPages, maxPages);
+        let fullText = '';
+        for (let p = 1; p <= limit; p++) {
+            const page = await pdf.getPage(p);
+            const content = await page.getTextContent();
+            fullText += content.items.map(it => it.str).join(' ') + '\n';
+        }
+        return fullText;
+    }
+
+    async function renderCoverPoster(file) {
+        if (!file || !window.pdfjsLib) return null;
+        const buf = await file.arrayBuffer();
+        const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+        const page = await pdf.getPage(1);
+        const vp0 = page.getViewport({ scale: 1 });
+        const scale = Math.min(2.2, 850 / vp0.width);
+        const vp = page.getViewport({ scale });
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(vp.width);
+        canvas.height = Math.round(vp.height);
+        await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
+
+        return new Promise((resolve) => {
+            canvas.toBlob((blob) => {
+                if (!blob) return resolve(null);
+                const coverFile = new File([blob], 'auto-cover-poster.jpg', { type: 'image/jpeg' });
+                resolve({ file: coverFile, dataUrl: canvas.toDataURL('image/jpeg', 0.84) });
+            }, 'image/jpeg', 0.86);
+        });
+    }
+
+    async function runPdfAutoDetect() {
+        const propFile = propInput && propInput.files ? propInput.files[0] : null;
+        const repFile = repInput && repInput.files ? repInput.files[0] : null;
+        if (!propFile && !repFile) return;
+
+        detectBox.classList.remove('d-none');
+        detectStatus.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-1"></i>Membaca isi PDF &amp; mengekstrak cover poster...';
+        detectSummary.textContent = '';
+
+        try {
+            const [propText, repText] = await Promise.all([
+                propFile ? readPdfText(propFile, 8) : Promise.resolve(''),
+                repFile ? readPdfText(repFile, 8) : Promise.resolve('')
+            ]);
+
+            // Auto-render Page 1 of Proposal PDF (or Report PDF) into cover poster if manual poster not set
+            const coverSource = propFile || repFile;
+            if (coverSource && posterInput && (!posterInput.files || posterInput.files.length === 0)) {
+                const rendered = await renderCoverPoster(coverSource);
+                if (rendered) {
+                    const dt = new DataTransfer();
+                    dt.items.add(rendered.file);
+                    posterInput.files = dt.files;
+                    posterPreview.src = rendered.dataUrl;
+                    posterPreview.classList.remove('d-none');
+                }
+            }
+
+            const res = await fetch(@json(route('dashboard.publisher.autodetect')), {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': @json(csrf_token())
+                },
+                body: JSON.stringify({
+                    proposal_text: propText,
+                    report_text: repText,
+                    filename: (propFile ? propFile.name : (repFile ? repFile.name : ''))
+                })
+            });
+            const json = await res.json();
+            if (json.ok && json.data) {
+                const d = json.data;
+                document.getElementById('inpTitle').value = d.title || '';
+                document.getElementById('inpStatus').value = d.status || 'open';
+                document.getElementById('inpLevel').value = d.level || 'Nasional · Prestasi & Pemasalan';
+                document.getElementById('inpDateDisplay').value = d.date_display || '';
+                document.getElementById('inpVenue').value = d.venue || '';
+                document.getElementById('inpOrganizer').value = d.organizer || '';
+                document.getElementById('inpAthletes').value = d.athletes_count || 0;
+                document.getElementById('inpContingents').value = d.contingents_count || 0;
+                document.getElementById('inpArenas').value = d.arenas || 3;
+                document.getElementById('inpExcerpt').value = d.excerpt || '';
+                document.getElementById('inpCategoriesCount').value = d.categories_count || 0;
+                document.getElementById('inpPutra').value = d.putra || 0;
+                document.getElementById('inpPutri').value = d.putri || 0;
+                document.getElementById('inpTanding').value = d.tanding || 0;
+                document.getElementById('inpSeni').value = d.seni || 0;
+
+                detectStatus.innerHTML = '<i class="fa-solid fa-circle-check me-1"></i>DATA BERHASIL TERDETEKSI OTOMATIS';
+                detectSummary.innerHTML =
+                    '<strong>' + d.title + '</strong> &middot; ' + d.date_display + ' &middot; ' + d.venue +
+                    (d.athletes_count > 0 ? (' &middot; <strong>' + d.athletes_count + ' Atlet</strong>') : '') +
+                    (d.contingents_count > 0 ? (' &middot; <strong>' + d.contingents_count + ' Kontingen</strong>') : '');
+
+                if (autoPublishSwitch && autoPublishSwitch.checked && createForm) {
+                    detectStatus.innerHTML = '<i class="fa-solid fa-rocket me-1"></i>Auto-Publishing ke website...';
+                    createForm.submit();
+                }
+            }
+        } catch (err) {
+            detectStatus.innerHTML = '<i class="fa-solid fa-triangle-exclamation text-warning me-1"></i>PDF terunggah — silakan cek/lengkapi kolom di bawah lalu klik Publish.';
+        }
+    }
+
+    if (propInput) propInput.addEventListener('change', runPdfAutoDetect);
+    if (repInput) repInput.addEventListener('change', runPdfAutoDetect);
+
+    // 2. Excel Medal Preview (Tab 2)
     const fileInput = document.getElementById('recapMedalFiles');
     const previewBtn = document.getElementById('btnPreviewExcel');
     const wrap = document.getElementById('excelPreviewWrap');
