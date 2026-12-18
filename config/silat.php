@@ -7,6 +7,8 @@ return [
     'year' => '2026',
     'phone' => '0815-7599-8118',
     'wa' => '6281575998118',
+    'phone_2' => '0813-2648-8003',
+    'wa_2' => '6281326488003',
     'email' => '8118project@gmail.com',
     'address' => 'Sekretariat Pengprov IPSI Jateng, Komplek GOR Jatidiri, Kota Semarang',
     'ig' => '@818_project',

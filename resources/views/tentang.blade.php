@@ -29,7 +29,11 @@
                         </li>
                         <li class="d-flex align-items-center gap-3">
                             <i class="fa-brands fa-whatsapp text-success" aria-hidden="true"></i>
-                            <a href="https://wa.me/{{ config('silat.wa') }}" target="_blank" rel="noopener" class="text-reset text-decoration-none fw-semibold">{{ config('silat.phone') }}</a>
+                            <div class="d-flex flex-wrap gap-2 align-items-center">
+                                <a href="https://wa.me/{{ config('silat.wa') }}" target="_blank" rel="noopener" class="text-reset text-decoration-none fw-semibold">{{ config('silat.phone') }}</a>
+                                <span class="text-muted-custom">/</span>
+                                <a href="https://wa.me/{{ config('silat.wa_2') }}" target="_blank" rel="noopener" class="text-reset text-decoration-none fw-semibold">{{ config('silat.phone_2') }}</a>
+                            </div>
                         </li>
                         <li class="d-flex align-items-center gap-3">
                             <i class="fa-solid fa-envelope text-gold" aria-hidden="true"></i>

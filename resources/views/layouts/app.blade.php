@@ -197,6 +197,7 @@
                 <ul class="footer-contact-list">
                     <li><i class="fa-solid fa-location-dot text-crimson"></i> {{ config('silat.address') }}</li>
                     <li><i class="fa-brands fa-whatsapp text-success"></i> <a href="{{ $waUrl }}" target="_blank" rel="noopener" class="text-reset text-decoration-none">{{ config('silat.phone') }}</a></li>
+                    <li><i class="fa-brands fa-whatsapp text-success"></i> <a href="https://wa.me/{{ config('silat.wa_2') }}?text={{ rawurlencode('Halo 818project, saya ingin konsultasi mengenai layanan Pencak Silat Digital Scoring & VAR.') }}" target="_blank" rel="noopener" class="text-reset text-decoration-none">{{ config('silat.phone_2') }}</a></li>
                     <li><i class="fa-solid fa-envelope text-warning"></i> <a href="mailto:{{ config('silat.email') }}" class="text-reset text-decoration-none">{{ config('silat.email') }}</a></li>
                     <li><i class="fa-brands fa-instagram" style="color:#f472b6;"></i> <a href="{{ config('silat.ig_url') }}" target="_blank" rel="noopener" class="text-reset text-decoration-none">{{ config('silat.ig') }}</a></li>
                     <li><i class="fa-brands fa-youtube text-danger"></i> <a href="{{ config('silat.youtube_url') }}" target="_blank" rel="noopener" class="text-reset text-decoration-none">{{ config('silat.youtube') }}</a></li>
