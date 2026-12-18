@@ -418,7 +418,19 @@ class EventPublisherController extends Controller
             if ($parsedReportRaw !== '') {
                 $decodedReport = json_decode($parsedReportRaw, true);
                 if (is_array($decodedReport) && !empty($decodedReport['upcoming_stats'])) {
-                    $docs['upcoming_stats'] = $decodedReport['upcoming_stats'];
+                    $existingStats = is_array($docs['upcoming_stats'] ?? null) ? $docs['upcoming_stats'] : [];
+                    $newStats = $decodedReport['upcoming_stats'];
+                    // Smart-merge: NEVER wipe existing rich tables if the uploaded PDF was image/OCR-only
+                    foreach (['jenjang_detail', 'klasifikasi', 'gelanggang_load', 'medali_by_jenjang', 'by_jenjang'] as $tblKey) {
+                        if (empty($newStats[$tblKey]) && !empty($existingStats[$tblKey])) {
+                            $newStats[$tblKey] = $existingStats[$tblKey];
+                        }
+                    }
+                    if (empty($newStats['technical_delegate']) && !empty($existingStats['technical_delegate'])) {
+                        $newStats['technical_delegate'] = $existingStats['technical_delegate'];
+                    }
+                    $docs['upcoming_stats'] = array_merge($existingStats, $newStats);
+
                     if (!empty($decodedReport['upcoming_contingents']) && is_array($decodedReport['upcoming_contingents'])) {
                         $docs['upcoming_contingents'] = $decodedReport['upcoming_contingents'];
                     }
@@ -533,7 +545,18 @@ class EventPublisherController extends Controller
             if ($recapReportRaw !== '') {
                 $decodedRecap = json_decode($recapReportRaw, true);
                 if (is_array($decodedRecap) && !empty($decodedRecap['upcoming_stats'])) {
-                    $docs['upcoming_stats'] = $decodedRecap['upcoming_stats'];
+                    $existingStats = is_array($docs['upcoming_stats'] ?? null) ? $docs['upcoming_stats'] : [];
+                    $newStats = $decodedRecap['upcoming_stats'];
+                    foreach (['jenjang_detail', 'klasifikasi', 'gelanggang_load', 'medali_by_jenjang', 'by_jenjang'] as $tblKey) {
+                        if (empty($newStats[$tblKey]) && !empty($existingStats[$tblKey])) {
+                            $newStats[$tblKey] = $existingStats[$tblKey];
+                        }
+                    }
+                    if (empty($newStats['technical_delegate']) && !empty($existingStats['technical_delegate'])) {
+                        $newStats['technical_delegate'] = $existingStats['technical_delegate'];
+                    }
+                    $docs['upcoming_stats'] = array_merge($existingStats, $newStats);
+
                     if (!empty($decodedRecap['upcoming_contingents']) && is_array($decodedRecap['upcoming_contingents'])) {
                         $docs['upcoming_contingents'] = $decodedRecap['upcoming_contingents'];
                     }

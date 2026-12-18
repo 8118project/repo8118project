@@ -796,8 +796,12 @@
                 if (d.parsed_counts && d.parsed_counts.contingents > 0) badges.push('<span class="badge bg-dark border border-info text-info font-mono">✓ ' + d.parsed_counts.contingents + ' Daftar Kontingen</span>');
                 if (d.fee_tanding > 0) badges.push('<span class="badge bg-dark border border-warning text-warning font-mono">Rp ' + Number(d.fee_tanding).toLocaleString('id-ID') + '</span>');
 
+                const editOcrNote = (d.report_is_ocr && (!d.parsed_counts || d.parsed_counts.jenjang === 0))
+                    ? '<div class="mt-2 small text-warning"><i class="fa-solid fa-triangle-exclamation me-1"></i><strong>Report PDF ini berformat gambar (Microsoft Print to PDF).</strong> File PDF &amp; angka KPI utama akan diperbarui <em>tanpa menghapus tabel Jenjang/Medali/Kontingen yang sudah ada</em>. Agar seluruh tabel &amp; daftar kontingen ikut ter-update otomatis, cetak ulang dari browser dengan pilihan <strong>Save as PDF</strong> (bukan Microsoft Print to PDF).</div>'
+                    : '';
+
                 editDetectStatus.innerHTML = '<i class="fa-solid fa-circle-check me-1"></i>DOKUMEN TERBARU SIAP DISIMPAN';
-                editDetectSummary.innerHTML = '<div class="d-flex flex-wrap gap-1 mt-1">' + badges.join('') + '</div>';
+                editDetectSummary.innerHTML = '<div class="d-flex flex-wrap gap-1 mt-1">' + badges.join('') + '</div>' + editOcrNote;
             }
         } catch (e) {
             editDetectStatus.innerHTML = '<i class="fa-solid fa-triangle-exclamation text-warning me-1"></i>Dokumen siap diunggah — klik Simpan Perubahan untuk memperbarui.';
