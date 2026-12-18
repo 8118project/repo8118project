@@ -497,6 +497,25 @@ class DatabaseSeeder extends Seeder
             }
         }
 
+        // 4g. Import Real UIN SUNAN KALIJAGA CUP V 2026 Medal Rekap (4 Jenjang) & Report PDF
+        $uinSukaMedalsPath = database_path('seeders/uin_sunan_kalijaga_cup_v_2026_medals.json');
+        if (file_exists($uinSukaMedalsPath)) {
+            $uinSukaMedals = json_decode(file_get_contents($uinSukaMedalsPath), true);
+            $uinEv = Event::where('slug', 'uin-sunan-kalijaga-cup-v-2026')->first();
+            if ($uinEv && is_array($uinSukaMedals)) {
+                $docs = is_array($uinEv->documents) ? $uinEv->documents : [];
+                $docs['archive_medal_rekap'] = $uinSukaMedals;
+                $docs['report_pdf'] = 'assets/docs/report-uin-sunan-kalijaga-cup-v-2026.pdf';
+                $uinEv->update([
+                    'status' => 'finished',
+                    'status_label' => 'Selesai',
+                    'athletes_count' => 867,
+                    'contingents_count' => 118,
+                    'documents' => $docs,
+                ]);
+            }
+        }
+
         // 5. Akun Portal (RBAC): Super Admin, Admin 1 Event, Official — GANTI KATA SANDI SEBELUM PRODUKSI!
         $accounts = [
             ['name' => 'Super Admin 818', 'email' => 'superadmin@818project.com', 'password' => 'Super818#2026', 'role' => 'super_admin', 'phone' => '081575998118'],

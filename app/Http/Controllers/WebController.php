@@ -90,6 +90,8 @@ class WebController extends Controller
                 return view('event-report', [
                     'event' => $event,
                     'report' => $docs['archive_report'],
+                    'medalRekap' => $docs['archive_medal_rekap'] ?? null,
+                    'reportPdf' => $docs['report_pdf'] ?? null,
                 ]);
             }
 

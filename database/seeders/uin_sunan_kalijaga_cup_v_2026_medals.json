@@ -1,0 +1,2036 @@
+{
+  "title": "REKAPITULASI PEROLEHAN MEDALI & JUARA UMUM — UIN SUNAN KALIJAGA CUP V 2026",
+  "established_date": "28 Oktober 2026",
+  "venue": "Gedung Multi Purpose UIN Sunan Kalijaga, Yogyakarta",
+  "jenjang_list": [
+    "Usia Dini",
+    "Pra Remaja",
+    "Remaja",
+    "Dewasa"
+  ],
+  "categories": [
+    {
+      "key": "gabungan",
+      "label": "Gabungan (4 Jenjang)",
+      "full_title": "KLASEMEN MEDALI GABUNGAN — USIA DINI, PRA REMAJA, REMAJA & DEWASA",
+      "rows": [
+        {
+          "contingent": "PAMUR RASIO MUTIARA",
+          "gold": 31,
+          "silver": 25,
+          "bronze": 36,
+          "rank": 1
+        },
+        {
+          "contingent": "TAPAK SUCI MUALLIMIN",
+          "gold": 20,
+          "silver": 5,
+          "bronze": 4,
+          "rank": 2
+        },
+        {
+          "contingent": "UNIVERSITAS NEGERI YOGYAKARTA",
+          "gold": 15,
+          "silver": 4,
+          "bronze": 6,
+          "rank": 3
+        },
+        {
+          "contingent": "ALMAZ UZMAA TEAM",
+          "gold": 13,
+          "silver": 5,
+          "bronze": 2,
+          "rank": 4
+        },
+        {
+          "contingent": "MTSS AFKAARUNA ISLAMIC SCHOOL",
+          "gold": 10,
+          "silver": 10,
+          "bronze": 12,
+          "rank": 5
+        },
+        {
+          "contingent": "BINA MENTAL",
+          "gold": 10,
+          "silver": 7,
+          "bronze": 13,
+          "rank": 6
+        },
+        {
+          "contingent": "KIDS FIGHTER KLATEN",
+          "gold": 9,
+          "silver": 1,
+          "bronze": 3,
+          "rank": 7
+        },
+        {
+          "contingent": "PBS",
+          "gold": 8,
+          "silver": 4,
+          "bronze": 3,
+          "rank": 8
+        },
+        {
+          "contingent": "PERSATUAN HATI PATANGPULUHAN YOGYAKARTA",
+          "gold": 8,
+          "silver": 3,
+          "bronze": 4,
+          "rank": 9
+        },
+        {
+          "contingent": "BANTUL BOXER CAMP",
+          "gold": 7,
+          "silver": 6,
+          "bronze": 7,
+          "rank": 10
+        },
+        {
+          "contingent": "SATRIA AGENG SELO GROBOGAN",
+          "gold": 6,
+          "silver": 5,
+          "bronze": 4,
+          "rank": 11
+        },
+        {
+          "contingent": "UPN \"VETERAN\" YOGYAKARTA",
+          "gold": 6,
+          "silver": 5,
+          "bronze": 4,
+          "rank": 12
+        },
+        {
+          "contingent": "SPORT ACADEMY UMS",
+          "gold": 6,
+          "silver": 2,
+          "bronze": 1,
+          "rank": 13
+        },
+        {
+          "contingent": "POLTEKKES KEMENKES YOGYAKARTA",
+          "gold": 5,
+          "silver": 3,
+          "bronze": 3,
+          "rank": 14
+        },
+        {
+          "contingent": "BINA UMAT",
+          "gold": 4,
+          "silver": 5,
+          "bronze": 3,
+          "rank": 15
+        },
+        {
+          "contingent": "MBS PLERET",
+          "gold": 4,
+          "silver": 4,
+          "bronze": 6,
+          "rank": 16
+        },
+        {
+          "contingent": "TERATE KIDS MISPA",
+          "gold": 4,
+          "silver": 2,
+          "bronze": 6,
+          "rank": 17
+        },
+        {
+          "contingent": "GROJOGAN TANJUNG WINONGO",
+          "gold": 4,
+          "silver": 2,
+          "bronze": 5,
+          "rank": 18
+        },
+        {
+          "contingent": "IPSI KABUPATEN BANJAR",
+          "gold": 4,
+          "silver": 2,
+          "bronze": 3,
+          "rank": 19
+        },
+        {
+          "contingent": "DARUL AMANAH FIGHTER",
+          "gold": 4,
+          "silver": 1,
+          "bronze": 1,
+          "rank": 20
+        },
+        {
+          "contingent": "PAB CEPEDI",
+          "gold": 3,
+          "silver": 6,
+          "bronze": 15,
+          "rank": 21
+        },
+        {
+          "contingent": "TAPAK SUCI MAHANZA",
+          "gold": 3,
+          "silver": 4,
+          "bronze": 3,
+          "rank": 22
+        },
+        {
+          "contingent": "TSPM CABANG GATAK",
+          "gold": 3,
+          "silver": 2,
+          "bronze": 4,
+          "rank": 23
+        },
+        {
+          "contingent": "PPMI ASSALAAM",
+          "gold": 3,
+          "silver": 2,
+          "bronze": 3,
+          "rank": 24
+        },
+        {
+          "contingent": "POPSI BHAYU MANUNGGAL",
+          "gold": 3,
+          "silver": 2,
+          "bronze": 0,
+          "rank": 25
+        },
+        {
+          "contingent": "SMA NU AL MA'RUF KUDUS",
+          "gold": 3,
+          "silver": 1,
+          "bronze": 1,
+          "rank": 26
+        },
+        {
+          "contingent": "SMP NU AL MA'RUF KUDUS",
+          "gold": 3,
+          "silver": 0,
+          "bronze": 1,
+          "rank": 27
+        },
+        {
+          "contingent": "SD AISYIYAH UNGGULAN SUMBERLAWANG",
+          "gold": 2,
+          "silver": 7,
+          "bronze": 11,
+          "rank": 28
+        },
+        {
+          "contingent": "SMP BWMS",
+          "gold": 2,
+          "silver": 7,
+          "bronze": 8,
+          "rank": 29
+        },
+        {
+          "contingent": "HUSNUL KHOTIMAH KUNINGAN",
+          "gold": 2,
+          "silver": 3,
+          "bronze": 11,
+          "rank": 30
+        },
+        {
+          "contingent": "UNIVERSITAS ALMA ATA",
+          "gold": 2,
+          "silver": 2,
+          "bronze": 3,
+          "rank": 31
+        },
+        {
+          "contingent": "MA DARUL MUSHLIHIN BANTUL",
+          "gold": 2,
+          "silver": 1,
+          "bronze": 1,
+          "rank": 32
+        },
+        {
+          "contingent": "SMP N 1 SANDEN",
+          "gold": 2,
+          "silver": 1,
+          "bronze": 1,
+          "rank": 33
+        },
+        {
+          "contingent": "SITEKI TERATAI",
+          "gold": 2,
+          "silver": 0,
+          "bronze": 2,
+          "rank": 34
+        },
+        {
+          "contingent": "SMK AL MUNAWWIR",
+          "gold": 2,
+          "silver": 0,
+          "bronze": 1,
+          "rank": 35
+        },
+        {
+          "contingent": "SD MUHAMMADIYAH SERUT",
+          "gold": 2,
+          "silver": 0,
+          "bronze": 0,
+          "rank": 36
+        },
+        {
+          "contingent": "SMAN 1 PENGASIH",
+          "gold": 2,
+          "silver": 0,
+          "bronze": 0,
+          "rank": 37
+        },
+        {
+          "contingent": "Tapak Suci Cabang Colomadu",
+          "gold": 1,
+          "silver": 3,
+          "bronze": 0,
+          "rank": 38
+        },
+        {
+          "contingent": "UKM PENCAK SILAT UNU YOGYAKARTA",
+          "gold": 1,
+          "silver": 2,
+          "bronze": 3,
+          "rank": 39
+        },
+        {
+          "contingent": "SATRIA FIGHTER",
+          "gold": 1,
+          "silver": 2,
+          "bronze": 2,
+          "rank": 40
+        },
+        {
+          "contingent": "SMP NEGERI 2 PANDAK",
+          "gold": 1,
+          "silver": 2,
+          "bronze": 2,
+          "rank": 41
+        },
+        {
+          "contingent": "SMA MUHAMMADIYAH 2 YOGYAKARTA",
+          "gold": 1,
+          "silver": 2,
+          "bronze": 0,
+          "rank": 42
+        },
+        {
+          "contingent": "FIGHTER CLUB",
+          "gold": 1,
+          "silver": 1,
+          "bronze": 5,
+          "rank": 43
+        },
+        {
+          "contingent": "STIKES NOTOKUSUMO",
+          "gold": 1,
+          "silver": 1,
+          "bronze": 3,
+          "rank": 44
+        },
+        {
+          "contingent": "PERSATUAN HATI",
+          "gold": 1,
+          "silver": 1,
+          "bronze": 1,
+          "rank": 45
+        },
+        {
+          "contingent": "MI BAIQUNIYYAH",
+          "gold": 1,
+          "silver": 1,
+          "bronze": 0,
+          "rank": 46
+        },
+        {
+          "contingent": "PONPES RAUDHATUS SALAAM",
+          "gold": 1,
+          "silver": 1,
+          "bronze": 0,
+          "rank": 47
+        },
+        {
+          "contingent": "SD NEGERI BERBAH 2",
+          "gold": 1,
+          "silver": 1,
+          "bronze": 0,
+          "rank": 48
+        },
+        {
+          "contingent": "STIKES SURYA GLOBAL YOGYAKARTA",
+          "gold": 1,
+          "silver": 1,
+          "bronze": 0,
+          "rank": 49
+        },
+        {
+          "contingent": "SMP MUHAMMADIYAH BANGUNTAPAN",
+          "gold": 1,
+          "silver": 0,
+          "bronze": 4,
+          "rank": 50
+        },
+        {
+          "contingent": "MI NURUL UMMAH KOTAGEDE YOGYAKARTA",
+          "gold": 1,
+          "silver": 0,
+          "bronze": 2,
+          "rank": 51
+        },
+        {
+          "contingent": "ORA AJI SPORT CLUB",
+          "gold": 1,
+          "silver": 0,
+          "bronze": 1,
+          "rank": 52
+        },
+        {
+          "contingent": "UKM STITMA",
+          "gold": 1,
+          "silver": 0,
+          "bronze": 1,
+          "rank": 53
+        },
+        {
+          "contingent": "KODAERAL V",
+          "gold": 1,
+          "silver": 0,
+          "bronze": 0,
+          "rank": 54
+        },
+        {
+          "contingent": "PAGAR NUSA KASIHAN",
+          "gold": 1,
+          "silver": 0,
+          "bronze": 0,
+          "rank": 55
+        },
+        {
+          "contingent": "PERSATUAN HATI LEMPUYANGWANGI",
+          "gold": 1,
+          "silver": 0,
+          "bronze": 0,
+          "rank": 56
+        },
+        {
+          "contingent": "SD NEGERI GLANTENGAN KUDUS",
+          "gold": 1,
+          "silver": 0,
+          "bronze": 0,
+          "rank": 57
+        },
+        {
+          "contingent": "SMA ANGKASA ADISUTJIPTO",
+          "gold": 1,
+          "silver": 0,
+          "bronze": 0,
+          "rank": 58
+        },
+        {
+          "contingent": "SMP IT ABU BAKAR YOGYAKARTA",
+          "gold": 1,
+          "silver": 0,
+          "bronze": 0,
+          "rank": 59
+        },
+        {
+          "contingent": "SMP NEGERI 4 DEPOK",
+          "gold": 1,
+          "silver": 0,
+          "bronze": 0,
+          "rank": 60
+        },
+        {
+          "contingent": "SMPN 2 KASIHAN",
+          "gold": 1,
+          "silver": 0,
+          "bronze": 0,
+          "rank": 61
+        },
+        {
+          "contingent": "SMPN 3 BANGUNTAPAN",
+          "gold": 1,
+          "silver": 0,
+          "bronze": 0,
+          "rank": 62
+        },
+        {
+          "contingent": "UPY",
+          "gold": 1,
+          "silver": 0,
+          "bronze": 0,
+          "rank": 63
+        },
+        {
+          "contingent": "NAWASENA FIGHTER",
+          "gold": 0,
+          "silver": 30,
+          "bronze": 2,
+          "rank": 64
+        },
+        {
+          "contingent": "BAITUSSALAM",
+          "gold": 0,
+          "silver": 5,
+          "bronze": 9,
+          "rank": 65
+        },
+        {
+          "contingent": "ICBB YOGYAKARTA",
+          "gold": 0,
+          "silver": 4,
+          "bronze": 2,
+          "rank": 66
+        },
+        {
+          "contingent": "PAGAR NUSA SURO BLEDEK",
+          "gold": 0,
+          "silver": 3,
+          "bronze": 7,
+          "rank": 67
+        },
+        {
+          "contingent": "POLITEKNIK TEKNOLOGI NUKLIR INDONESIA",
+          "gold": 0,
+          "silver": 3,
+          "bronze": 0,
+          "rank": 68
+        },
+        {
+          "contingent": "SD PEDAGOGIA YOGYAKARTA",
+          "gold": 0,
+          "silver": 2,
+          "bronze": 1,
+          "rank": 69
+        },
+        {
+          "contingent": "CEPEDI KLATEN",
+          "gold": 0,
+          "silver": 1,
+          "bronze": 7,
+          "rank": 70
+        },
+        {
+          "contingent": "MP UNDIP",
+          "gold": 0,
+          "silver": 1,
+          "bronze": 4,
+          "rank": 71
+        },
+        {
+          "contingent": "MA SYAHIIDAH",
+          "gold": 0,
+          "silver": 1,
+          "bronze": 3,
+          "rank": 72
+        },
+        {
+          "contingent": "PSHT UIN SUKA",
+          "gold": 0,
+          "silver": 1,
+          "bronze": 2,
+          "rank": 73
+        },
+        {
+          "contingent": "SMAN 2 BANGUNTAPAN",
+          "gold": 0,
+          "silver": 1,
+          "bronze": 2,
+          "rank": 74
+        },
+        {
+          "contingent": "MAN 4 BANTUL",
+          "gold": 0,
+          "silver": 1,
+          "bronze": 1,
+          "rank": 75
+        },
+        {
+          "contingent": "UNIVERSITAS DIPONEGORO",
+          "gold": 0,
+          "silver": 1,
+          "bronze": 1,
+          "rank": 76
+        },
+        {
+          "contingent": "MA AFKAARUNA ISLAMIC SCHOOL",
+          "gold": 0,
+          "silver": 1,
+          "bronze": 0,
+          "rank": 77
+        },
+        {
+          "contingent": "MERPATI PUTIH CABANG YOGYAKARTA",
+          "gold": 0,
+          "silver": 1,
+          "bronze": 0,
+          "rank": 78
+        },
+        {
+          "contingent": "MTS NEGERI 1 KUDUS",
+          "gold": 0,
+          "silver": 1,
+          "bronze": 0,
+          "rank": 79
+        },
+        {
+          "contingent": "PAGAR NUSA BEJI SUMBERAGUNG JETIS BANTUL",
+          "gold": 0,
+          "silver": 1,
+          "bronze": 0,
+          "rank": 80
+        },
+        {
+          "contingent": "POLITEKNIK ARTIFICIAL INTELLIGENCE BUDI MULIA DUA",
+          "gold": 0,
+          "silver": 1,
+          "bronze": 0,
+          "rank": 81
+        },
+        {
+          "contingent": "PSHT RAYON BESI",
+          "gold": 0,
+          "silver": 1,
+          "bronze": 0,
+          "rank": 82
+        },
+        {
+          "contingent": "SD MUH PURWO",
+          "gold": 0,
+          "silver": 1,
+          "bronze": 0,
+          "rank": 83
+        },
+        {
+          "contingent": "SD MUHAMMADIYAH CONDONGCATUR",
+          "gold": 0,
+          "silver": 1,
+          "bronze": 0,
+          "rank": 84
+        },
+        {
+          "contingent": "SD NEGERI KALASAN 1",
+          "gold": 0,
+          "silver": 1,
+          "bronze": 0,
+          "rank": 85
+        },
+        {
+          "contingent": "SDIT SALSABILA 3 BANGUNTAPAN",
+          "gold": 0,
+          "silver": 1,
+          "bronze": 0,
+          "rank": 86
+        },
+        {
+          "contingent": "SMA MASA DEPAN",
+          "gold": 0,
+          "silver": 1,
+          "bronze": 0,
+          "rank": 87
+        },
+        {
+          "contingent": "SMA MUHAMMADIYAH 1 YOGYAKARTA",
+          "gold": 0,
+          "silver": 1,
+          "bronze": 0,
+          "rank": 88
+        },
+        {
+          "contingent": "SMA UII",
+          "gold": 0,
+          "silver": 1,
+          "bronze": 0,
+          "rank": 89
+        },
+        {
+          "contingent": "SMK KOPERASI KOTA JOGJA",
+          "gold": 0,
+          "silver": 1,
+          "bronze": 0,
+          "rank": 90
+        },
+        {
+          "contingent": "SMP NEGERI 1 NGEMPLAK",
+          "gold": 0,
+          "silver": 1,
+          "bronze": 0,
+          "rank": 91
+        },
+        {
+          "contingent": "SMP TAMAN DEWASA JETIS",
+          "gold": 0,
+          "silver": 1,
+          "bronze": 0,
+          "rank": 92
+        },
+        {
+          "contingent": "SMPN 6 YOGYAKARTA",
+          "gold": 0,
+          "silver": 1,
+          "bronze": 0,
+          "rank": 93
+        },
+        {
+          "contingent": "UNIVERSITAS GADJAH MADA",
+          "gold": 0,
+          "silver": 1,
+          "bronze": 0,
+          "rank": 94
+        },
+        {
+          "contingent": "UKM PSHT UMBY",
+          "gold": 0,
+          "silver": 0,
+          "bronze": 6,
+          "rank": 95
+        },
+        {
+          "contingent": "PAGAR NUSA ANNUR",
+          "gold": 0,
+          "silver": 0,
+          "bronze": 3,
+          "rank": 96
+        },
+        {
+          "contingent": "PSM YONIF TP 888/SS",
+          "gold": 0,
+          "silver": 0,
+          "bronze": 2,
+          "rank": 97
+        },
+        {
+          "contingent": "SMA MUHAMADIYAH 3 YOGYAKARTA",
+          "gold": 0,
+          "silver": 0,
+          "bronze": 2,
+          "rank": 98
+        },
+        {
+          "contingent": "SMPIT SALMAN AL FARISI BOARDING SCHOOL",
+          "gold": 0,
+          "silver": 0,
+          "bronze": 2,
+          "rank": 99
+        },
+        {
+          "contingent": "AISYAH GROUP",
+          "gold": 0,
+          "silver": 0,
+          "bronze": 1,
+          "rank": 100
+        },
+        {
+          "contingent": "PAGAR NUSA",
+          "gold": 0,
+          "silver": 0,
+          "bronze": 1,
+          "rank": 101
+        },
+        {
+          "contingent": "PERSINAS ASAD",
+          "gold": 0,
+          "silver": 0,
+          "bronze": 1,
+          "rank": 102
+        },
+        {
+          "contingent": "PSHT KLATEN",
+          "gold": 0,
+          "silver": 0,
+          "bronze": 1,
+          "rank": 103
+        },
+        {
+          "contingent": "PSHT PANDOWOHARJO",
+          "gold": 0,
+          "silver": 0,
+          "bronze": 1,
+          "rank": 104
+        },
+        {
+          "contingent": "PSHT SRAGEN",
+          "gold": 0,
+          "silver": 0,
+          "bronze": 1,
+          "rank": 105
+        },
+        {
+          "contingent": "REFORMER29",
+          "gold": 0,
+          "silver": 0,
+          "bronze": 1,
+          "rank": 106
+        },
+        {
+          "contingent": "SD NEGERI JOMBLANG 2 BERBAH",
+          "gold": 0,
+          "silver": 0,
+          "bronze": 1,
+          "rank": 107
+        },
+        {
+          "contingent": "SMA N 3 BANTUL",
+          "gold": 0,
+          "silver": 0,
+          "bronze": 1,
+          "rank": 108
+        },
+        {
+          "contingent": "SMA UNGGULAN RUSHD",
+          "gold": 0,
+          "silver": 0,
+          "bronze": 1,
+          "rank": 109
+        },
+        {
+          "contingent": "SMAIT AR-RAIHAN",
+          "gold": 0,
+          "silver": 0,
+          "bronze": 1,
+          "rank": 110
+        },
+        {
+          "contingent": "TAPAK SUCI STIKES SURYA GLOBAL YOGYAKARTA",
+          "gold": 0,
+          "silver": 0,
+          "bronze": 1,
+          "rank": 111
+        },
+        {
+          "contingent": "UNIVERSITAS TEKNOLOGI YOGYAKARTA",
+          "gold": 0,
+          "silver": 0,
+          "bronze": 1,
+          "rank": 112
+        }
+      ]
+    },
+    {
+      "key": "usia-dini",
+      "label": "Usia Dini",
+      "full_title": "JUARA UMUM USIA DINI UIN SUKA CUP V",
+      "rows": [
+        {
+          "rank": 1,
+          "contingent": "KIDS FIGHTER KLATEN",
+          "gold": 8,
+          "silver": 1,
+          "bronze": 2
+        },
+        {
+          "rank": 2,
+          "contingent": "BINA MENTAL",
+          "gold": 6,
+          "silver": 2,
+          "bronze": 1
+        },
+        {
+          "rank": 3,
+          "contingent": "PBS",
+          "gold": 5,
+          "silver": 4,
+          "bronze": 3
+        },
+        {
+          "rank": 4,
+          "contingent": "PERSATUAN HATI PATANGPULUHAN YOGYAKARTA",
+          "gold": 5,
+          "silver": 0,
+          "bronze": 1
+        },
+        {
+          "rank": 5,
+          "contingent": "TERATE KIDS MISPA",
+          "gold": 4,
+          "silver": 2,
+          "bronze": 6
+        },
+        {
+          "rank": 6,
+          "contingent": "GROJOGAN TANJUNG WINONGO",
+          "gold": 3,
+          "silver": 2,
+          "bronze": 2
+        },
+        {
+          "rank": 7,
+          "contingent": "POPSI BHAYU MANUNGGAL",
+          "gold": 3,
+          "silver": 2,
+          "bronze": 0
+        },
+        {
+          "rank": 8,
+          "contingent": "TSPM CABANG GATAK",
+          "gold": 3,
+          "silver": 1,
+          "bronze": 4
+        },
+        {
+          "rank": 9,
+          "contingent": "SD AISYIYAH UNGGULAN SUMBERLAWANG",
+          "gold": 2,
+          "silver": 7,
+          "bronze": 11
+        },
+        {
+          "rank": 10,
+          "contingent": "ALMAZ UZMAA TEAM",
+          "gold": 2,
+          "silver": 3,
+          "bronze": 1
+        },
+        {
+          "rank": 11,
+          "contingent": "PAB CEPEDI",
+          "gold": 2,
+          "silver": 2,
+          "bronze": 10
+        },
+        {
+          "rank": 12,
+          "contingent": "SD MUHAMMADIYAH SERUT",
+          "gold": 2,
+          "silver": 0,
+          "bronze": 0
+        },
+        {
+          "rank": 13,
+          "contingent": "Tapak Suci Cabang Colomadu",
+          "gold": 1,
+          "silver": 2,
+          "bronze": 0
+        },
+        {
+          "rank": 14,
+          "contingent": "MI BAIQUNIYYAH",
+          "gold": 1,
+          "silver": 1,
+          "bronze": 0
+        },
+        {
+          "rank": 15,
+          "contingent": "SATRIA AGENG SELO GROBOGAN",
+          "gold": 1,
+          "silver": 1,
+          "bronze": 0
+        },
+        {
+          "rank": 16,
+          "contingent": "SD NEGERI BERBAH 2",
+          "gold": 1,
+          "silver": 1,
+          "bronze": 0
+        },
+        {
+          "rank": 17,
+          "contingent": "FIGHTER CLUB",
+          "gold": 1,
+          "silver": 0,
+          "bronze": 2
+        },
+        {
+          "rank": 18,
+          "contingent": "MI NURUL UMMAH KOTAGEDE YOGYAKARTA",
+          "gold": 1,
+          "silver": 0,
+          "bronze": 2
+        },
+        {
+          "rank": 19,
+          "contingent": "IPSI KABUPATEN BANJAR",
+          "gold": 1,
+          "silver": 0,
+          "bronze": 0
+        },
+        {
+          "rank": 20,
+          "contingent": "PERSATUAN HATI LEMPUYANGWANGI",
+          "gold": 1,
+          "silver": 0,
+          "bronze": 0
+        },
+        {
+          "rank": 21,
+          "contingent": "SD NEGERI GLANTENGAN KUDUS",
+          "gold": 1,
+          "silver": 0,
+          "bronze": 0
+        },
+        {
+          "rank": 22,
+          "contingent": "NAWASENA FIGHTER",
+          "gold": 0,
+          "silver": 10,
+          "bronze": 0
+        },
+        {
+          "rank": 23,
+          "contingent": "PAGAR NUSA SURO BLEDEK",
+          "gold": 0,
+          "silver": 2,
+          "bronze": 4
+        },
+        {
+          "rank": 24,
+          "contingent": "SD PEDAGOGIA YOGYAKARTA",
+          "gold": 0,
+          "silver": 2,
+          "bronze": 1
+        },
+        {
+          "rank": 25,
+          "contingent": "CEPEDI KLATEN",
+          "gold": 0,
+          "silver": 1,
+          "bronze": 2
+        },
+        {
+          "rank": 26,
+          "contingent": "PERSATUAN HATI",
+          "gold": 0,
+          "silver": 1,
+          "bronze": 0
+        },
+        {
+          "rank": 27,
+          "contingent": "SD MUH PURWO",
+          "gold": 0,
+          "silver": 1,
+          "bronze": 0
+        },
+        {
+          "rank": 28,
+          "contingent": "SD MUHAMMADIYAH CONDONGCATUR",
+          "gold": 0,
+          "silver": 1,
+          "bronze": 0
+        },
+        {
+          "rank": 29,
+          "contingent": "SD NEGERI KALASAN 1",
+          "gold": 0,
+          "silver": 1,
+          "bronze": 0
+        },
+        {
+          "rank": 30,
+          "contingent": "SDIT SALSABILA 3 BANGUNTAPAN",
+          "gold": 0,
+          "silver": 1,
+          "bronze": 0
+        },
+        {
+          "rank": 31,
+          "contingent": "PAMUR RASIO MUTIARA",
+          "gold": 0,
+          "silver": 0,
+          "bronze": 2
+        },
+        {
+          "rank": 32,
+          "contingent": "PSHT KLATEN",
+          "gold": 0,
+          "silver": 0,
+          "bronze": 1
+        },
+        {
+          "rank": 33,
+          "contingent": "PSHT PANDOWOHARJO",
+          "gold": 0,
+          "silver": 0,
+          "bronze": 1
+        },
+        {
+          "rank": 34,
+          "contingent": "SD NEGERI JOMBLANG 2 BERBAH",
+          "gold": 0,
+          "silver": 0,
+          "bronze": 1
+        },
+        {
+          "rank": 35,
+          "contingent": "PSHT CATURTUNGGAL",
+          "gold": 0,
+          "silver": 0,
+          "bronze": 0
+        }
+      ]
+    },
+    {
+      "key": "pra-remaja",
+      "label": "Pra Remaja",
+      "full_title": "JUARA UMUM PRA REMAJA UIN SUKA CUP V",
+      "rows": [
+        {
+          "rank": 1,
+          "contingent": "PAMUR RASIO MUTIARA",
+          "gold": 14,
+          "silver": 13,
+          "bronze": 25
+        },
+        {
+          "rank": 2,
+          "contingent": "TAPAK SUCI MUALLIMIN",
+          "gold": 12,
+          "silver": 1,
+          "bronze": 4
+        },
+        {
+          "rank": 3,
+          "contingent": "MTSS AFKAARUNA ISLAMIC SCHOOL",
+          "gold": 10,
+          "silver": 10,
+          "bronze": 12
+        },
+        {
+          "rank": 4,
+          "contingent": "ALMAZ UZMAA TEAM",
+          "gold": 7,
+          "silver": 2,
+          "bronze": 1
+        },
+        {
+          "rank": 5,
+          "contingent": "BINA UMAT",
+          "gold": 3,
+          "silver": 3,
+          "bronze": 0
+        },
+        {
+          "rank": 6,
+          "contingent": "SPORT ACADEMY UMS",
+          "gold": 3,
+          "silver": 1,
+          "bronze": 1
+        },
+        {
+          "rank": 7,
+          "contingent": "DARUL AMANAH FIGHTER",
+          "gold": 3,
+          "silver": 1,
+          "bronze": 0
+        },
+        {
+          "rank": 8,
+          "contingent": "SMP NU AL MA'RUF KUDUS",
+          "gold": 3,
+          "silver": 0,
+          "bronze": 1
+        },
+        {
+          "rank": 9,
+          "contingent": "PBS",
+          "gold": 3,
+          "silver": 0,
+          "bronze": 0
+        },
+        {
+          "rank": 10,
+          "contingent": "SMP BWMS",
+          "gold": 2,
+          "silver": 7,
+          "bronze": 8
+        },
+        {
+          "rank": 11,
+          "contingent": "BINA MENTAL",
+          "gold": 2,
+          "silver": 2,
+          "bronze": 8
+        },
+        {
+          "rank": 12,
+          "contingent": "SMP N 1 SANDEN",
+          "gold": 2,
+          "silver": 1,
+          "bronze": 1
+        },
+        {
+          "rank": 13,
+          "contingent": "SATRIA AGENG SELO GROBOGAN",
+          "gold": 2,
+          "silver": 1,
+          "bronze": 0
+        },
+        {
+          "rank": 14,
+          "contingent": "MBS PLERET",
+          "gold": 2,
+          "silver": 0,
+          "bronze": 2
+        },
+        {
+          "rank": 15,
+          "contingent": "PAB CEPEDI",
+          "gold": 1,
+          "silver": 4,
+          "bronze": 5
+        },
+        {
+          "rank": 16,
+          "contingent": "HUSNUL KHOTIMAH KUNINGAN",
+          "gold": 1,
+          "silver": 3,
+          "bronze": 4
+        },
+        {
+          "rank": 17,
+          "contingent": "SMP NEGERI 2 PANDAK",
+          "gold": 1,
+          "silver": 2,
+          "bronze": 1
+        },
+        {
+          "rank": 18,
+          "contingent": "IPSI KABUPATEN BANJAR",
+          "gold": 1,
+          "silver": 1,
+          "bronze": 1
+        },
+        {
+          "rank": 19,
+          "contingent": "PONPES RAUDHATUS SALAAM",
+          "gold": 1,
+          "silver": 1,
+          "bronze": 0
+        },
+        {
+          "rank": 20,
+          "contingent": "SMP MUHAMMADIYAH BANGUNTAPAN",
+          "gold": 1,
+          "silver": 0,
+          "bronze": 4
+        },
+        {
+          "rank": 21,
+          "contingent": "BANTUL BOXER CAMP",
+          "gold": 1,
+          "silver": 0,
+          "bronze": 1
+        },
+        {
+          "rank": 22,
+          "contingent": "PERSATUAN HATI",
+          "gold": 1,
+          "silver": 0,
+          "bronze": 1
+        },
+        {
+          "rank": 23,
+          "contingent": "PERSATUAN HATI PATANGPULUHAN YOGYAKARTA",
+          "gold": 1,
+          "silver": 0,
+          "bronze": 1
+        },
+        {
+          "rank": 24,
+          "contingent": "SMP IT ABU BAKAR YOGYAKARTA",
+          "gold": 1,
+          "silver": 0,
+          "bronze": 0
+        },
+        {
+          "rank": 25,
+          "contingent": "SMP NEGERI 4 DEPOK",
+          "gold": 1,
+          "silver": 0,
+          "bronze": 0
+        },
+        {
+          "rank": 26,
+          "contingent": "SMPN 2 KASIHAN",
+          "gold": 1,
+          "silver": 0,
+          "bronze": 0
+        },
+        {
+          "rank": 27,
+          "contingent": "SMPN 3 BANGUNTAPAN",
+          "gold": 1,
+          "silver": 0,
+          "bronze": 0
+        },
+        {
+          "rank": 28,
+          "contingent": "NAWASENA FIGHTER",
+          "gold": 0,
+          "silver": 14,
+          "bronze": 0
+        },
+        {
+          "rank": 29,
+          "contingent": "BAITUSSALAM",
+          "gold": 0,
+          "silver": 3,
+          "bronze": 4
+        },
+        {
+          "rank": 30,
+          "contingent": "PPMI ASSALAAM",
+          "gold": 0,
+          "silver": 2,
+          "bronze": 1
+        },
+        {
+          "rank": 31,
+          "contingent": "PAGAR NUSA SURO BLEDEK",
+          "gold": 0,
+          "silver": 1,
+          "bronze": 3
+        },
+        {
+          "rank": 32,
+          "contingent": "MTS NEGERI 1 KUDUS",
+          "gold": 0,
+          "silver": 1,
+          "bronze": 0
+        },
+        {
+          "rank": 33,
+          "contingent": "PAGAR NUSA BEJI SUMBERAGUNG JETIS BANTUL",
+          "gold": 0,
+          "silver": 1,
+          "bronze": 0
+        },
+        {
+          "rank": 34,
+          "contingent": "SMP NEGERI 1 NGEMPLAK",
+          "gold": 0,
+          "silver": 1,
+          "bronze": 0
+        },
+        {
+          "rank": 35,
+          "contingent": "SMP TAMAN DEWASA JETIS",
+          "gold": 0,
+          "silver": 1,
+          "bronze": 0
+        },
+        {
+          "rank": 36,
+          "contingent": "SMPN 6 YOGYAKARTA",
+          "gold": 0,
+          "silver": 1,
+          "bronze": 0
+        },
+        {
+          "rank": 37,
+          "contingent": "Tapak Suci Cabang Colomadu",
+          "gold": 0,
+          "silver": 1,
+          "bronze": 0
+        },
+        {
+          "rank": 38,
+          "contingent": "CEPEDI KLATEN",
+          "gold": 0,
+          "silver": 0,
+          "bronze": 2
+        },
+        {
+          "rank": 39,
+          "contingent": "GROJOGAN TANJUNG WINONGO",
+          "gold": 0,
+          "silver": 0,
+          "bronze": 2
+        },
+        {
+          "rank": 40,
+          "contingent": "SITEKI TERATAI",
+          "gold": 0,
+          "silver": 0,
+          "bronze": 2
+        },
+        {
+          "rank": 41,
+          "contingent": "SMPIT SALMAN AL FARISI BOARDING SCHOOL",
+          "gold": 0,
+          "silver": 0,
+          "bronze": 2
+        },
+        {
+          "rank": 42,
+          "contingent": "KIDS FIGHTER KLATEN",
+          "gold": 0,
+          "silver": 0,
+          "bronze": 1
+        },
+        {
+          "rank": 43,
+          "contingent": "ORA AJI SPORT CLUB",
+          "gold": 0,
+          "silver": 0,
+          "bronze": 1
+        },
+        {
+          "rank": 44,
+          "contingent": "UKM PSHT UMBY",
+          "gold": 0,
+          "silver": 0,
+          "bronze": 1
+        },
+        {
+          "rank": 45,
+          "contingent": "PSHT RAYON BANGUNTAPAN",
+          "gold": 0,
+          "silver": 0,
+          "bronze": 0
+        },
+        {
+          "rank": 46,
+          "contingent": "SMP NEGERI 1 KALASAN",
+          "gold": 0,
+          "silver": 0,
+          "bronze": 0
+        },
+        {
+          "rank": 47,
+          "contingent": "TAPAK SUCI MAHANZA",
+          "gold": 0,
+          "silver": 0,
+          "bronze": 0
+        },
+        {
+          "rank": 48,
+          "contingent": "TSPM CABANG GATAK",
+          "gold": 0,
+          "silver": 0,
+          "bronze": 0
+        }
+      ]
+    },
+    {
+      "key": "remaja",
+      "label": "Remaja",
+      "full_title": "JUARA UMUM REMAJA UIN SUKA CUP V",
+      "rows": [
+        {
+          "rank": 1,
+          "contingent": "PAMUR RASIO MUTIARA",
+          "gold": 17,
+          "silver": 11,
+          "bronze": 9
+        },
+        {
+          "rank": 2,
+          "contingent": "TAPAK SUCI MUALLIMIN",
+          "gold": 8,
+          "silver": 4,
+          "bronze": 0
+        },
+        {
+          "rank": 3,
+          "contingent": "BANTUL BOXER CAMP",
+          "gold": 4,
+          "silver": 4,
+          "bronze": 5
+        },
+        {
+          "rank": 4,
+          "contingent": "ALMAZ UZMAA TEAM",
+          "gold": 4,
+          "silver": 0,
+          "bronze": 0
+        },
+        {
+          "rank": 5,
+          "contingent": "TAPAK SUCI MAHANZA",
+          "gold": 3,
+          "silver": 3,
+          "bronze": 3
+        },
+        {
+          "rank": 6,
+          "contingent": "SMA NU AL MA'RUF KUDUS",
+          "gold": 3,
+          "silver": 1,
+          "bronze": 1
+        },
+        {
+          "rank": 7,
+          "contingent": "PPMI ASSALAAM",
+          "gold": 3,
+          "silver": 0,
+          "bronze": 2
+        },
+        {
+          "rank": 8,
+          "contingent": "MBS PLERET",
+          "gold": 2,
+          "silver": 4,
+          "bronze": 4
+        },
+        {
+          "rank": 9,
+          "contingent": "BINA MENTAL",
+          "gold": 2,
+          "silver": 3,
+          "bronze": 4
+        },
+        {
+          "rank": 10,
+          "contingent": "PERSATUAN HATI PATANGPULUHAN YOGYAKARTA",
+          "gold": 2,
+          "silver": 3,
+          "bronze": 2
+        },
+        {
+          "rank": 11,
+          "contingent": "IPSI KABUPATEN BANJAR",
+          "gold": 2,
+          "silver": 1,
+          "bronze": 1
+        },
+        {
+          "rank": 12,
+          "contingent": "MA DARUL MUSHLIHIN BANTUL",
+          "gold": 2,
+          "silver": 1,
+          "bronze": 1
+        },
+        {
+          "rank": 13,
+          "contingent": "SPORT ACADEMY UMS",
+          "gold": 2,
+          "silver": 1,
+          "bronze": 0
+        },
+        {
+          "rank": 14,
+          "contingent": "SMK AL MUNAWWIR",
+          "gold": 2,
+          "silver": 0,
+          "bronze": 1
+        },
+        {
+          "rank": 15,
+          "contingent": "SITEKI TERATAI",
+          "gold": 2,
+          "silver": 0,
+          "bronze": 0
+        },
+        {
+          "rank": 16,
+          "contingent": "SMAN 1 PENGASIH",
+          "gold": 2,
+          "silver": 0,
+          "bronze": 0
+        },
+        {
+          "rank": 17,
+          "contingent": "BINA UMAT",
+          "gold": 1,
+          "silver": 2,
+          "bronze": 3
+        },
+        {
+          "rank": 18,
+          "contingent": "SMA MUHAMMADIYAH 2 YOGYAKARTA",
+          "gold": 1,
+          "silver": 2,
+          "bronze": 0
+        },
+        {
+          "rank": 19,
+          "contingent": "HUSNUL KHOTIMAH KUNINGAN",
+          "gold": 1,
+          "silver": 0,
+          "bronze": 7
+        },
+        {
+          "rank": 20,
+          "contingent": "DARUL AMANAH FIGHTER",
+          "gold": 1,
+          "silver": 0,
+          "bronze": 1
+        },
+        {
+          "rank": 21,
+          "contingent": "GROJOGAN TANJUNG WINONGO",
+          "gold": 1,
+          "silver": 0,
+          "bronze": 0
+        },
+        {
+          "rank": 22,
+          "contingent": "KIDS FIGHTER KLATEN",
+          "gold": 1,
+          "silver": 0,
+          "bronze": 0
+        },
+        {
+          "rank": 23,
+          "contingent": "ORA AJI SPORT CLUB",
+          "gold": 1,
+          "silver": 0,
+          "bronze": 0
+        },
+        {
+          "rank": 24,
+          "contingent": "PAGAR NUSA KASIHAN",
+          "gold": 1,
+          "silver": 0,
+          "bronze": 0
+        },
+        {
+          "rank": 25,
+          "contingent": "SMA ANGKASA ADISUTJIPTO",
+          "gold": 1,
+          "silver": 0,
+          "bronze": 0
+        },
+        {
+          "rank": 26,
+          "contingent": "NAWASENA FIGHTER",
+          "gold": 0,
+          "silver": 4,
+          "bronze": 2
+        },
+        {
+          "rank": 27,
+          "contingent": "ICBB YOGYAKARTA",
+          "gold": 0,
+          "silver": 4,
+          "bronze": 1
+        },
+        {
+          "rank": 28,
+          "contingent": "BAITUSSALAM",
+          "gold": 0,
+          "silver": 2,
+          "bronze": 4
+        },
+        {
+          "rank": 29,
+          "contingent": "MA SYAHIIDAH",
+          "gold": 0,
+          "silver": 1,
+          "bronze": 3
+        },
+        {
+          "rank": 30,
+          "contingent": "SMAN 2 BANGUNTAPAN",
+          "gold": 0,
+          "silver": 1,
+          "bronze": 2
+        },
+        {
+          "rank": 31,
+          "contingent": "FIGHTER CLUB",
+          "gold": 0,
+          "silver": 1,
+          "bronze": 1
+        },
+        {
+          "rank": 32,
+          "contingent": "MAN 4 BANTUL",
+          "gold": 0,
+          "silver": 1,
+          "bronze": 1
+        },
+        {
+          "rank": 33,
+          "contingent": "MA AFKAARUNA ISLAMIC SCHOOL",
+          "gold": 0,
+          "silver": 1,
+          "bronze": 0
+        },
+        {
+          "rank": 34,
+          "contingent": "SMA MASA DEPAN",
+          "gold": 0,
+          "silver": 1,
+          "bronze": 0
+        },
+        {
+          "rank": 35,
+          "contingent": "SMA MUHAMMADIYAH 1 YOGYAKARTA",
+          "gold": 0,
+          "silver": 1,
+          "bronze": 0
+        },
+        {
+          "rank": 36,
+          "contingent": "SMA UII",
+          "gold": 0,
+          "silver": 1,
+          "bronze": 0
+        },
+        {
+          "rank": 37,
+          "contingent": "SMK KOPERASI KOTA JOGJA",
+          "gold": 0,
+          "silver": 1,
+          "bronze": 0
+        },
+        {
+          "rank": 38,
+          "contingent": "CEPEDI KLATEN",
+          "gold": 0,
+          "silver": 0,
+          "bronze": 2
+        },
+        {
+          "rank": 39,
+          "contingent": "PAGAR NUSA ANNUR",
+          "gold": 0,
+          "silver": 0,
+          "bronze": 2
+        },
+        {
+          "rank": 40,
+          "contingent": "SMA MUHAMADIYAH 3 YOGYAKARTA",
+          "gold": 0,
+          "silver": 0,
+          "bronze": 2
+        },
+        {
+          "rank": 41,
+          "contingent": "PAGAR NUSA",
+          "gold": 0,
+          "silver": 0,
+          "bronze": 1
+        },
+        {
+          "rank": 42,
+          "contingent": "PSHT SRAGEN",
+          "gold": 0,
+          "silver": 0,
+          "bronze": 1
+        },
+        {
+          "rank": 43,
+          "contingent": "SMA N 3 BANTUL",
+          "gold": 0,
+          "silver": 0,
+          "bronze": 1
+        },
+        {
+          "rank": 44,
+          "contingent": "SMA UNGGULAN RUSHD",
+          "gold": 0,
+          "silver": 0,
+          "bronze": 1
+        },
+        {
+          "rank": 45,
+          "contingent": "SMAIT AR-RAIHAN",
+          "gold": 0,
+          "silver": 0,
+          "bronze": 1
+        },
+        {
+          "rank": 46,
+          "contingent": "SMP NEGERI 2 PANDAK",
+          "gold": 0,
+          "silver": 0,
+          "bronze": 1
+        },
+        {
+          "rank": 47,
+          "contingent": "PERSAUDARAAN SETIA HATI WINONGO",
+          "gold": 0,
+          "silver": 0,
+          "bronze": 0
+        },
+        {
+          "rank": 48,
+          "contingent": "PONPES RAUDHATUS SALAAM",
+          "gold": 0,
+          "silver": 0,
+          "bronze": 0
+        }
+      ]
+    },
+    {
+      "key": "dewasa",
+      "label": "Dewasa",
+      "full_title": "JUARA UMUM DEWASA UIN SUKA CUP V",
+      "rows": [
+        {
+          "rank": 1,
+          "contingent": "UNIVERSITAS NEGERI YOGYAKARTA",
+          "gold": 15,
+          "silver": 4,
+          "bronze": 6
+        },
+        {
+          "rank": 2,
+          "contingent": "UPN \"VETERAN\" YOGYAKARTA",
+          "gold": 6,
+          "silver": 5,
+          "bronze": 4
+        },
+        {
+          "rank": 3,
+          "contingent": "POLTEKKES KEMENKES YOGYAKARTA",
+          "gold": 5,
+          "silver": 3,
+          "bronze": 3
+        },
+        {
+          "rank": 4,
+          "contingent": "SATRIA AGENG SELO GROBOGAN",
+          "gold": 3,
+          "silver": 3,
+          "bronze": 4
+        },
+        {
+          "rank": 5,
+          "contingent": "UNIVERSITAS ALMA ATA",
+          "gold": 2,
+          "silver": 2,
+          "bronze": 3
+        },
+        {
+          "rank": 6,
+          "contingent": "BANTUL BOXER CAMP",
+          "gold": 2,
+          "silver": 2,
+          "bronze": 1
+        },
+        {
+          "rank": 7,
+          "contingent": "UKM PENCAK SILAT UNU YOGYAKARTA",
+          "gold": 1,
+          "silver": 2,
+          "bronze": 3
+        },
+        {
+          "rank": 8,
+          "contingent": "SATRIA FIGHTER",
+          "gold": 1,
+          "silver": 2,
+          "bronze": 2
+        },
+        {
+          "rank": 9,
+          "contingent": "STIKES NOTOKUSUMO",
+          "gold": 1,
+          "silver": 1,
+          "bronze": 3
+        },
+        {
+          "rank": 10,
+          "contingent": "STIKES SURYA GLOBAL YOGYAKARTA",
+          "gold": 1,
+          "silver": 1,
+          "bronze": 0
+        },
+        {
+          "rank": 11,
+          "contingent": "UKM STITMA",
+          "gold": 1,
+          "silver": 0,
+          "bronze": 1
+        },
+        {
+          "rank": 12,
+          "contingent": "KODAERAL V",
+          "gold": 1,
+          "silver": 0,
+          "bronze": 0
+        },
+        {
+          "rank": 13,
+          "contingent": "SPORT ACADEMY UMS",
+          "gold": 1,
+          "silver": 0,
+          "bronze": 0
+        },
+        {
+          "rank": 14,
+          "contingent": "UPY",
+          "gold": 1,
+          "silver": 0,
+          "bronze": 0
+        },
+        {
+          "rank": 15,
+          "contingent": "POLITEKNIK TEKNOLOGI NUKLIR INDONESIA",
+          "gold": 0,
+          "silver": 3,
+          "bronze": 0
+        },
+        {
+          "rank": 16,
+          "contingent": "NAWASENA FIGHTER",
+          "gold": 0,
+          "silver": 2,
+          "bronze": 0
+        },
+        {
+          "rank": 17,
+          "contingent": "MP UNDIP",
+          "gold": 0,
+          "silver": 1,
+          "bronze": 4
+        },
+        {
+          "rank": 18,
+          "contingent": "PSHT UIN SUKA",
+          "gold": 0,
+          "silver": 1,
+          "bronze": 2
+        },
+        {
+          "rank": 19,
+          "contingent": "UNIVERSITAS DIPONEGORO",
+          "gold": 0,
+          "silver": 1,
+          "bronze": 1
+        },
+        {
+          "rank": 20,
+          "contingent": "MERPATI PUTIH CABANG YOGYAKARTA",
+          "gold": 0,
+          "silver": 1,
+          "bronze": 0
+        },
+        {
+          "rank": 21,
+          "contingent": "PAMUR RASIO MUTIARA",
+          "gold": 0,
+          "silver": 1,
+          "bronze": 0
+        },
+        {
+          "rank": 22,
+          "contingent": "POLITEKNIK ARTIFICIAL INTELLIGENCE BUDI MULIA DUA",
+          "gold": 0,
+          "silver": 1,
+          "bronze": 0
+        },
+        {
+          "rank": 23,
+          "contingent": "PSHT RAYON BESI",
+          "gold": 0,
+          "silver": 1,
+          "bronze": 0
+        },
+        {
+          "rank": 24,
+          "contingent": "TAPAK SUCI MAHANZA",
+          "gold": 0,
+          "silver": 1,
+          "bronze": 0
+        },
+        {
+          "rank": 25,
+          "contingent": "TSPM CABANG GATAK",
+          "gold": 0,
+          "silver": 1,
+          "bronze": 0
+        },
+        {
+          "rank": 26,
+          "contingent": "UNIVERSITAS GADJAH MADA",
+          "gold": 0,
+          "silver": 1,
+          "bronze": 0
+        },
+        {
+          "rank": 27,
+          "contingent": "UKM PSHT UMBY",
+          "gold": 0,
+          "silver": 0,
+          "bronze": 5
+        },
+        {
+          "rank": 28,
+          "contingent": "FIGHTER CLUB",
+          "gold": 0,
+          "silver": 0,
+          "bronze": 2
+        },
+        {
+          "rank": 29,
+          "contingent": "PSM YONIF TP 888/SS",
+          "gold": 0,
+          "silver": 0,
+          "bronze": 2
+        },
+        {
+          "rank": 30,
+          "contingent": "AISYAH GROUP",
+          "gold": 0,
+          "silver": 0,
+          "bronze": 1
+        },
+        {
+          "rank": 31,
+          "contingent": "BAITUSSALAM",
+          "gold": 0,
+          "silver": 0,
+          "bronze": 1
+        },
+        {
+          "rank": 32,
+          "contingent": "CEPEDI KLATEN",
+          "gold": 0,
+          "silver": 0,
+          "bronze": 1
+        },
+        {
+          "rank": 33,
+          "contingent": "GROJOGAN TANJUNG WINONGO",
+          "gold": 0,
+          "silver": 0,
+          "bronze": 1
+        },
+        {
+          "rank": 34,
+          "contingent": "ICBB YOGYAKARTA",
+          "gold": 0,
+          "silver": 0,
+          "bronze": 1
+        },
+        {
+          "rank": 35,
+          "contingent": "IPSI KABUPATEN BANJAR",
+          "gold": 0,
+          "silver": 0,
+          "bronze": 1
+        },
+        {
+          "rank": 36,
+          "contingent": "PAGAR NUSA ANNUR",
+          "gold": 0,
+          "silver": 0,
+          "bronze": 1
+        },
+        {
+          "rank": 37,
+          "contingent": "PERSINAS ASAD",
+          "gold": 0,
+          "silver": 0,
+          "bronze": 1
+        },
+        {
+          "rank": 38,
+          "contingent": "REFORMER29",
+          "gold": 0,
+          "silver": 0,
+          "bronze": 1
+        },
+        {
+          "rank": 39,
+          "contingent": "TAPAK SUCI STIKES SURYA GLOBAL YOGYAKARTA",
+          "gold": 0,
+          "silver": 0,
+          "bronze": 1
+        },
+        {
+          "rank": 40,
+          "contingent": "UNIVERSITAS TEKNOLOGI YOGYAKARTA",
+          "gold": 0,
+          "silver": 0,
+          "bronze": 1
+        },
+        {
+          "rank": 41,
+          "contingent": "BHAYU MANUNGGAL",
+          "gold": 0,
+          "silver": 0,
+          "bronze": 0
+        }
+      ]
+    }
+  ]
+}

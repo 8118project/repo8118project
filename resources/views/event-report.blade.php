@@ -39,6 +39,13 @@
                         <i class="fa-solid fa-calendar text-gold me-1"></i>{{ $event->date_display }} &middot;
                         <i class="fa-solid fa-location-dot text-gold ms-2 me-1"></i>{{ $event->venue }}
                     </div>
+                    @if (!empty($reportPdf))
+                        <div class="mt-3">
+                            <a href="{{ asset($reportPdf) }}" target="_blank" rel="noopener" class="btn btn-sm btn-outline-light rounded-3 px-3 fw-semibold">
+                                <i class="fa-solid fa-file-pdf me-1" aria-hidden="true"></i>Unduh Report Resmi (PDF)
+                            </a>
+                        </div>
+                    @endif
                 </div>
             </div>
         </div>
@@ -148,6 +155,86 @@
             </div>
         </div>
 
+        <!-- Rekap Medali & Juara Umum per Jenjang (jika tersedia) -->
+        @if (!empty($medalRekap['categories']))
+        <div class="bento-card p-3 p-md-4 mb-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <div>
+                    <h2 class="font-combat fs-3 mb-0"><i class="fa-solid fa-trophy text-gold me-2" aria-hidden="true"></i>KLASEMEN MEDALI &amp; JUARA UMUM</h2>
+                    <div class="small text-muted-custom">Pilih jenjang untuk melihat perolehan medali Emas, Perak, dan Perunggu resmi.</div>
+                </div>
+            </div>
+            <div class="d-flex flex-wrap gap-2 mb-4" id="rptMedalTabs">
+                @foreach ($medalRekap['categories'] as $mIdx => $mCat)
+                    <button type="button"
+                            class="btn btn-sm rounded-3 px-3 fw-semibold {{ $mIdx === 0 ? 'btn-crimson' : 'btn-outline-light-custom' }}"
+                            data-mcat="mcat-{{ $mCat['key'] }}">
+                        {{ $mCat['label'] }}
+                        <span class="badge bg-dark bg-opacity-50 ms-1 font-mono">{{ count($mCat['rows'] ?? []) }}</span>
+                    </button>
+                @endforeach
+            </div>
+
+            @foreach ($medalRekap['categories'] as $mIdx => $mCat)
+                @php
+                    $mRows = $mCat['rows'] ?? [];
+                    $mTop3 = array_slice($mRows, 0, 3);
+                @endphp
+                <div class="rpt-medal-pane" id="mcat-{{ $mCat['key'] }}" style="{{ $mIdx === 0 ? '' : 'display:none;' }}">
+                    @if (count($mTop3) > 0)
+                    <div class="row g-3 mb-4">
+                        @foreach ($mTop3 as $pIdx => $p)
+                            @php
+                                $rkCls = $pIdx === 0 ? 'rank-1' : ($pIdx === 1 ? 'rank-2' : 'rank-3');
+                                $rkLbl = $pIdx === 0 ? 'JUARA UMUM 1' : ($pIdx === 1 ? 'JUARA UMUM 2' : 'JUARA UMUM 3');
+                            @endphp
+                            <div class="col-md-4">
+                                <div class="podium-card h-100">
+                                    <div class="podium-rank-badge {{ $rkCls }}">#{{ $p['rank'] }}</div>
+                                    <div class="small font-mono text-muted-custom mb-1">{{ $rkLbl }}</div>
+                                    <div class="font-display fw-bold fs-5 mb-2" style="color: var(--text-primary);">{{ $p['contingent'] }}</div>
+                                    <div class="d-flex justify-content-center gap-3 small font-mono tabular-nums">
+                                        <span class="text-gold fw-bold">{{ $p['gold'] }} Emas</span>
+                                        <span>{{ $p['silver'] }} Perak</span>
+                                        <span style="color:#fb923c;">{{ $p['bronze'] }} Perunggu</span>
+                                    </div>
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                    @endif
+
+                    <div class="table-responsive">
+                        <table class="table table-818 align-middle mb-0 tabular-nums">
+                            <thead>
+                                <tr>
+                                    <th style="width:60px;">#</th>
+                                    <th>Kontingen</th>
+                                    <th class="text-center text-gold">Emas</th>
+                                    <th class="text-center">Perak</th>
+                                    <th class="text-center">Perunggu</th>
+                                    <th class="text-end">Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach ($mRows as $mr)
+                                    <tr>
+                                        <td class="font-mono fw-bold">#{{ $mr['rank'] }}</td>
+                                        <td class="fw-semibold">{{ $mr['contingent'] }}</td>
+                                        <td class="text-center font-mono text-gold fw-bold">{{ $mr['gold'] }}</td>
+                                        <td class="text-center font-mono">{{ $mr['silver'] }}</td>
+                                        <td class="text-center font-mono">{{ $mr['bronze'] }}</td>
+                                        <td class="text-end font-mono fw-bold">{{ $mr['gold'] + $mr['silver'] + $mr['bronze'] }}</td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+        @endif
+
         <!-- Daftar Kontingen Terbesar -->
         @if (!empty($topKont))
         <div class="bento-card p-4">
@@ -195,6 +282,20 @@ document.addEventListener('DOMContentLoaded', function () {
             });
         });
     }
+    document.querySelectorAll('#rptMedalTabs [data-mcat]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var target = this.getAttribute('data-mcat');
+            document.querySelectorAll('#rptMedalTabs [data-mcat]').forEach(function (b) {
+                b.classList.remove('btn-crimson');
+                b.classList.add('btn-outline-light-custom');
+            });
+            this.classList.remove('btn-outline-light-custom');
+            this.classList.add('btn-crimson');
+            document.querySelectorAll('.rpt-medal-pane').forEach(function (p) {
+                p.style.display = p.id === target ? '' : 'none';
+            });
+        });
+    });
 });
 </script>
 @endsection
