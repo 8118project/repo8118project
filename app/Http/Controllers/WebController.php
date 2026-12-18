@@ -312,9 +312,9 @@ class WebController extends Controller
         if ($ev->status === 'finished') {
             return $this->liveScheduleEvent($slug);
         }
-        // Closed registration / upcoming events
-        if ($ev->status === 'upcoming') {
-            $docs = is_array($ev->documents) ? $ev->documents : [];
+        // Closed registration / upcoming events (or open event that already has full structured Report Data)
+        $docs = is_array($ev->documents) ? $ev->documents : [];
+        if ($ev->status === 'upcoming' || ($ev->status === 'open' && !empty($docs['upcoming_stats']))) {
             if (!empty($docs['proposal_info']) && empty($docs['upcoming_stats'])) {
                 return view('event-proposal', [
                     'event' => $ev,
@@ -334,6 +334,7 @@ class WebController extends Controller
                 'contingents' => $docs['upcoming_contingents'] ?? [],
                 'categories' => $docs['upcoming_categories'] ?? [],
                 'proposal' => $docs['proposal_info'] ?? null,
+                'medalRekap' => $docs['upcoming_medal_rekap'] ?? null,
                 'matches' => $matches,
                 'arenas' => $groupedSched['arenas'],
                 'tandingByArena' => $groupedSched['tandingByArena'],

@@ -93,8 +93,9 @@ class EventPublisherController extends Controller
         $proposalText = (string) $request->input('proposal_text', '');
         $reportText = (string) $request->input('report_text', '');
         $filename = (string) $request->input('filename', '');
+        $reportIsOcr = (bool) $request->boolean('report_is_ocr', false);
 
-        $detected = $this->pdfParser->detectEventData($proposalText, $reportText, $filename);
+        $detected = $this->pdfParser->detectEventData($proposalText, $reportText, $filename, $reportIsOcr);
 
         return response()->json([
             'ok' => true,
@@ -180,11 +181,13 @@ class EventPublisherController extends Controller
             $proposalRel = $this->savePdfIfUploaded($request->file('proposal_pdf'), "proposal-{$slug}.pdf");
             $reportRel = $this->savePdfIfUploaded($request->file('report_pdf'), "report-{$slug}.pdf");
 
-            if ($proposalRel) {
+            if ($proposalRel || $reportRel) {
                 $docs['proposal_info'] = [
-                    'proposal_pdf' => $proposalRel,
                     'organizer' => $organizer,
                 ];
+                if ($proposalRel) {
+                    $docs['proposal_info']['proposal_pdf'] = $proposalRel;
+                }
                 if ($reportRel) {
                     $docs['proposal_info']['report_pdf'] = $reportRel;
                 }
@@ -193,17 +196,36 @@ class EventPublisherController extends Controller
                 $docs['report_pdf'] = $reportRel;
             }
 
+            // Structured Report Data (Jenjang, Klasifikasi, Gelanggang, Medali, All Contingents)
+            $parsedReportRaw = (string) $request->input('parsed_report_json', '');
+            $hasStructuredReport = false;
+            if ($parsedReportRaw !== '') {
+                $decodedReport = json_decode($parsedReportRaw, true);
+                if (is_array($decodedReport) && !empty($decodedReport['upcoming_stats'])) {
+                    $docs['upcoming_stats'] = $decodedReport['upcoming_stats'];
+                    if (!empty($decodedReport['upcoming_contingents']) && is_array($decodedReport['upcoming_contingents'])) {
+                        $docs['upcoming_contingents'] = $decodedReport['upcoming_contingents'];
+                    }
+                    $hasStructuredReport = true;
+                }
+            }
+
             // Optional Excel medal recap uploaded right away
             $medalCategories = $this->parseUploadedExcelFiles($request->file('medal_files', []), $data['title']);
             if (!empty($medalCategories)) {
-                $docs['archive_medal_rekap'] = [
+                $rekapPayload = [
                     'title' => 'REKAPITULASI PEROLEHAN MEDALI & JUARA UMUM — ' . Str::upper($data['title']),
                     'established_date' => $data['date_display'],
                     'venue' => $data['venue'],
                     'jenjang_list' => array_map(fn ($c) => $c['label'], $medalCategories),
                     'categories' => $medalCategories,
                 ];
-            } elseif ($data['status'] === 'finished') {
+                if ($hasStructuredReport) {
+                    $docs['upcoming_medal_rekap'] = $rekapPayload;
+                } else {
+                    $docs['archive_medal_rekap'] = $rekapPayload;
+                }
+            } elseif ($data['status'] === 'finished' && !$hasStructuredReport) {
                 $totAt = (int) ($data['athletes_count'] ?? 0);
                 $putra = (int) ($request->input('putra', 0));
                 $putri = (int) ($request->input('putri', 0));
@@ -299,8 +321,22 @@ class EventPublisherController extends Controller
             $reportRel = $this->savePdfIfUploaded($request->file('report_pdf'), "report-{$event->slug}.pdf");
             if ($reportRel) {
                 $docs['report_pdf'] = $reportRel;
-                if (isset($docs['proposal_info']) && is_array($docs['proposal_info'])) {
-                    $docs['proposal_info']['report_pdf'] = $reportRel;
+                if (!isset($docs['proposal_info']) || !is_array($docs['proposal_info'])) {
+                    $docs['proposal_info'] = ['organizer' => $event->organizer];
+                }
+                $docs['proposal_info']['report_pdf'] = $reportRel;
+            }
+
+            // Optional structured Report PDF JSON parsed in Tab 2
+            $recapReportRaw = (string) $request->input('parsed_report_json', '');
+            if ($recapReportRaw !== '') {
+                $decodedRecap = json_decode($recapReportRaw, true);
+                if (is_array($decodedRecap) && !empty($decodedRecap['upcoming_stats'])) {
+                    $docs['upcoming_stats'] = $decodedRecap['upcoming_stats'];
+                    if (!empty($decodedRecap['upcoming_contingents']) && is_array($decodedRecap['upcoming_contingents'])) {
+                        $docs['upcoming_contingents'] = $decodedRecap['upcoming_contingents'];
+                    }
+                    unset($docs['archive_report']);
                 }
             }
 

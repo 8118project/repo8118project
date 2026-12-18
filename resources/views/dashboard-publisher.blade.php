@@ -72,6 +72,11 @@
                     <input type="hidden" name="putri" id="inpPutri" value="0">
                     <input type="hidden" name="tanding" id="inpTanding" value="0">
                     <input type="hidden" name="seni" id="inpSeni" value="0">
+                    <input type="hidden" name="tm_date" id="inpTmDate" value="">
+                    <input type="hidden" name="reg_deadline_display" id="inpRegDeadlineDisplay" value="">
+                    <input type="hidden" name="bank_name" id="inpBankName" value="">
+                    <input type="hidden" name="bank_holder" id="inpBankHolder" value="">
+                    <input type="hidden" name="parsed_report_json" id="inpParsedReportJson" value="">
 
                     <!-- INSTANT AUTO-DETECT DROPZONE -->
                     <div class="p-3 p-md-4 rounded-4 mb-4" style="background: linear-gradient(135deg, rgba(220,38,38,0.12) 0%, rgba(16,20,29,0.85) 55%, rgba(37,99,235,0.12) 100%); border: 1px solid rgba(220,38,38,0.38);">
@@ -148,7 +153,7 @@
                         </div>
                         <div class="col-md-4">
                             <label class="form-label small fw-semibold">Batas Pendaftaran (opsional)</label>
-                            <input type="date" name="reg_deadline" value="{{ old('reg_deadline') }}" class="form-control">
+                            <input type="date" name="reg_deadline" id="inpRegDeadline" value="{{ old('reg_deadline') }}" class="form-control">
                         </div>
 
                         <div class="col-md-6">
@@ -174,11 +179,11 @@
                         </div>
                         <div class="col-md-3">
                             <label class="form-label small fw-semibold">Biaya Tanding (Rp)</label>
-                            <input type="number" name="fee_tanding" value="{{ old('fee_tanding', 250000) }}" min="0" class="form-control">
+                            <input type="number" name="fee_tanding" id="inpFeeTanding" value="{{ old('fee_tanding', 250000) }}" min="0" class="form-control">
                         </div>
                         <div class="col-md-3">
                             <label class="form-label small fw-semibold">Rekening Panitia</label>
-                            <input type="text" name="bank_acc" value="{{ old('bank_acc') }}" class="form-control" placeholder="BCA 1234567890">
+                            <input type="text" name="bank_acc" id="inpBankAcc" value="{{ old('bank_acc') }}" class="form-control" placeholder="BCA 1234567890">
                         </div>
 
                         <div class="col-12">
@@ -218,6 +223,7 @@
             <div class="tab-pane fade {{ $activeTab === 'recap' ? 'show active' : '' }}" id="pub-recap">
                 <form method="post" action="{{ route('dashboard.publisher.recap') }}" enctype="multipart/form-data" class="bento-card p-4" id="recapPublishForm">
                     @csrf
+                    <input type="hidden" name="parsed_report_json" id="recapParsedReportJson" value="">
                     <h2 class="font-combat fs-3 mb-1" style="color: var(--text-primary);">UPLOAD REKAPAN HASIL EVENT SELESAI (EXCEL &amp; PDF)</h2>
                     <p class="small text-muted-custom mb-4">Pilih event, unggah file Excel (<code>.xlsx</code>) perolehan medali per jenjang &amp; Report PDF. Sistem otomatis membaca sheet <code>JUARA / KONTINGEN / EMAS / PERAK / PERUNGGU</code> dan menampilkan preview sebelum tayang.</p>
 
@@ -246,15 +252,15 @@
 
                         <div class="col-4 col-md-4">
                             <label class="form-label small fw-semibold">Update Total Atlet (opsional)</label>
-                            <input type="number" name="athletes_count" min="0" class="form-control" placeholder="Biarkan kosong jika tetap">
+                            <input type="number" name="athletes_count" id="recapAthletes" min="0" class="form-control" placeholder="Biarkan kosong jika tetap">
                         </div>
                         <div class="col-4 col-md-4">
                             <label class="form-label small fw-semibold">Update Kontingen (opsional)</label>
-                            <input type="number" name="contingents_count" min="0" class="form-control" placeholder="Biarkan kosong jika tetap">
+                            <input type="number" name="contingents_count" id="recapContingents" min="0" class="form-control" placeholder="Biarkan kosong jika tetap">
                         </div>
                         <div class="col-4 col-md-4">
                             <label class="form-label small fw-semibold">Gelanggang (opsional)</label>
-                            <input type="number" name="arenas" min="1" max="20" class="form-control" placeholder="Contoh: 3">
+                            <input type="number" name="arenas" id="recapArenas" min="1" max="20" class="form-control" placeholder="Contoh: 3">
                         </div>
 
                         <!-- File Uploads -->
@@ -270,7 +276,8 @@
                                     </div>
                                     <div class="col-md-3">
                                         <label class="form-label small fw-semibold"><i class="fa-solid fa-file-pdf text-danger me-1" aria-hidden="true"></i>Report Resmi (PDF)</label>
-                                        <input type="file" name="report_pdf" accept=".pdf" class="form-control">
+                                        <input type="file" name="report_pdf" id="recapReportPdf" accept=".pdf" class="form-control">
+                                        <div class="form-text text-muted-custom" id="recapReportStatus" style="font-size:0.72rem;">Otomatis baca tabel statistik &amp; semua kontingen.</div>
                                     </div>
                                     <div class="col-md-3">
                                         <label class="form-label small fw-semibold"><i class="fa-solid fa-image text-info me-1" aria-hidden="true"></i>Update Poster Cover</label>
@@ -326,18 +333,82 @@
         pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
     }
 
-    async function readPdfText(file, maxPages = 8) {
-        if (!file || !window.pdfjsLib) return '';
+    async function ensureTesseract() {
+        if (window.Tesseract) return window.Tesseract;
+        await new Promise((resolve, reject) => {
+            const s = document.createElement('script');
+            s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+            s.onload = resolve;
+            s.onerror = reject;
+            document.head.appendChild(s);
+        });
+        return window.Tesseract;
+    }
+
+    async function ocrPdfPages(pdf, limit, onStatus) {
+        const Tess = await ensureTesseract();
+        const ocrLimit = Math.min(limit, 15);
+        const worker = await Tess.createWorker('eng');
+        await worker.setParameters({
+            tessedit_pageseg_mode: '6',
+            preserve_interword_spaces: '1'
+        });
+        const pageTexts = [];
+        try {
+            for (let p = 1; p <= ocrLimit; p++) {
+                if (onStatus) onStatus('PDF berupa gambar (Print to PDF / Scan) — membaca OCR halaman ' + p + '/' + ocrLimit + '...');
+                const page = await pdf.getPage(p);
+                const vp0 = page.getViewport({ scale: 1 });
+                const scale = Math.min(3.0, 2200 / vp0.width);
+                const vp = page.getViewport({ scale });
+                const canvas = document.createElement('canvas');
+                canvas.width = Math.round(vp.width);
+                canvas.height = Math.round(vp.height);
+                await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
+                const { data } = await worker.recognize(canvas);
+                pageTexts.push((data && data.text) ? data.text : '');
+            }
+        } finally {
+            await worker.terminate();
+        }
+        return { text: pageTexts.join('\n=== PAGE BREAK ===\n'), isOcr: true };
+    }
+
+    async function readPdfText(file, maxPages = 30, onStatus = null) {
+        if (!file || !window.pdfjsLib) return { text: '', isOcr: false };
         const buf = await file.arrayBuffer();
         const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
         const limit = Math.min(pdf.numPages, maxPages);
-        let fullText = '';
+        const pageTexts = [];
         for (let p = 1; p <= limit; p++) {
             const page = await pdf.getPage(p);
             const content = await page.getTextContent();
-            fullText += content.items.map(it => it.str).join(' ') + '\n';
+            const rows = [];
+            for (const it of content.items) {
+                const str = (it.str || '').trim();
+                if (!str) continue;
+                const y = it.transform ? it.transform[5] : 0;
+                const x = it.transform ? it.transform[4] : 0;
+                let row = rows.find(r => Math.abs(r.y - y) <= 3.5);
+                if (!row) {
+                    row = { y, items: [] };
+                    rows.push(row);
+                }
+                row.items.push({ x, str });
+            }
+            rows.sort((a, b) => b.y - a.y);
+            const lines = rows.map(r => {
+                r.items.sort((a, b) => a.x - b.x);
+                return r.items.map(i => i.str).join(' ');
+            });
+            pageTexts.push(lines.join('\n'));
         }
-        return fullText;
+        const joined = pageTexts.join('\n=== PAGE BREAK ===\n');
+        const cleanLen = joined.replace(/=== PAGE BREAK ===|\s+/g, '').length;
+        if (cleanLen < 120) {
+            return await ocrPdfPages(pdf, limit, onStatus);
+        }
+        return { text: joined, isOcr: false };
     }
 
     async function renderCoverPoster(file) {
@@ -368,14 +439,17 @@
         if (!propFile && !repFile) return;
 
         detectBox.classList.remove('d-none');
-        detectStatus.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-1"></i>Membaca isi PDF &amp; mengekstrak cover poster...';
+        detectStatus.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-1"></i>Membaca seluruh halaman PDF &amp; mengekstrak tabel statistik...';
         detectSummary.textContent = '';
 
         try {
-            const [propText, repText] = await Promise.all([
-                propFile ? readPdfText(propFile, 8) : Promise.resolve(''),
-                repFile ? readPdfText(repFile, 8) : Promise.resolve('')
-            ]);
+            const setProgress = (msg) => {
+                detectStatus.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-1"></i>' + msg;
+            };
+            const propRes = propFile ? await readPdfText(propFile, 30, setProgress) : { text: '', isOcr: false };
+            const repRes = repFile ? await readPdfText(repFile, 30, setProgress) : { text: '', isOcr: false };
+            const propText = propRes.text;
+            const repText = repRes.text;
 
             // Auto-render Page 1 of Proposal PDF (or Report PDF) into cover poster if manual poster not set
             const coverSource = propFile || repFile;
@@ -400,6 +474,7 @@
                 body: JSON.stringify({
                     proposal_text: propText,
                     report_text: repText,
+                    report_is_ocr: repRes.isOcr,
                     filename: (propFile ? propFile.name : (repFile ? repFile.name : ''))
                 })
             });
@@ -421,12 +496,44 @@
                 document.getElementById('inpPutri').value = d.putri || 0;
                 document.getElementById('inpTanding').value = d.tanding || 0;
                 document.getElementById('inpSeni').value = d.seni || 0;
+                if (d.fee_tanding > 0) document.getElementById('inpFeeTanding').value = d.fee_tanding;
+                if (d.bank_acc) document.getElementById('inpBankAcc').value = (d.bank_name ? d.bank_name + ' ' : '') + d.bank_acc + (d.bank_holder ? ' a.n. ' + d.bank_holder : '');
+                if (d.bank_name) document.getElementById('inpBankName').value = d.bank_name;
+                if (d.bank_holder) document.getElementById('inpBankHolder').value = d.bank_holder;
+                if (d.tm_date) document.getElementById('inpTmDate').value = d.tm_date;
+                if (d.reg_deadline) document.getElementById('inpRegDeadline').value = d.reg_deadline;
+                if (d.reg_deadline_display) document.getElementById('inpRegDeadlineDisplay').value = d.reg_deadline_display;
 
-                detectStatus.innerHTML = '<i class="fa-solid fa-circle-check me-1"></i>DATA BERHASIL TERDETEKSI OTOMATIS';
+                // Store full structured Report JSON (all 5 tables + all contingents) for server save!
+                const parsedField = document.getElementById('inpParsedReportJson');
+                if (parsedField) {
+                    parsedField.value = d.has_structured_report
+                        ? JSON.stringify({
+                            upcoming_stats: d.upcoming_stats,
+                            upcoming_contingents: d.upcoming_contingents || []
+                        })
+                        : '';
+                }
+
+                const badges = [];
+                if (d.athletes_count > 0) badges.push('<span class="badge bg-warning text-dark font-mono">' + Number(d.athletes_count).toLocaleString('id-ID') + ' Atlet (' + d.putra + ' Pa / ' + d.putri + ' Pi)</span>');
+                if (d.contingents_count > 0) badges.push('<span class="badge bg-info text-dark font-mono">' + d.contingents_count + ' Kontingen</span>');
+                if (d.categories_count > 0) badges.push('<span class="badge bg-success font-mono">' + d.categories_count + ' Kelas</span>');
+                if (d.total_matches > 0) badges.push('<span class="badge bg-danger font-mono">' + Number(d.total_matches).toLocaleString('id-ID') + ' Partai (' + d.arenas + ' Gel)</span>');
+                if (d.total_medals > 0) badges.push('<span class="badge bg-secondary font-mono">' + Number(d.total_medals).toLocaleString('id-ID') + ' Medali</span>');
+                if (d.parsed_counts && d.parsed_counts.jenjang > 0) badges.push('<span class="badge bg-dark border border-success text-success font-mono">✓ ' + d.parsed_counts.jenjang + ' Jenjang</span>');
+                if (d.parsed_counts && d.parsed_counts.contingents > 0) badges.push('<span class="badge bg-dark border border-info text-info font-mono">✓ ' + d.parsed_counts.contingents + ' Daftar Kontingen</span>');
+                if (d.fee_tanding > 0) badges.push('<span class="badge bg-dark border border-warning text-warning font-mono">Rp ' + Number(d.fee_tanding).toLocaleString('id-ID') + '</span>');
+
+                const ocrNote = (d.report_is_ocr && (!d.parsed_counts || d.parsed_counts.contingents === 0))
+                    ? '<div class="mt-2 small text-warning"><i class="fa-solid fa-circle-info me-1"></i>Report PDF ini berformat gambar (<em>Microsoft Print to PDF</em>), sehingga angka KPI utama terbaca via OCR. Untuk mengimpor otomatis seluruh tabel Jenjang, Gelanggang, Medali &amp; daftar kontingen lengkap, cetak ulang report dengan pilihan <strong>Save as PDF</strong> (Simpan sebagai PDF) di browser.</div>'
+                    : '';
+
+                detectStatus.innerHTML = '<i class="fa-solid fa-circle-check me-1"></i>DATA LENGKAP BERHASIL TERDETEKSI OTOMATIS';
                 detectSummary.innerHTML =
-                    '<strong>' + d.title + '</strong> &middot; ' + d.date_display + ' &middot; ' + d.venue +
-                    (d.athletes_count > 0 ? (' &middot; <strong>' + d.athletes_count + ' Atlet</strong>') : '') +
-                    (d.contingents_count > 0 ? (' &middot; <strong>' + d.contingents_count + ' Kontingen</strong>') : '');
+                    '<div><strong>' + d.title + '</strong> &middot; ' + d.date_display + ' &middot; ' + d.venue + '</div>' +
+                    (badges.length ? '<div class="d-flex flex-wrap gap-1 mt-2">' + badges.join('') + '</div>' : '') +
+                    ocrNote;
 
                 if (autoPublishSwitch && autoPublishSwitch.checked && createForm) {
                     detectStatus.innerHTML = '<i class="fa-solid fa-rocket me-1"></i>Auto-Publishing ke website...';
@@ -440,6 +547,45 @@
 
     if (propInput) propInput.addEventListener('change', runPdfAutoDetect);
     if (repInput) repInput.addEventListener('change', runPdfAutoDetect);
+
+    // Tab 2: Also auto-parse Report PDF when uploaded in Recap tab
+    const recapRepInput = document.getElementById('recapReportPdf');
+    const recapRepStatus = document.getElementById('recapReportStatus');
+    if (recapRepInput) {
+        recapRepInput.addEventListener('change', async function () {
+            const f = recapRepInput.files && recapRepInput.files[0];
+            if (!f) return;
+            if (recapRepStatus) recapRepStatus.textContent = 'Membaca tabel Report PDF...';
+            try {
+                const repRes = await readPdfText(f, 30, (msg) => {
+                    if (recapRepStatus) recapRepStatus.textContent = msg;
+                });
+                const res = await fetch(@json(route('dashboard.publisher.autodetect')), {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json',
+                        'X-CSRF-TOKEN': @json(csrf_token())
+                    },
+                    body: JSON.stringify({ proposal_text: '', report_text: repRes.text, report_is_ocr: repRes.isOcr, filename: f.name })
+                });
+                const json = await res.json();
+                if (json.ok && json.data && json.data.has_structured_report) {
+                    const d = json.data;
+                    document.getElementById('recapParsedReportJson').value = JSON.stringify({
+                        upcoming_stats: d.upcoming_stats,
+                        upcoming_contingents: d.upcoming_contingents || []
+                    });
+                    if (d.athletes_count > 0) document.getElementById('recapAthletes').value = d.athletes_count;
+                    if (d.contingents_count > 0) document.getElementById('recapContingents').value = d.contingents_count;
+                    if (d.arenas > 0) document.getElementById('recapArenas').value = d.arenas;
+                    if (recapRepStatus) recapRepStatus.innerHTML = '<span class="text-success fw-semibold">✓ Terbaca: ' + d.athletes_count + ' atlet, ' + (d.parsed_counts ? d.parsed_counts.contingents : d.contingents_count) + ' kontingen, ' + d.total_matches + ' partai</span>';
+                }
+            } catch (e) {
+                if (recapRepStatus) recapRepStatus.textContent = 'Report PDF siap diunggah.';
+            }
+        });
+    }
 
     // 2. Excel Medal Preview (Tab 2)
     const fileInput = document.getElementById('recapMedalFiles');
