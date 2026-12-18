@@ -40,14 +40,19 @@
         gsap.registerPlugin(ScrollTrigger);
     }
 
-    if (typeof window.Lenis !== 'undefined') {
+    var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var isFinePointer  = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+
+    if (typeof window.Lenis !== 'undefined' && !prefersReduced) {
         lenis = new Lenis({
             duration: 1.15,
+            lerp: 0.09,
             easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); },
             orientation: 'vertical',
             smoothWheel: true,
+            syncTouch: false,
             wheelMultiplier: 1,
-            touchMultiplier: 1.5
+            touchMultiplier: 1.4
         });
         window.lenis818 = lenis;
 
@@ -186,22 +191,71 @@
             });
         }
 
-        // ScrollTrigger Subtle Scrub Parallax on Arena Stages & Tablets below fold
-        document.querySelectorAll('main section:not(:first-child) .arena-white-stage, .arena-black-tablet').forEach(function (stage) {
-            gsap.fromTo(stage,
-                { y: 18 },
-                {
-                    y: -14,
-                    ease: 'none',
-                    scrollTrigger: {
-                        trigger: stage,
-                        start: 'top bottom',
-                        end: 'bottom top',
-                        scrub: 0.6
+        // ScrollTrigger Subtle Scrub Parallax on Arena Stages, Bento Grid & Hero Showcase
+        if (!prefersReduced) {
+            document.querySelectorAll('main section:not(:first-child) .arena-white-stage, .arena-black-tablet').forEach(function (stage) {
+                gsap.fromTo(stage,
+                    { y: 18 },
+                    {
+                        y: -14,
+                        ease: 'none',
+                        scrollTrigger: {
+                            trigger: stage,
+                            start: 'top bottom',
+                            end: 'bottom top',
+                            scrub: 0.6
+                        }
                     }
+                );
+            });
+
+            // ScrollTrigger subtle depth scrub on Bento Grid tiles & Event Grids
+            document.querySelectorAll('.bento-grid .bento-tile').forEach(function (tile, idx) {
+                var offset = (idx % 2 === 0) ? 14 : -10;
+                gsap.fromTo(tile,
+                    { y: offset },
+                    {
+                        y: -offset * 0.6,
+                        ease: 'none',
+                        scrollTrigger: {
+                            trigger: tile.closest('.bento-grid'),
+                            start: 'top bottom',
+                            end: 'bottom top',
+                            scrub: 0.75
+                        }
+                    }
+                );
+            });
+
+            // ScrollTrigger velocity-reactive micro-tilt on desktop event grids
+            if (isFinePointer) {
+                var scrollSkewTargets = document.querySelectorAll('.event-grid-2col .bento-card');
+                if (scrollSkewTargets.length) {
+                    var clampSkew = gsap.utils.clamp(-1.4, 1.4);
+                    var resetTimer = null;
+                    ScrollTrigger.create({
+                        onUpdate: function (self) {
+                            var skew = clampSkew(self.getVelocity() / -950);
+                            gsap.to(scrollSkewTargets, {
+                                skewY: skew,
+                                duration: 0.35,
+                                ease: 'power3.out',
+                                overwrite: 'auto'
+                            });
+                            clearTimeout(resetTimer);
+                            resetTimer = setTimeout(function () {
+                                gsap.to(scrollSkewTargets, {
+                                    skewY: 0,
+                                    duration: 0.45,
+                                    ease: 'power3.out',
+                                    overwrite: 'auto'
+                                });
+                            }, 90);
+                        }
+                    });
                 }
-            );
-        });
+            }
+        }
 
         // Footer columns stagger
         var footerCols = document.querySelectorAll('.site-footer .row > div');
@@ -227,12 +281,50 @@
         document.addEventListener('hidden.bs.collapse', function () { ScrollTrigger.refresh(); });
     }
 
-    // 4. Cursor Spotlight Glow on Hover Cards
-    document.querySelectorAll('.glass-card-hover').forEach(function (card) {
-        card.addEventListener('mousemove', function (e) {
+    // 4. GSAP Interactive Mouse Hover (3D Micro-Tilt + Specular Spotlight Glow)
+    var interactiveCards = document.querySelectorAll(
+        'main .glass-card-hover, main .bento-card, main .bento-tile, main .phase-card, main .podium-card, main .hero-showcase-card'
+    );
+    interactiveCards.forEach(function (card) {
+        if (card.closest('.modal, .offcanvas')) return;
+
+        var rxTo = (hasGsap && isFinePointer && !prefersReduced)
+            ? gsap.quickTo(card, 'rotationX', { duration: 0.38, ease: 'power3.out' }) : null;
+        var ryTo = (hasGsap && isFinePointer && !prefersReduced)
+            ? gsap.quickTo(card, 'rotationY', { duration: 0.38, ease: 'power3.out' }) : null;
+        var yTo = (hasGsap && isFinePointer && !prefersReduced)
+            ? gsap.quickTo(card, 'y', { duration: 0.35, ease: 'power3.out' }) : null;
+
+        card.addEventListener('pointerenter', function () {
+            card.style.setProperty('--spot-o', '1');
+            if (yTo && !card.classList.contains('hero-showcase-card')) {
+                yTo(-5);
+            }
+        });
+
+        card.addEventListener('pointermove', function (e) {
             var r = card.getBoundingClientRect();
-            card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-            card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+            var x = e.clientX - r.left;
+            var y = e.clientY - r.top;
+            card.style.setProperty('--mx', x + 'px');
+            card.style.setProperty('--my', y + 'px');
+            card.style.setProperty('--spot-o', '1');
+
+            if (rxTo && ryTo && r.width > 0 && r.height > 0) {
+                var maxTilt = card.classList.contains('hero-showcase-card') ? 2.2 : 4.2;
+                var nx = (x / r.width) - 0.5;
+                var ny = (y / r.height) - 0.5;
+                rxTo(-ny * maxTilt * 2);
+                ryTo(nx * maxTilt * 2);
+                gsap.set(card, { transformPerspective: 900 });
+            }
+        });
+
+        card.addEventListener('pointerleave', function () {
+            card.style.setProperty('--spot-o', '0');
+            if (rxTo) rxTo(0);
+            if (ryTo) ryTo(0);
+            if (yTo) yTo(0);
         });
     });
 

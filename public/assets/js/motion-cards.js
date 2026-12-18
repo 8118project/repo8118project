@@ -1,15 +1,25 @@
 /**
- * 818project — Motion Card Entrance & Hover Animations
- * Uses Motion (motion.dev) ESM for hardware-accelerated card reveal & spring hover.
+ * 818project — Motion Card Entrance Animations
+ * Uses Motion (motion.dev) ESM for hardware-accelerated card reveal with stagger.
+ * Hover 3D tilt & scroll choreography are handled by GSAP in app.js to prevent transform conflicts.
  */
-import { animate, inView, hover } from 'https://cdn.jsdelivr.net/npm/motion@latest/+esm';
+import { animate, inView } from 'https://cdn.jsdelivr.net/npm/motion@latest/+esm';
 
 const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 if (!prefersReducedMotion) {
-    const entranceCards = Array.from(
-        document.querySelectorAll('main .glass-card, main .bento-card, main .podium-card, main .card')
-    ).filter((el) => !el.closest('.modal, .offcanvas'));
+    const CARD_SELECTOR = [
+        'main .glass-card',
+        'main .bento-card',
+        'main .bento-tile',
+        'main .phase-card',
+        'main .podium-card',
+        'main .hero-crest-pill',
+        'main .card'
+    ].join(', ');
+
+    const entranceCards = Array.from(document.querySelectorAll(CARD_SELECTOR))
+        .filter((el) => !el.closest('.modal, .offcanvas'));
 
     const entranceEasing = [0.22, 1, 0.36, 1];
 
@@ -17,19 +27,27 @@ if (!prefersReducedMotion) {
         if (el.dataset.motionRevealed === '1') return;
         el.dataset.motionRevealed = '1';
 
-        animate(
+        const controls = animate(
             el,
             {
                 opacity: [0, 1],
-                y: [24, 0],
-                scale: [0.97, 1]
+                y: [26, 0],
+                scale: [0.965, 1]
             },
             {
-                duration: 0.55,
+                duration: 0.58,
                 delay,
                 ease: entranceEasing
             }
         );
+
+        controls.finished.then(() => {
+            el.style.opacity = '';
+            el.style.transform = '';
+        }).catch(() => {
+            el.style.opacity = '1';
+            el.style.transform = '';
+        });
     }
 
     entranceCards.forEach((card, idx) => {
@@ -40,19 +58,19 @@ if (!prefersReducedMotion) {
         }
 
         const rect = card.getBoundingClientRect();
-        const isAboveFold = rect.top < window.innerHeight * 0.92;
+        const isAboveFold = rect.top < window.innerHeight * 0.94;
 
         card.style.opacity = '0';
 
         if (isAboveFold) {
-            revealCard(card, Math.min(idx * 0.06, 0.24));
+            revealCard(card, Math.min(idx * 0.055, 0.24));
         } else {
             inView(
                 card,
                 () => {
-                    revealCard(card, (idx % 4) * 0.055);
+                    revealCard(card, (idx % 4) * 0.06);
                 },
-                { amount: 0.08 }
+                { amount: 0.06 }
             );
         }
     });
@@ -64,31 +82,23 @@ if (!prefersReducedMotion) {
         const pane = document.querySelector(targetSel);
         if (!pane) return;
 
-        const tabCards = pane.querySelectorAll('.glass-card, .bento-card, .podium-card, .card');
+        const tabCards = pane.querySelectorAll(CARD_SELECTOR);
         tabCards.forEach((card, idx) => {
             if (card.dataset.motionRevealed === '1') return;
             card.style.opacity = '0';
-            revealCard(card, (idx % 4) * 0.05);
+            revealCard(card, (idx % 4) * 0.055);
         });
     });
 
-    // Spring Hover Animation for Interactive Cards
-    const hoverCards = document.querySelectorAll('main .glass-card-hover, main .bento-card, main .podium-card');
-    if (hoverCards.length) {
-        hover(hoverCards, (element) => {
-            animate(
-                element,
-                { y: -6, scale: 1.012 },
-                { type: 'spring', stiffness: 380, damping: 24 }
-            );
-
-            return () => {
-                animate(
-                    element,
-                    { y: 0, scale: 1 },
-                    { type: 'spring', stiffness: 340, damping: 26 }
-                );
-            };
+    // Fail-safe: ensure no visible card near viewport is ever stuck at opacity 0
+    window.addEventListener('scroll', () => {
+        entranceCards.forEach((card) => {
+            if (card.dataset.motionRevealed === '1') return;
+            if (card.closest('.tab-pane:not(.active)')) return;
+            const r = card.getBoundingClientRect();
+            if (r.top < window.innerHeight * 0.98 && r.bottom > 0) {
+                revealCard(card, 0);
+            }
         });
-    }
+    }, { passive: true });
 }

@@ -206,53 +206,88 @@
     </div>
 </section>
 
-<!-- 4. KEUNGGULAN OPERASIONAL (ASYMMETRIC EDITORIAL LAYOUT) -->
-<section class="py-5">
+<!-- 4. KEUNGGULAN OPERASIONAL (ASYMMETRIC BENTO GRID) -->
+<section class="py-5" id="keunggulan-bento">
     <div class="container-1440">
-        <div class="row g-4 g-lg-5 align-items-start">
-            <div class="col-lg-5">
-                <h2 class="font-combat display-5 mb-3" style="color: var(--text-primary); line-height: 1.02;">
+        <div class="d-flex justify-content-between align-items-end mb-4 flex-wrap gap-3">
+            <div>
+                <div class="section-kicker mb-2"><i class="fa-solid fa-grid-2 text-crimson" aria-hidden="true"></i>ARSITEKTUR ARENA 818PROJECT</div>
+                <h2 class="font-combat display-5 mb-1" style="color: var(--text-primary); line-height: 1.02;">
                     DIRANCANG UNTUK TEKANAN ARENA PERTANDINGAN
                 </h2>
-                <p class="text-muted-custom mb-4" style="font-size: 1.02rem; line-height: 1.68; max-width: 44ch;">
+                <p class="text-muted-custom mb-0" style="font-size: 1rem; max-width: 58ch;">
                     Setiap komponen 818project dibangun untuk mencegah jeda penilaian, sengketa skor, dan antrean partai yang menumpuk di GOR.
                 </p>
-                <div class="d-flex flex-wrap gap-2">
-                    <a href="{{ route('fitur') }}" class="btn btn-outline-light-custom rounded-3 px-4 py-2 fw-semibold">Pelajari 11 Modul</a>
-                    <a href="{{ route('live-schedule') }}" class="btn btn-link text-decoration-none fw-semibold px-2 py-2" style="color: var(--text-primary);">Buka Live Schedule &rarr;</a>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+                <a href="{{ route('fitur') }}" class="btn btn-outline-light-custom btn-sm rounded-3 px-3 py-2 fw-semibold">Pelajari 11 Modul</a>
+                <a href="{{ route('live-schedule') }}" class="btn btn-crimson btn-sm rounded-3 px-3 py-2 fw-semibold">Buka Live Schedule &rarr;</a>
+            </div>
+        </div>
+
+        <div class="bento-grid">
+            <!-- Tile 1: Wide Flagship LAN Architecture (7 cols) -->
+            <div class="bento-tile bento-col-7 bento-tile-accent">
+                <div class="d-flex align-items-center justify-content-between gap-2 flex-wrap">
+                    <div class="bento-tile-icon text-crimson"><i class="fa-solid fa-server" aria-hidden="true"></i></div>
+                    <span class="bento-metric-pill"><span class="live-dot"></span>ZERO INTERNET DEPENDENCY · &lt;15ms LAN</span>
+                </div>
+                <div>
+                    <h3 class="font-display fw-bold fs-4 mb-2" style="color: var(--text-primary);">Berjalan Penuh di Jaringan Lokal (LAN GOR)</h3>
+                    <p class="text-muted-custom mb-3" style="font-size: 0.95rem; line-height: 1.6;">Tablet Juri 1–3, Konsol Dewan, layar LED arena, dan VAR terhubung langsung ke server lokal GOR sehingga tetap responsif walau internet venue terputus.</p>
+                    <div class="d-flex flex-wrap gap-2">
+                        <span class="bento-metric-pill">Tablet Juri 1–3</span>
+                        <span class="bento-metric-pill">Konsol Dewan &amp; KP</span>
+                        <span class="bento-metric-pill">Overlay OBS / YouTube</span>
+                    </div>
                 </div>
             </div>
 
-            <div class="col-lg-7">
-                <div class="editorial-cap-list">
-                    <div class="editorial-cap-row">
-                        <div class="editorial-cap-icon"><i class="fa-solid fa-server text-crimson" aria-hidden="true"></i></div>
-                        <div>
-                            <h3 class="font-display fw-bold fs-5 mb-1" style="color: var(--text-primary);">Berjalan Penuh di Jaringan Lokal (LAN)</h3>
-                            <p class="text-muted-custom mb-0" style="font-size: 0.95rem; line-height: 1.6;">Tablet Juri 1–3, Konsol Dewan, layar LED arena, dan VAR terhubung langsung ke server lokal GOR sehingga tetap responsif walau internet venue terputus.</p>
-                        </div>
-                    </div>
-                    <div class="editorial-cap-row">
-                        <div class="editorial-cap-icon"><i class="fa-solid fa-video text-gold" aria-hidden="true"></i></div>
-                        <div>
-                            <h3 class="font-display fw-bold fs-5 mb-1" style="color: var(--text-primary);">VAR 4-Kamera Putar Ulang 0.25x</h3>
-                            <p class="text-muted-custom mb-0" style="font-size: 0.95rem; line-height: 1.6;">Dewan dan Ketua Pertandingan dapat meninjau ulang jatuhan maupun pelanggaran dari empat sudut kamera sekaligus lengkap dengan catatan keputusan resmi.</p>
-                        </div>
-                    </div>
-                    <div class="editorial-cap-row">
-                        <div class="editorial-cap-icon"><i class="fa-solid fa-scale-balanced text-info" aria-hidden="true"></i></div>
-                        <div>
-                            <h3 class="font-display fw-bold fs-5 mb-1" style="color: var(--text-primary);">Sesuai Regulasi PB IPSI &amp; PERSILAT</h3>
-                            <p class="text-muted-custom mb-0" style="font-size: 0.95rem; line-height: 1.6;">Mendukung konsensus 3 juri dalam jendela 2 detik, kategori Tanding Prestasi maupun Pemasalan, serta penilaian median untuk Seni Tunggal, Ganda, Regu, dan Solo Kreatif.</p>
-                        </div>
-                    </div>
-                    <div class="editorial-cap-row">
-                        <div class="editorial-cap-icon"><i class="fa-solid fa-people-group text-success" aria-hidden="true"></i></div>
-                        <div>
-                            <h3 class="font-display fw-bold fs-5 mb-1" style="color: var(--text-primary);">Multi-Gelanggang &amp; Tim Operator Onsite</h3>
-                            <p class="text-muted-custom mb-0" style="font-size: 0.95rem; line-height: 1.6;">Sinkronisasi antrean partai dan papan skor di beberapa gelanggang sekaligus, didampingi teknisi 818project dari instalasi hingga penyerahan medali.</p>
-                        </div>
-                    </div>
+            <!-- Tile 2: VAR 4-Kamera (5 cols) -->
+            <div class="bento-tile bento-col-5">
+                <div class="d-flex align-items-center justify-content-between gap-2 flex-wrap">
+                    <div class="bento-tile-icon text-gold"><i class="fa-solid fa-video" aria-hidden="true"></i></div>
+                    <span class="bento-metric-pill text-gold">4-ANGLE · 0.25x SLOW-MO</span>
+                </div>
+                <div>
+                    <h3 class="font-display fw-bold fs-4 mb-2" style="color: var(--text-primary);">VAR 4-Kamera Putar Ulang Presisi</h3>
+                    <p class="text-muted-custom mb-0" style="font-size: 0.94rem; line-height: 1.6;">Dewan dan Ketua Pertandingan meninjau ulang jatuhan maupun pelanggaran dari empat sudut kamera sekaligus lengkap dengan catatan keputusan resmi.</p>
+                </div>
+            </div>
+
+            <!-- Tile 3: PB IPSI & PERSILAT (4 cols) -->
+            <div class="bento-tile bento-col-4">
+                <div class="d-flex align-items-center justify-content-between gap-2">
+                    <div class="bento-tile-icon text-info"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i></div>
+                    <span class="bento-metric-pill">REGULASI TERBARU</span>
+                </div>
+                <div>
+                    <h3 class="font-display fw-bold fs-5 mb-2" style="color: var(--text-primary);">Sesuai PB IPSI &amp; PERSILAT</h3>
+                    <p class="text-muted-custom mb-0" style="font-size: 0.92rem; line-height: 1.58;">Konsensus 3 juri dalam jendela 2 detik, Tanding Prestasi &amp; Pemasalan, serta penilaian median Seni TGR dan Solo Kreatif.</p>
+                </div>
+            </div>
+
+            <!-- Tile 4: Multi-Gelanggang & Operator Onsite (4 cols) -->
+            <div class="bento-tile bento-col-4">
+                <div class="d-flex align-items-center justify-content-between gap-2">
+                    <div class="bento-tile-icon text-success"><i class="fa-solid fa-people-group" aria-hidden="true"></i></div>
+                    <span class="bento-metric-pill">MULTI-GELANGGANG</span>
+                </div>
+                <div>
+                    <h3 class="font-display fw-bold fs-5 mb-2" style="color: var(--text-primary);">Tim Operator Onsite Siap Tempur</h3>
+                    <p class="text-muted-custom mb-0" style="font-size: 0.92rem; line-height: 1.58;">Sinkronisasi antrean partai di 2–8 gelanggang sekaligus, didampingi teknisi 818project dari instalasi hingga penyerahan medali.</p>
+                </div>
+            </div>
+
+            <!-- Tile 5: Rekap Medali & Sertifikat QR (4 cols) -->
+            <div class="bento-tile bento-col-4">
+                <div class="d-flex align-items-center justify-content-between gap-2">
+                    <div class="bento-tile-icon text-crimson"><i class="fa-solid fa-qrcode" aria-hidden="true"></i></div>
+                    <span class="bento-metric-pill">REAL-TIME REKAP</span>
+                </div>
+                <div>
+                    <h3 class="font-display fw-bold fs-5 mb-2" style="color: var(--text-primary);">Juara Umum &amp; Sertifikat QR</h3>
+                    <p class="text-muted-custom mb-0" style="font-size: 0.92rem; line-height: 1.58;">Klasemen medali terkunci otomatis setelah partai final dan langsung terhubung ke cetak sertifikat bernomor seri QR.</p>
                 </div>
             </div>
         </div>
