@@ -3,43 +3,66 @@
 
 @section('content')
 <section class="py-5">
-    <div class="container">
-        <div class="glass-card p-4 mb-4 text-center" style="background: linear-gradient(135deg, rgba(153,27,27,0.85), rgba(15,23,42,0.95));">
-            <h1 class="font-display fw-extrabold text-white display-4 mb-1">PERINGKAT ATLET 818PROJECT</h1>
-            <p class="text-light opacity-75 mb-0">Akumulasi Poin: Emas 3 · Perak 2 · Perunggu 1</p>
+    <div class="container-1440">
+        <div class="mb-4">
+            <h1 class="font-combat display-3 mb-2" style="color: var(--text-primary); line-height: 0.98;">PERINGKAT ATLET 818PROJECT</h1>
+            <p class="text-muted-custom mb-0 tabular-nums" style="font-size: 1.02rem;">
+                Akumulasi poin medali kejuaraan resmi: <strong>Emas 3</strong> &middot; <strong>Perak 2</strong> &middot; <strong>Perunggu 1</strong>
+            </p>
         </div>
 
-        <form method="get" class="glass-card p-3 mb-4">
-            <div class="row g-2">
-                <div class="col-md-6"><input type="text" name="q" value="{{ $q }}" class="form-control bg-transparent text-reset border-secondary border-opacity-50" placeholder="Cari nama atlet atau kontingen..."></div>
+        <form method="get" class="bento-card p-3 mb-4">
+            <div class="row g-2 align-items-center">
+                <div class="col-md-6">
+                    <label for="rankSearch" class="visually-hidden">Cari nama atlet atau kontingen</label>
+                    <input type="text" id="rankSearch" name="q" value="{{ $q }}" class="form-control" placeholder="Cari nama atlet atau kontingen...">
+                </div>
                 <div class="col-md-4">
-                    <select name="cat" class="form-select bg-dark text-white border-secondary border-opacity-50">
+                    <label for="rankCat" class="visually-hidden">Filter kategori</label>
+                    <select id="rankCat" name="cat" class="form-select">
                         <option value="all" @selected($cat==='all')>Semua Kategori</option>
                         <option value="tanding" @selected($cat==='tanding')>Tanding</option>
                         <option value="seni" @selected($cat==='seni')>Seni TGR</option>
                     </select>
                 </div>
-                <div class="col-md-2 d-grid"><button type="submit" class="btn btn-crimson rounded-pill">Filter</button></div>
+                <div class="col-md-2 d-grid">
+                    <button type="submit" class="btn btn-crimson rounded-3 py-2 fw-semibold">Terapkan Filter</button>
+                </div>
             </div>
         </form>
 
-        <div class="glass-card overflow-hidden">
+        <div class="bento-card overflow-hidden">
             <div class="table-responsive">
-                <table class="table table-818">
-                    <thead><tr><th>#</th><th>Nama Atlet</th><th>Kontingen</th><th>Kategori</th><th class="text-center text-gold">E</th><th class="text-center">P</th><th class="text-center">Pr</th><th class="text-end">Poin</th></tr></thead>
+                <table class="table table-818 tabular-nums">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Nama Atlet</th>
+                            <th>Kontingen</th>
+                            <th>Kategori</th>
+                            <th class="text-center text-gold">Emas</th>
+                            <th class="text-center">Perak</th>
+                            <th class="text-center">Perunggu</th>
+                            <th class="text-end">Poin</th>
+                        </tr>
+                    </thead>
                     <tbody>
-                        @foreach ($athletes as $idx => $a)
+                        @forelse ($athletes as $idx => $a)
                             <tr>
                                 <td class="font-mono fw-bold">#{{ $idx + 1 }}</td>
-                                <td><a href="{{ route('atlet.detail', $a->id) }}" class="fw-bold text-reset text-decoration-none">{{ $a->name }}</a></td>
+                                <td><a href="{{ route('atlet.detail', $a->id) }}" class="fw-semibold text-reset text-decoration-none">{{ $a->name }}</a></td>
                                 <td class="small text-muted-custom">{{ $a->contingent }}</td>
-                                <td><span class="badge bg-secondary bg-opacity-25 text-uppercase font-mono">{{ $a->category }}</span></td>
+                                <td><span class="px-2 py-1 rounded-2 small font-mono text-uppercase" style="background:var(--bg-subtle);border:1px solid var(--border-hairline);">{{ $a->category }}</span></td>
                                 <td class="text-center font-mono text-gold fw-bold">{{ $a->gold }}</td>
                                 <td class="text-center font-mono">{{ $a->silver }}</td>
                                 <td class="text-center font-mono">{{ $a->bronze }}</td>
                                 <td class="text-end"><span class="badge bg-danger rounded-pill px-3 font-mono">{{ $a->points }}</span></td>
                             </tr>
-                        @endforeach
+                        @empty
+                            <tr>
+                                <td colspan="8" class="text-center py-4 text-muted-custom">Tidak ada atlet yang cocok dengan pencarian Anda.</td>
+                            </tr>
+                        @endforelse
                     </tbody>
                 </table>
             </div>

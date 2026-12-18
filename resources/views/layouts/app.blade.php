@@ -5,14 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', config('silat.site_full_name')) | {{ config('silat.site_full_name') }}</title>
     <meta name="description" content="@yield('desc', config('silat.tagline'))">
-    <link rel="icon" type="image/png" href="{{ asset('assets/img/logo-818project.png') }}">
+    <link rel="icon" type="image/png" href="{{ asset('assets/img/logo-818project.png?v=20261218') }}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Rajdhani:wght@600;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@500;700&family=Source+Sans+3:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
-    <link href="{{ asset('assets/css/modern-818.css?v=20261217b') }}" rel="stylesheet">
+    <link href="{{ asset('assets/css/modern-818.css?v=20261218c') }}" rel="stylesheet">
     <script>
         window.APP_BASE_URL = @json(url('/'));
         (function () {
@@ -35,7 +35,7 @@
     <div class="container-1440 d-flex align-items-center justify-content-between gap-2 gap-xxl-3">
         <!-- Brand -->
         <a href="{{ route('home') }}" class="d-flex align-items-center gap-2 text-decoration-none flex-shrink-0">
-            <img src="{{ asset('assets/img/logo-818project.png') }}" alt="818project" class="brand-logo-img">
+            <img src="{{ asset('assets/img/logo-818project.png?v=20261218') }}" alt="818project" class="brand-logo-img">
             <div class="d-none d-sm-block">
                 <span class="brand-title">818<span class="text-crimson">PROJECT</span></span>
                 <span class="brand-sub">SCORING SYSTEM DAN VAR</span>
@@ -56,24 +56,24 @@
 
         <!-- Right Controls -->
         <div class="d-flex align-items-center gap-2 flex-shrink-0">
-            <button type="button" class="btn-icon-ghost" id="themeToggleBtn" title="Ganti Tema">
-                <i class="fa-solid fa-sun theme-icon-sun"></i>
-                <i class="fa-solid fa-moon theme-icon-moon"></i>
+            <button type="button" class="btn-icon-ghost" id="themeToggleBtn" title="Ganti Tema" aria-label="Ganti tema tampilan">
+                <i class="fa-solid fa-sun theme-icon-sun" aria-hidden="true"></i>
+                <i class="fa-solid fa-moon theme-icon-moon" aria-hidden="true"></i>
             </button>
             @if ($user)
                 <a href="{{ route('dashboard') }}" class="btn btn-crimson btn-sm rounded-3 px-3 py-2 d-none d-sm-inline-flex align-items-center gap-2">
-                    <i class="fa-solid fa-gauge-high"></i><span>Dashboard</span>
+                    <i class="fa-solid fa-gauge-high" aria-hidden="true"></i><span>Dashboard</span>
                 </a>
             @else
                 <a href="{{ route('login') }}" class="btn btn-outline-light-custom btn-sm rounded-3 px-3 py-2 d-none d-md-inline-flex align-items-center gap-2">
                     <span>Masuk</span>
                 </a>
                 <a href="{{ $waUrl }}" target="_blank" rel="noopener" class="btn btn-crimson btn-sm rounded-3 px-3 py-2 d-none d-sm-inline-flex align-items-center gap-2">
-                    <i class="fa-brands fa-whatsapp"></i><span>Konsultasi</span>
+                    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>Konsultasi</span>
                 </a>
             @endif
-            <button class="btn-icon-ghost d-xl-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenuDrawer">
-                <i class="fa-solid fa-bars"></i>
+            <button class="btn-icon-ghost d-xl-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenuDrawer" aria-label="Buka menu navigasi">
+                <i class="fa-solid fa-bars" aria-hidden="true"></i>
             </button>
         </div>
     </div>
@@ -83,21 +83,21 @@
 <div class="offcanvas offcanvas-end mobile-drawer" tabindex="-1" id="mobileMenuDrawer">
     <div class="offcanvas-header border-bottom border-secondary border-opacity-25">
         <div class="d-flex align-items-center gap-2">
-            <img src="{{ asset('assets/img/logo-818project.png') }}" alt="818project" class="brand-logo-img">
+            <img src="{{ asset('assets/img/logo-818project.png?v=20261218') }}" alt="818project" class="brand-logo-img">
             <span class="font-display fw-bold fs-5 text-white">818PROJECT</span>
         </div>
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
     </div>
     <div class="offcanvas-body d-flex flex-column justify-content-between">
         <div class="d-flex flex-column gap-1">
-            <a href="{{ route('home') }}" class="drawer-link"><span>01</span> Beranda</a>
-            <a href="{{ route('live-schedule') }}" class="drawer-link"><span>02</span> Live Match Schedule</a>
-            <a href="{{ route('scoring') }}" class="drawer-link"><span>03</span> Console Scoring &amp; VAR</a>
-            <a href="{{ route('fitur') }}" class="drawer-link"><span>04</span> Fitur &amp; Modul</a>
-            <a href="{{ route('kejuaraan') }}" class="drawer-link"><span>05</span> Kejuaraan</a>
-            <a href="{{ route('peringkat') }}" class="drawer-link"><span>06</span> Peringkat Atlet</a>
-            <a href="{{ route('berita') }}" class="drawer-link"><span>07</span> Berita</a>
-            <a href="{{ route('tentang') }}" class="drawer-link"><span>08</span> Tentang Kami</a>
+            <a href="{{ route('home') }}" class="drawer-link {{ request()->routeIs('home') ? 'active' : '' }}">Beranda</a>
+            <a href="{{ route('live-schedule') }}" class="drawer-link {{ request()->routeIs('live-schedule') ? 'active' : '' }}">Live Schedule</a>
+            <a href="{{ route('scoring') }}" class="drawer-link {{ request()->routeIs('scoring') ? 'active' : '' }}">Scoring &amp; VAR</a>
+            <a href="{{ route('fitur') }}" class="drawer-link {{ request()->routeIs('fitur') ? 'active' : '' }}">Fitur &amp; Modul</a>
+            <a href="{{ route('kejuaraan') }}" class="drawer-link {{ request()->routeIs('kejuaraan', 'event.detail') ? 'active' : '' }}">Kejuaraan</a>
+            <a href="{{ route('peringkat') }}" class="drawer-link {{ request()->routeIs('peringkat', 'atlet.detail') ? 'active' : '' }}">Peringkat Atlet</a>
+            <a href="{{ route('berita') }}" class="drawer-link {{ request()->routeIs('berita', 'berita.detail') ? 'active' : '' }}">Berita</a>
+            <a href="{{ route('tentang') }}" class="drawer-link {{ request()->routeIs('tentang') ? 'active' : '' }}">Tentang Kami</a>
         </div>
         <div class="pt-3 border-top border-secondary border-opacity-25 d-grid gap-2">
             <a href="{{ $user ? route('dashboard') : route('login') }}" class="btn btn-crimson fw-semibold rounded-3">
@@ -117,7 +117,7 @@
         <div class="row g-4">
             <div class="col-lg-4">
                 <div class="d-flex align-items-center gap-3 mb-3">
-                    <img src="{{ asset('assets/img/logo-818project.png') }}" alt="818project" class="brand-logo-footer">
+                    <img src="{{ asset('assets/img/logo-818project.png?v=20261218') }}" alt="818project" class="brand-logo-footer">
                     <div class="d-inline-flex flex-column">
                         <div class="font-display fw-bold fs-4 lh-1" style="letter-spacing:0.02em;">818<span class="text-crimson">PROJECT</span></div>
                         <div class="font-mono text-muted-custom w-100" style="font-size:0.51rem;letter-spacing:0;white-space:nowrap;text-align:justify;text-align-last:justify;margin-top:3px;">PENCAK SILAT SCORING &amp; VAR</div>
@@ -172,7 +172,7 @@
     </div>
 </footer>
 
-<button type="button" id="btnBackToTop" class="btn-back-top" title="Kembali ke atas"><i class="fa-solid fa-chevron-up"></i></button>
+<button type="button" id="btnBackToTop" class="btn-back-top" title="Kembali ke atas" aria-label="Kembali ke atas"><i class="fa-solid fa-chevron-up" aria-hidden="true"></i></button>
 <div class="position-fixed bottom-0 start-50 translate-middle-x p-3" style="z-index: 1090;">
     <div id="globalToast" class="toast align-items-center text-bg-dark border border-danger border-opacity-50" role="alert">
         <div class="d-flex">
@@ -186,7 +186,7 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.29/dist/lenis.min.js"></script>
-<script src="{{ asset('assets/js/app.js?v=20261206a') }}"></script>
+<script src="{{ asset('assets/js/app.js?v=20261218b') }}"></script>
 <script type="module" src="{{ asset('assets/js/motion-cards.js?v=20261206a') }}"></script>
 @if (session('toast'))
 <script>document.addEventListener('DOMContentLoaded', function(){ showToast818(@json(session('toast'))); });</script>

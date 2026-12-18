@@ -144,31 +144,24 @@
             });
         }
 
-        // Above-the-fold Hero Entrance
+        // Above-the-fold Hero Entrance (restrained, from visible default — never hides paragraphs)
         var heroSection = document.querySelector('main > section:first-child');
-        if (heroSection) {
-            var heroTexts = heroSection.querySelectorAll('.hero-crest-pill, h1, p.text-muted-custom');
-            if (heroTexts.length) {
-                gsap.from(heroTexts, {
-                    y: 26,
-                    opacity: 0,
-                    duration: 0.75,
-                    stagger: 0.09,
-                    ease: 'power3.out',
-                    clearProps: 'transform,opacity'
-                });
+        if (heroSection && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            var firstH1 = heroSection.querySelector('h1');
+            if (firstH1) {
+                gsap.fromTo(
+                    firstH1,
+                    { y: 12, opacity: 0.88 },
+                    { y: 0, opacity: 1, duration: 0.45, ease: 'power3.out', clearProps: 'transform,opacity' }
+                );
             }
             var heroStage = heroSection.querySelector('.hero-showcase-card, .arena-white-stage');
             if (heroStage) {
-                gsap.from(heroStage, {
-                    y: 32,
-                    scale: 0.97,
-                    opacity: 0,
-                    duration: 0.85,
-                    delay: 0.12,
-                    ease: 'power3.out',
-                    clearProps: 'transform,opacity'
-                });
+                gsap.fromTo(
+                    heroStage,
+                    { y: 14, opacity: 0.92 },
+                    { y: 0, opacity: 1, duration: 0.5, delay: 0.06, ease: 'power3.out', clearProps: 'transform,opacity' }
+                );
             }
         }
 

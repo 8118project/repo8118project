@@ -3,18 +3,19 @@
 
 @section('content')
 <section class="py-4">
-    <div class="container">
+    <div class="container-1440">
         <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3 mb-3">
             <div>
-                <div class="section-kicker mb-1"><span class="live-dot"></span> Sistem 818project · Tanding · Seni/Jurus · VAR · Drawing</div>
-                <h1 class="section-heading mb-0">CONSOLE SCORING, DEWAN, JURUS &amp; <span class="text-crimson">VAR</span></h1>
+                <h1 class="font-combat display-4 mb-0" style="color: var(--text-primary); line-height: 1;">CONSOLE SCORING, DEWAN, JURUS &amp; <span class="text-crimson">VAR</span></h1>
+                <p class="small text-muted-custom mb-0 mt-1">Simulasi interaktif sistem Tanding, Seni/Jurus, VAR 4-kamera, dan rekapan medali.</p>
             </div>
             <div class="d-flex flex-wrap gap-2">
-                <select id="arenaSelect" class="form-select form-select-sm bg-dark text-white border-secondary rounded-pill px-3" style="width:auto;">
+                <label for="arenaSelect" class="visually-hidden">Pilih Arena</label>
+                <select id="arenaSelect" class="form-select form-select-sm rounded-3 px-3" style="width:auto;">
                     <option value="ARENA A · PARTAI 024">ARENA A · PARTAI 024 (Final Remaja E Putra)</option>
                     <option value="ARENA B · PARTAI 019">ARENA B · PARTAI 019 (Semifinal Dewasa C Putra)</option>
                 </select>
-                <button type="button" class="btn btn-outline-light-custom btn-sm rounded-pill px-3" id="btnResetMatch"><i class="fa-solid fa-rotate-left me-1"></i>Reset Partai</button>
+                <button type="button" class="btn btn-outline-light-custom btn-sm rounded-3 px-3" id="btnResetMatch"><i class="fa-solid fa-rotate-left me-1" aria-hidden="true"></i>Reset Partai</button>
             </div>
         </div>
 
@@ -44,11 +45,11 @@
                             <div class="text-center lh-sm"><div class="fw-extrabold text-dark fs-6" id="displayArenaLabel">KELAS E / PUTRA</div><div class="fw-bold text-secondary small">REMAJA / FINAL</div></div>
                             <div class="p818-hexagon"><div style="font-size:0.62rem; font-weight:700;">PARTAI</div><div style="font-size:1.6rem; font-weight:800; line-height:1;">24</div></div>
                             <div class="text-center d-flex flex-column align-items-center">
-                                <div class="font-mono fw-extrabold text-dark fs-2 lh-1" id="matchTimer">02:00</div>
+                                <div class="font-mono fw-extrabold text-dark fs-2 lh-1 tabular-nums" id="matchTimer">02:00</div>
                                 <div class="d-flex gap-1 mt-1">
-                                    <button type="button" class="btn btn-success btn-sm py-0 px-2" id="btnTimerStart"><i class="fa-solid fa-play" style="font-size:10px"></i></button>
-                                    <button type="button" class="btn btn-secondary btn-sm py-0 px-2" id="btnTimerPause"><i class="fa-solid fa-pause" style="font-size:10px"></i></button>
-                                    <button type="button" class="btn btn-outline-dark btn-sm py-0 px-2" id="btnTimerReset"><i class="fa-solid fa-rotate-left" style="font-size:10px"></i></button>
+                                    <button type="button" class="btn btn-success btn-sm py-0 px-2" id="btnTimerStart" aria-label="Mulai timer"><i class="fa-solid fa-play" style="font-size:10px" aria-hidden="true"></i></button>
+                                    <button type="button" class="btn btn-secondary btn-sm py-0 px-2" id="btnTimerPause" aria-label="Jeda timer"><i class="fa-solid fa-pause" style="font-size:10px" aria-hidden="true"></i></button>
+                                    <button type="button" class="btn btn-outline-dark btn-sm py-0 px-2" id="btnTimerReset" aria-label="Reset timer"><i class="fa-solid fa-rotate-left" style="font-size:10px" aria-hidden="true"></i></button>
                                 </div>
                             </div>
                         </div>

@@ -58,7 +58,7 @@
         </div>
 
         <!-- KPI -->
-        <div class="row g-3 mb-4">
+        <div class="row g-3 mb-4 tabular-nums">
             @foreach ([
                 ['Total Pendaftaran', $kpi['total'], 'text-gold'],
                 ['Terverifikasi', $kpi['verified'], 'text-success'],
@@ -68,8 +68,8 @@
             ] as $k)
                 <div class="col-6 col-lg">
                     <div class="bento-card p-3 text-center h-100">
-                        <div class="small font-mono text-muted-custom text-uppercase">{{ $k[0] }}</div>
-                        <div class="font-combat fw-bold display-6 {{ $k[2] }}">{{ number_format($k[1]) }}</div>
+                        <div class="small text-muted-custom">{{ $k[0] }}</div>
+                        <div class="font-combat display-6 {{ $k[2] }}">{{ number_format($k[1]) }}</div>
                     </div>
                 </div>
             @endforeach
@@ -95,14 +95,14 @@
                         <h5 class="font-display fw-bold fs-4 mb-0">{{ $isOfficial ? 'ATLET KONTINGEN SAYA' : 'DATA PENDAFTARAN MASUK' }}</h5>
                         <div class="d-flex flex-wrap gap-2">
                             @if ($isSuper)
-                                <select name="event" class="form-select form-select-sm bg-dark text-white border-secondary" style="width:auto;max-width:260px;" onchange="this.form.submit()">
+                                <select name="event" aria-label="Filter event" class="form-select form-select-sm" style="width:auto;max-width:260px;" onchange="this.form.submit()">
                                     <option value="all">Semua Event</option>
                                     @foreach ($allEvents as $e)
                                         <option value="{{ $e->slug }}" @selected($eventFilter === $e->slug)>{{ \Illuminate\Support\Str::limit($e->title, 40) }}</option>
                                     @endforeach
                                 </select>
                             @endif
-                            <select name="status" class="form-select form-select-sm bg-dark text-white border-secondary" style="width:auto;" onchange="this.form.submit()">
+                            <select name="status" aria-label="Filter status" class="form-select form-select-sm" style="width:auto;" onchange="this.form.submit()">
                                 <option value="all">Semua Status</option>
                                 @foreach (array_keys($statusColors) as $st)
                                     <option value="{{ $st }}" @selected($statusFilter === $st)>{{ $st }}</option>

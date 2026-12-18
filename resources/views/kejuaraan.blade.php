@@ -4,64 +4,62 @@
 @section('content')
 <section class="py-5">
     <div class="container-1440">
-        <div class="text-center mb-4">
-            <div class="section-kicker justify-content-center mb-1"><i class="fa-solid fa-trophy"></i> Direktori Event</div>
-            <h1 class="section-heading display-4">DIREKTORI KEJUARAAN PENCAK SILAT</h1>
-            <p class="text-muted-custom mx-auto" style="max-width:680px;">Pilih kategori kejuaraan yang sedang dibuka pendaftarannya, sedang berlangsung live, atau lihat arsip lengkap event yang telah selesai.</p>
+        <div class="mb-4">
+            <h1 class="font-combat display-3 mb-2" style="color: var(--text-primary); line-height: 0.98;">DIREKTORI KEJUARAAN PENCAK SILAT</h1>
+            <p class="text-muted-custom mb-0" style="font-size: 1.05rem; max-width: 64ch;">
+                Filter kejuaraan yang sedang membuka pendaftaran, sedang berlangsung live, atau arsip resmi event yang telah selesai.
+            </p>
         </div>
 
         {{-- Navigasi Cepat Status Event --}}
-        <div class="d-flex flex-wrap justify-content-center gap-2 mb-4">
+        <div class="d-flex flex-wrap gap-2 mb-4 tabular-nums">
             <a href="{{ route('kejuaraan', array_filter(['q' => $q])) }}"
-               class="btn rounded-pill px-4 fw-semibold {{ $status === 'all' ? 'btn-crimson' : 'btn-outline-secondary text-reset' }}">
-                <i class="fa-solid fa-layer-group me-1"></i> Semua Event
+               class="btn rounded-3 px-3 py-2 fw-semibold {{ $status === 'all' ? 'btn-crimson' : 'btn-outline-light-custom' }}">
+                Semua Event
                 <span class="badge bg-dark bg-opacity-50 ms-1 font-mono">{{ $totalMatching }}</span>
             </a>
             @if ($openEvents->count() > 0)
             <a href="{{ route('kejuaraan', array_filter(['status' => 'open', 'q' => $q])) }}"
-               class="btn rounded-pill px-4 fw-semibold {{ $status === 'open' ? 'btn-warning text-dark' : 'btn-outline-warning' }}">
-                <i class="fa-solid fa-clipboard-check me-1"></i> Pendaftaran Dibuka
-                <span class="badge {{ $status === 'open' ? 'bg-dark text-white' : 'bg-warning text-dark' }} ms-1 font-mono">{{ $openEvents->count() }}</span>
+               class="btn rounded-3 px-3 py-2 fw-semibold {{ $status === 'open' ? 'btn-warning text-dark' : 'btn-outline-light-custom' }}">
+                Pendaftaran Dibuka
+                <span class="badge bg-warning text-dark ms-1 font-mono">{{ $openEvents->count() }}</span>
             </a>
             @endif
             @if ($upcomingEvents->count() > 0)
             <a href="{{ route('kejuaraan', array_filter(['status' => 'upcoming', 'q' => $q])) }}"
-               class="btn rounded-pill px-4 fw-semibold {{ $status === 'upcoming' ? 'btn-info text-dark' : 'btn-outline-info' }}">
-                <i class="fa-solid fa-calendar-check me-1"></i> Pendaftaran Ditutup · Akan Datang
-                <span class="badge {{ $status === 'upcoming' ? 'bg-dark text-white' : 'bg-info text-dark' }} ms-1 font-mono">{{ $upcomingEvents->count() }}</span>
+               class="btn rounded-3 px-3 py-2 fw-semibold {{ $status === 'upcoming' ? 'btn-info text-dark' : 'btn-outline-light-custom' }}">
+                Akan Datang
+                <span class="badge bg-info text-dark ms-1 font-mono">{{ $upcomingEvents->count() }}</span>
             </a>
             @endif
             @if ($liveEvents->count() > 0)
             <a href="{{ route('kejuaraan', array_filter(['status' => 'live', 'q' => $q])) }}"
-               class="btn rounded-pill px-4 fw-semibold {{ $status === 'live' ? 'btn-danger' : 'btn-outline-danger' }}">
-                <span class="d-inline-block rounded-circle bg-white me-1" style="width:8px;height:8px;vertical-align:middle;{{ $status !== 'live' ? 'background:#ef4444!important;' : '' }}"></span>
-                Sedang Berlangsung
-                <span class="badge bg-dark bg-opacity-50 ms-1 font-mono">{{ $liveEvents->count() }}</span>
+               class="btn rounded-3 px-3 py-2 fw-semibold {{ $status === 'live' ? 'btn-danger' : 'btn-outline-light-custom' }}">
+                <span class="live-dot me-1"></span>Sedang Berlangsung
+                <span class="badge bg-danger ms-1 font-mono">{{ $liveEvents->count() }}</span>
             </a>
             @endif
             <a href="{{ route('kejuaraan', array_filter(['status' => 'finished', 'q' => $q])) }}"
-               class="btn rounded-pill px-4 fw-semibold {{ $status === 'finished' ? 'btn-success' : 'btn-outline-success' }}">
-                <i class="fa-solid fa-clock-rotate-left me-1"></i> Event Selesai (History)
-                <span class="badge bg-dark bg-opacity-50 ms-1 font-mono">{{ $finishedEvents->count() }}</span>
+               class="btn rounded-3 px-3 py-2 fw-semibold {{ $status === 'finished' ? 'btn-success' : 'btn-outline-light-custom' }}">
+                Arsip Selesai
+                <span class="badge bg-success ms-1 font-mono">{{ $finishedEvents->count() }}</span>
             </a>
         </div>
 
         {{-- Form Pencarian --}}
-        <form method="get" action="{{ route('kejuaraan') }}" class="glass-card p-3 mb-5">
+        <form method="get" action="{{ route('kejuaraan') }}" class="bento-card p-3 mb-5">
             @if ($status !== 'all')
                 <input type="hidden" name="status" value="{{ $status }}">
             @endif
             <div class="row g-2 align-items-center">
                 <div class="col-md-9">
-                    <div class="input-group">
-                        <span class="input-group-text bg-transparent border-secondary border-opacity-50 text-muted-custom"><i class="fa-solid fa-magnifying-glass"></i></span>
-                        <input type="text" name="q" value="{{ $q }}" class="form-control bg-transparent text-reset border-secondary border-opacity-50" placeholder="Cari nama kejuaraan, kota, atau GOR...">
-                    </div>
+                    <label for="kejuaraanSearch" class="visually-hidden">Cari nama kejuaraan, kota, atau GOR</label>
+                    <input type="text" id="kejuaraanSearch" name="q" value="{{ $q }}" class="form-control" placeholder="Cari nama kejuaraan, kota, atau GOR...">
                 </div>
                 <div class="col-md-3 d-flex gap-2">
-                    <button type="submit" class="btn btn-crimson rounded-pill flex-grow-1">Cari Event</button>
+                    <button type="submit" class="btn btn-crimson rounded-3 py-2 flex-grow-1 fw-semibold">Cari Event</button>
                     @if ($q !== '')
-                        <a href="{{ route('kejuaraan', $status !== 'all' ? ['status' => $status] : []) }}" class="btn btn-outline-secondary rounded-pill" title="Reset Pencarian"><i class="fa-solid fa-xmark"></i></a>
+                        <a href="{{ route('kejuaraan', $status !== 'all' ? ['status' => $status] : []) }}" class="btn btn-outline-light-custom rounded-3" title="Reset Pencarian" aria-label="Reset pencarian"><i class="fa-solid fa-xmark" aria-hidden="true"></i></a>
                     @endif
                 </div>
             </div>

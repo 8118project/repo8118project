@@ -3,7 +3,7 @@
 
 @section('content')
 <section class="py-4">
-    <div class="container">
+    <div class="container-1440">
         <!-- Back + Multi-Event Quick Switcher -->
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
             <a href="{{ route('live-schedule') }}" class="text-muted-custom text-decoration-none small font-mono">
@@ -50,19 +50,19 @@
             @foreach ($matches as $m)
                 <div class="col-md-6 col-lg-4">
                     <div class="bento-card glass-card-hover p-3 h-100">
-                        <div class="d-flex justify-content-between align-items-center mb-2 small font-mono">
-                            <span class="badge bg-dark border border-secondary">{{ $m->arena }} · PARTAI #{{ $m->match_number }}</span>
+                        <div class="d-flex justify-content-between align-items-center mb-2 small font-mono tabular-nums">
+                            <span class="px-2 py-1 rounded-2" style="background:var(--bg-subtle);border:1px solid var(--border-hairline);color:var(--text-primary);">{{ $m->arena }} · PARTAI #{{ $m->match_number }}</span>
                             <span class="badge {{ $m->status === 'live' ? 'bg-danger' : ($m->status === 'next' ? 'bg-warning text-dark' : 'bg-success') }} text-uppercase">{{ $m->status }}</span>
                         </div>
                         <div class="small fw-semibold mb-1">{{ $m->class_name }} <span class="text-muted-custom">· {{ $m->stage }}</span></div>
-                        <div class="small font-mono text-gold mb-2">Babak {{ $m->round }} · Timer {{ $m->timer_display }} · {{ $m->source_app }}</div>
-                        <div class="d-flex justify-content-between align-items-center p-2 rounded bg-primary bg-opacity-10 border-start border-4 border-primary mb-1 small">
-                            <div><div class="fw-bold">{{ $m->blue_name }}</div><div class="text-muted-custom" style="font-size:11px">{{ $m->blue_contingent }}</div></div>
-                            <span class="font-mono fw-bold fs-4 text-info">{{ $m->blue_score }}</span>
+                        <div class="small font-mono text-gold mb-2 tabular-nums">Babak {{ $m->round }} · Timer {{ $m->timer_display }} · {{ $m->source_app }}</div>
+                        <div class="d-flex justify-content-between align-items-center p-2 rounded-3 bg-primary bg-opacity-10 border border-primary border-opacity-25 mb-2 small">
+                            <div><div class="fw-bold">{{ $m->blue_name }}</div><div class="text-muted-custom" style="font-size:12px">{{ $m->blue_contingent }}</div></div>
+                            <span class="font-mono fw-bold fs-4 text-info tabular-nums">{{ $m->blue_score }}</span>
                         </div>
-                        <div class="d-flex justify-content-between align-items-center p-2 rounded bg-danger bg-opacity-10 border-start border-4 border-danger small">
-                            <div><div class="fw-bold">{{ $m->red_name }}</div><div class="text-muted-custom" style="font-size:11px">{{ $m->red_contingent }}</div></div>
-                            <span class="font-mono fw-bold fs-4 text-danger">{{ $m->red_score }}</span>
+                        <div class="d-flex justify-content-between align-items-center p-2 rounded-3 bg-danger bg-opacity-10 border border-danger border-opacity-25 small">
+                            <div><div class="fw-bold">{{ $m->red_name }}</div><div class="text-muted-custom" style="font-size:12px">{{ $m->red_contingent }}</div></div>
+                            <span class="font-mono fw-bold fs-4 text-danger tabular-nums">{{ $m->red_score }}</span>
                         </div>
                     </div>
                 </div>
@@ -99,17 +99,17 @@
         grid.innerHTML = list.map(function (m) {
             var bCls = m.status === 'live' ? 'bg-danger' : (m.status === 'next' ? 'bg-warning text-dark' : 'bg-success');
             return '<div class="col-md-6 col-lg-4"><div class="bento-card glass-card-hover p-3 h-100">' +
-                '<div class="d-flex justify-content-between align-items-center mb-2 small font-mono">' +
-                '<span class="badge bg-dark border border-secondary">' + m.arena + ' · PARTAI #' + m.match_number + '</span>' +
+                '<div class="d-flex justify-content-between align-items-center mb-2 small font-mono tabular-nums">' +
+                '<span class="px-2 py-1 rounded-2" style="background:var(--bg-subtle);border:1px solid var(--border-hairline);color:var(--text-primary);">' + m.arena + ' · PARTAI #' + m.match_number + '</span>' +
                 '<span class="badge ' + bCls + ' text-uppercase">' + m.status + '</span></div>' +
                 '<div class="small fw-semibold mb-1">' + m.class_name + ' <span class="text-muted-custom">· ' + m.stage + '</span></div>' +
-                '<div class="small font-mono text-gold mb-2">Babak ' + m.round + ' · Timer ' + m.timer_display + ' · ' + m.source_app + '</div>' +
-                '<div class="d-flex justify-content-between align-items-center p-2 rounded bg-primary bg-opacity-10 border-start border-4 border-primary mb-1 small">' +
-                '<div><div class="fw-bold">' + m.blue_name + '</div><div class="text-muted-custom" style="font-size:11px">' + m.blue_contingent + '</div></div>' +
-                '<span class="font-mono fw-bold fs-4 text-info">' + m.blue_score + '</span></div>' +
-                '<div class="d-flex justify-content-between align-items-center p-2 rounded bg-danger bg-opacity-10 border-start border-4 border-danger small">' +
-                '<div><div class="fw-bold">' + m.red_name + '</div><div class="text-muted-custom" style="font-size:11px">' + m.red_contingent + '</div></div>' +
-                '<span class="font-mono fw-bold fs-4 text-danger">' + m.red_score + '</span></div></div></div>';
+                '<div class="small font-mono text-gold mb-2 tabular-nums">Babak ' + m.round + ' · Timer ' + m.timer_display + ' · ' + m.source_app + '</div>' +
+                '<div class="d-flex justify-content-between align-items-center p-2 rounded-3 bg-primary bg-opacity-10 border border-primary border-opacity-25 mb-2 small">' +
+                '<div><div class="fw-bold">' + m.blue_name + '</div><div class="text-muted-custom" style="font-size:12px">' + m.blue_contingent + '</div></div>' +
+                '<span class="font-mono fw-bold fs-4 text-info tabular-nums">' + m.blue_score + '</span></div>' +
+                '<div class="d-flex justify-content-between align-items-center p-2 rounded-3 bg-danger bg-opacity-10 border border-danger border-opacity-25 small">' +
+                '<div><div class="fw-bold">' + m.red_name + '</div><div class="text-muted-custom" style="font-size:12px">' + m.red_contingent + '</div></div>' +
+                '<span class="font-mono fw-bold fs-4 text-danger tabular-nums">' + m.red_score + '</span></div></div></div>';
         }).join('');
     }
 

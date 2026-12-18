@@ -6,10 +6,9 @@
     <div class="container-1440">
         <!-- Header -->
         <div class="mb-5">
-            <div class="section-kicker mb-1"><span class="live-dot"></span> Multi-Event Match Center</div>
-            <h1 class="font-combat fw-bold display-5 mb-2">LIVE SCHEDULE &amp; HISTORY EVENT</h1>
-            <p class="text-muted-custom mb-0" style="max-width:680px;">
-                Pilih kejuaraan yang sedang berlangsung untuk memantau jadwal partai &amp; skor secara real-time, atau buka arsip <strong>History Event</strong> untuk melihat statistik peserta, daftar juara, rekapan medali, dan riwayat skor pertandingan.
+            <h1 class="font-combat display-3 mb-2" style="color: var(--text-primary); line-height: 0.98;">LIVE SCHEDULE &amp; HISTORY EVENT</h1>
+            <p class="text-muted-custom mb-0" style="font-size: 1.05rem; max-width: 62ch;">
+                Pantau jadwal partai dan skor kejuaraan yang sedang berlangsung secara langsung, atau buka arsip <strong>History Event</strong> untuk melihat statistik peserta, daftar juara, dan rekap medali.
             </p>
         </div>
 
@@ -53,7 +52,7 @@
                                     </div>
                                 </div>
                                 <div class="p-4 d-flex justify-content-between align-items-center flex-wrap gap-3">
-                                    <div class="d-flex gap-3 small font-mono">
+                                    <div class="d-flex gap-3 small font-mono tabular-nums">
                                         <span><strong class="text-crimson">{{ $running }}</strong> Partai Live</span>
                                         <span><strong class="text-gold">{{ $total }}</strong> Partai Terjadwal</span>
                                         <span><strong>{{ number_format($ev->athletes_count) }}</strong> Atlet</span>
@@ -99,14 +98,14 @@
                                 </div>
                             </div>
                             <div class="p-4 d-flex flex-column justify-content-between flex-grow-1">
-                                <div class="d-flex flex-wrap gap-2 mb-3 small font-mono">
-                                    <span class="badge bg-dark border border-secondary px-2 py-2"><i class="fa-solid fa-chart-pie text-info me-1"></i>Statistik {{ number_format($ev->athletes_count) }} Atlet</span>
-                                    <span class="badge bg-dark border border-secondary px-2 py-2"><i class="fa-solid fa-trophy text-gold me-1"></i>Daftar Juara</span>
-                                    <span class="badge bg-dark border border-secondary px-2 py-2"><i class="fa-solid fa-medal text-crimson me-1"></i>Rekap Medali</span>
-                                    <span class="badge bg-dark border border-secondary px-2 py-2"><i class="fa-solid fa-list-check text-success me-1"></i>History Skor</span>
+                                <div class="d-flex flex-wrap gap-2 mb-3 small font-mono tabular-nums">
+                                    <span class="px-2 py-1 rounded-2" style="background:var(--bg-subtle);border:1px solid var(--border-hairline);color:var(--text-primary);"><i class="fa-solid fa-chart-pie text-info me-1" aria-hidden="true"></i>{{ number_format($ev->athletes_count) }} Atlet</span>
+                                    <span class="px-2 py-1 rounded-2" style="background:var(--bg-subtle);border:1px solid var(--border-hairline);color:var(--text-primary);"><i class="fa-solid fa-trophy text-gold me-1" aria-hidden="true"></i>Daftar Juara</span>
+                                    <span class="px-2 py-1 rounded-2" style="background:var(--bg-subtle);border:1px solid var(--border-hairline);color:var(--text-primary);"><i class="fa-solid fa-medal text-crimson me-1" aria-hidden="true"></i>Rekap Medali</span>
+                                    <span class="px-2 py-1 rounded-2" style="background:var(--bg-subtle);border:1px solid var(--border-hairline);color:var(--text-primary);"><i class="fa-solid fa-list-check text-success me-1" aria-hidden="true"></i>History Skor</span>
                                 </div>
                                 <div class="d-flex justify-content-between align-items-center">
-                                    <span class="small text-muted-custom">{{ $ev->contingents_count }} Kontingen &middot; {{ $ev->arenas }} Gelanggang</span>
+                                    <span class="small text-muted-custom tabular-nums">{{ $ev->contingents_count }} Kontingen &middot; {{ $ev->arenas }} Gelanggang</span>
                                     <span class="btn btn-outline-light-custom btn-sm rounded-3 px-3">Lihat Hasil &amp; Arsip &rarr;</span>
                                 </div>
                             </div>

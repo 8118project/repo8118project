@@ -3,44 +3,49 @@
 
 @section('content')
 <section class="py-5">
-    <div class="container" style="max-width:480px;">
-        <div class="glass-card p-4 p-md-5">
+    <div class="container" style="max-width:460px;">
+        <div class="bento-card p-4 p-md-5">
             <div class="text-center mb-4">
-                <img src="{{ asset('assets/img/logo-818project.png') }}" alt="Logo 818project" class="brand-logo-auth mb-3">
-                <div><span class="badge bg-warning text-dark font-mono px-3 py-1 mb-2">LOGIN PENDAFTARAN &amp; REGISTRASI</span></div>
-                <h1 class="font-display fw-extrabold fs-2 mb-1">818-PROJECT.COM</h1>
-                <p class="small text-muted-custom mb-0">Super Admin · Admin Event · Official Kontingen</p>
+                <img src="{{ asset('assets/img/logo-818project.png?v=20261218') }}" alt="Logo 818project" class="brand-logo-auth mb-3">
+                <h1 class="font-combat display-5 mb-1" style="color: var(--text-primary);">MASUK PORTAL 818PROJECT</h1>
+                <p class="small text-muted-custom mb-0">Super Admin &middot; Admin Event &middot; Official Kontingen</p>
             </div>
 
             @if (session('toast'))
-                <div class="alert alert-success py-2 small">{{ session('toast') }}</div>
+                <div class="alert alert-success py-2 small" role="status">{{ session('toast') }}</div>
             @endif
             @if ($errors->any())
-                <div class="alert alert-danger py-2 small">{{ $errors->first() }}</div>
+                <div class="alert alert-danger py-2 small" role="alert">{{ $errors->first() }}</div>
             @endif
 
-            <form method="post" action="{{ route('login.post') }}" class="d-grid gap-3 mb-3">
+            <form method="post" action="{{ route('login.post') }}" class="d-grid gap-3 mb-4">
                 @csrf
-                <input type="email" name="email" value="{{ old('email') }}" required class="form-control py-2 px-3" placeholder="Email akun">
-                <input type="password" name="password" required class="form-control py-2 px-3" placeholder="Kata sandi">
-                <button type="submit" class="btn btn-crimson rounded-pill fw-bold">Masuk ke Dashboard &rarr;</button>
+                <div>
+                    <label for="loginEmail" class="form-label small fw-semibold mb-1">Email Akun</label>
+                    <input type="email" id="loginEmail" name="email" value="{{ old('email') }}" required autocomplete="email" class="form-control py-2 px-3" placeholder="nama@kontingen.id">
+                </div>
+                <div>
+                    <label for="loginPassword" class="form-label small fw-semibold mb-1">Kata Sandi</label>
+                    <input type="password" id="loginPassword" name="password" required autocomplete="current-password" class="form-control py-2 px-3" placeholder="Masukkan kata sandi">
+                </div>
+                <button type="submit" class="btn btn-crimson rounded-3 py-2 fw-semibold">Masuk ke Dashboard &rarr;</button>
             </form>
 
             @if (config('app.debug'))
-                <div class="small font-mono text-muted-custom text-center mb-2">MODE DEMO (hanya saat APP_DEBUG=true)</div>
-                <div class="row g-2 mb-3">
+                <div class="small font-mono text-muted-custom text-center mb-2">AKSES CEPAT DEMO (APP_DEBUG=true)</div>
+                <div class="row g-2 mb-4">
                     @foreach ([['super_admin', 'Super Admin', 'btn-gold'], ['event_admin', 'Admin Event', 'btn-outline-light-custom'], ['official', 'Official', 'btn-outline-light-custom']] as $d)
                         <div class="col-4">
                             <form method="post" action="{{ route('login.post') }}">@csrf
                                 <input type="hidden" name="demo_role" value="{{ $d[0] }}">
-                                <button type="submit" class="btn {{ $d[2] }} btn-sm w-100 rounded-pill">{{ $d[1] }}</button>
+                                <button type="submit" class="btn {{ $d[2] }} btn-sm w-100 rounded-3">{{ $d[1] }}</button>
                             </form>
                         </div>
                     @endforeach
                 </div>
             @endif
 
-            <div class="text-center small text-muted-custom">Official belum punya akun? <a href="{{ route('register') }}" class="text-crimson fw-bold text-decoration-none">Daftar Official</a></div>
+            <div class="text-center small text-muted-custom">Official belum punya akun? <a href="{{ route('register') }}" class="text-crimson fw-semibold text-decoration-none">Daftar Official</a></div>
         </div>
     </div>
 </section>
