@@ -136,7 +136,6 @@
         <div class="bento-card p-4 p-lg-5">
             <div class="row g-4 align-items-center">
                 <div class="col-lg-7">
-                    <div class="section-kicker mb-2"><i class="fa-solid fa-book-open text-gold" aria-hidden="true"></i>PROLOG &amp; KUALIFIKASI RESMI</div>
                     <h2 class="font-combat fs-1 mb-2" style="color: var(--text-primary); line-height: 1.04;">
                         OBJEKTIVITAS PENILAIAN REAL-TIME UNTUK TANDING &amp; SENI TGR
                     </h2>
