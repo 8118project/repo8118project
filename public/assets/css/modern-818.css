@@ -364,9 +364,15 @@ main#mainContent,
     transition: width 0.08s linear;
 }
 
-/* Full-Width Modern Frosted Header */
+/* Full-Width Modern Frosted Sticky Header -> Floating Glass Pill on Scroll */
 .site-navbar {
-    height: 68px;
+    height: 70px;
+    top: 0;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    max-width: 100%;
+    border-radius: 0;
     background: var(--header-bg);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
@@ -374,13 +380,37 @@ main#mainContent,
     display: flex;
     align-items: center;
     z-index: 1040;
-    transition: background-color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, backdrop-filter 0.3s ease;
+    transition:
+        height 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        top 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        max-width 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        border-radius 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
 }
 .site-navbar.is-scrolled {
-    backdrop-filter: blur(26px) saturate(160%);
-    -webkit-backdrop-filter: blur(26px) saturate(160%);
-    border-bottom-color: rgba(225, 29, 72, 0.22);
-    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.34);
+    height: 58px;
+    background: rgba(9, 13, 22, 0.88);
+    backdrop-filter: blur(26px) saturate(170%);
+    -webkit-backdrop-filter: blur(26px) saturate(170%);
+    border-bottom: 1px solid rgba(225, 29, 72, 0.38);
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45), 0 0 22px rgba(220, 38, 38, 0.14);
+}
+@media (min-width: 992px) {
+    .site-navbar.is-scrolled {
+        top: 10px;
+        left: 16px;
+        right: 16px;
+        max-width: 1180px;
+        border-radius: 16px;
+        border: 1px solid rgba(225, 29, 72, 0.36);
+    }
+}
+[data-theme="light"] .site-navbar.is-scrolled {
+    background: rgba(255, 255, 255, 0.9);
+    border-color: rgba(220, 38, 38, 0.28);
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
 }
 
 .brand-logo-img {
@@ -388,6 +418,10 @@ main#mainContent,
     width: auto;
     object-fit: contain;
     filter: drop-shadow(0 2px 6px rgba(0,0,0,0.4));
+    transition: height 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.site-navbar.is-scrolled .brand-logo-img {
+    height: 38px;
 }
 .brand-logo-footer { height: 64px; width: auto; object-fit: contain; }
 .brand-logo-auth { height: 104px; width: auto; object-fit: contain; }
