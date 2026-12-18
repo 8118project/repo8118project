@@ -10,7 +10,7 @@
 <section class="hero-arena-wrap pt-4 pt-lg-5 pb-5">
     <div class="container-1440 position-relative">
         <div class="row align-items-center g-4 g-lg-5">
-            <div class="col-lg-7">
+            <div class="col-lg-7 order-2 order-lg-1">
                 <div class="section-kicker mb-2">PENCAK SILAT SCORING SYSTEM &middot; VIDEO ASSISTANT REFEREE (VAR) &middot; BROADCASTING / STREAMING</div>
                 <h1 class="split-flap-headline mb-3"
                     id="heroSplitFlap"
@@ -65,7 +65,7 @@
             </div>
 
             <!-- Interactive Broadcast Scoreboard Preview -->
-            <div class="col-lg-5">
+            <div class="col-lg-5 order-1 order-lg-2">
                 <div class="hero-showcase-card p-4">
                     <div class="text-center pb-3 mb-3 border-bottom" style="border-color: var(--border-hairline) !important;">
                         <img src="{{ asset('assets/img/logo-818project.png?v=20261218') }}" alt="Logo 818project Pencak Silat Scoring dan VAR" class="img-fluid mb-3" style="max-height: 195px; width: auto;">
@@ -135,7 +135,7 @@
     <div class="container-1440">
         <div class="bento-card p-4 p-lg-5">
             <div class="row g-4 align-items-center">
-                <div class="col-lg-7">
+                <div class="col-lg-7 order-2 order-lg-1">
                     <div class="section-kicker mb-2"><i class="fa-solid fa-book-open text-gold" aria-hidden="true"></i>PROLOG &amp; KUALIFIKASI RESMI</div>
                     <h2 class="font-combat fs-1 mb-2" style="color: var(--text-primary); line-height: 1.04;">
                         OBJEKTIVITAS PENILAIAN REAL-TIME UNTUK TANDING &amp; SENI TGR
