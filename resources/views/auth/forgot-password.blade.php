@@ -11,7 +11,7 @@
     <div class="container" style="max-width:460px;">
         <div class="auth-brutal-card p-4 p-md-5">
             <div class="text-center mb-4">
-                <img src="{{ asset('assets/img/logo-818project.png?v=20261218') }}" alt="818project" class="mb-3" style="height:112px;width:auto;object-fit:contain;">
+                <img src="{{ asset('assets/img/logo-818project.png?v=20261219') }}" alt="818project" class="mb-3" style="height:112px;width:auto;object-fit:contain;">
                 <h1 class="font-combat mb-1" style="font-size:2.1rem;line-height:0.98;color:var(--text-primary);">LUPA KATA SANDI</h1>
                 <p class="small text-muted-custom mb-0">Masukkan email akun Anda untuk menerima link reset kata sandi atau hubungi Admin via WhatsApp.</p>
             </div>

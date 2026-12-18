@@ -15,11 +15,11 @@
     <meta property="og:description" content="@yield('desc', config('silat.tagline'))">
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:image" content="{{ asset('assets/img/logo-818project.png?v=20261218') }}">
+    <meta property="og:image" content="{{ asset('assets/img/logo-818project.png?v=20261219') }}">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="@yield('title', config('silat.site_full_name'))">
     <meta name="twitter:description" content="@yield('desc', config('silat.tagline'))">
-    <meta name="twitter:image" content="{{ asset('assets/img/logo-818project.png?v=20261218') }}">
+    <meta name="twitter:image" content="{{ asset('assets/img/logo-818project.png?v=20261219') }}">
 
     @php
         $orgSchema = [
@@ -39,7 +39,7 @@
         ];
     @endphp
     <script type="application/ld+json">{!! json_encode($orgSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
-    <link rel="icon" type="image/png" href="{{ asset('assets/img/logo-818project.png?v=20261218') }}">
+    <link rel="icon" type="image/png" href="{{ asset('assets/img/logo-818project.png?v=20261219') }}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -75,7 +75,7 @@
     <div class="container-1440 d-flex align-items-center justify-content-between gap-2 gap-xxl-3">
         <!-- Brand -->
         <a href="{{ route('home') }}" class="d-flex align-items-center gap-2 text-decoration-none flex-shrink-0">
-            <img src="{{ asset('assets/img/logo-818project.png?v=20261218') }}" alt="818project" class="brand-logo-img">
+            <img src="{{ asset('assets/img/logo-818project.png?v=20261219') }}" alt="818project" class="brand-logo-img">
             <div class="d-none d-sm-block">
                 <span class="brand-title">818<span class="text-crimson">PROJECT</span></span>
                 <span class="brand-sub">SCORING SYSTEM DAN VAR</span>
@@ -123,7 +123,7 @@
 <div class="offcanvas offcanvas-end mobile-drawer" tabindex="-1" id="mobileMenuDrawer">
     <div class="offcanvas-header border-bottom border-secondary border-opacity-25 py-2-5 px-3">
         <div class="d-flex align-items-center gap-2">
-            <img src="{{ asset('assets/img/logo-818project.png?v=20261218') }}" alt="818project" style="height:40px;width:auto;object-fit:contain;">
+            <img src="{{ asset('assets/img/logo-818project.png?v=20261219') }}" alt="818project" style="height:40px;width:auto;object-fit:contain;">
             <div class="lh-1">
                 <div class="font-display fw-bold fs-5 text-white">818<span class="text-crimson">PROJECT</span></div>
                 <div class="font-mono text-muted-custom mt-1" style="font-size:0.6rem;letter-spacing:0.08em;">SCORING &amp; VAR PENCAK SILAT</div>
@@ -195,7 +195,7 @@
         <div class="row g-4">
             <div class="col-lg-4">
                 <div class="d-flex align-items-center gap-3 mb-3">
-                    <img src="{{ asset('assets/img/logo-818project.png?v=20261218') }}" alt="818project" class="brand-logo-footer">
+                    <img src="{{ asset('assets/img/logo-818project.png?v=20261219') }}" alt="818project" class="brand-logo-footer">
                     <div class="d-inline-flex flex-column">
                         <div class="font-display fw-bold fs-4 lh-1" style="letter-spacing:0.02em;">818<span class="text-crimson">PROJECT</span></div>
                         <div class="font-mono text-muted-custom w-100" style="font-size:0.51rem;letter-spacing:0;white-space:nowrap;text-align:justify;text-align-last:justify;margin-top:3px;">PENCAK SILAT SCORING &amp; VAR</div>
