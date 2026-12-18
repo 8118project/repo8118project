@@ -16,8 +16,8 @@
                     DIGITAL SCORING &amp; VAR PENCAK SILAT
                 </h1>
 
-                <p class="text-muted-custom mb-4" style="font-size: 1.06rem; line-height: 1.68; max-width: 60ch;">
-                    <strong>818project</strong> menggantikan pencatatan kertas manual juri dengan <strong>tablet berbasis Windows</strong>, sinkronisasi server real-time (intranet/internet), <strong>layar skor LCD/TV</strong>, serta <strong>VAR 4-kamera 0.25x</strong> untuk kategori <strong>Tanding</strong> maupun <strong>Seni TGR</strong> (Tunggal, Ganda/Tunggal Bebas, Beregu) sesuai Peraturan Munas PB IPSI 2022 dan revisi terbaru 2025.
+                <p class="text-muted-custom mb-4" style="font-size: 1.04rem; line-height: 1.68; max-width: 62ch;">
+                    <strong>Digital Scoring System</strong> adalah hardware dan software aplikasi yang dibuat dan diaplikasikan pada pertandingan <strong>Pencak Silat</strong> untuk menggantikan metode pemberian nilai secara manual menggunakan kertas pada juri, digantikan dengan <strong>Gadget Tablet berbasis aplikasi</strong> dan papan skor untuk penonton dengan <strong>layar LCD atau proyektor</strong> dengan tujuan lebih meningkatkan profesionalitas dan objektivitas seluruh perangkat pertandingan terhadap penilaian para atlet Pencak Silat baik kategori <strong>Tanding</strong> maupun kategori <strong>Jurus TGR</strong>.
                 </p>
 
                 <div class="d-flex flex-wrap align-items-center gap-2 gap-sm-3 mb-5">
