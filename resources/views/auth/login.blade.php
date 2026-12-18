@@ -10,7 +10,7 @@
         <!-- Auth Card -->
         <div class="auth-brutal-card p-4 p-md-5">
             <div class="text-center mb-4">
-                <img src="{{ asset('assets/img/logo-818project.png?v=20261218') }}" alt="818project" class="mb-3" style="height:88px;width:auto;object-fit:contain;">
+                <img src="{{ asset('assets/img/logo-818project.png?v=20261218') }}" alt="818project" class="mb-3" style="height:128px;width:auto;object-fit:contain;">
                 <h1 class="font-combat mb-0" style="font-size:2.2rem;line-height:0.98;color:var(--text-primary);">MASUK &amp; DAFTARKAN</h1>
             </div>
 
@@ -52,7 +52,7 @@
             </form>
 
             <div class="text-center small text-muted-custom">
-                Belum punya akun? <a href="{{ route('register') }}" class="text-crimson fw-bold text-decoration-none">Daftar gratis</a>
+                Official belum punya akun? <a href="{{ route('register') }}" class="text-crimson fw-bold text-decoration-none">Daftar Official</a>
             </div>
         </div>
     </div>
