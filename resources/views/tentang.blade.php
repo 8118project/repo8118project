@@ -65,12 +65,14 @@
                     <form id="contactForm818" class="d-grid gap-3">
                         <div>
                             <label class="form-label small fw-semibold mb-1 d-block">Layanan yang Dibutuhkan</label>
-                            <div class="d-flex flex-wrap gap-2">
+                            <div class="row row-cols-2 g-2">
                                 @foreach (['Digital Scoring', 'VAR 4-Kamera', 'Live Streaming', 'Pendaftaran Event', 'Sponsorship', 'Event Organizer'] as $idx => $svc)
-                                    <label class="d-inline-flex align-items-center gap-1 px-2 py-1 rounded-2 small" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.14);cursor:pointer;">
-                                        <input type="checkbox" name="services[]" value="{{ $svc }}" class="form-check-input m-0" {{ $idx < 2 ? 'checked' : '' }}>
-                                        <span>{{ $svc }}</span>
-                                    </label>
+                                    <div class="col">
+                                        <label class="d-flex align-items-center gap-2 px-2 py-2 rounded-2 small w-100 h-100" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.14);cursor:pointer;">
+                                            <input type="checkbox" name="services[]" value="{{ $svc }}" class="form-check-input m-0 flex-shrink-0" {{ $idx < 2 ? 'checked' : '' }}>
+                                            <span class="text-truncate">{{ $svc }}</span>
+                                        </label>
+                                    </div>
                                 @endforeach
                             </div>
                         </div>
