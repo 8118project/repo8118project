@@ -161,6 +161,67 @@ body::after {
     body::after { animation: none; }
 }
 
+/* Living Crimson Arena Ambient Light Rays */
+.arena-red-aura {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+.aura-beam {
+    position: absolute;
+    border-radius: 50%;
+    will-change: transform, opacity;
+}
+.aura-beam-1 {
+    top: -14%;
+    left: -10%;
+    width: min(72vw, 760px);
+    height: min(72vw, 760px);
+    background: radial-gradient(circle, rgba(220, 38, 38, 0.24) 0%, rgba(185, 28, 28, 0.09) 42%, transparent 72%);
+    animation: auraDrift1 16s ease-in-out infinite alternate;
+}
+.aura-beam-2 {
+    top: 28%;
+    right: -14%;
+    width: min(68vw, 680px);
+    height: min(68vw, 680px);
+    background: radial-gradient(circle, rgba(239, 68, 68, 0.18) 0%, rgba(153, 27, 27, 0.07) 45%, transparent 72%);
+    animation: auraDrift2 21s ease-in-out infinite alternate;
+}
+.aura-beam-3 {
+    bottom: -20%;
+    left: 22%;
+    width: min(76vw, 820px);
+    height: min(56vw, 560px);
+    background: radial-gradient(circle, rgba(225, 29, 72, 0.16) 0%, rgba(159, 18, 57, 0.06) 44%, transparent 72%);
+    animation: auraDrift3 19s ease-in-out infinite alternate;
+}
+@keyframes auraDrift1 {
+    0%   { transform: translate3d(0, 0, 0) scale(1); opacity: 0.78; }
+    100% { transform: translate3d(8%, 7%, 0) scale(1.12); opacity: 1; }
+}
+@keyframes auraDrift2 {
+    0%   { transform: translate3d(0, 0, 0) scale(1.06); opacity: 0.7; }
+    100% { transform: translate3d(-9%, -6%, 0) scale(0.95); opacity: 0.98; }
+}
+@keyframes auraDrift3 {
+    0%   { transform: translate3d(-4%, 0, 0) scale(0.96); opacity: 0.65; }
+    100% { transform: translate3d(6%, -8%, 0) scale(1.1); opacity: 0.95; }
+}
+[data-theme="light"] .arena-red-aura {
+    opacity: 0.34;
+}
+@media (prefers-reduced-motion: reduce) {
+    .aura-beam { animation: none !important; }
+}
+main#mainContent,
+.site-footer {
+    position: relative;
+    z-index: 1;
+}
+
 /* Subtle Film Grain Texture Overlay */
 .grain-overlay {
     position: fixed;
