@@ -10,8 +10,11 @@
                 <h1 class="font-combat display-3 mb-3" style="color: var(--text-primary); line-height: 0.98;">
                     INFRASTRUKTUR DIGITAL SCORING &amp; VAR PENCAK SILAT
                 </h1>
-                <p class="text-muted-custom mb-3" style="font-size: 1.03rem; line-height: 1.7; max-width: 62ch;">
-                    <strong>Digital Scoring System</strong> adalah hardware dan software aplikasi yang dibuat dan diaplikasikan pada pertandingan <strong>Pencak Silat</strong> untuk menggantikan metode pemberian nilai secara manual menggunakan kertas pada juri, digantikan dengan <strong>Gadget Tablet berbasis aplikasi</strong> dan papan skor untuk penonton dengan <strong>layar LCD atau proyektor</strong> dengan tujuan lebih meningkatkan profesionalitas dan objektivitas seluruh perangkat pertandingan terhadap penilaian para atlet Pencak Silat baik kategori <strong>Tanding</strong> maupun kategori <strong>Jurus TGR</strong>.
+                <p class="text-muted-custom mb-2" style="font-size: 1.03rem; line-height: 1.65; max-width: 58ch; text-wrap: pretty;">
+                    <strong>Digital Scoring System</strong> adalah hardware dan software aplikasi pertandingan <strong>Pencak Silat</strong> yang menggantikan pencatatan kertas manual juri dengan <strong>Gadget Tablet berbasis aplikasi</strong> serta papan skor penonton di <strong>layar LCD atau proyektor</strong> secara real-time.
+                </p>
+                <p class="text-muted-custom mb-3" style="font-size: 0.98rem; line-height: 1.65; max-width: 58ch; text-wrap: pretty;">
+                    Dirancang untuk meningkatkan profesionalitas dan objektivitas seluruh perangkat pertandingan pada kategori <strong>Tanding</strong> maupun <strong>Jurus TGR</strong>.
                 </p>
                 <p class="text-muted-custom mb-4" style="font-size: 0.97rem; line-height: 1.68; max-width: 62ch;">
                     Mengacu penuh pada standar <strong>PB IPSI (Peraturan Munas IPSI, Peraturan Pertandingan 2022, dan revisi terakhir 2025)</strong> dengan sinkronisasi data atlet, wasit, dan juri real-time melalui server intranet maupun internet serta riwayat skor tersimpan rapi di database.
