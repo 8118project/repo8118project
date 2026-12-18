@@ -21,26 +21,24 @@
     <meta name="twitter:description" content="@yield('desc', config('silat.tagline'))">
     <meta name="twitter:image" content="{{ asset('assets/img/logo-818project.png?v=20261218') }}">
 
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "818project — Pencak Silat Digital Scoring & VAR",
-        "url": "https://818-project.com",
-        "logo": "https://818-project.com/assets/img/logo-818project.png",
-        "sameAs": [
-            "{{ config('silat.ig_url') }}",
-            "{{ config('silat.youtube_url') }}"
-        ],
-        "contactPoint": {
-            "@type": "ContactPoint",
-            "telephone": "+62-815-7599-8118",
-            "contactType": "customer service",
-            "areaServed": "ID",
-            "availableLanguage": "Indonesian"
-        }
-    }
-    </script>
+    @php
+        $orgSchema = [
+            '@context' => 'https://schema.org',
+            '@type' => 'Organization',
+            'name' => '818project — Pencak Silat Digital Scoring & VAR',
+            'url' => 'https://818-project.com',
+            'logo' => 'https://818-project.com/assets/img/logo-818project.png',
+            'sameAs' => [config('silat.ig_url'), config('silat.youtube_url')],
+            'contactPoint' => [
+                '@type' => 'ContactPoint',
+                'telephone' => '+62-815-7599-8118',
+                'contactType' => 'customer service',
+                'areaServed' => 'ID',
+                'availableLanguage' => 'Indonesian',
+            ],
+        ];
+    @endphp
+    <script type="application/ld+json">{!! json_encode($orgSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
     <link rel="icon" type="image/png" href="{{ asset('assets/img/logo-818project.png?v=20261218') }}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
