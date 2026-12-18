@@ -3,7 +3,9 @@
 
 @section('content')
 @php
-    $activeTab = request()->query('tab') === 'recap' ? 'recap' : 'create';
+    $tabParam = request()->query('tab');
+    $activeTab = in_array($tabParam, ['recap', 'edit'], true) ? 'edit' : 'create';
+    $preselectedSlug = (string) old('event_slug', request()->query('slug', ''));
 @endphp
 <section class="py-4">
     <div class="container-1440">
@@ -56,8 +58,8 @@
                 </button>
             </li>
             <li class="nav-item">
-                <button class="nav-link {{ $activeTab === 'recap' ? 'active' : '' }} rounded-3 px-4 py-2 fw-semibold" data-bs-toggle="pill" data-bs-target="#pub-recap" type="button">
-                    <i class="fa-solid fa-file-excel me-2" aria-hidden="true"></i>2. Upload Rekapan Event Selesai (Excel &amp; PDF)
+                <button class="nav-link {{ $activeTab === 'edit' ? 'active' : '' }} rounded-3 px-4 py-2 fw-semibold" data-bs-toggle="pill" data-bs-target="#pub-recap" type="button">
+                    <i class="fa-solid fa-pen-to-square me-2" aria-hidden="true"></i>2. Edit Event &amp; Upload Dokumen Terbaru (Berjalan / Selesai)
                 </button>
             </li>
         </ul>
@@ -219,69 +221,97 @@
                 </form>
             </div>
 
-            <!-- TAB 2: UPLOAD REKAPAN EVENT SELESAI -->
-            <div class="tab-pane fade {{ $activeTab === 'recap' ? 'show active' : '' }}" id="pub-recap">
-                <form method="post" action="{{ route('dashboard.publisher.recap') }}" enctype="multipart/form-data" class="bento-card p-4" id="recapPublishForm">
+            <!-- TAB 2: EDIT EVENT & UPLOAD DOKUMEN TERBARU (BERJALAN / SELESAI) -->
+            <div class="tab-pane fade {{ $activeTab === 'edit' ? 'show active' : '' }}" id="pub-recap">
+                <form method="post" action="{{ route('dashboard.publisher.update') }}" enctype="multipart/form-data" class="bento-card p-4" id="editEventForm">
                     @csrf
-                    <input type="hidden" name="parsed_report_json" id="recapParsedReportJson" value="">
-                    <h2 class="font-combat fs-3 mb-1" style="color: var(--text-primary);">UPLOAD REKAPAN HASIL EVENT SELESAI (EXCEL &amp; PDF)</h2>
-                    <p class="small text-muted-custom mb-4">Pilih event, unggah file Excel (<code>.xlsx</code>) perolehan medali per jenjang &amp; Report PDF. Sistem otomatis membaca sheet <code>JUARA / KONTINGEN / EMAS / PERAK / PERUNGGU</code> dan menampilkan preview sebelum tayang.</p>
+                    <input type="hidden" name="parsed_report_json" id="editParsedReportJson" value="">
+                    <input type="hidden" name="tm_date" id="editTmDate" value="">
+                    <input type="hidden" name="reg_deadline_display" id="editRegDeadlineDisplay" value="">
+                    <input type="hidden" name="bank_name" id="editBankName" value="">
+                    <input type="hidden" name="bank_holder" id="editBankHolder" value="">
+
+                    <h2 class="font-combat fs-3 mb-1" style="color: var(--text-primary);">EDIT EVENT &amp; UPLOAD DOKUMEN TERBARU (BERJALAN / SELESAI)</h2>
+                    <p class="small text-muted-custom mb-4">Pilih event yang sedang berjalan, akan datang, maupun sudah selesai. Anda bisa memperbarui <strong>Proposal PDF revisi</strong>, <strong>Report Data PDF terbaru</strong>, <strong>Excel Rekap Medali</strong>, <strong>Cover Poster / Logo</strong>, serta mengedit seluruh detail event secara langsung.</p>
 
                     <div class="row g-3">
-                        <div class="col-md-8">
-                            <label class="form-label small fw-semibold">Pilih Event Target <span class="text-danger">*</span></label>
-                            <select name="event_slug" class="form-select" required>
-                                <option value="">-- Pilih Kejuaraan --</option>
+                        <div class="col-md-9">
+                            <label class="form-label small fw-semibold">Pilih Event yang Ingin Diedit / Diperbarui <span class="text-danger">*</span></label>
+                            <select name="event_slug" id="editEventSelect" class="form-select" required>
+                                <option value="">-- Pilih Kejuaraan (Semua Status: Live, Open, Akan Datang, Selesai) --</option>
                                 @foreach ($events as $ev)
                                     @php
                                         $docs = is_array($ev->documents) ? $ev->documents : [];
                                         $hasMed = !empty($docs['archive_medal_rekap']) || !empty($docs['upcoming_medal_rekap']);
                                     @endphp
-                                    <option value="{{ $ev->slug }}" @selected(old('event_slug') === $ev->slug)>
-                                        [{{ strtoupper($ev->status_label) }}] {{ $ev->title }} ({{ $ev->date_display }}){{ $hasMed ? ' ✓ Sudah ada rekap medali' : '' }}
+                                    <option value="{{ $ev->slug }}" @selected($preselectedSlug === $ev->slug)>
+                                        [{{ strtoupper($ev->status_label) }}] {{ $ev->title }} ({{ $ev->date_display }}){{ $hasMed ? ' ✓ Rekap Medali' : '' }}
                                     </option>
                                 @endforeach
                             </select>
                         </div>
-                        <div class="col-md-4 d-flex align-items-end">
-                            <div class="form-check form-switch mb-2">
-                                <input class="form-check-input" type="checkbox" role="switch" id="markFinishedSwitch" name="mark_finished" value="1" checked>
-                                <label class="form-check-label small fw-semibold" for="markFinishedSwitch">Tandai sebagai Event Selesai</label>
+                        <div class="col-md-3 d-flex align-items-end">
+                            <a href="#" id="editViewEventBtn" target="_blank" class="btn btn-outline-light-custom w-100 rounded-3 d-none">
+                                <i class="fa-solid fa-arrow-up-right-from-square me-1" aria-hidden="true"></i>Lihat Halaman Event
+                            </a>
+                        </div>
+
+                        <!-- Current Attached Documents Status Bar -->
+                        <div class="col-12 d-none" id="editCurrentDocsBar">
+                            <div class="p-3 rounded-3 d-flex flex-wrap align-items-center justify-content-between gap-2" style="background: rgba(59,130,246,0.08); border: 1px solid rgba(59,130,246,0.28);">
+                                <div class="d-flex flex-wrap align-items-center gap-2 small" id="editCurrentDocsBadges"></div>
+                                <span class="small font-mono text-muted-custom">Upload file baru di bawah untuk mengganti dokumen lama</span>
                             </div>
                         </div>
 
-                        <div class="col-4 col-md-4">
-                            <label class="form-label small fw-semibold">Update Total Atlet (opsional)</label>
-                            <input type="number" name="athletes_count" id="recapAthletes" min="0" class="form-control" placeholder="Biarkan kosong jika tetap">
-                        </div>
-                        <div class="col-4 col-md-4">
-                            <label class="form-label small fw-semibold">Update Kontingen (opsional)</label>
-                            <input type="number" name="contingents_count" id="recapContingents" min="0" class="form-control" placeholder="Biarkan kosong jika tetap">
-                        </div>
-                        <div class="col-4 col-md-4">
-                            <label class="form-label small fw-semibold">Gelanggang (opsional)</label>
-                            <input type="number" name="arenas" id="recapArenas" min="1" max="20" class="form-control" placeholder="Contoh: 3">
-                        </div>
-
-                        <!-- File Uploads -->
+                        <!-- Upload Latest Documents Box -->
                         <div class="col-12">
-                            <div class="p-3 p-md-4 rounded-3" style="background: var(--bg-subtle); border: 1px dashed var(--border-hover);">
+                            <div class="p-3 p-md-4 rounded-4" style="background: linear-gradient(135deg, rgba(37,99,235,0.12) 0%, rgba(16,20,29,0.85) 55%, rgba(16,185,129,0.12) 100%); border: 1px solid rgba(59,130,246,0.35);">
+                                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                                    <div>
+                                        <span class="badge bg-primary font-mono mb-1"><i class="fa-solid fa-cloud-arrow-up me-1" aria-hidden="true"></i>UPLOAD DOKUMEN TERBARU (OPSIONAL — HANYA UPLOAD YANG INGIN DIGANTI)</span>
+                                        <div class="small text-muted-custom">Unggah Proposal PDF revisi, Report Data PDF terbaru, Excel Medali, atau Cover/Logo baru. Sistem otomatis mendeteksi data &amp; tabel terbaru.</div>
+                                    </div>
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" role="switch" id="editAutoFillSwitch" checked>
+                                        <label class="form-check-label small fw-semibold text-gold" for="editAutoFillSwitch">Auto-update form dari PDF baru</label>
+                                    </div>
+                                </div>
+
                                 <div class="row g-3">
-                                    <div class="col-md-6">
-                                        <label class="form-label small fw-semibold"><i class="fa-solid fa-file-excel text-success me-1" aria-hidden="true"></i>Upload Excel Rekap Medali (<code>.xlsx</code>, multi-file)</label>
+                                    <div class="col-md-4">
+                                        <label class="form-label small fw-semibold"><i class="fa-solid fa-file-pdf text-danger me-1" aria-hidden="true"></i>Proposal Terbaru (PDF)</label>
+                                        <input type="file" name="proposal_pdf" id="editProposalPdf" accept=".pdf" class="form-control">
+                                        <div class="form-text text-muted-custom" style="font-size:0.72rem;">Mengganti file Proposal PDF lama + opsional update info &amp; cover.</div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label small fw-semibold"><i class="fa-solid fa-chart-pie text-info me-1" aria-hidden="true"></i>Report Data Terbaru (PDF)</label>
+                                        <input type="file" name="report_pdf" id="editReportPdf" accept=".pdf" class="form-control">
+                                        <div class="form-text text-muted-custom" style="font-size:0.72rem;">Otomatis update statistik, tabel Jenjang, Gelanggang &amp; daftar kontingen.</div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label small fw-semibold"><i class="fa-solid fa-file-excel text-success me-1" aria-hidden="true"></i>Excel Rekap Medali (<code>.xlsx</code>, multi-file)</label>
                                         <input type="file" name="medal_files[]" id="recapMedalFiles" accept=".xlsx" multiple class="form-control">
-                                        <div class="form-text text-muted-custom" style="font-size:0.74rem;">
-                                            Pilih 1–6 file sekaligus (mis. <code>JUARA_FAVORIT.xlsx</code>, <code>1_JUARA_UMUM_USIA_DINI.xlsx</code>, dst.). Nama kategori otomatis terdeteksi dari nama file.
+                                        <div class="form-text text-muted-custom" style="font-size:0.72rem;">Pilih 1–6 file Excel per jenjang sekaligus.</div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-semibold"><i class="fa-solid fa-image text-warning me-1" aria-hidden="true"></i>Ganti Cover Poster (JPG/PNG/WebP)</label>
+                                        <input type="file" name="poster_file" id="editPosterFile" accept=".jpg,.jpeg,.png,.webp" class="form-control form-control-sm">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label small fw-semibold"><i class="fa-solid fa-shield-halved text-info me-1" aria-hidden="true"></i>Ganti Logo Event (PNG/JPG/WebP)</label>
+                                        <input type="file" name="logo_file" accept=".jpg,.jpeg,.png,.webp" class="form-control form-control-sm">
+                                    </div>
+                                </div>
+
+                                <!-- Edit PDF Detect Status Box -->
+                                <div class="mt-3 d-none" id="editPdfDetectBox">
+                                    <div class="p-3 rounded-3 d-flex flex-wrap align-items-center gap-3" style="background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.35);">
+                                        <img id="editPosterPreview" src="" alt="Preview Cover Baru" class="rounded-3 d-none" style="width:60px;height:76px;object-fit:cover;border:1px solid rgba(255,255,255,0.25);">
+                                        <div class="flex-grow-1 min-w-0">
+                                            <div class="small font-mono fw-bold text-success" id="editPdfDetectStatus">Membaca dokumen terbaru...</div>
+                                            <div class="small text-muted-custom mt-1" id="editPdfDetectSummary"></div>
                                         </div>
-                                    </div>
-                                    <div class="col-md-3">
-                                        <label class="form-label small fw-semibold"><i class="fa-solid fa-file-pdf text-danger me-1" aria-hidden="true"></i>Report Resmi (PDF)</label>
-                                        <input type="file" name="report_pdf" id="recapReportPdf" accept=".pdf" class="form-control">
-                                        <div class="form-text text-muted-custom" id="recapReportStatus" style="font-size:0.72rem;">Otomatis baca tabel statistik &amp; semua kontingen.</div>
-                                    </div>
-                                    <div class="col-md-3">
-                                        <label class="form-label small fw-semibold"><i class="fa-solid fa-image text-info me-1" aria-hidden="true"></i>Update Poster Cover</label>
-                                        <input type="file" name="poster_file" accept=".jpg,.jpeg,.png,.webp" class="form-control">
                                     </div>
                                 </div>
                             </div>
@@ -298,12 +328,80 @@
                             </div>
                         </div>
 
+                        <!-- Editable Event Details -->
+                        <div class="col-12 pt-2">
+                            <h3 class="font-combat fs-4 mb-1" style="color: var(--text-primary);">DETAIL EVENT (EDIT LANGSUNG)</h3>
+                            <p class="small text-muted-custom mb-0">Otomatis terisi sesuai event yang dipilih. Ubah kolom mana saja lalu klik simpan.</p>
+                        </div>
+
+                        <div class="col-md-8">
+                            <label class="form-label small fw-semibold">Nama Kejuaraan <span class="text-danger">*</span></label>
+                            <input type="text" name="title" id="editTitle" required class="form-control" placeholder="Pilih event terlebih dahulu...">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label small fw-semibold">Status Tayang <span class="text-danger">*</span></label>
+                            <select name="status" id="editStatus" class="form-select" required>
+                                <option value="open">Pendaftaran Dibuka (Open)</option>
+                                <option value="upcoming">Akan Datang / Pendaftaran Ditutup</option>
+                                <option value="live">Sedang Berlangsung (Live)</option>
+                                <option value="finished">Selesai (History Event)</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label small fw-semibold">Level / Kategori Event <span class="text-danger">*</span></label>
+                            <input type="text" name="level" id="editLevel" required class="form-control">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label small fw-semibold">Tanggal Pelaksanaan <span class="text-danger">*</span></label>
+                            <input type="text" name="date_display" id="editDateDisplay" required class="form-control">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label small fw-semibold">Batas Pendaftaran (opsional)</label>
+                            <input type="date" name="reg_deadline" id="editRegDeadline" class="form-control">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label small fw-semibold">Lokasi / GOR Venue <span class="text-danger">*</span></label>
+                            <input type="text" name="venue" id="editVenue" required class="form-control">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-semibold">Penyelenggara / Panitia</label>
+                            <input type="text" name="organizer" id="editOrganizer" class="form-control">
+                        </div>
+
+                        <div class="col-4 col-md-2">
+                            <label class="form-label small fw-semibold">Total Atlet</label>
+                            <input type="number" name="athletes_count" id="editAthletes" min="0" class="form-control">
+                        </div>
+                        <div class="col-4 col-md-2">
+                            <label class="form-label small fw-semibold">Kontingen</label>
+                            <input type="number" name="contingents_count" id="editContingents" min="0" class="form-control">
+                        </div>
+                        <div class="col-4 col-md-2">
+                            <label class="form-label small fw-semibold">Gelanggang</label>
+                            <input type="number" name="arenas" id="editArenas" min="1" max="20" class="form-control">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label small fw-semibold">Biaya Tanding (Rp)</label>
+                            <input type="number" name="fee_tanding" id="editFeeTanding" min="0" class="form-control">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label small fw-semibold">Rekening Panitia</label>
+                            <input type="text" name="bank_acc" id="editBankAcc" class="form-control">
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label small fw-semibold">Ringkasan / Deskripsi</label>
+                            <textarea name="excerpt" id="editExcerpt" rows="2" class="form-control"></textarea>
+                        </div>
+
                         <div class="col-12 d-flex flex-wrap justify-content-between align-items-center gap-2 pt-2">
                             <button type="button" id="btnPreviewExcel" class="btn btn-outline-light-custom rounded-3 px-3 py-2 small fw-semibold">
                                 <i class="fa-solid fa-eye me-1" aria-hidden="true"></i>Cek &amp; Preview Excel
                             </button>
                             <button type="submit" class="btn btn-crimson rounded-3 px-4 py-2 fw-semibold">
-                                <i class="fa-solid fa-upload me-2" aria-hidden="true"></i>Terbitkan Rekapan ke Web
+                                <i class="fa-solid fa-floppy-disk me-2" aria-hidden="true"></i>Simpan Perubahan &amp; Publish Update
                             </button>
                         </div>
                     </div>
@@ -548,44 +646,166 @@
     if (propInput) propInput.addEventListener('change', runPdfAutoDetect);
     if (repInput) repInput.addEventListener('change', runPdfAutoDetect);
 
-    // Tab 2: Also auto-parse Report PDF when uploaded in Recap tab
-    const recapRepInput = document.getElementById('recapReportPdf');
-    const recapRepStatus = document.getElementById('recapReportStatus');
-    if (recapRepInput) {
-        recapRepInput.addEventListener('change', async function () {
-            const f = recapRepInput.files && recapRepInput.files[0];
-            if (!f) return;
-            if (recapRepStatus) recapRepStatus.textContent = 'Membaca tabel Report PDF...';
-            try {
-                const repRes = await readPdfText(f, 30, (msg) => {
-                    if (recapRepStatus) recapRepStatus.textContent = msg;
-                });
-                const res = await fetch(@json(route('dashboard.publisher.autodetect')), {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Accept': 'application/json',
-                        'X-CSRF-TOKEN': @json(csrf_token())
-                    },
-                    body: JSON.stringify({ proposal_text: '', report_text: repRes.text, report_is_ocr: repRes.isOcr, filename: f.name })
-                });
-                const json = await res.json();
-                if (json.ok && json.data && json.data.has_structured_report) {
-                    const d = json.data;
-                    document.getElementById('recapParsedReportJson').value = JSON.stringify({
+    // Tab 2: Edit Event & Auto-Detect Latest Uploaded Proposal/Report PDF
+    const eventsDataMap = @json($eventsPayload);
+    const editSelect = document.getElementById('editEventSelect');
+    const editViewBtn = document.getElementById('editViewEventBtn');
+    const editDocsBar = document.getElementById('editCurrentDocsBar');
+    const editDocsBadges = document.getElementById('editCurrentDocsBadges');
+    const editPropInput = document.getElementById('editProposalPdf');
+    const editRepInput = document.getElementById('editReportPdf');
+    const editPosterInput = document.getElementById('editPosterFile');
+    const editDetectBox = document.getElementById('editPdfDetectBox');
+    const editDetectStatus = document.getElementById('editPdfDetectStatus');
+    const editDetectSummary = document.getElementById('editPdfDetectSummary');
+    const editPosterPreview = document.getElementById('editPosterPreview');
+    const editAutoFillSwitch = document.getElementById('editAutoFillSwitch');
+
+    function populateEditForm(slug) {
+        const ev = eventsDataMap[slug];
+        if (!ev) {
+            if (editViewBtn) editViewBtn.classList.add('d-none');
+            if (editDocsBar) editDocsBar.classList.add('d-none');
+            return;
+        }
+        document.getElementById('editTitle').value = ev.title || '';
+        document.getElementById('editStatus').value = ev.status || 'open';
+        document.getElementById('editLevel').value = ev.level || '';
+        document.getElementById('editDateDisplay').value = ev.date_display || '';
+        document.getElementById('editRegDeadline').value = ev.reg_deadline || '';
+        document.getElementById('editVenue').value = ev.venue || '';
+        document.getElementById('editOrganizer').value = ev.organizer || '';
+        document.getElementById('editAthletes').value = ev.athletes_count || 0;
+        document.getElementById('editContingents').value = ev.contingents_count || 0;
+        document.getElementById('editArenas').value = ev.arenas || 3;
+        document.getElementById('editFeeTanding').value = ev.fee_tanding || 0;
+        document.getElementById('editBankAcc').value = ev.bank_acc || '';
+        document.getElementById('editBankName').value = ev.bank_name || '';
+        document.getElementById('editBankHolder').value = ev.bank_holder || '';
+        document.getElementById('editTmDate').value = ev.tm_date || '';
+        document.getElementById('editRegDeadlineDisplay').value = ev.reg_deadline_display || '';
+        document.getElementById('editExcerpt').value = ev.excerpt || ev.description || '';
+
+        if (editViewBtn) {
+            editViewBtn.href = ev.detail_url;
+            editViewBtn.classList.remove('d-none');
+        }
+        if (editDocsBar && editDocsBadges) {
+            const b = [];
+            b.push(ev.proposal_pdf_url
+                ? '<a href="' + ev.proposal_pdf_url + '" target="_blank" class="badge bg-danger text-decoration-none font-mono"><i class="fa-solid fa-file-pdf me-1"></i>Proposal PDF ✓</a>'
+                : '<span class="badge bg-secondary bg-opacity-50 font-mono">Proposal PDF: Belum ada</span>');
+            b.push(ev.report_pdf_url
+                ? '<a href="' + ev.report_pdf_url + '" target="_blank" class="badge bg-info text-dark text-decoration-none font-mono"><i class="fa-solid fa-file-lines me-1"></i>Report PDF ✓</a>'
+                : '<span class="badge bg-secondary bg-opacity-50 font-mono">Report PDF: Belum ada</span>');
+            if (ev.poster_url) b.push('<span class="badge bg-success font-mono">Cover Poster ✓</span>');
+            if (ev.has_stats) b.push('<span class="badge bg-primary font-mono">Statistik Report ✓</span>');
+            if (ev.has_medal) b.push('<span class="badge bg-warning text-dark font-mono">Rekap Medali ✓</span>');
+            editDocsBadges.innerHTML = b.join('');
+            editDocsBar.classList.remove('d-none');
+        }
+    }
+
+    if (editSelect) {
+        editSelect.addEventListener('change', function () {
+            populateEditForm(editSelect.value);
+        });
+        if (editSelect.value) {
+            populateEditForm(editSelect.value);
+        }
+    }
+
+    async function runEditPdfAutoDetect() {
+        const propFile = editPropInput && editPropInput.files ? editPropInput.files[0] : null;
+        const repFile = editRepInput && editRepInput.files ? editRepInput.files[0] : null;
+        if (!propFile && !repFile) return;
+
+        editDetectBox.classList.remove('d-none');
+        editDetectStatus.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-1"></i>Membaca dokumen PDF terbaru...';
+        editDetectSummary.textContent = '';
+
+        try {
+            const setProg = (msg) => {
+                editDetectStatus.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-1"></i>' + msg;
+            };
+            const propRes = propFile ? await readPdfText(propFile, 30, setProg) : { text: '', isOcr: false };
+            const repRes = repFile ? await readPdfText(repFile, 30, setProg) : { text: '', isOcr: false };
+
+            if (propFile && editPosterInput && (!editPosterInput.files || editPosterInput.files.length === 0)) {
+                const rendered = await renderCoverPoster(propFile);
+                if (rendered) {
+                    const dt = new DataTransfer();
+                    dt.items.add(rendered.file);
+                    editPosterInput.files = dt.files;
+                    editPosterPreview.src = rendered.dataUrl;
+                    editPosterPreview.classList.remove('d-none');
+                }
+            }
+
+            const res = await fetch(@json(route('dashboard.publisher.autodetect')), {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': @json(csrf_token())
+                },
+                body: JSON.stringify({
+                    proposal_text: propRes.text,
+                    report_text: repRes.text,
+                    report_is_ocr: repRes.isOcr,
+                    filename: (propFile ? propFile.name : (repFile ? repFile.name : ''))
+                })
+            });
+            const json = await res.json();
+            if (json.ok && json.data) {
+                const d = json.data;
+                const autoFill = !editAutoFillSwitch || editAutoFillSwitch.checked;
+
+                if (d.has_structured_report) {
+                    document.getElementById('editParsedReportJson').value = JSON.stringify({
                         upcoming_stats: d.upcoming_stats,
                         upcoming_contingents: d.upcoming_contingents || []
                     });
-                    if (d.athletes_count > 0) document.getElementById('recapAthletes').value = d.athletes_count;
-                    if (d.contingents_count > 0) document.getElementById('recapContingents').value = d.contingents_count;
-                    if (d.arenas > 0) document.getElementById('recapArenas').value = d.arenas;
-                    if (recapRepStatus) recapRepStatus.innerHTML = '<span class="text-success fw-semibold">✓ Terbaca: ' + d.athletes_count + ' atlet, ' + (d.parsed_counts ? d.parsed_counts.contingents : d.contingents_count) + ' kontingen, ' + d.total_matches + ' partai</span>';
                 }
-            } catch (e) {
-                if (recapRepStatus) recapRepStatus.textContent = 'Report PDF siap diunggah.';
+
+                if (autoFill) {
+                    if (propFile) {
+                        if (d.date_display) document.getElementById('editDateDisplay').value = d.date_display;
+                        if (d.venue && d.venue !== 'GOR Arena Pertandingan') document.getElementById('editVenue').value = d.venue;
+                        if (d.organizer) document.getElementById('editOrganizer').value = d.organizer;
+                        if (d.fee_tanding > 0) document.getElementById('editFeeTanding').value = d.fee_tanding;
+                        if (d.bank_acc) document.getElementById('editBankAcc').value = (d.bank_name ? d.bank_name + ' ' : '') + d.bank_acc + (d.bank_holder ? ' a.n. ' + d.bank_holder : '');
+                        if (d.bank_name) document.getElementById('editBankName').value = d.bank_name;
+                        if (d.bank_holder) document.getElementById('editBankHolder').value = d.bank_holder;
+                        if (d.reg_deadline) document.getElementById('editRegDeadline').value = d.reg_deadline;
+                        if (d.reg_deadline_display) document.getElementById('editRegDeadlineDisplay').value = d.reg_deadline_display;
+                        if (d.tm_date) document.getElementById('editTmDate').value = d.tm_date;
+                    }
+                    if (repFile) {
+                        if (d.athletes_count > 0) document.getElementById('editAthletes').value = d.athletes_count;
+                        if (d.contingents_count > 0) document.getElementById('editContingents').value = d.contingents_count;
+                        if (d.arenas > 0) document.getElementById('editArenas').value = d.arenas;
+                    }
+                }
+
+                const badges = [];
+                if (propFile) badges.push('<span class="badge bg-danger font-mono">Proposal Baru Siap</span>');
+                if (d.athletes_count > 0) badges.push('<span class="badge bg-warning text-dark font-mono">' + Number(d.athletes_count).toLocaleString('id-ID') + ' Atlet</span>');
+                if (d.contingents_count > 0) badges.push('<span class="badge bg-info text-dark font-mono">' + d.contingents_count + ' Kontingen</span>');
+                if (d.total_matches > 0) badges.push('<span class="badge bg-success font-mono">' + Number(d.total_matches).toLocaleString('id-ID') + ' Partai (' + d.arenas + ' Gel)</span>');
+                if (d.parsed_counts && d.parsed_counts.contingents > 0) badges.push('<span class="badge bg-dark border border-info text-info font-mono">✓ ' + d.parsed_counts.contingents + ' Daftar Kontingen</span>');
+                if (d.fee_tanding > 0) badges.push('<span class="badge bg-dark border border-warning text-warning font-mono">Rp ' + Number(d.fee_tanding).toLocaleString('id-ID') + '</span>');
+
+                editDetectStatus.innerHTML = '<i class="fa-solid fa-circle-check me-1"></i>DOKUMEN TERBARU SIAP DISIMPAN';
+                editDetectSummary.innerHTML = '<div class="d-flex flex-wrap gap-1 mt-1">' + badges.join('') + '</div>';
             }
-        });
+        } catch (e) {
+            editDetectStatus.innerHTML = '<i class="fa-solid fa-triangle-exclamation text-warning me-1"></i>Dokumen siap diunggah — klik Simpan Perubahan untuk memperbarui.';
+        }
     }
+
+    if (editPropInput) editPropInput.addEventListener('change', runEditPdfAutoDetect);
+    if (editRepInput) editRepInput.addEventListener('change', runEditPdfAutoDetect);
 
     // 2. Excel Medal Preview (Tab 2)
     const fileInput = document.getElementById('recapMedalFiles');

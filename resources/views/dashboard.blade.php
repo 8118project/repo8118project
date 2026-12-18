@@ -313,8 +313,9 @@
                                                                 <option value="{{ $sv }}" @selected($e->status === $sv)>{{ $sl[0] }}</option>
                                                             @endforeach
                                                         </select>
-                                                        <button class="btn btn-sm btn-crimson rounded-pill px-2"><i class="fa-solid fa-check"></i></button>
+                                                        <button class="btn btn-sm btn-crimson rounded-pill px-2" title="Simpan Status"><i class="fa-solid fa-check"></i></button>
                                                     </form>
+                                                    <a href="{{ route('dashboard.publisher', ['tab' => 'edit', 'slug' => $e->slug]) }}" class="btn btn-sm btn-outline-info rounded-pill px-2" title="Edit Event &amp; Upload Dokumen Terbaru"><i class="fa-solid fa-pen-to-square"></i></a>
                                                     <form method="post" action="{{ route('dashboard.events.destroy', $e->id) }}" class="d-inline" onsubmit="return confirm('Hapus event beserta data tampilannya?');">
                                                         @csrf @method('DELETE')
                                                         <button class="btn btn-sm btn-outline-danger rounded-pill px-2"><i class="fa-solid fa-trash"></i></button>

@@ -34,6 +34,7 @@ Route::get('/dashboard/export-csv', [PortalController::class, 'exportCsv'])->nam
 // Super Admin Only: Event Management, Instant Event Publisher & User/Role Management
 Route::get('/dashboard/event-publisher', [EventPublisherController::class, 'index'])->name('dashboard.publisher');
 Route::post('/dashboard/event-publisher/create', [EventPublisherController::class, 'storeEvent'])->name('dashboard.publisher.create');
+Route::post('/dashboard/event-publisher/update', [EventPublisherController::class, 'updateEvent'])->name('dashboard.publisher.update');
 Route::post('/dashboard/event-publisher/publish-recap', [EventPublisherController::class, 'publishRecap'])->name('dashboard.publisher.recap');
 Route::post('/dashboard/event-publisher/preview-excel', [EventPublisherController::class, 'previewExcel'])->name('dashboard.publisher.preview');
 Route::post('/dashboard/event-publisher/auto-detect', [EventPublisherController::class, 'autoDetect'])->name('dashboard.publisher.autodetect');

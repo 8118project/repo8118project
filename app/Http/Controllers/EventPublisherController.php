@@ -36,14 +36,61 @@ class EventPublisherController extends Controller
             return redirect()->route('dashboard')->withErrors(['auth' => 'Halaman Upload Event Instan hanya untuk Super Admin.']);
         }
 
-        $events = Event::orderByRaw("CASE status WHEN 'open' THEN 1 WHEN 'upcoming' THEN 2 WHEN 'live' THEN 3 ELSE 4 END")
+        $events = Event::orderByRaw("CASE status WHEN 'live' THEN 1 WHEN 'open' THEN 2 WHEN 'upcoming' THEN 3 ELSE 4 END")
             ->get()
             ->sortByDesc(fn (Event $e) => $e->eventEndTimestamp())
             ->values();
 
+        $eventsPayload = $events->map(function (Event $e) {
+            $docs = is_array($e->documents) ? $e->documents : [];
+            $propInfo = is_array($docs['proposal_info'] ?? null) ? $docs['proposal_info'] : [];
+            $proposalPdf = $propInfo['proposal_pdf'] ?? null;
+            $reportPdf = $docs['report_pdf'] ?? ($propInfo['report_pdf'] ?? null);
+            $hasMedal = !empty($docs['archive_medal_rekap']) || !empty($docs['upcoming_medal_rekap']);
+            $hasStats = !empty($docs['upcoming_stats']) || !empty($docs['archive_report']);
+            $regDate = '';
+            if (!empty($e->reg_deadline)) {
+                $ts = strtotime((string) $e->reg_deadline);
+                if ($ts) {
+                    $regDate = date('Y-m-d', $ts);
+                }
+            }
+
+            return [
+                'slug' => $e->slug,
+                'title' => $e->title,
+                'level' => $e->level,
+                'status' => $e->status,
+                'status_label' => $e->status_label,
+                'date_display' => $e->date_display,
+                'tm_date' => $e->tm_date,
+                'reg_deadline' => $regDate,
+                'reg_deadline_display' => $e->reg_deadline_display,
+                'venue' => $e->venue,
+                'city' => $e->city,
+                'organizer' => $e->organizer,
+                'athletes_count' => (int) $e->athletes_count,
+                'contingents_count' => (int) $e->contingents_count,
+                'arenas' => (int) $e->arenas,
+                'fee_tanding' => (int) $e->fee_tanding,
+                'bank_name' => (string) $e->bank_name,
+                'bank_acc' => (string) $e->bank_acc,
+                'bank_holder' => (string) $e->bank_holder,
+                'excerpt' => (string) $e->excerpt,
+                'description' => (string) $e->description,
+                'detail_url' => route('event.detail', $e->slug),
+                'poster_url' => $e->poster_image_url,
+                'proposal_pdf_url' => $proposalPdf ? asset($proposalPdf) : null,
+                'report_pdf_url' => $reportPdf ? asset($reportPdf) : null,
+                'has_medal' => $hasMedal,
+                'has_stats' => $hasStats,
+            ];
+        })->keyBy('slug');
+
         return view('dashboard-publisher', [
             'user' => $user,
             'events' => $events,
+            'eventsPayload' => $eventsPayload,
         ]);
     }
 
@@ -291,6 +338,160 @@ class EventPublisherController extends Controller
             return back()
                 ->withInput()
                 ->withErrors(['upload' => 'Gagal mempublikasikan event: ' . $e->getMessage()]);
+        }
+    }
+
+    public function updateEvent(Request $request)
+    {
+        if (!$this->requireSuperAdmin()) {
+            abort(403, 'Hanya Super Admin yang dapat mengedit event.');
+        }
+
+        $data = $request->validate([
+            'event_slug' => 'required|exists:events,slug',
+            'title' => 'required|string|max:180',
+            'level' => 'required|string|max:120',
+            'status' => 'required|in:open,upcoming,live,finished',
+            'date_display' => 'required|string|max:80',
+            'tm_date' => 'nullable|string|max:80',
+            'reg_deadline' => 'nullable|date',
+            'reg_deadline_display' => 'nullable|string|max:80',
+            'venue' => 'required|string|max:180',
+            'city' => 'nullable|string|max:100',
+            'organizer' => 'nullable|string|max:160',
+            'athletes_count' => 'nullable|integer|min:0',
+            'contingents_count' => 'nullable|integer|min:0',
+            'arenas' => 'nullable|integer|min:1|max:20',
+            'fee_tanding' => 'nullable|integer|min:0',
+            'bank_name' => 'nullable|string|max:60',
+            'bank_acc' => 'nullable|string|max:120',
+            'bank_holder' => 'nullable|string|max:120',
+            'excerpt' => 'nullable|string|max:400',
+            'description' => 'nullable|string|max:2000',
+            'poster_file' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:8192',
+            'logo_file' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:4096',
+            'proposal_pdf' => 'nullable|file|mimes:pdf|max:25600',
+            'report_pdf' => 'nullable|file|mimes:pdf|max:25600',
+            'medal_files.*' => 'nullable|file|max:15360',
+        ]);
+
+        try {
+            $event = Event::where('slug', $data['event_slug'])->firstOrFail();
+            $docs = is_array($event->documents) ? $event->documents : [];
+
+            $statusLabels = [
+                'open' => 'Pendaftaran Dibuka',
+                'upcoming' => 'Pendaftaran Ditutup',
+                'live' => 'Sedang Berlangsung',
+                'finished' => 'Selesai',
+            ];
+
+            $changedParts = [];
+
+            if ($this->saveImageIfUploaded($request->file('poster_file'), "{$event->slug}-poster")) {
+                $changedParts[] = 'Cover Poster';
+            }
+            if ($this->saveImageIfUploaded($request->file('logo_file'), $event->slug)) {
+                $changedParts[] = 'Logo';
+            }
+
+            $proposalRel = $this->savePdfIfUploaded($request->file('proposal_pdf'), "proposal-{$event->slug}.pdf");
+            if ($proposalRel) {
+                if (!isset($docs['proposal_info']) || !is_array($docs['proposal_info'])) {
+                    $docs['proposal_info'] = ['organizer' => trim((string) ($data['organizer'] ?? '')) ?: $event->organizer];
+                }
+                $docs['proposal_info']['proposal_pdf'] = $proposalRel;
+                $changedParts[] = 'Proposal PDF';
+            }
+
+            $reportRel = $this->savePdfIfUploaded($request->file('report_pdf'), "report-{$event->slug}.pdf");
+            if ($reportRel) {
+                $docs['report_pdf'] = $reportRel;
+                if (!isset($docs['proposal_info']) || !is_array($docs['proposal_info'])) {
+                    $docs['proposal_info'] = ['organizer' => trim((string) ($data['organizer'] ?? '')) ?: $event->organizer];
+                }
+                $docs['proposal_info']['report_pdf'] = $reportRel;
+                $changedParts[] = 'Report PDF';
+            }
+
+            $parsedReportRaw = (string) $request->input('parsed_report_json', '');
+            if ($parsedReportRaw !== '') {
+                $decodedReport = json_decode($parsedReportRaw, true);
+                if (is_array($decodedReport) && !empty($decodedReport['upcoming_stats'])) {
+                    $docs['upcoming_stats'] = $decodedReport['upcoming_stats'];
+                    if (!empty($decodedReport['upcoming_contingents']) && is_array($decodedReport['upcoming_contingents'])) {
+                        $docs['upcoming_contingents'] = $decodedReport['upcoming_contingents'];
+                    }
+                    unset($docs['archive_report']);
+                    $changedParts[] = 'Statistik & Tabel Report';
+                }
+            }
+
+            $medalCategories = $this->parseUploadedExcelFiles($request->file('medal_files', []), $data['title']);
+            if (!empty($medalCategories)) {
+                $rekapPayload = [
+                    'title' => 'REKAPITULASI PEROLEHAN MEDALI & JUARA UMUM — ' . Str::upper($data['title']),
+                    'established_date' => $data['date_display'],
+                    'venue' => $data['venue'],
+                    'jenjang_list' => array_map(fn ($c) => $c['label'], $medalCategories),
+                    'categories' => $medalCategories,
+                ];
+                if (!empty($docs['upcoming_stats'])) {
+                    $docs['upcoming_medal_rekap'] = $rekapPayload;
+                } else {
+                    $docs['archive_medal_rekap'] = $rekapPayload;
+                }
+                $changedParts[] = count($medalCategories) . ' Kategori Medali Excel';
+            }
+
+            $organizer = trim((string) ($data['organizer'] ?? '')) ?: $event->organizer;
+            if (isset($docs['proposal_info']) && is_array($docs['proposal_info'])) {
+                $docs['proposal_info']['organizer'] = $organizer;
+            }
+
+            $updates = [
+                'title' => $data['title'],
+                'level' => $data['level'],
+                'status' => $data['status'],
+                'status_label' => $statusLabels[$data['status']],
+                'date_display' => $data['date_display'],
+                'venue' => $data['venue'],
+                'city' => trim((string) ($data['city'] ?? '')) ?: $data['venue'],
+                'organizer' => $organizer,
+                'athletes_count' => (int) ($data['athletes_count'] ?? $event->athletes_count),
+                'contingents_count' => (int) ($data['contingents_count'] ?? $event->contingents_count),
+                'arenas' => (int) ($data['arenas'] ?? $event->arenas),
+                'fee_tanding' => (int) ($data['fee_tanding'] ?? $event->fee_tanding),
+                'fee_seni' => (int) ($data['fee_tanding'] ?? $event->fee_seni),
+                'bank_name' => trim((string) ($data['bank_name'] ?? '')) ?: $event->bank_name,
+                'bank_acc' => trim((string) ($data['bank_acc'] ?? '')) ?: $event->bank_acc,
+                'bank_holder' => trim((string) ($data['bank_holder'] ?? '')) ?: $event->bank_holder,
+                'excerpt' => trim((string) ($data['excerpt'] ?? '')) ?: $event->excerpt,
+                'description' => trim((string) ($data['description'] ?? '')) ?: (trim((string) ($data['excerpt'] ?? '')) ?: $event->description),
+                'documents' => $docs,
+            ];
+
+            if (!empty($data['tm_date'])) {
+                $updates['tm_date'] = $data['tm_date'];
+            }
+            if (!empty($data['reg_deadline'])) {
+                $updates['reg_deadline'] = $data['reg_deadline'] . ' 23:59:59';
+                $updates['reg_deadline_display'] = trim((string) ($data['reg_deadline_display'] ?? '')) ?: date('d M Y', strtotime($data['reg_deadline']));
+            }
+
+            $event->update($updates);
+
+            $suffix = !empty($changedParts) ? (' · Diperbarui: ' . implode(', ', $changedParts)) : '';
+
+            return redirect()
+                ->route('dashboard.publisher', ['tab' => 'edit', 'slug' => $event->slug])
+                ->with('toast', 'Event "' . $event->title . '" berhasil diperbarui' . $suffix . '!')
+                ->with('published_event_url', route('event.detail', $event->slug))
+                ->with('published_event_title', $event->title);
+        } catch (Throwable $e) {
+            return back()
+                ->withInput()
+                ->withErrors(['upload' => 'Gagal menyimpan perubahan event: ' . $e->getMessage()]);
         }
     }
 
