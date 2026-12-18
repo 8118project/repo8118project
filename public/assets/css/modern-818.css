@@ -1605,6 +1605,101 @@ main#mainContent,
 .var-mat-circle { width: 145px; height: 145px; border-radius: 50%; border: 2.5px solid rgba(255,255,255,0.55); position: relative; }
 .var-fighter { position: absolute; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 800; color: #fff; transition: all 0.25s ease; }
 
+/* Neo-Brutalist Auth Pages (Login & Register) */
+.auth-hero-banner {
+    background: rgba(14, 18, 28, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 16px;
+    padding: 14px 18px;
+    backdrop-filter: blur(12px);
+}
+.auth-brutal-card {
+    background: #0b0f18;
+    border: 1.5px solid rgba(255, 255, 255, 0.88);
+    border-radius: 20px;
+    box-shadow: 6px 6px 0 rgba(255, 255, 255, 0.92);
+}
+.auth-input {
+    background-color: #161b26 !important;
+    border: 1.5px solid rgba(255, 255, 255, 0.14) !important;
+    border-radius: 12px !important;
+    padding: 11px 14px !important;
+    color: #f8fafc !important;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+.auth-input:focus {
+    border-color: #dc2626 !important;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.22) !important;
+}
+.auth-eye-btn {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: #94a3b8;
+    padding: 4px 8px;
+    cursor: pointer;
+}
+.auth-eye-btn:hover { color: #fff; }
+.btn-brutal-crimson {
+    background: #dc2626;
+    color: #fff !important;
+    border: 1.5px solid #ffffff;
+    border-radius: 12px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 800;
+    font-size: 0.95rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    box-shadow: 4px 4px 0 #ffffff;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+}
+.btn-brutal-crimson:hover {
+    background: #ef4444;
+    transform: translate(1px, 1px);
+    box-shadow: 3px 3px 0 #ffffff;
+}
+.btn-brutal-crimson:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 #ffffff;
+}
+.auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text-muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+}
+.auth-divider::before,
+.auth-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.14);
+}
+[data-theme="light"] .auth-hero-banner {
+    background: rgba(255, 255, 255, 0.92);
+    border-color: rgba(15, 23, 42, 0.14);
+}
+[data-theme="light"] .auth-brutal-card {
+    background: #ffffff;
+    border-color: #0f172a;
+    box-shadow: 6px 6px 0 #0f172a;
+}
+[data-theme="light"] .auth-input {
+    background-color: #f8fafc !important;
+    border-color: rgba(15, 23, 42, 0.18) !important;
+    color: #0f172a !important;
+}
+[data-theme="light"] .btn-brutal-crimson {
+    border-color: #0f172a;
+    box-shadow: 4px 4px 0 #0f172a;
+}
+
 /* Mobile Drawer & Footer */
 .mobile-drawer {
     background: linear-gradient(180deg, #0b101d 0%, #070a12 100%);
