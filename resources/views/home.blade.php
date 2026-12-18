@@ -11,7 +11,7 @@
     <div class="container-1440 position-relative">
         <div class="row align-items-center g-4 g-lg-5">
             <div class="col-lg-7">
-                <div class="section-kicker mb-2"><i class="fa-solid fa-shield-halved text-crimson" aria-hidden="true"></i>PENCAK SILAT SCORING SYSTEM &middot; VIDEO ASSISTANT REFEREE (VAR) &middot; BROADCASTING / STREAMING</div>
+                <div class="section-kicker mb-2">PENCAK SILAT SCORING SYSTEM &middot; VIDEO ASSISTANT REFEREE (VAR) &middot; BROADCASTING / STREAMING</div>
                 <h1 class="font-combat mb-3" style="font-size: clamp(3rem, 5.4vw, 4.75rem); line-height: 0.96; color: var(--text-primary);">
                     DIGITAL SCORING &amp; VAR PENCAK SILAT
                 </h1>
