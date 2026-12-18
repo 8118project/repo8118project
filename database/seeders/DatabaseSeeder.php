@@ -477,6 +477,13 @@ class DatabaseSeeder extends Seeder
                 if (isset($docs['proposal_info']) && is_array($docs['proposal_info'])) {
                     $docs['proposal_info']['report_pdf'] = 'assets/docs/report-malang-series-1-2026.pdf';
                 }
+                $ms1MedalsPath = database_path('seeders/malang_series_1_2026_medals.json');
+                if (file_exists($ms1MedalsPath)) {
+                    $ms1Medals = json_decode(file_get_contents($ms1MedalsPath), true);
+                    if (is_array($ms1Medals)) {
+                        $docs['upcoming_medal_rekap'] = $ms1Medals;
+                    }
+                }
                 $ms1Ev->update([
                     'status' => 'finished',
                     'status_label' => 'Selesai',

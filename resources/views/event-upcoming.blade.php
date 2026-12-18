@@ -98,9 +98,17 @@
             </div>
         </div>
 
+        @php
+            $hasMedalRekap = !empty($medalRekap['categories']);
+            $medalDefaultActive = $hasMedalRekap && $event->status === 'finished';
+        @endphp
+
         <!-- Navigation Tabs -->
         <ul class="nav nav-pills gap-2 mb-4 flex-nowrap overflow-auto pb-2" role="tablist">
-            <li class="nav-item"><button class="nav-link active rounded-3 px-3 text-nowrap" data-bs-toggle="pill" data-bs-target="#up-stats" type="button"><i class="fa-solid fa-chart-pie me-1"></i>1. Statistik Peserta</button></li>
+            @if ($hasMedalRekap)
+                <li class="nav-item"><button class="nav-link {{ $medalDefaultActive ? 'active' : '' }} rounded-3 px-3 text-nowrap" data-bs-toggle="pill" data-bs-target="#up-medali" type="button"><i class="fa-solid fa-trophy me-1"></i>Rekap Medali &amp; Juara Umum</button></li>
+            @endif
+            <li class="nav-item"><button class="nav-link {{ $medalDefaultActive ? '' : 'active' }} rounded-3 px-3 text-nowrap" data-bs-toggle="pill" data-bs-target="#up-stats" type="button"><i class="fa-solid fa-chart-pie me-1"></i>1. Statistik Peserta</button></li>
             <li class="nav-item"><button class="nav-link rounded-3 px-3 text-nowrap" data-bs-toggle="pill" data-bs-target="#up-kontingen" type="button"><i class="fa-solid fa-users me-1"></i>2. Daftar Kontingen ({{ count($contingents) }})</button></li>
             @if (count($categories) > 0)
                 <li class="nav-item"><button class="nav-link rounded-3 px-3 text-nowrap" data-bs-toggle="pill" data-bs-target="#up-kelas" type="button"><i class="fa-solid fa-layer-group me-1"></i>3. Kelas &amp; Kategori ({{ count($categories) }})</button></li>
@@ -114,8 +122,94 @@
         </ul>
 
         <div class="tab-content">
+            @if ($hasMedalRekap)
+            <!-- TAB 0: REKAP MEDALI & JUARA UMUM -->
+            <div class="tab-pane fade {{ $medalDefaultActive ? 'show active' : '' }}" id="up-medali">
+                <div class="bento-card p-3 p-md-4 mb-4">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                        <div>
+                            <h2 class="font-combat fs-3 mb-0"><i class="fa-solid fa-trophy text-gold me-2" aria-hidden="true"></i>KLASEMEN MEDALI &amp; JUARA UMUM</h2>
+                            <div class="small text-muted-custom">Pilih kategori Juara Favorit atau jenjang usia untuk melihat perolehan medali Emas, Perak, dan Perunggu resmi.</div>
+                        </div>
+                        <input type="text" id="upMedalSearch" class="form-control form-control-sm bg-transparent text-reset border-secondary" style="max-width:260px;" placeholder="Cari nama kontingen..." aria-label="Cari nama kontingen di rekap medali">
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-2 mb-4" id="upMedalTabs">
+                        @foreach ($medalRekap['categories'] as $mIdx => $mCat)
+                            <button type="button"
+                                    class="btn btn-sm rounded-3 px-3 fw-semibold {{ $mIdx === 0 ? 'btn-crimson' : 'btn-outline-light-custom' }}"
+                                    data-mcat="up-mcat-{{ $mCat['key'] }}">
+                                {{ $mCat['label'] }}
+                                <span class="badge bg-dark bg-opacity-50 ms-1 font-mono">{{ count($mCat['rows'] ?? []) }}</span>
+                            </button>
+                        @endforeach
+                    </div>
+
+                    @foreach ($medalRekap['categories'] as $mIdx => $mCat)
+                        @php
+                            $mRows = $mCat['rows'] ?? [];
+                            $mTop3 = array_slice($mRows, 0, 3);
+                            $isFav = ($mCat['key'] ?? '') === 'juara-favorit';
+                        @endphp
+                        <div class="up-medal-pane" id="up-mcat-{{ $mCat['key'] }}" style="{{ $mIdx === 0 ? '' : 'display:none;' }}">
+                            @if (count($mTop3) > 0)
+                            <div class="row g-3 mb-4">
+                                @foreach ($mTop3 as $pIdx => $p)
+                                    @php
+                                        $rkCls = $pIdx === 0 ? 'rank-1' : ($pIdx === 1 ? 'rank-2' : 'rank-3');
+                                        $rkBase = $isFav ? 'JUARA FAVORIT' : 'JUARA UMUM';
+                                        $rkLbl = $rkBase . ' ' . ($pIdx + 1);
+                                    @endphp
+                                    <div class="col-md-4">
+                                        <div class="podium-card h-100">
+                                            <div class="podium-rank-badge {{ $rkCls }}">#{{ $p['rank'] }}</div>
+                                            <div class="small font-mono text-muted-custom mb-1">{{ $rkLbl }}</div>
+                                            <div class="font-display fw-bold fs-5 mb-2" style="color: var(--text-primary);">{{ $p['contingent'] }}</div>
+                                            <div class="d-flex justify-content-center gap-3 small font-mono tabular-nums">
+                                                <span class="text-gold fw-bold">{{ $p['gold'] }} Emas</span>
+                                                <span>{{ $p['silver'] }} Perak</span>
+                                                <span style="color:#fb923c;">{{ $p['bronze'] }} Perunggu</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                @endforeach
+                            </div>
+                            @endif
+
+                            <div class="table-responsive">
+                                <table class="table table-818 align-middle mb-0 tabular-nums up-medal-table">
+                                    <thead>
+                                        <tr>
+                                            <th style="width:64px;">#</th>
+                                            <th>Kontingen</th>
+                                            <th class="text-center text-gold">Emas</th>
+                                            <th class="text-center">Perak</th>
+                                            <th class="text-center">Perunggu</th>
+                                            <th class="text-end">Total</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach ($mRows as $mr)
+                                            <tr data-text="{{ strtolower($mr['contingent']) }}">
+                                                <td class="font-mono fw-bold">#{{ $mr['rank'] }}</td>
+                                                <td class="fw-semibold">{{ $mr['contingent'] }}</td>
+                                                <td class="text-center font-mono text-gold fw-bold">{{ $mr['gold'] }}</td>
+                                                <td class="text-center font-mono">{{ $mr['silver'] }}</td>
+                                                <td class="text-center font-mono">{{ $mr['bronze'] }}</td>
+                                                <td class="text-end font-mono fw-bold">{{ $mr['gold'] + $mr['silver'] + $mr['bronze'] }}</td>
+                                            </tr>
+                                        @endforeach
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+            @endif
+
             <!-- TAB 1: STATISTIK PESERTA (EXECUTIVE REPORT) -->
-            <div class="tab-pane fade show active" id="up-stats">
+            <div class="tab-pane fade {{ $medalDefaultActive ? '' : 'show active' }}" id="up-stats">
                 <div class="row g-3 mb-4">
                     <div class="col-6 col-xl-2"><div class="bento-card p-3 text-center h-100"><div class="small font-mono text-muted-custom">TOTAL PESERTA</div><div class="font-combat fw-bold display-6 text-gold">{{ number_format($totAtlet) }}</div><div class="small text-muted-custom">Putra {{ number_format($putraCnt) }} · Putri {{ number_format($putriCnt) }}</div></div></div>
                     <div class="col-6 col-xl-2"><div class="bento-card p-3 text-center h-100"><div class="small font-mono text-muted-custom">KONTINGEN</div><div class="font-combat fw-bold display-6 text-info">{{ number_format(count($contingents)) }}</div><div class="small text-muted-custom">Perguruan Terdaftar</div></div></div>
@@ -774,6 +868,31 @@ document.addEventListener('DOMContentLoaded', function () {
     }
     if (arSel) arSel.addEventListener('change', filterMatches);
     if (mSearch) mSearch.addEventListener('input', filterMatches);
+
+    // Tab Rekap Medali & Filter Kontingen Medali
+    const medalTabs = document.querySelectorAll('#upMedalTabs [data-mcat]');
+    const medalPanes = document.querySelectorAll('.up-medal-pane');
+    const medalSearch = document.getElementById('upMedalSearch');
+    medalTabs.forEach(btn => {
+        btn.addEventListener('click', function () {
+            const target = this.dataset.mcat;
+            medalTabs.forEach(b => {
+                b.classList.toggle('btn-crimson', b.dataset.mcat === target);
+                b.classList.toggle('btn-outline-light-custom', b.dataset.mcat !== target);
+            });
+            medalPanes.forEach(p => {
+                p.style.display = (p.id === target) ? '' : 'none';
+            });
+        });
+    });
+    if (medalSearch) {
+        medalSearch.addEventListener('input', function () {
+            const q = this.value.trim().toLowerCase();
+            document.querySelectorAll('.up-medal-table tbody tr').forEach(tr => {
+                tr.style.display = (!q || (tr.dataset.text || '').includes(q)) ? '' : 'none';
+            });
+        });
+    }
 });
 </script>
 @endsection

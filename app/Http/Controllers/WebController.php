@@ -113,6 +113,7 @@ class WebController extends Controller
                     'contingents' => $docs['upcoming_contingents'] ?? [],
                     'categories' => $docs['upcoming_categories'] ?? [],
                     'proposal' => $docs['proposal_info'] ?? null,
+                    'medalRekap' => $docs['upcoming_medal_rekap'] ?? null,
                     'matches' => $matches,
                     'arenas' => $groupedSched['arenas'],
                     'tandingByArena' => $groupedSched['tandingByArena'],
