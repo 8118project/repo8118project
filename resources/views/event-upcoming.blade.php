@@ -25,6 +25,7 @@
     $totPoolAll = array_sum(array_column($medaliJenjang, 'pool'));
     $catDisplayCount = count($categories) > 0 ? count($categories) : (int)($stats['categories'] ?? 0);
     $matchDisplayCount = $matches->count() > 0 ? $matches->count() : (int)($stats['total_matches'] ?? 0);
+    $contingentDisplayCount = count($contingents) > 0 ? count($contingents) : (int)($stats['contingents'] ?? $event->contingents_count);
     $kontHasKategori = !empty($contingents) && array_key_exists('kategori', $contingents[0]);
 @endphp
 <section class="py-4">
@@ -83,7 +84,7 @@
                             <div class="small opacity-75 mb-2">{{ $event->date_display }}</div>
                             <div class="font-combat fw-bold fs-2 text-gold mb-1">{{ number_format($totAtlet) }} PESILAT</div>
                             <div class="small font-mono text-light opacity-75 mb-0">
-                                {{ number_format(count($contingents)) }} Kontingen &middot; {{ number_format($matchDisplayCount) }} Partai &middot; {{ $event->arenas }} Gelanggang
+                                {{ number_format($contingentDisplayCount) }} Kontingen &middot; {{ number_format($matchDisplayCount) }} Partai &middot; {{ $event->arenas }} Gelanggang
                             </div>
                         @else
                             <div class="small font-mono text-info fw-bold mb-1"><i class="fa-solid fa-clock me-1"></i>MENUJU HARI PELAKSANAAN</div>
@@ -212,7 +213,7 @@
             <div class="tab-pane fade {{ $medalDefaultActive ? '' : 'show active' }}" id="up-stats">
                 <div class="row g-3 mb-4">
                     <div class="col-6 col-xl-2"><div class="bento-card p-3 text-center h-100"><div class="small font-mono text-muted-custom">TOTAL PESERTA</div><div class="font-combat fw-bold display-6 text-gold">{{ number_format($totAtlet) }}</div><div class="small text-muted-custom">Putra {{ number_format($putraCnt) }} · Putri {{ number_format($putriCnt) }}</div></div></div>
-                    <div class="col-6 col-xl-2"><div class="bento-card p-3 text-center h-100"><div class="small font-mono text-muted-custom">KONTINGEN</div><div class="font-combat fw-bold display-6 text-info">{{ number_format(count($contingents)) }}</div><div class="small text-muted-custom">Perguruan Terdaftar</div></div></div>
+                    <div class="col-6 col-xl-2"><div class="bento-card p-3 text-center h-100"><div class="small font-mono text-muted-custom">KONTINGEN</div><div class="font-combat fw-bold display-6 text-info">{{ number_format($contingentDisplayCount) }}</div><div class="small text-muted-custom">Perguruan Terdaftar</div></div></div>
                     <div class="col-6 col-xl-2"><div class="bento-card p-3 text-center h-100"><div class="small font-mono text-muted-custom">KELAS / NOMOR</div><div class="font-combat fw-bold display-6 text-success">{{ number_format($catDisplayCount) }}</div><div class="small text-muted-custom">Tanding &amp; Jurus</div></div></div>
                     <div class="col-6 col-xl-2"><div class="bento-card p-3 text-center h-100"><div class="small font-mono text-muted-custom">TOTAL PARTAI</div><div class="font-combat fw-bold display-6 text-crimson">{{ number_format($matchDisplayCount) }}</div><div class="small text-muted-custom">{{ $event->arenas }} Gelanggang</div></div></div>
                     <div class="col-6 col-xl-2"><div class="bento-card p-3 text-center h-100"><div class="small font-mono text-muted-custom">TOTAL POOL</div><div class="font-combat fw-bold display-6 text-primary">{{ number_format($totPoolAll) }}</div><div class="small text-muted-custom">Pool Pertandingan</div></div></div>
