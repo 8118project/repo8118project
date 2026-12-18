@@ -134,6 +134,82 @@
         });
     }
 
+    // Mechanical Split-Flap Hero Headline
+    var splitFlapEl = document.getElementById('heroSplitFlap');
+    if (splitFlapEl) {
+        var rawPhrases = [];
+        try {
+            rawPhrases = JSON.parse(splitFlapEl.getAttribute('data-phrases') || '[]');
+        } catch (e) { rawPhrases = []; }
+
+        if (rawPhrases.length > 0) {
+            var sfAlphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789&-.';
+            var sfPhraseIdx = 0;
+
+            function renderSplitFlapPhrase(phrase, animate) {
+                var lines = String(phrase).split('|');
+                splitFlapEl.innerHTML = '';
+                var charIndex = 0;
+
+                lines.forEach(function (lineText, lineNo) {
+                    var lineDiv = document.createElement('div');
+                    lineDiv.className = 'sf-line';
+                    var words = lineText.trim().split(/\s+/);
+
+                    words.forEach(function (word, wIdx) {
+                        var wordSpan = document.createElement('span');
+                        wordSpan.className = 'sf-word';
+                        var isAccentWord = (lineNo === 1 && (wIdx === 0 || word === 'VAR' || word === 'IPSI' || word === '0.25X' || word === '&'));
+
+                        for (var c = 0; c < word.length; c++) {
+                            var targetChar = word.charAt(c).toUpperCase();
+                            var tile = document.createElement('span');
+                            tile.className = 'sf-tile' + (isAccentWord ? ' is-accent' : '');
+                            tile.setAttribute('aria-hidden', 'true');
+                            tile.textContent = animate && !prefersReduced ? sfAlphabet.charAt((charIndex * 3) % sfAlphabet.length) : targetChar;
+                            wordSpan.appendChild(tile);
+
+                            if (animate && !prefersReduced) {
+                                (function (el, finalCh, order) {
+                                    var steps = 4 + (order % 4);
+                                    var step = 0;
+                                    var delay = 22 * order;
+                                    setTimeout(function () {
+                                        var iv = setInterval(function () {
+                                            step++;
+                                            el.classList.remove('is-flipping');
+                                            void el.offsetWidth;
+                                            el.classList.add('is-flipping');
+                                            if (step >= steps) {
+                                                el.textContent = finalCh;
+                                                clearInterval(iv);
+                                            } else {
+                                                el.textContent = sfAlphabet.charAt(Math.floor(Math.random() * sfAlphabet.length));
+                                            }
+                                        }, 52);
+                                    }, delay);
+                                })(tile, targetChar, charIndex);
+                            }
+                            charIndex++;
+                        }
+                        lineDiv.appendChild(wordSpan);
+                    });
+                    splitFlapEl.appendChild(lineDiv);
+                });
+            }
+
+            renderSplitFlapPhrase(rawPhrases[0], true);
+
+            if (!prefersReduced && rawPhrases.length > 1) {
+                setInterval(function () {
+                    if (document.hidden) return;
+                    sfPhraseIdx = (sfPhraseIdx + 1) % rawPhrases.length;
+                    renderSplitFlapPhrase(rawPhrases[sfPhraseIdx], true);
+                }, 5600);
+            }
+        }
+    }
+
     // Smooth anchor links via Lenis
     document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
         anchor.addEventListener('click', function (e) {

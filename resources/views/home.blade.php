@@ -12,8 +12,11 @@
         <div class="row align-items-center g-4 g-lg-5">
             <div class="col-lg-7">
                 <div class="section-kicker mb-2">PENCAK SILAT SCORING SYSTEM &middot; VIDEO ASSISTANT REFEREE (VAR) &middot; BROADCASTING / STREAMING</div>
-                <h1 class="font-combat mb-3" style="font-size: clamp(3rem, 5.4vw, 4.75rem); line-height: 0.96; color: var(--text-primary);">
-                    DIGITAL SCORING &amp; VAR PENCAK SILAT
+                <h1 class="split-flap-headline mb-3"
+                    id="heroSplitFlap"
+                    aria-label="Digital Scoring & VAR Pencak Silat"
+                    data-phrases='["DIGITAL SCORING|& VAR PENCAK SILAT","PRESISI PENILAIAN|STANDAR PB IPSI","LIVE SCOREBOARD|4-KAMERA VAR 0.25X"]'>
+                    <span class="font-combat d-block" style="font-size: clamp(2.8rem, 5.2vw, 4.5rem); line-height: 0.98; color: var(--text-primary);">DIGITAL SCORING &amp; VAR PENCAK SILAT</span>
                 </h1>
 
                 <p class="text-muted-custom mb-2" style="font-size: 1.04rem; line-height: 1.65; max-width: 58ch; text-align: justify; hyphens: auto;">
