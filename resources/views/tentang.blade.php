@@ -239,7 +239,7 @@
                     <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
                         <div>
                             <div class="section-kicker mb-1"><i class="fa-solid fa-calendar-check text-success" aria-hidden="true"></i>ARSIP KEJUARAAN TERLAKSANA 2026</div>
-                            <h2 class="font-combat fs-2 mb-0" style="color: var(--text-primary);">REKAM JEJAK EVENT TAHUN 2026 ({{ $events2026->count() }} EVENT)</h2>
+                            <h2 class="font-combat fs-2 mb-0" style="color: var(--text-primary);">REKAM JEJAK SEBAGIAN EVENT TAHUN 2026 ({{ $events2026->count() }} EVENT)</h2>
                         </div>
                         <a href="{{ route('live-schedule') }}" class="btn btn-outline-light-custom btn-sm rounded-3 px-3">Lihat Semua History &rarr;</a>
                     </div>
