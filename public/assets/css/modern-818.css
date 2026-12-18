@@ -458,7 +458,26 @@ body::after {
     box-shadow: var(--glass-highlight), var(--glass-shadow);
     border-radius: 16px;
     transition: border-color 0.24s ease, box-shadow 0.24s ease;
+}
+.bento-tile, .phase-card, .podium-card, .hero-showcase-card {
     transform-style: preserve-3d;
+}
+/* Prevent GPU flicker/thrashing on tall data/scoring table cards during scroll */
+.bento-card:has(table),
+.glass-card:has(table),
+.bento-card:has(.table-responsive),
+.glass-card:has(.table-responsive) {
+    background: var(--bg-card-solid);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    transform: none !important;
+    transition: border-color 0.2s ease;
+}
+.bento-card:has(table)::before,
+.glass-card:has(table)::before,
+.bento-card:has(.table-responsive)::before,
+.glass-card:has(.table-responsive)::before {
+    display: none;
 }
 .glass-card-hover,
 .bento-card,

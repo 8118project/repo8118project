@@ -282,11 +282,13 @@
     }
 
     // 4. GSAP Interactive Mouse Hover (3D Micro-Tilt + Specular Spotlight Glow)
+    // Skip tall data/scoring table cards to prevent GPU compositing flicker while scrolling.
     var interactiveCards = document.querySelectorAll(
-        'main .glass-card-hover, main .bento-card, main .bento-tile, main .phase-card, main .podium-card, main .hero-showcase-card, main .poster-card'
+        'main .glass-card-hover, main .bento-tile, main .phase-card, main .podium-card, main .hero-showcase-card, main .poster-card'
     );
     interactiveCards.forEach(function (card) {
         if (card.closest('.modal, .offcanvas')) return;
+        if (card.querySelector('table, .table-responsive') || card.offsetHeight > 640) return;
 
         var rxTo = (hasGsap && isFinePointer && !prefersReduced)
             ? gsap.quickTo(card, 'rotationX', { duration: 0.38, ease: 'power3.out' }) : null;

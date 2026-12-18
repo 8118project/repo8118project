@@ -20,7 +20,7 @@ if (!prefersReducedMotion) {
     ].join(', ');
 
     const entranceCards = Array.from(document.querySelectorAll(CARD_SELECTOR))
-        .filter((el) => !el.closest('.modal, .offcanvas'));
+        .filter((el) => !el.closest('.modal, .offcanvas') && !el.querySelector('table, .table-responsive'));
 
     const entranceEasing = [0.22, 1, 0.36, 1];
 
@@ -86,6 +86,11 @@ if (!prefersReducedMotion) {
         const tabCards = pane.querySelectorAll(CARD_SELECTOR);
         tabCards.forEach((card, idx) => {
             if (card.dataset.motionRevealed === '1') return;
+            if (card.querySelector('table, .table-responsive')) {
+                card.dataset.motionRevealed = '1';
+                card.style.opacity = '';
+                return;
+            }
             card.style.opacity = '0';
             revealCard(card, (idx % 4) * 0.055);
         });
