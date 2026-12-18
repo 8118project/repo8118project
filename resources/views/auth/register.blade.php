@@ -4,15 +4,11 @@
 @section('content')
 <section class="py-4 py-md-5">
     <div class="container" style="max-width:520px;">
-        <!-- Top Mini-Banner (Logo Only) -->
-        <div class="auth-hero-banner mb-3 text-center py-3">
-            <img src="{{ asset('assets/img/logo-818project.png?v=20261218') }}" alt="818project" style="height:88px;width:auto;object-fit:contain;">
-        </div>
-
         <!-- Register Card -->
-        <div class="auth-brutal-card p-4 p-md-4">
-            <div class="mb-3">
-                <h1 class="font-combat mb-0" style="font-size:2.3rem;line-height:0.98;color:var(--text-primary);">DAFTAR OFFICIAL</h1>
+        <div class="auth-brutal-card p-4 p-md-5">
+            <div class="text-center mb-4">
+                <img src="{{ asset('assets/img/logo-818project.png?v=20261218') }}" alt="818project" class="mb-3" style="height:88px;width:auto;object-fit:contain;">
+                <h1 class="font-combat mb-0" style="font-size:2.25rem;line-height:0.98;color:var(--text-primary);">DAFTAR OFFICIAL</h1>
             </div>
 
             @if ($errors->any())

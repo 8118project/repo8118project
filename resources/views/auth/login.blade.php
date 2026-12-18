@@ -7,15 +7,11 @@
 @endphp
 <section class="py-4 py-md-5">
     <div class="container" style="max-width:460px;">
-        <!-- Top Mini-Banner (Logo Only) -->
-        <div class="auth-hero-banner mb-3 text-center py-3">
-            <img src="{{ asset('assets/img/logo-818project.png?v=20261218') }}" alt="818project" style="height:88px;width:auto;object-fit:contain;">
-        </div>
-
         <!-- Auth Card -->
-        <div class="auth-brutal-card p-4 p-md-4">
-            <div class="mb-3">
-                <h1 class="font-combat mb-0" style="font-size:2.4rem;line-height:0.98;color:var(--text-primary);">MASUK</h1>
+        <div class="auth-brutal-card p-4 p-md-5">
+            <div class="text-center mb-4">
+                <img src="{{ asset('assets/img/logo-818project.png?v=20261218') }}" alt="818project" class="mb-3" style="height:88px;width:auto;object-fit:contain;">
+                <h1 class="font-combat mb-0" style="font-size:2.35rem;line-height:0.98;color:var(--text-primary);">MASUK</h1>
             </div>
 
             @if (session('toast'))
@@ -54,20 +50,6 @@
                     MASUK KE DASHBOARD &rarr;
                 </button>
             </form>
-
-            @if (config('app.debug'))
-                <div class="auth-divider mb-3"><span>AKSES CEPAT DEMO</span></div>
-                <div class="row g-2 mb-4">
-                    @foreach ([['super_admin', 'Super Admin', 'btn-gold'], ['event_admin', 'Admin Event', 'btn-outline-light-custom'], ['official', 'Official', 'btn-outline-light-custom']] as $d)
-                        <div class="col-4">
-                            <form method="post" action="{{ route('login.post') }}" class="h-100">@csrf
-                                <input type="hidden" name="demo_role" value="{{ $d[0] }}">
-                                <button type="submit" class="btn {{ $d[2] }} btn-sm w-100 h-100 rounded-3 py-2">{{ $d[1] }}</button>
-                            </form>
-                        </div>
-                    @endforeach
-                </div>
-            @endif
 
             <div class="text-center small text-muted-custom">
                 Belum punya akun? <a href="{{ route('register') }}" class="text-crimson fw-bold text-decoration-none">Daftar gratis</a>
