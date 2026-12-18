@@ -229,7 +229,7 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.29/dist/lenis.min.js"></script>
 <script src="{{ asset('assets/js/app.js?v=20261218n') }}"></script>
-<script type="module" src="{{ asset('assets/js/motion-cards.js?v=20261218i') }}"></script>
+<script type="module" src="{{ asset('assets/js/motion-cards.js?v=20261218o') }}"></script>
 @if (session('toast'))
 <script>document.addEventListener('DOMContentLoaded', function(){ showToast818(@json(session('toast'))); });</script>
 @endif

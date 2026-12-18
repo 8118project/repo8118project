@@ -22,7 +22,7 @@ if (!prefersReducedMotion) {
     const entranceCards = Array.from(document.querySelectorAll(CARD_SELECTOR))
         .filter((el) => !el.closest('.modal, .offcanvas') && !el.querySelector('table, .table-responsive'));
 
-    const entranceEasing = [0.22, 1, 0.36, 1];
+    const entranceEasing = [0.16, 1, 0.3, 1];
 
     function revealCard(el, delay = 0) {
         if (el.dataset.motionRevealed === '1') return;
@@ -32,11 +32,11 @@ if (!prefersReducedMotion) {
             el,
             {
                 opacity: [0, 1],
-                y: [26, 0],
-                scale: [0.965, 1]
+                y: [44, 0],
+                scale: [0.95, 1]
             },
             {
-                duration: 0.58,
+                duration: 1.15,
                 delay,
                 ease: entranceEasing
             }
@@ -64,14 +64,14 @@ if (!prefersReducedMotion) {
         card.style.opacity = '0';
 
         if (isAboveFold) {
-            revealCard(card, Math.min(idx * 0.055, 0.24));
+            revealCard(card, Math.min(idx * 0.11, 0.45));
         } else {
             inView(
                 card,
                 () => {
-                    revealCard(card, (idx % 4) * 0.06);
+                    revealCard(card, (idx % 4) * 0.13);
                 },
-                { amount: 0.06 }
+                { amount: 0.14 }
             );
         }
     });
@@ -92,18 +92,18 @@ if (!prefersReducedMotion) {
                 return;
             }
             card.style.opacity = '0';
-            revealCard(card, (idx % 4) * 0.055);
+            revealCard(card, (idx % 4) * 0.11);
         });
     });
 
-    // Fail-safe: ensure no visible card near viewport is ever stuck at opacity 0
+    // Fail-safe: ensure no visible card well inside viewport is ever stuck at opacity 0
     window.addEventListener('scroll', () => {
-        entranceCards.forEach((card) => {
+        entranceCards.forEach((card, idx) => {
             if (card.dataset.motionRevealed === '1') return;
             if (card.closest('.tab-pane:not(.active)')) return;
             const r = card.getBoundingClientRect();
-            if (r.top < window.innerHeight * 0.98 && r.bottom > 0) {
-                revealCard(card, 0);
+            if (r.top < window.innerHeight * 0.86 && r.bottom > 0) {
+                revealCard(card, (idx % 4) * 0.11);
             }
         });
     }, { passive: true });
