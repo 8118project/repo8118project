@@ -1434,13 +1434,69 @@ body::after {
 .juri-lamp.lit-red  { background: #e11d48; border-color: #fda4af; color: #fff; box-shadow: 0 0 16px rgba(225,29,72,0.8); }
 .juri-lamp.lit-valid { background: #10b981; border-color: #6ee7b7; color: #052e16; box-shadow: 0 0 18px rgba(16,185,129,0.8); }
 
-.btn-juri-bevel-blue { background: #113BD6; color: #fff; border: none; border-radius: 14px; font-weight: 700; padding: 12px 10px; box-shadow: inset 4px 4px 10px #5789FF; }
-.btn-juri-bevel-red  { background: #FA3707; color: #fff; border: none; border-radius: 14px; font-weight: 700; padding: 12px 10px; box-shadow: inset 4px 4px 10px #FF834B; }
+.btn-juri-bevel-blue { background: #113BD6; color: #fff; border: none; border-radius: 14px; font-weight: 700; padding: 12px 10px; box-shadow: inset 4px 4px 10px #5789FF; transition: transform 0.1s ease, filter 0.12s ease; }
+.btn-juri-bevel-red  { background: #FA3707; color: #fff; border: none; border-radius: 14px; font-weight: 700; padding: 12px 10px; box-shadow: inset 4px 4px 10px #FF834B; transition: transform 0.1s ease, filter 0.12s ease; }
+.btn-juri-bevel-blue:active, .btn-juri-bevel-red:active { transform: scale(0.95); filter: brightness(1.12); }
 .btn-juri-bevel-blue img, .btn-juri-bevel-red img { height: 42px; width: auto; margin: 4px auto 0; display: block; }
 .btn-juri-bevel-red img { transform: rotateY(180deg); }
 .juri-round-lime { background: #22FF22; color: #000; font-weight: 800; font-size: 1.5rem; width: 44px; height: 44px; line-height: 44px; border-radius: 8px; margin: 0 auto; text-align: center; }
 .juri-log-strip { background: #0f172a; border: 1px solid #334155; border-radius: 8px; min-height: 30px; padding: 4px 10px; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: #f8fafc; }
 .seni-juror-tile { background: #2563eb; color: #fff; border-radius: 8px; padding: 6px 4px; text-align: center; font-family: 'JetBrains Mono', monospace; font-weight: 700; }
+
+/* Scoring & VAR Dynamic Mobile Layout */
+.p818-center-logo { height: 44px; width: auto; max-width: 100%; object-fit: contain; }
+.p818-arena-title { font-size: 0.98rem; }
+.p818-arena-sub { font-size: 0.78rem; }
+.p818-hex-lbl { font-size: 0.62rem; font-weight: 700; }
+.p818-hex-num { font-size: 1.6rem; font-weight: 800; line-height: 1; }
+.p818-timer-txt { font-size: 1.9rem; }
+.p818-indicators-col { display: flex; flex-direction: column; justify-content: space-between; gap: 4px; }
+.scoring-tabs-bar { -webkit-overflow-scrolling: touch; scrollbar-width: none; scroll-snap-type: x proximity; }
+.scoring-tabs-bar::-webkit-scrollbar { display: none; }
+.scoring-tabs-bar .nav-item { scroll-snap-align: start; }
+
+@media (max-width: 767.98px) {
+    .p818-center-logo { height: 30px; }
+    .p818-name-blue, .p818-name-red {
+        font-size: 0.74rem !important;
+        padding: 5px 7px;
+        line-height: 1.15;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .p818-nation-blue, .p818-nation-red {
+        font-size: 0.62rem;
+        padding: 2px 7px;
+        width: 94%;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .p818-info-bar { padding: 4px 6px; min-height: 48px; }
+    .p818-arena-title { font-size: 0.72rem; }
+    .p818-arena-sub { font-size: 0.62rem; }
+    .p818-hexagon { width: 48px; height: 48px; margin: -4px 12px; }
+    .p818-hexagon::before, .p818-hexagon::after { border-top-width: 24px; border-bottom-width: 24px; }
+    .p818-hexagon::before { left: -12px; border-right-width: 13px; }
+    .p818-hexagon::after  { right: -12px; border-left-width: 13px; }
+    .p818-hex-lbl { font-size: 0.5rem; }
+    .p818-hex-num { font-size: 1.2rem; }
+    .p818-timer-txt { font-size: 1.32rem; }
+    .p818-indicators-col { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; }
+    .p818-indicator-slot { height: 34px; padding: 3px 6px; font-size: 0.72rem; }
+    .p818-hand-icon { max-height: 20px; max-width: 28px; }
+    .p818-hand-icon.rot-up { max-height: 18px; max-width: 20px; }
+    .juri-lamp { padding: 6px 4px; font-size: 0.66rem; }
+    .juri-log-strip { font-size: 0.68rem; padding: 4px 7px; min-height: 26px; }
+    .btn-juri-bevel-blue, .btn-juri-bevel-red { padding: 10px 8px; border-radius: 12px; font-size: 0.85rem; }
+    .btn-juri-bevel-blue img, .btn-juri-bevel-red img { height: 34px; }
+    .btn-juri-del { padding: 8px 6px; font-size: 0.72rem !important; opacity: 0.88; }
+    .var-stage { min-height: 235px; }
+    .var-mat-arena { width: 164px; height: 164px; }
+    .var-mat-circle { width: 112px; height: 112px; }
+    .var-fighter { width: 28px; height: 28px; font-size: 0.62rem; }
+}
 
 /* VAR Stage */
 .var-stage { position: relative; background: radial-gradient(circle at center, #1e293b 0%, #020617 100%); border: 1.5px solid rgba(225, 29, 72, 0.5); border-radius: 18px; min-height: 280px; overflow: hidden; }
