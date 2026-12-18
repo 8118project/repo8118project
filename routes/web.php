@@ -17,6 +17,7 @@ Route::get('/peringkat/atlet/{id}', [WebController::class, 'atletDetail'])->name
 Route::get('/berita', [WebController::class, 'berita'])->name('berita');
 Route::get('/berita/{slug}', [WebController::class, 'beritaDetail'])->name('berita.detail');
 Route::get('/tentang', [WebController::class, 'tentang'])->name('tentang');
+Route::get('/sitemap.xml', [WebController::class, 'sitemap'])->name('sitemap');
 
 // Portal Terpadu (Super Admin, Admin 1 Event, Official Kontingen)
 Route::get('/login', [PortalController::class, 'showLogin'])->name('login');

@@ -428,6 +428,59 @@ class WebController extends Controller
         ]);
     }
 
+    public function sitemap()
+    {
+        $base = rtrim((string) config('app.url', url('/')), '/');
+        if (str_contains($base, '127.0.0.1') || str_contains($base, 'localhost')) {
+            $base = 'https://818-project.com';
+        }
+
+        $urls = [
+            ['loc' => $base . '/', 'priority' => '1.0', 'changefreq' => 'daily'],
+            ['loc' => $base . '/kejuaraan', 'priority' => '0.9', 'changefreq' => 'daily'],
+            ['loc' => $base . '/live-schedule', 'priority' => '0.9', 'changefreq' => 'daily'],
+            ['loc' => $base . '/scoring', 'priority' => '0.8', 'changefreq' => 'weekly'],
+            ['loc' => $base . '/fitur', 'priority' => '0.8', 'changefreq' => 'weekly'],
+            ['loc' => $base . '/peringkat', 'priority' => '0.7', 'changefreq' => 'weekly'],
+            ['loc' => $base . '/berita', 'priority' => '0.7', 'changefreq' => 'weekly'],
+            ['loc' => $base . '/tentang', 'priority' => '0.8', 'changefreq' => 'monthly'],
+        ];
+
+        foreach (Event::orderByDesc('updated_at')->get(['slug', 'updated_at']) as $ev) {
+            $urls[] = [
+                'loc' => $base . '/kejuaraan/' . $ev->slug,
+                'lastmod' => optional($ev->updated_at)->toAtomString(),
+                'priority' => '0.8',
+                'changefreq' => 'weekly',
+            ];
+        }
+
+        foreach (NewsArticle::orderByDesc('updated_at')->get(['slug', 'updated_at']) as $art) {
+            $urls[] = [
+                'loc' => $base . '/berita/' . $art->slug,
+                'lastmod' => optional($art->updated_at)->toAtomString(),
+                'priority' => '0.6',
+                'changefreq' => 'monthly',
+            ];
+        }
+
+        $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
+        $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
+        foreach ($urls as $u) {
+            $xml .= "  <url>\n";
+            $xml .= '    <loc>' . e($u['loc']) . "</loc>\n";
+            if (!empty($u['lastmod'])) {
+                $xml .= '    <lastmod>' . e($u['lastmod']) . "</lastmod>\n";
+            }
+            $xml .= '    <changefreq>' . $u['changefreq'] . "</changefreq>\n";
+            $xml .= '    <priority>' . $u['priority'] . "</priority>\n";
+            $xml .= "  </url>\n";
+        }
+        $xml .= "</urlset>\n";
+
+        return response($xml, 200)->header('Content-Type', 'application/xml; charset=UTF-8');
+    }
+
     private function normalizeArenaLabel(string $raw): string
     {
         $s = trim(preg_replace('/\s+/', ' ', $raw));

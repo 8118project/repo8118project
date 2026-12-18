@@ -5,6 +5,42 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', config('silat.site_full_name')) | {{ config('silat.site_full_name') }}</title>
     <meta name="description" content="@yield('desc', config('silat.tagline'))">
+    <meta name="keywords" content="818project, 818-project, digital scoring pencak silat, VAR pencak silat, scoring pencak silat PB IPSI, papan skor pencak silat, kejuaraan pencak silat">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="{{ url()->current() }}">
+
+    <!-- OpenGraph & WhatsApp Share Preview -->
+    <meta property="og:site_name" content="818project Pencak Silat Scoring & VAR">
+    <meta property="og:title" content="@yield('title', config('silat.site_full_name'))">
+    <meta property="og:description" content="@yield('desc', config('silat.tagline'))">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:image" content="{{ asset('assets/img/logo-818project.png?v=20261218') }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="@yield('title', config('silat.site_full_name'))">
+    <meta name="twitter:description" content="@yield('desc', config('silat.tagline'))">
+    <meta name="twitter:image" content="{{ asset('assets/img/logo-818project.png?v=20261218') }}">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "818project — Pencak Silat Digital Scoring & VAR",
+        "url": "https://818-project.com",
+        "logo": "https://818-project.com/assets/img/logo-818project.png",
+        "sameAs": [
+            "{{ config('silat.ig_url') }}",
+            "{{ config('silat.youtube_url') }}"
+        ],
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+62-815-7599-8118",
+            "contactType": "customer service",
+            "areaServed": "ID",
+            "availableLanguage": "Indonesian"
+        }
+    }
+    </script>
     <link rel="icon" type="image/png" href="{{ asset('assets/img/logo-818project.png?v=20261218') }}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
