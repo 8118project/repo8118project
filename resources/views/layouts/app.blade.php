@@ -12,7 +12,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@500;700&family=Source+Sans+3:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
-    <link href="{{ asset('assets/css/modern-818.css?v=20261218r') }}" rel="stylesheet">
+    <link href="{{ asset('assets/css/modern-818.css?v=20261218s') }}" rel="stylesheet">
     <script>
         window.APP_BASE_URL = @json(url('/'));
         (function () {
@@ -87,18 +87,18 @@
 
 <!-- Mobile Drawer -->
 <div class="offcanvas offcanvas-end mobile-drawer" tabindex="-1" id="mobileMenuDrawer">
-    <div class="offcanvas-header border-bottom border-secondary border-opacity-25 py-3 px-4">
-        <div class="d-flex align-items-center gap-3">
-            <img src="{{ asset('assets/img/logo-818project.png?v=20261218') }}" alt="818project" style="height:48px;width:auto;object-fit:contain;">
+    <div class="offcanvas-header border-bottom border-secondary border-opacity-25 py-2-5 px-3">
+        <div class="d-flex align-items-center gap-2">
+            <img src="{{ asset('assets/img/logo-818project.png?v=20261218') }}" alt="818project" style="height:40px;width:auto;object-fit:contain;">
             <div class="lh-1">
-                <div class="font-display fw-bold fs-4 text-white">818<span class="text-crimson">PROJECT</span></div>
-                <div class="font-mono text-muted-custom mt-1" style="font-size:0.65rem;letter-spacing:0.08em;">SCORING &amp; VAR PENCAK SILAT</div>
+                <div class="font-display fw-bold fs-5 text-white">818<span class="text-crimson">PROJECT</span></div>
+                <div class="font-mono text-muted-custom mt-1" style="font-size:0.6rem;letter-spacing:0.08em;">SCORING &amp; VAR PENCAK SILAT</div>
             </div>
         </div>
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Tutup menu"></button>
     </div>
-    <div class="offcanvas-body d-flex flex-column justify-content-between px-3 py-3">
-        <nav class="d-flex flex-column gap-2" aria-label="Menu Mobile">
+    <div class="offcanvas-body d-flex flex-column justify-content-between px-3 py-2 overflow-y-auto">
+        <nav class="d-flex flex-column" style="gap:6px;" aria-label="Menu Mobile">
             <a href="{{ route('home') }}" class="drawer-link {{ request()->routeIs('home') ? 'active' : '' }}">
                 <span class="drawer-icon"><i class="fa-solid fa-house"></i></span>
                 <span class="flex-grow-1">Beranda</span>
@@ -140,11 +140,11 @@
                 <i class="fa-solid fa-chevron-right drawer-chevron"></i>
             </a>
         </nav>
-        <div class="pt-3 mt-3 border-top border-secondary border-opacity-25 d-grid gap-2">
-            <a href="{{ $user ? route('dashboard') : route('login') }}" class="btn btn-crimson fw-bold rounded-3 py-2-5 fs-6">
+        <div class="pt-2 mt-2 border-top border-secondary border-opacity-25 d-grid gap-2">
+            <a href="{{ $user ? route('dashboard') : route('login') }}" class="btn btn-crimson fw-bold rounded-3 py-2 small">
                 <i class="fa-solid {{ $user ? 'fa-gauge-high' : 'fa-right-to-bracket' }} me-2"></i>{{ $user ? 'Dashboard Kontingen' : 'Masuk Portal Kontingen' }}
             </a>
-            <a href="{{ $waUrl }}" target="_blank" rel="noopener" class="btn btn-outline-light-custom fw-semibold rounded-3 py-2">
+            <a href="{{ $waUrl }}" target="_blank" rel="noopener" class="btn btn-outline-light-custom fw-semibold rounded-3 py-2 small">
                 <i class="fa-brands fa-whatsapp text-success me-2"></i>Konsultasi Event via WhatsApp
             </a>
         </div>
