@@ -175,40 +175,40 @@ body::after {
     will-change: transform, opacity;
 }
 .aura-beam-1 {
-    top: -14%;
-    left: -10%;
-    width: min(72vw, 760px);
-    height: min(72vw, 760px);
-    background: radial-gradient(circle, rgba(220, 38, 38, 0.24) 0%, rgba(185, 28, 28, 0.09) 42%, transparent 72%);
-    animation: auraDrift1 16s ease-in-out infinite alternate;
+    top: -16%;
+    left: -12%;
+    width: min(74vw, 760px);
+    height: min(74vw, 760px);
+    background: radial-gradient(circle, rgba(225, 29, 72, 0.32) 0%, rgba(185, 28, 28, 0.13) 40%, transparent 72%);
+    animation: auraDrift1 8.5s ease-in-out infinite alternate;
 }
 .aura-beam-2 {
-    top: 28%;
+    top: 22%;
     right: -14%;
-    width: min(68vw, 680px);
-    height: min(68vw, 680px);
-    background: radial-gradient(circle, rgba(239, 68, 68, 0.18) 0%, rgba(153, 27, 27, 0.07) 45%, transparent 72%);
-    animation: auraDrift2 21s ease-in-out infinite alternate;
+    width: min(70vw, 700px);
+    height: min(70vw, 700px);
+    background: radial-gradient(circle, rgba(239, 68, 68, 0.26) 0%, rgba(153, 27, 27, 0.1) 42%, transparent 72%);
+    animation: auraDrift2 10.5s ease-in-out infinite alternate;
 }
 .aura-beam-3 {
     bottom: -20%;
-    left: 22%;
-    width: min(76vw, 820px);
-    height: min(56vw, 560px);
-    background: radial-gradient(circle, rgba(225, 29, 72, 0.16) 0%, rgba(159, 18, 57, 0.06) 44%, transparent 72%);
-    animation: auraDrift3 19s ease-in-out infinite alternate;
+    left: 16%;
+    width: min(78vw, 820px);
+    height: min(58vw, 580px);
+    background: radial-gradient(circle, rgba(220, 38, 38, 0.24) 0%, rgba(159, 18, 57, 0.09) 42%, transparent 72%);
+    animation: auraDrift3 12s ease-in-out infinite alternate;
 }
 @keyframes auraDrift1 {
-    0%   { transform: translate3d(0, 0, 0) scale(1); opacity: 0.78; }
-    100% { transform: translate3d(8%, 7%, 0) scale(1.12); opacity: 1; }
+    0%   { transform: translate3d(-4%, -4%, 0) scale(0.94); opacity: 0.65; }
+    100% { transform: translate3d(26%, 18%, 0) scale(1.16); opacity: 1; }
 }
 @keyframes auraDrift2 {
-    0%   { transform: translate3d(0, 0, 0) scale(1.06); opacity: 0.7; }
-    100% { transform: translate3d(-9%, -6%, 0) scale(0.95); opacity: 0.98; }
+    0%   { transform: translate3d(4%, 6%, 0) scale(1.1); opacity: 0.6; }
+    100% { transform: translate3d(-28%, -20%, 0) scale(0.92); opacity: 1; }
 }
 @keyframes auraDrift3 {
-    0%   { transform: translate3d(-4%, 0, 0) scale(0.96); opacity: 0.65; }
-    100% { transform: translate3d(6%, -8%, 0) scale(1.1); opacity: 0.95; }
+    0%   { transform: translate3d(-16%, 6%, 0) scale(0.92); opacity: 0.55; }
+    100% { transform: translate3d(22%, -24%, 0) scale(1.15); opacity: 1; }
 }
 [data-theme="light"] .arena-red-aura {
     opacity: 0.34;
