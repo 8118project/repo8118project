@@ -49,11 +49,14 @@
                 @endif
             </div>
             <div class="d-flex flex-wrap gap-2">
+                @if ($isSuper)
+                    <a href="{{ route('dashboard.publisher') }}" class="btn btn-crimson btn-sm rounded-pill px-3"><i class="fa-solid fa-cloud-arrow-up me-1" aria-hidden="true"></i>Upload Event &amp; Rekapan Instan</a>
+                @endif
                 @if ($canVerify)
                     <a href="{{ route('dashboard.export.csv', ['event' => $eventFilter]) }}" class="btn btn-outline-light-custom btn-sm rounded-pill px-3"><i class="fa-solid fa-file-csv me-1"></i>Export CSV</a>
                 @endif
                 <a href="{{ route('kejuaraan') }}" class="btn btn-outline-light-custom btn-sm rounded-pill px-3">Direktori Event</a>
-                <a href="{{ route('logout') }}" class="btn btn-crimson btn-sm rounded-pill px-3"><i class="fa-solid fa-right-from-bracket me-1"></i>Keluar</a>
+                <a href="{{ route('logout') }}" class="btn btn-outline-danger btn-sm rounded-pill px-3"><i class="fa-solid fa-right-from-bracket me-1"></i>Keluar</a>
             </div>
         </div>
 
