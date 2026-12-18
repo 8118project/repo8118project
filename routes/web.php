@@ -23,6 +23,10 @@ Route::get('/login', [PortalController::class, 'showLogin'])->name('login');
 Route::post('/login', [PortalController::class, 'login'])->name('login.post');
 Route::get('/register', [PortalController::class, 'showRegister'])->name('register');
 Route::post('/register', [PortalController::class, 'register'])->name('register.post');
+Route::get('/lupa-kata-sandi', [PortalController::class, 'showForgotPassword'])->name('password.request');
+Route::post('/lupa-kata-sandi', [PortalController::class, 'sendResetLink'])->name('password.email');
+Route::get('/reset-kata-sandi/{token}', [PortalController::class, 'showResetPassword'])->name('password.reset');
+Route::post('/reset-kata-sandi', [PortalController::class, 'resetPassword'])->name('password.update');
 Route::get('/logout', [PortalController::class, 'logout'])->name('logout');
 
 Route::get('/dashboard', [PortalController::class, 'dashboard'])->name('dashboard');
@@ -42,4 +46,5 @@ Route::post('/dashboard/events', [PortalController::class, 'storeEvent'])->name(
 Route::patch('/dashboard/events/{id}/status', [PortalController::class, 'updateEventStatus'])->name('dashboard.events.status');
 Route::delete('/dashboard/events/{id}', [PortalController::class, 'deleteEvent'])->name('dashboard.events.destroy');
 Route::post('/dashboard/users', [PortalController::class, 'storeUser'])->name('dashboard.users.store');
+Route::patch('/dashboard/users/{id}/reset-password', [PortalController::class, 'resetUserPassword'])->name('dashboard.users.reset-password');
 Route::delete('/dashboard/users/{id}', [PortalController::class, 'deleteUser'])->name('dashboard.users.destroy');

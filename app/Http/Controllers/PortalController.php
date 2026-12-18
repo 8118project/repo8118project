@@ -7,8 +7,11 @@ use App\Models\Registration;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
+use Throwable;
 
 class PortalController extends Controller
 {
@@ -80,6 +83,96 @@ class PortalController extends Controller
         $this->syncSessionUser($user);
 
         return redirect()->route('dashboard')->with('toast', 'Akun Official berhasil dibuat! Anda dapat langsung mendaftarkan atlet.');
+    }
+
+    public function showForgotPassword()
+    {
+        if (Auth::check()) {
+            return redirect()->route('dashboard');
+        }
+        return view('auth.forgot-password');
+    }
+
+    public function sendResetLink(Request $request)
+    {
+        $data = $request->validate([
+            'email' => 'required|email',
+        ]);
+
+        $email = strtolower(trim($data['email']));
+        $user = User::whereRaw('LOWER(email) = ?', [$email])->first();
+        if (!$user) {
+            return back()->withErrors(['email' => 'Email tersebut belum terdaftar di Portal 818project.'])->withInput();
+        }
+
+        $plainToken = Str::random(64);
+        DB::table('password_reset_tokens')->updateOrInsert(
+            ['email' => $user->email],
+            ['token' => Hash::make($plainToken), 'created_at' => now()]
+        );
+
+        $resetUrl = route('password.reset', ['token' => $plainToken, 'email' => $user->email]);
+        $mailer = (string) config('mail.default', 'log');
+        $smtpHost = (string) config('mail.mailers.smtp.host', '');
+        $mailConfigured = !in_array($mailer, ['log', 'array'], true) && $smtpHost !== '' && $smtpHost !== '127.0.0.1';
+
+        if ($mailConfigured) {
+            try {
+                Mail::raw(
+                    "Halo {$user->name},\n\nKami menerima permintaan reset kata sandi untuk akun Portal 818project Anda ({$user->email}).\n\nSilakan klik tautan berikut untuk membuat kata sandi baru (berlaku 60 menit):\n{$resetUrl}\n\nJika Anda tidak merasa meminta reset ini, abaikan email ini.\n\nSalam,\nTim 818project Digital Scoring & VAR",
+                    function ($msg) use ($user) {
+                        $msg->to($user->email)->subject('Reset Kata Sandi — Portal 818project');
+                    }
+                );
+
+                return back()->with('reset_status', 'Link reset kata sandi telah dikirim ke email ' . $user->email . ' (berlaku 60 menit). Silakan cek Inbox atau folder Spam.');
+            } catch (Throwable $e) {
+                report($e);
+            }
+        }
+
+        // Fallback when SMTP is not yet configured: guide cleanly to Admin WhatsApp with pre-filled email
+        return back()
+            ->withInput()
+            ->with('reset_wa_fallback', $user->email)
+            ->with('reset_status', 'Permintaan reset untuk ' . $user->email . ' tercatat. Karena pengiriman email otomatis sedang nonaktif, silakan klik tombol WhatsApp Admin di bawah agar Super Admin mereset sandi Anda secara instan.');
+    }
+
+    public function showResetPassword(Request $request, string $token)
+    {
+        return view('auth.reset-password', [
+            'token' => $token,
+            'email' => (string) $request->query('email', ''),
+        ]);
+    }
+
+    public function resetPassword(Request $request)
+    {
+        $data = $request->validate([
+            'token' => 'required|string',
+            'email' => 'required|email',
+            'password' => 'required|string|min:6|confirmed',
+        ]);
+
+        $record = DB::table('password_reset_tokens')->where('email', $data['email'])->first();
+        if (!$record || !Hash::check($data['token'], $record->token)) {
+            return back()->withErrors(['email' => 'Token reset kata sandi tidak valid atau sudah digunakan.'])->withInput($request->only('email'));
+        }
+
+        if ($record->created_at && now()->diffInMinutes($record->created_at) > 60) {
+            DB::table('password_reset_tokens')->where('email', $data['email'])->delete();
+            return back()->withErrors(['email' => 'Link reset kata sandi sudah kedaluwarsa (lebih dari 60 menit). Silakan ajukan ulang.']);
+        }
+
+        $user = User::where('email', $data['email'])->first();
+        if (!$user) {
+            return back()->withErrors(['email' => 'Akun tidak ditemukan.']);
+        }
+
+        $user->update(['password' => Hash::make($data['password'])]);
+        DB::table('password_reset_tokens')->where('email', $data['email'])->delete();
+
+        return redirect()->route('login')->with('toast', 'Kata sandi berhasil diperbarui! Silakan masuk dengan kata sandi baru Anda.');
     }
 
     public function logout(Request $request)
@@ -457,6 +550,27 @@ class PortalController extends Controller
         ]);
 
         return redirect()->route('dashboard')->with('toast', 'Akun ' . $data['name'] . ' (' . $data['role'] . ') berhasil dibuat!');
+    }
+
+    public function resetUserPassword(Request $request, int $id)
+    {
+        if (!Auth::check() || !Auth::user()->isSuperAdmin()) abort(403);
+
+        $data = $request->validate([
+            'new_password' => 'nullable|string|min:6|max:60',
+        ]);
+
+        $target = User::findOrFail($id);
+        $plainPass = trim((string) ($data['new_password'] ?? ''));
+        if ($plainPass === '') {
+            $plainPass = '818-' . strtoupper(Str::random(6));
+        }
+
+        $target->update(['password' => Hash::make($plainPass)]);
+
+        return redirect()
+            ->route('dashboard')
+            ->with('toast', 'Kata sandi "' . $target->name . '" (' . $target->email . ') berhasil direset menjadi: ' . $plainPass);
     }
 
     public function deleteUser(int $id)

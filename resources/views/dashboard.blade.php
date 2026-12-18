@@ -376,11 +376,18 @@
                                                     @elseif ($u->role === 'official') {{ $u->contingent }}
                                                     @else Semua event @endif
                                                 </td>
-                                                <td class="text-end">
+                                                <td class="text-end text-nowrap">
+                                                    <button type="button" class="btn btn-sm btn-outline-warning rounded-pill px-2 me-1 btn-open-reset-pass"
+                                                            data-bs-toggle="modal" data-bs-target="#modalResetUserPass"
+                                                            data-action="{{ route('dashboard.users.reset-password', $u->id) }}"
+                                                            data-name="{{ $u->name }}" data-email="{{ $u->email }}"
+                                                            title="Reset Kata Sandi Akun">
+                                                        <i class="fa-solid fa-key"></i>
+                                                    </button>
                                                     @if ($u->id !== $user->id)
                                                         <form method="post" action="{{ route('dashboard.users.destroy', $u->id) }}" class="d-inline" onsubmit="return confirm('Hapus akun ini?');">
                                                             @csrf @method('DELETE')
-                                                            <button class="btn btn-sm btn-outline-danger rounded-pill px-2"><i class="fa-solid fa-trash"></i></button>
+                                                            <button class="btn btn-sm btn-outline-danger rounded-pill px-2" title="Hapus Akun"><i class="fa-solid fa-trash"></i></button>
                                                         </form>
                                                     @else
                                                         <span class="small text-muted-custom">Anda</span>
@@ -422,6 +429,33 @@
         </div>
     </div>
 </section>
+
+@if ($isSuper)
+<!-- Modal Reset Kata Sandi User (Super Admin) -->
+<div class="modal fade" id="modalResetUserPass" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <form method="post" action="" id="resetUserPassForm" class="modal-content bg-dark text-white border border-secondary">
+            @csrf @method('PATCH')
+            <div class="modal-header border-secondary border-opacity-50">
+                <h5 class="modal-title font-combat fs-4"><i class="fa-solid fa-key text-warning me-2"></i>RESET KATA SANDI AKUN</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button>
+            </div>
+            <div class="modal-body">
+                <div class="small text-muted-custom mb-3">
+                    Target akun: <strong class="text-white" id="resetTargetName">-</strong> (<span class="font-mono" id="resetTargetEmail">-</span>)
+                </div>
+                <label for="inpNewUserPass" class="form-label small fw-semibold">Kata Sandi Baru (opsional)</label>
+                <input type="text" name="new_password" id="inpNewUserPass" minlength="6" class="form-control bg-transparent text-white border-secondary" placeholder="Kosongkan untuk buat otomatis (mis. 818-XXXXXX)">
+                <div class="form-text text-muted-custom small mt-1">Jika dikosongkan, sistem otomatis membuat kata sandi sementara dan menampilkannya di notifikasi untuk Anda kirim via WhatsApp.</div>
+            </div>
+            <div class="modal-footer border-secondary border-opacity-50">
+                <button type="button" class="btn btn-outline-light btn-sm rounded-3" data-bs-dismiss="modal">Batal</button>
+                <button type="submit" class="btn btn-warning text-dark btn-sm fw-bold rounded-3 px-3"><i class="fa-solid fa-key me-1"></i>Reset Kata Sandi</button>
+            </div>
+        </form>
+    </div>
+</div>
+@endif
 @endsection
 
 @push('scripts')
@@ -442,6 +476,18 @@
         ct.style.display = role.value === 'official' ? '' : 'none';
     }
     if (role) { role.addEventListener('change', syncRole); syncRole(); }
+    document.querySelectorAll('.btn-open-reset-pass').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var form = document.getElementById('resetUserPassForm');
+            if (form) form.action = btn.getAttribute('data-action');
+            var nm = document.getElementById('resetTargetName');
+            if (nm) nm.textContent = btn.getAttribute('data-name') || '-';
+            var em = document.getElementById('resetTargetEmail');
+            if (em) em.textContent = btn.getAttribute('data-email') || '-';
+            var inp = document.getElementById('inpNewUserPass');
+            if (inp) inp.value = '';
+        });
+    });
 })();
 </script>
 @endpush

@@ -31,7 +31,7 @@
                 <div>
                     <div class="d-flex justify-content-between align-items-center mb-1">
                         <label for="loginPassword" class="form-label small fw-semibold mb-0">Kata sandi</label>
-                        <a href="{{ $forgotWa }}" target="_blank" rel="noopener" class="small text-crimson text-decoration-none fw-semibold">Lupa kata sandi?</a>
+                        <a href="{{ route('password.request') }}" class="small text-crimson text-decoration-none fw-semibold">Lupa kata sandi?</a>
                     </div>
                     <div class="position-relative">
                         <input type="password" id="loginPassword" name="password" required autocomplete="current-password" class="form-control auth-input pe-5" placeholder="Masukkan kata sandi">
