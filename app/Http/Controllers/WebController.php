@@ -395,7 +395,19 @@ class WebController extends Controller
 
     public function tentang()
     {
-        return view('tentang');
+        $events2026 = Event::where('status', 'finished')
+            ->get()
+            ->filter(function (Event $e) {
+                return str_contains((string) $e->date_display, '2026')
+                    || str_contains((string) $e->slug, '2026')
+                    || str_contains((string) $e->title, '2026');
+            })
+            ->sortByDesc(fn (Event $e) => $e->eventEndTimestamp())
+            ->values();
+
+        return view('tentang', [
+            'events2026' => $events2026,
+        ]);
     }
 
     private function normalizeArenaLabel(string $raw): string

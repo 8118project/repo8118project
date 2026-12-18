@@ -185,6 +185,41 @@
                     </div>
                 </div>
             </div>
+
+            <!-- Rekam Jejak Arsip Event Terlaksana Tahun 2026 (Dinamis dari Database) -->
+            @if (isset($events2026) && $events2026->count() > 0)
+            <div class="col-12" id="rekam-event-2026">
+                <div class="bento-card p-4">
+                    <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+                        <div>
+                            <div class="section-kicker mb-1"><i class="fa-solid fa-calendar-check text-success" aria-hidden="true"></i>ARSIP KEJUARAAN TERLAKSANA 2026</div>
+                            <h2 class="font-combat fs-2 mb-0" style="color: var(--text-primary);">REKAM JEJAK EVENT TAHUN 2026 ({{ $events2026->count() }} EVENT)</h2>
+                        </div>
+                        <a href="{{ route('live-schedule') }}" class="btn btn-outline-light-custom btn-sm rounded-3 px-3">Lihat Semua History &rarr;</a>
+                    </div>
+                    <div class="row g-3">
+                        @foreach ($events2026 as $idx => $ev)
+                            <div class="col-md-6 col-lg-4">
+                                <a href="{{ route('event.detail', $ev->slug) }}" class="hero-crest-pill h-100 text-decoration-none" title="Buka arsip {{ $ev->title }}">
+                                    <div class="flex-shrink-0 d-flex align-items-center justify-content-center rounded-3" style="width:46px;height:46px;padding:4px;background:{{ $ev->has_custom_logo ? 'rgba(255,255,255,0.96)' : 'var(--bg-subtle)' }};">
+                                        <img src="{{ $ev->logo_url }}" alt="{{ $ev->title }}" style="max-width:100%;max-height:100%;object-fit:contain;" loading="lazy">
+                                    </div>
+                                    <div class="flex-grow-1 min-w-0 overflow-hidden">
+                                        <div class="hero-crest-title">{{ $ev->title }}</div>
+                                        <div class="font-mono text-muted-custom text-truncate tabular-nums" style="font-size:0.7rem;">
+                                            <i class="fa-regular fa-calendar text-crimson me-1" aria-hidden="true"></i>{{ $ev->date_display }}
+                                        </div>
+                                        <div class="font-mono text-muted-custom text-truncate tabular-nums" style="font-size:0.68rem;">
+                                            {{ $ev->venue }}@if ($ev->athletes_count > 0) &middot; {{ number_format($ev->athletes_count) }} Atlet @endif
+                                        </div>
+                                    </div>
+                                </a>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            </div>
+            @endif
         </div>
     </div>
 </section>
