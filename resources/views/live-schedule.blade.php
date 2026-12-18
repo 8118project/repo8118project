@@ -78,39 +78,32 @@
                 <span class="small font-mono text-muted-custom">Klik event untuk melihat statistik, juara, medali &amp; riwayat skor</span>
             </div>
 
-            <div class="row g-4">
+            <div class="history-event-grid">
                 @foreach ($historyEvents as $ev)
-                    <div class="col-md-6">
-                        <a href="{{ route('live-schedule.event', $ev->slug) }}" class="bento-card glass-card-hover text-decoration-none text-reset d-flex flex-column h-100 overflow-hidden">
-                            <div class="p-4 text-white" style="background: {{ $ev->poster_accent }};">
-                                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
-                                    <span class="badge bg-success rounded-pill px-3 py-1 font-mono"><i class="fa-solid fa-flag-checkered me-1"></i>SELESAI</span>
-                                    <span class="badge bg-dark bg-opacity-75 font-mono">{{ $ev->level }}</span>
-                                </div>
-                                <div class="d-flex align-items-center gap-3" style="min-width:0;width:100%;">
-                                    <div class="flex-shrink-0 d-flex align-items-center justify-content-center rounded-3 shadow-sm" style="width:68px;height:68px;padding:6px;background:{{ $ev->has_custom_logo ? 'rgba(255,255,255,0.94)' : 'rgba(15,23,42,0.55)' }};border:1px solid rgba(255,255,255,0.2);">
-                                        <img src="{{ $ev->logo_url }}" alt="Logo {{ $ev->title }}" style="max-width:100%;max-height:100%;object-fit:contain;">
-                                    </div>
-                                    <div class="flex-grow-1" style="min-width:0;overflow-wrap:break-word;">
-                                        <h4 class="font-combat fw-bold fs-3 mb-1" style="white-space:normal;overflow-wrap:break-word;">{{ $ev->title }}</h4>
-                                        <div class="small opacity-75">{{ $ev->venue }} &middot; {{ $ev->date_display }}</div>
-                                    </div>
+                    <a href="{{ route('live-schedule.event', $ev->slug) }}" class="bento-card glass-card-hover text-decoration-none text-reset d-flex flex-column h-100 overflow-hidden">
+                        <div class="history-card-poster" style="background: {{ $ev->poster_accent }};">
+                            <div class="d-flex justify-content-between align-items-center gap-1">
+                                <span class="history-card-badge bg-success text-white"><i class="fa-solid fa-flag-checkered me-1" aria-hidden="true"></i>SELESAI</span>
+                                <div class="history-card-logo" style="background:{{ $ev->has_custom_logo ? 'rgba(255,255,255,0.94)' : 'rgba(15,23,42,0.55)' }};">
+                                    <img src="{{ $ev->logo_url }}" alt="Logo {{ $ev->title }}">
                                 </div>
                             </div>
-                            <div class="p-4 d-flex flex-column justify-content-between flex-grow-1">
-                                <div class="d-flex flex-wrap gap-2 mb-3 small font-mono tabular-nums">
-                                    <span class="px-2 py-1 rounded-2" style="background:var(--bg-subtle);border:1px solid var(--border-hairline);color:var(--text-primary);"><i class="fa-solid fa-chart-pie text-info me-1" aria-hidden="true"></i>{{ number_format($ev->athletes_count) }} Atlet</span>
-                                    <span class="px-2 py-1 rounded-2" style="background:var(--bg-subtle);border:1px solid var(--border-hairline);color:var(--text-primary);"><i class="fa-solid fa-trophy text-gold me-1" aria-hidden="true"></i>Daftar Juara</span>
-                                    <span class="px-2 py-1 rounded-2" style="background:var(--bg-subtle);border:1px solid var(--border-hairline);color:var(--text-primary);"><i class="fa-solid fa-medal text-crimson me-1" aria-hidden="true"></i>Rekap Medali</span>
-                                    <span class="px-2 py-1 rounded-2" style="background:var(--bg-subtle);border:1px solid var(--border-hairline);color:var(--text-primary);"><i class="fa-solid fa-list-check text-success me-1" aria-hidden="true"></i>History Skor</span>
-                                </div>
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <span class="small text-muted-custom tabular-nums">{{ $ev->contingents_count }} Kontingen &middot; {{ $ev->arenas }} Gelanggang</span>
-                                    <span class="btn btn-outline-light-custom btn-sm rounded-3 px-3">Lihat Hasil &amp; Arsip &rarr;</span>
+                            <div>
+                                <h4 class="history-card-title" title="{{ $ev->title }}">{{ $ev->title }}</h4>
+                                <div class="mt-1 text-white opacity-75 text-truncate" style="font-size: 0.68rem;">{{ $ev->date_display }}</div>
+                            </div>
+                        </div>
+                        <div class="history-card-body">
+                            <div class="history-card-meta d-flex flex-column gap-1">
+                                <div class="text-truncate" title="{{ $ev->venue }}"><i class="fa-solid fa-location-dot text-crimson me-1" aria-hidden="true"></i>{{ $ev->venue }}</div>
+                                <div class="font-mono tabular-nums text-truncate" style="font-size: 0.68rem;">
+                                    <strong style="color: var(--text-primary);">{{ number_format($ev->athletes_count) }}</strong> Atlet &middot;
+                                    <strong style="color: var(--text-primary);">{{ $ev->contingents_count }}</strong> Kont.
                                 </div>
                             </div>
-                        </a>
-                    </div>
+                            <span class="btn btn-outline-light-custom btn-sm rounded-3 w-100 py-1" style="font-size: 0.74rem;">Lihat Arsip &rarr;</span>
+                        </div>
+                    </a>
                 @endforeach
             </div>
         </div>

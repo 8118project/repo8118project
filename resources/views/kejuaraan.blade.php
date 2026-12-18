@@ -242,39 +242,32 @@
                     <span class="small font-mono text-muted-custom">{{ $finishedEvents->count() }} History Event</span>
                 </div>
 
-                <div class="row g-4">
+                <div class="history-event-grid">
                     @foreach ($finishedEvents as $ev)
-                        <div class="col-md-6 col-lg-4">
-                            <div class="glass-card glass-card-hover h-100 d-flex flex-column overflow-hidden">
-                                <div class="event-poster-box" style="background: {{ $ev->poster_accent }};">
-                                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
-                                        <span class="badge bg-dark font-mono">{{ $ev->level }}</span>
-                                        <span class="badge bg-success rounded-pill fw-semibold"><i class="fa-solid fa-check-circle me-1"></i>{{ $ev->status_label }}</span>
-                                    </div>
-                                    <div class="d-flex align-items-center gap-3 mt-2" style="min-width:0;width:100%;">
-                                        <div class="flex-shrink-0 d-flex align-items-center justify-content-center rounded-3 shadow-sm" style="width:64px;height:64px;padding:6px;background:{{ $ev->has_custom_logo ? 'rgba(255,255,255,0.94)' : 'rgba(15,23,42,0.55)' }};border:1px solid rgba(255,255,255,0.2);">
-                                            <img src="{{ $ev->logo_url }}" alt="Logo {{ $ev->title }}" style="max-width:100%;max-height:100%;object-fit:contain;">
-                                        </div>
-                                        <div class="flex-grow-1" style="min-width:0;overflow-wrap:break-word;word-wrap:break-word;">
-                                            <h5 class="font-display fw-bold fs-5 mb-0 text-white" style="line-height:1.25;white-space:normal;overflow-wrap:break-word;">{{ $ev->title }}</h5>
-                                        </div>
+                        <a href="{{ route('event.detail', $ev->slug) }}" class="glass-card glass-card-hover text-decoration-none text-reset h-100 d-flex flex-column overflow-hidden">
+                            <div class="history-card-poster" style="background: {{ $ev->poster_accent }};">
+                                <div class="d-flex justify-content-between align-items-center gap-1">
+                                    <span class="history-card-badge bg-success text-white"><i class="fa-solid fa-check-circle me-1" aria-hidden="true"></i>{{ $ev->status_label }}</span>
+                                    <div class="history-card-logo" style="background:{{ $ev->has_custom_logo ? 'rgba(255,255,255,0.94)' : 'rgba(15,23,42,0.55)' }};">
+                                        <img src="{{ $ev->logo_url }}" alt="Logo {{ $ev->title }}">
                                     </div>
                                 </div>
-                                <div class="p-4 d-flex flex-column flex-grow-1 justify-content-between">
-                                    <div>
-                                        <div class="d-flex flex-column gap-1 small text-muted-custom mb-3 font-mono">
-                                            <div><i class="fa-regular fa-calendar text-success me-2"></i>{{ $ev->date_display }}</div>
-                                            <div><i class="fa-solid fa-location-dot text-crimson me-2"></i>{{ $ev->venue }}</div>
-                                            <div><i class="fa-solid fa-medal text-warning me-2"></i>{{ number_format($ev->athletes_count) }} Atlet · {{ number_format($ev->contingents_count) }} Kontingen</div>
-                                        </div>
-                                        <p class="small text-muted-custom mb-3">{{ $ev->excerpt }}</p>
-                                    </div>
-                                    <a href="{{ route('event.detail', $ev->slug) }}" class="btn btn-outline-success w-100 rounded-pill fw-semibold">
-                                        <i class="fa-solid fa-chart-column me-1"></i> Lihat Rekap, Juara &amp; Bagan
-                                    </a>
+                                <div>
+                                    <h5 class="history-card-title" title="{{ $ev->title }}">{{ $ev->title }}</h5>
+                                    <div class="mt-1 text-white opacity-75 text-truncate" style="font-size: 0.68rem;">{{ $ev->date_display }}</div>
                                 </div>
                             </div>
-                        </div>
+                            <div class="history-card-body">
+                                <div class="history-card-meta d-flex flex-column gap-1">
+                                    <div class="text-truncate" title="{{ $ev->venue }}"><i class="fa-solid fa-location-dot text-crimson me-1" aria-hidden="true"></i>{{ $ev->venue }}</div>
+                                    <div class="font-mono tabular-nums text-truncate" style="font-size: 0.68rem;">
+                                        <strong style="color: var(--text-primary);">{{ number_format($ev->athletes_count) }}</strong> Atlet &middot;
+                                        <strong style="color: var(--text-primary);">{{ number_format($ev->contingents_count) }}</strong> Kont.
+                                    </div>
+                                </div>
+                                <span class="btn btn-outline-success btn-sm rounded-3 w-100 py-1 fw-semibold" style="font-size: 0.74rem;">Lihat Rekap &rarr;</span>
+                            </div>
+                        </a>
                     @endforeach
                 </div>
             </div>
