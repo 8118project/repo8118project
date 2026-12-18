@@ -8,6 +8,7 @@ use App\Models\LiveMatch;
 use App\Models\NewsArticle;
 use App\Models\VarLog;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class WebController extends Controller
 {
@@ -53,7 +54,7 @@ class WebController extends Controller
             ->values();
 
         // Count live matches per event
-        $matchCounts = LiveMatch::selectRaw('event_slug, COUNT(*) as total, SUM(CASE WHEN status = "live" THEN 1 ELSE 0 END) as running')
+        $matchCounts = LiveMatch::selectRaw("event_slug, COUNT(*) as total, SUM(CASE WHEN status = 'live' THEN 1 ELSE 0 END) as running")
             ->groupBy('event_slug')
             ->get()
             ->keyBy('event_slug');
@@ -68,10 +69,13 @@ class WebController extends Controller
     public function liveScheduleEvent(string $slug)
     {
         $event = Event::where('slug', $slug)->firstOrFail();
+        $matchNumOrder = DB::connection()->getDriverName() === 'sqlite'
+            ? 'CAST(match_number AS INTEGER) ASC'
+            : 'CAST(match_number AS UNSIGNED) ASC';
         $matches = LiveMatch::where('event_slug', $slug)
             ->orderByRaw("CASE status WHEN 'live' THEN 1 WHEN 'next' THEN 2 WHEN 'scheduled' THEN 3 ELSE 4 END")
             ->orderBy('arena')
-            ->orderByRaw('CAST(match_number AS INTEGER) ASC')
+            ->orderByRaw($matchNumOrder)
             ->orderBy('id')
             ->get();
 
@@ -331,9 +335,12 @@ class WebController extends Controller
                     'info' => $docs['proposal_info'],
                 ]);
             }
+            $matchNumOrder = DB::connection()->getDriverName() === 'sqlite'
+                ? 'CAST(match_number AS INTEGER) ASC'
+                : 'CAST(match_number AS UNSIGNED) ASC';
             $matches = LiveMatch::where('event_slug', $slug)
                 ->orderBy('arena')
-                ->orderByRaw('CAST(match_number AS INTEGER) ASC')
+                ->orderByRaw($matchNumOrder)
                 ->orderBy('id')
                 ->get();
             $groupedSched = $this->groupMatchesForSchedule($matches);
