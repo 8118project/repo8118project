@@ -159,7 +159,7 @@
                     words.forEach(function (word, wIdx) {
                         var wordSpan = document.createElement('span');
                         wordSpan.className = 'sf-word';
-                        var isAccentWord = (lineNo === 1 && (wIdx === 0 || word === 'VAR' || word === 'IPSI' || word === '0.25X' || word === '&'));
+                        var isAccentWord = (word === 'VAR' || word === '&' || word === 'SILAT-URAHMI' || word === '818PROJECT' || word === 'SOLUSI');
 
                         for (var c = 0; c < word.length; c++) {
                             var targetChar = word.charAt(c).toUpperCase();

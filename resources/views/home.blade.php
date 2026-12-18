@@ -15,7 +15,7 @@
                 <h1 class="split-flap-headline mb-3"
                     id="heroSplitFlap"
                     aria-label="Digital Scoring & VAR Pencak Silat"
-                    data-phrases='["DIGITAL SCORING|& VAR PENCAK SILAT","PRESISI PENILAIAN|STANDAR PB IPSI","LIVE SCOREBOARD|4-KAMERA VAR 0.25X"]'>
+                    data-phrases='["DIGITAL SCORING|& VAR PENCAK SILAT","BERPRESTASI DAN|BER SILAT-URAHMI","818PROJECT|MENJADI SOLUSI"]'>
                     <span class="font-combat d-block" style="font-size: clamp(2.8rem, 5.2vw, 4.5rem); line-height: 0.98; color: var(--text-primary);">DIGITAL SCORING &amp; VAR PENCAK SILAT</span>
                 </h1>
 
