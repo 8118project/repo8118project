@@ -11,15 +11,15 @@
     <div class="container-1440 position-relative">
         <div class="row align-items-center g-4 g-lg-5">
             <div class="col-lg-7">
-                <div class="section-kicker mb-2"><i class="fa-solid fa-shield-halved text-crimson" aria-hidden="true"></i>DI BAWAH NAUNGAN PENGPROV IPSI JAWA TENGAH &middot; STANDAR PB IPSI 2022 &amp; REVISI 2025</div>
+                <div class="section-kicker mb-2"><i class="fa-solid fa-shield-halved text-crimson" aria-hidden="true"></i>PENCAK SILAT SCORING SYSTEM &middot; VIDEO ASSISTANT REFEREE (VAR) &middot; BROADCASTING / STREAMING</div>
                 <h1 class="font-combat mb-3" style="font-size: clamp(3rem, 5.4vw, 4.75rem); line-height: 0.96; color: var(--text-primary);">
                     DIGITAL SCORING &amp; VAR PENCAK SILAT
                 </h1>
 
-                <p class="text-muted-custom mb-2" style="font-size: 1.04rem; line-height: 1.62; max-width: 56ch; text-wrap: pretty;">
+                <p class="text-muted-custom mb-2" style="font-size: 1.04rem; line-height: 1.65; max-width: 58ch; text-align: justify; hyphens: auto;">
                     <strong>Digital Scoring System</strong> adalah hardware dan software aplikasi pertandingan <strong>Pencak Silat</strong> yang menggantikan pencatatan kertas manual juri dengan <strong>Gadget Tablet berbasis aplikasi</strong> serta papan skor penonton di <strong>layar LCD atau proyektor</strong> secara real-time.
                 </p>
-                <p class="text-muted-custom mb-4" style="font-size: 0.98rem; line-height: 1.62; max-width: 56ch; text-wrap: pretty;">
+                <p class="text-muted-custom mb-4" style="font-size: 0.98rem; line-height: 1.65; max-width: 58ch; text-align: justify; hyphens: auto;">
                     Dirancang untuk meningkatkan profesionalitas dan objektivitas seluruh perangkat pertandingan pada kategori <strong>Tanding</strong> maupun <strong>Jurus TGR</strong>.
                 </p>
 
@@ -137,7 +137,7 @@
                     <h2 class="font-combat fs-1 mb-2" style="color: var(--text-primary); line-height: 1.04;">
                         OBJEKTIVITAS PENILAIAN REAL-TIME UNTUK TANDING &amp; SENI TGR
                     </h2>
-                    <p class="text-muted-custom mb-3" style="font-size: 0.98rem; line-height: 1.68;">
+                    <p class="text-muted-custom mb-3" style="font-size: 0.98rem; line-height: 1.68; text-align: justify; hyphens: auto;">
                         <strong>Digital Scoring System &amp; VAR 818project</strong> di bawah naungan <strong>Pengprov IPSI Jawa Tengah</strong> dirancang untuk meningkatkan profesionalitas dan transparansi perangkat pertandingan. Seluruh data atlet, wasit, dan juri tersinkronisasi real-time melalui database server sehingga histori skor dapat ditelusuri detail, ditampilkan langsung di layar TV/proyektor, dan diekspor ke <strong>rekapitulasi Dewan format PDF</strong>.
                     </p>
                     <div class="d-flex flex-wrap gap-2">

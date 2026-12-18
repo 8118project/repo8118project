@@ -6,17 +6,17 @@
     <div class="container-1440">
         <div class="row g-4 g-lg-5 align-items-start">
             <div class="col-lg-7">
-                <div class="section-kicker mb-2"><i class="fa-solid fa-shield-halved text-crimson" aria-hidden="true"></i>DI BAWAH NAUNGAN PENGPROV IPSI JAWA TENGAH</div>
+                <div class="section-kicker mb-2"><i class="fa-solid fa-shield-halved text-crimson" aria-hidden="true"></i>PENCAK SILAT SCORING SYSTEM &middot; VIDEO ASSISTANT REFEREE (VAR) &middot; BROADCASTING / STREAMING</div>
                 <h1 class="font-combat display-3 mb-3" style="color: var(--text-primary); line-height: 0.98;">
                     INFRASTRUKTUR DIGITAL SCORING &amp; VAR PENCAK SILAT
                 </h1>
-                <p class="text-muted-custom mb-2" style="font-size: 1.03rem; line-height: 1.65; max-width: 58ch; text-wrap: pretty;">
+                <p class="text-muted-custom mb-2" style="font-size: 1.03rem; line-height: 1.65; max-width: 58ch; text-align: justify; hyphens: auto;">
                     <strong>Digital Scoring System</strong> adalah hardware dan software aplikasi pertandingan <strong>Pencak Silat</strong> yang menggantikan pencatatan kertas manual juri dengan <strong>Gadget Tablet berbasis aplikasi</strong> serta papan skor penonton di <strong>layar LCD atau proyektor</strong> secara real-time.
                 </p>
-                <p class="text-muted-custom mb-3" style="font-size: 0.98rem; line-height: 1.65; max-width: 58ch; text-wrap: pretty;">
+                <p class="text-muted-custom mb-3" style="font-size: 0.98rem; line-height: 1.65; max-width: 58ch; text-align: justify; hyphens: auto;">
                     Dirancang untuk meningkatkan profesionalitas dan objektivitas seluruh perangkat pertandingan pada kategori <strong>Tanding</strong> maupun <strong>Jurus TGR</strong>.
                 </p>
-                <p class="text-muted-custom mb-4" style="font-size: 0.97rem; line-height: 1.68; max-width: 62ch;">
+                <p class="text-muted-custom mb-4" style="font-size: 0.97rem; line-height: 1.68; max-width: 58ch; text-align: justify; hyphens: auto;">
                     Mengacu penuh pada standar <strong>PB IPSI (Peraturan Munas IPSI, Peraturan Pertandingan 2022, dan revisi terakhir 2025)</strong> dengan sinkronisasi data atlet, wasit, dan juri real-time melalui server intranet maupun internet serta riwayat skor tersimpan rapi di database.
                 </p>
 
