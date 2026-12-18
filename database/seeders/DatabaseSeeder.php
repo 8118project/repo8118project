@@ -523,6 +523,65 @@ class DatabaseSeeder extends Seeder
             }
         }
 
+        // 4h. Import BUPATI LOMBOK TIMUR CUP 2026 (History Event + Proposal PDF + Rekap Medali)
+        Event::updateOrCreate(
+            ['slug' => 'bupati-lombok-timur-cup-2026'],
+            [
+                'title' => 'KEJUARAAN PENCAK SILAT BUPATI LOMBOK TIMUR CUP 2026',
+                'organizer' => 'Panitia Pelaksana Open Turnamen IPSI Kabupaten Lombok Timur',
+                'level' => 'Kabupaten / Open · Piala Bupati Lombok Timur',
+                'status' => 'finished',
+                'status_label' => 'Selesai',
+                'date_display' => '10 – 11 Oktober 2026',
+                'tm_date' => '9 Oktober 2026',
+                'reg_deadline' => '2026-09-12 17:00:00',
+                'reg_deadline_display' => '12 September 2026',
+                'venue' => 'Sport Hall GOR Lalu Muslihin Selong, Kab. Lombok Timur, NTB',
+                'city' => 'Selong, Lombok Timur',
+                'poster_accent' => 'linear-gradient(135deg, #7c2d12 0%, #1c1917 55%, #b45309 100%)',
+                'excerpt' => 'Kejuaraan Pencak Silat Lombok Timur Smart memperebutkan Piala Bupati Lombok Timur 2026 di Sport Hall GOR Lalu Muslihin Selong dengan total 752 medali terdistribusi (236 Emas, 225 Perak, 291 Perunggu).',
+                'description' => 'Diselenggarakan oleh Panitia Pelaksana Open Turnamen IPSI Kabupaten Lombok Timur bekerja sama dengan Pemkab Lombok Timur, IPSI Provinsi NTB, KONI, dan Dinas Pendidikan & Kebudayaan Kab. Lombok Timur mengacu pada Peraturan Pertandingan PB IPSI MUNAS 2025 dengan sistem penilaian digital.',
+                'athletes_count' => 752,
+                'contingents_count' => 29,
+                'arenas' => 3,
+                'bank_name' => 'BCA',
+                'bank_acc' => '7255442775',
+                'bank_holder' => 'Muhammad Patoni',
+                'rules' => 'Peraturan Pertandingan PB IPSI MUNAS 2025 (Penilaian Digital)',
+                'fee_tanding' => 250000,
+                'fee_seni' => 250000,
+                'fee_kontingen' => 0,
+                'requirements' => [
+                    'Kejuaraan telah selesai dilaksanakan pada 10 – 11 Oktober 2026 di Sport Hall GOR Lalu Muslihin Selong, Lombok Timur.',
+                    'Total medali terdistribusi resmi: 236 Emas, 225 Perak, dan 291 Perunggu (752 Medali).',
+                ],
+                'documents' => [
+                    'report_pdf' => 'assets/docs/proposal-bupati-lombok-timur-cup-2026.pdf',
+                    'archive_report' => [
+                        'athletes' => 752,
+                        'contingents' => 29,
+                        'categories' => 11,
+                        'putra' => 390,
+                        'putri' => 362,
+                        'tanding' => 642,
+                        'seni' => 110,
+                        'by_type' => [
+                            ['label' => 'Medali Emas Terdistribusi', 'kelas' => 11, 'peserta' => 236, 'pct' => 31.4],
+                            ['label' => 'Medali Perak Terdistribusi', 'kelas' => 11, 'peserta' => 225, 'pct' => 29.9],
+                            ['label' => 'Medali Perunggu Terdistribusi', 'kelas' => 11, 'peserta' => 291, 'pct' => 38.7],
+                        ],
+                        'by_age' => [
+                            ['label' => 'Usia Dini 2A (SD 7–9 Thn)', 'kelas' => 15, 'peserta' => 148, 'pct' => 19.7],
+                            ['label' => 'Usia Dini 2B (SD 10–12 Thn)', 'kelas' => 15, 'peserta' => 196, 'pct' => 26.1],
+                            ['label' => 'Pra Remaja (SMP/MTs 12–14 Thn)', 'kelas' => 14, 'peserta' => 244, 'pct' => 32.4],
+                            ['label' => 'Remaja (SMA/SMK/MA 14–17 Thn)', 'kelas' => 11, 'peserta' => 164, 'pct' => 21.8],
+                        ],
+                        'top_contingents' => [],
+                    ],
+                ],
+            ]
+        );
+
         // 5. Akun Portal (RBAC): Super Admin, Admin 1 Event, Official — GANTI KATA SANDI SEBELUM PRODUKSI!
         $accounts = [
             ['name' => 'Super Admin 818', 'email' => 'superadmin@818project.com', 'password' => 'Super818#2026', 'role' => 'super_admin', 'phone' => '081575998118'],
