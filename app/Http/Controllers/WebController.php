@@ -383,7 +383,7 @@ class WebController extends Controller
         }
 
         return view('peringkat', [
-            'athletes' => $query->orderByDesc('points')->get(),
+            'athletes' => collect(),
             'q' => $q,
             'cat' => $cat,
         ]);

@@ -60,7 +60,11 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="8" class="text-center py-4 text-muted-custom">Tidak ada atlet yang cocok dengan pencarian Anda.</td>
+                                <td colspan="8" class="text-center py-5">
+                                    <div class="mb-2"><i class="fa-solid fa-medal fs-2 text-muted-custom opacity-50" aria-hidden="true"></i></div>
+                                    <div class="fw-semibold mb-1" style="color: var(--text-primary);">Data Peringkat Atlet Belum Tersedia</div>
+                                    <div class="small text-muted-custom">Klasemen poin resmi atlet akan segera dipublikasikan dari akumulasi hasil kejuaraan 818project.</div>
+                                </td>
                             </tr>
                         @endforelse
                     </tbody>
