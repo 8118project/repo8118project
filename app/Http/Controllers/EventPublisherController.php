@@ -113,112 +113,136 @@ class EventPublisherController extends Controller
             'logo_file' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:4096',
             'proposal_pdf' => 'nullable|file|mimes:pdf|max:25600',
             'report_pdf' => 'nullable|file|mimes:pdf|max:25600',
-            'medal_files.*' => 'nullable|file|mimes:xlsx|max:15360',
+            'medal_files.*' => 'nullable|file|max:15360',
         ]);
 
-        $slug = Str::slug($data['title']);
-        if ($slug === '') {
-            $slug = 'event-' . time();
-        }
-        $baseSlug = $slug;
-        $i = 2;
-        while (Event::where('slug', $slug)->exists()) {
-            $slug = $baseSlug . '-' . $i++;
-        }
+        try {
+            $slug = Str::slug($data['title']);
+            if ($slug === '') {
+                $slug = 'event-' . time();
+            }
+            $baseSlug = $slug;
+            $i = 2;
+            while (Event::where('slug', $slug)->exists()) {
+                $slug = $baseSlug . '-' . $i++;
+            }
 
-        $statusLabels = [
-            'open' => 'Pendaftaran Dibuka',
-            'upcoming' => 'Pendaftaran Ditutup',
-            'live' => 'Sedang Berlangsung',
-            'finished' => 'Selesai',
-        ];
-
-        $this->saveImageIfUploaded($request->file('poster_file'), "{$slug}-poster");
-        $this->saveImageIfUploaded($request->file('logo_file'), $slug);
-
-        $docs = [];
-        $proposalRel = $this->savePdfIfUploaded($request->file('proposal_pdf'), "proposal-{$slug}.pdf");
-        $reportRel = $this->savePdfIfUploaded($request->file('report_pdf'), "report-{$slug}.pdf");
-
-        if ($proposalRel) {
-            $docs['proposal_info'] = [
-                'proposal_pdf' => $proposalRel,
-                'organizer' => $data['organizer'] ?: 'Panitia Pelaksana ' . $data['title'],
+            $statusLabels = [
+                'open' => 'Pendaftaran Dibuka',
+                'upcoming' => 'Pendaftaran Ditutup',
+                'live' => 'Sedang Berlangsung',
+                'finished' => 'Selesai',
             ];
+
+            $organizer = trim((string) ($data['organizer'] ?? '')) ?: ('Panitia Pelaksana ' . $data['title']);
+            $tmDate = trim((string) ($data['tm_date'] ?? '')) ?: $data['date_display'];
+            $regDeadline = !empty($data['reg_deadline'])
+                ? $data['reg_deadline'] . ' 23:59:59'
+                : now()->addDays(14)->format('Y-m-d 23:59:59');
+            $regDeadlineDisplay = trim((string) ($data['reg_deadline_display'] ?? ''))
+                ?: (!empty($data['reg_deadline']) ? date('d M Y', strtotime($data['reg_deadline'])) : $data['date_display']);
+            $city = trim((string) ($data['city'] ?? '')) ?: $data['venue'];
+            $posterAccent = trim((string) ($data['poster_accent'] ?? ''))
+                ?: 'linear-gradient(135deg, #1e3a8a 0%, #0f172a 55%, #b91c1c 100%)';
+            $excerpt = trim((string) ($data['excerpt'] ?? ''))
+                ?: ($data['title'] . ' di ' . $data['venue'] . ' (' . $data['date_display'] . ').');
+            $description = trim((string) ($data['description'] ?? ''))
+                ?: $excerpt;
+            $bankName = trim((string) ($data['bank_name'] ?? '')) ?: 'Resmi Panitia';
+            $bankAcc = trim((string) ($data['bank_acc'] ?? '')) ?: '-';
+            $bankHolder = trim((string) ($data['bank_holder'] ?? '')) ?: $organizer;
+
+            $this->saveImageIfUploaded($request->file('poster_file'), "{$slug}-poster");
+            $this->saveImageIfUploaded($request->file('logo_file'), $slug);
+
+            $docs = [];
+            $proposalRel = $this->savePdfIfUploaded($request->file('proposal_pdf'), "proposal-{$slug}.pdf");
+            $reportRel = $this->savePdfIfUploaded($request->file('report_pdf'), "report-{$slug}.pdf");
+
+            if ($proposalRel) {
+                $docs['proposal_info'] = [
+                    'proposal_pdf' => $proposalRel,
+                    'organizer' => $organizer,
+                ];
+                if ($reportRel) {
+                    $docs['proposal_info']['report_pdf'] = $reportRel;
+                }
+            }
             if ($reportRel) {
-                $docs['proposal_info']['report_pdf'] = $reportRel;
+                $docs['report_pdf'] = $reportRel;
             }
-        }
-        if ($reportRel) {
-            $docs['report_pdf'] = $reportRel;
-        }
 
-        // Optional Excel medal recap uploaded right away
-        $medalCategories = $this->parseUploadedExcelFiles($request->file('medal_files', []), $data['title']);
-        if (!empty($medalCategories)) {
-            $docs['archive_medal_rekap'] = [
-                'title' => 'REKAPITULASI PEROLEHAN MEDALI & JUARA UMUM — ' . Str::upper($data['title']),
-                'established_date' => $data['date_display'],
+            // Optional Excel medal recap uploaded right away
+            $medalCategories = $this->parseUploadedExcelFiles($request->file('medal_files', []), $data['title']);
+            if (!empty($medalCategories)) {
+                $docs['archive_medal_rekap'] = [
+                    'title' => 'REKAPITULASI PEROLEHAN MEDALI & JUARA UMUM — ' . Str::upper($data['title']),
+                    'established_date' => $data['date_display'],
+                    'venue' => $data['venue'],
+                    'jenjang_list' => array_map(fn ($c) => $c['label'], $medalCategories),
+                    'categories' => $medalCategories,
+                ];
+            } elseif ($data['status'] === 'finished') {
+                $docs['archive_report'] = [
+                    'athletes' => (int) ($data['athletes_count'] ?? 0),
+                    'contingents' => (int) ($data['contingents_count'] ?? 0),
+                    'categories' => 0,
+                    'putra' => 0,
+                    'putri' => 0,
+                    'tanding' => (int) ($data['athletes_count'] ?? 0),
+                    'seni' => 0,
+                    'by_type' => [],
+                    'by_age' => [],
+                    'top_contingents' => [],
+                ];
+                if (!$reportRel && $proposalRel) {
+                    $docs['report_pdf'] = $proposalRel;
+                }
+            }
+
+            $event = Event::create([
+                'slug' => $slug,
+                'title' => $data['title'],
+                'level' => $data['level'],
+                'status' => $data['status'],
+                'status_label' => $statusLabels[$data['status']],
+                'date_display' => $data['date_display'],
+                'tm_date' => $tmDate,
+                'reg_deadline' => $regDeadline,
+                'reg_deadline_display' => $regDeadlineDisplay,
                 'venue' => $data['venue'],
-                'jenjang_list' => array_map(fn ($c) => $c['label'], $medalCategories),
-                'categories' => $medalCategories,
-            ];
-        } elseif ($data['status'] === 'finished') {
-            $docs['archive_report'] = [
-                'athletes' => (int) ($data['athletes_count'] ?? 0),
-                'contingents' => (int) ($data['contingents_count'] ?? 0),
-                'categories' => 0,
-                'putra' => 0,
-                'putri' => 0,
-                'tanding' => (int) ($data['athletes_count'] ?? 0),
-                'seni' => 0,
-                'by_type' => [],
-                'by_age' => [],
-                'top_contingents' => [],
-            ];
-            if (!$reportRel && $proposalRel) {
-                $docs['report_pdf'] = $proposalRel;
-            }
+                'city' => $city,
+                'organizer' => $organizer,
+                'poster_accent' => $posterAccent,
+                'excerpt' => $excerpt,
+                'description' => $description,
+                'athletes_count' => (int) ($data['athletes_count'] ?? 0),
+                'contingents_count' => (int) ($data['contingents_count'] ?? 0),
+                'arenas' => (int) ($data['arenas'] ?? 3),
+                'rules' => 'Peraturan Pertandingan PB IPSI MUNAS 2022 & Revisi 2025 (Digital Scoring)',
+                'fee_tanding' => (int) ($data['fee_tanding'] ?? 0),
+                'fee_seni' => (int) ($data['fee_seni'] ?? ($data['fee_tanding'] ?? 0)),
+                'fee_kontingen' => 0,
+                'bank_name' => $bankName,
+                'bank_acc' => $bankAcc,
+                'bank_holder' => $bankHolder,
+                'requirements' => [
+                    'Mengikuti ketentuan resmi pada Proposal Kejuaraan.',
+                    'Menggunakan sistem Digital Scoring & VAR 818project.',
+                ],
+                'documents' => $docs,
+            ]);
+
+            return redirect()
+                ->route('dashboard.publisher')
+                ->with('toast', 'Event "' . $event->title . '" berhasil dipublikasikan!')
+                ->with('published_event_url', route('event.detail', $event->slug))
+                ->with('published_event_title', $event->title);
+        } catch (Throwable $e) {
+            return back()
+                ->withInput()
+                ->withErrors(['upload' => 'Gagal mempublikasikan event: ' . $e->getMessage()]);
         }
-
-        $event = Event::create([
-            'slug' => $slug,
-            'title' => $data['title'],
-            'level' => $data['level'],
-            'status' => $data['status'],
-            'status_label' => $statusLabels[$data['status']],
-            'date_display' => $data['date_display'],
-            'tm_date' => $data['tm_date'] ?: $data['date_display'],
-            'reg_deadline' => !empty($data['reg_deadline']) ? $data['reg_deadline'] . ' 23:59:59' : now()->addDays(14)->format('Y-m-d 23:59:59'),
-            'reg_deadline_display' => $data['reg_deadline_display'] ?: (!empty($data['reg_deadline']) ? date('d M Y', strtotime($data['reg_deadline'])) : $data['date_display']),
-            'venue' => $data['venue'],
-            'city' => $data['city'] ?: $data['venue'],
-            'organizer' => $data['organizer'] ?: 'Panitia Pelaksana ' . $data['title'],
-            'poster_accent' => $data['poster_accent'] ?: 'linear-gradient(135deg, #1e3a8a 0%, #0f172a 55%, #b91c1c 100%)',
-            'excerpt' => $data['excerpt'] ?: ($data['title'] . ' di ' . $data['venue'] . ' (' . $data['date_display'] . ').'),
-            'description' => $data['description'] ?: ($data['excerpt'] ?: ('Kejuaraan Pencak Silat ' . $data['title'] . ' menggunakan sistem Digital Scoring & VAR 818project.')),
-            'athletes_count' => (int) ($data['athletes_count'] ?? 0),
-            'contingents_count' => (int) ($data['contingents_count'] ?? 0),
-            'arenas' => (int) ($data['arenas'] ?? 3),
-            'rules' => 'Peraturan Pertandingan PB IPSI MUNAS 2022 & Revisi 2025 (Digital Scoring)',
-            'fee_tanding' => (int) ($data['fee_tanding'] ?? 0),
-            'fee_seni' => (int) ($data['fee_seni'] ?? 0),
-            'fee_kontingen' => 0,
-            'bank_name' => $data['bank_name'] ?: 'Resmi Panitia',
-            'bank_acc' => $data['bank_acc'] ?: '-',
-            'bank_holder' => $data['bank_holder'] ?: ($data['organizer'] ?: $data['title']),
-            'requirements' => [
-                'Mengikuti ketentuan resmi pada Proposal Kejuaraan.',
-                'Menggunakan sistem Digital Scoring & VAR 818project.',
-            ],
-            'documents' => $docs,
-        ]);
-
-        return redirect()
-            ->route('dashboard.publisher')
-            ->with('toast', 'Event "' . $event->title . '" berhasil dipublikasikan!')
-            ->with('published_event_url', route('event.detail', $event->slug))
-            ->with('published_event_title', $event->title);
     }
 
     public function publishRecap(Request $request)
@@ -236,72 +260,78 @@ class EventPublisherController extends Controller
             'poster_file' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:8192',
             'report_pdf' => 'nullable|file|mimes:pdf|max:25600',
             'proposal_pdf' => 'nullable|file|mimes:pdf|max:25600',
-            'medal_files.*' => 'nullable|file|mimes:xlsx|max:15360',
+            'medal_files.*' => 'nullable|file|max:15360',
         ]);
 
-        $event = Event::where('slug', $data['event_slug'])->firstOrFail();
-        $docs = is_array($event->documents) ? $event->documents : [];
+        try {
+            $event = Event::where('slug', $data['event_slug'])->firstOrFail();
+            $docs = is_array($event->documents) ? $event->documents : [];
 
-        $this->saveImageIfUploaded($request->file('poster_file'), "{$event->slug}-poster");
+            $this->saveImageIfUploaded($request->file('poster_file'), "{$event->slug}-poster");
 
-        $reportRel = $this->savePdfIfUploaded($request->file('report_pdf'), "report-{$event->slug}.pdf");
-        if ($reportRel) {
-            $docs['report_pdf'] = $reportRel;
-            if (isset($docs['proposal_info']) && is_array($docs['proposal_info'])) {
-                $docs['proposal_info']['report_pdf'] = $reportRel;
+            $reportRel = $this->savePdfIfUploaded($request->file('report_pdf'), "report-{$event->slug}.pdf");
+            if ($reportRel) {
+                $docs['report_pdf'] = $reportRel;
+                if (isset($docs['proposal_info']) && is_array($docs['proposal_info'])) {
+                    $docs['proposal_info']['report_pdf'] = $reportRel;
+                }
             }
-        }
 
-        $proposalRel = $this->savePdfIfUploaded($request->file('proposal_pdf'), "proposal-{$event->slug}.pdf");
-        if ($proposalRel) {
-            if (!isset($docs['proposal_info']) || !is_array($docs['proposal_info'])) {
-                $docs['proposal_info'] = ['organizer' => $event->organizer];
+            $proposalRel = $this->savePdfIfUploaded($request->file('proposal_pdf'), "proposal-{$event->slug}.pdf");
+            if ($proposalRel) {
+                if (!isset($docs['proposal_info']) || !is_array($docs['proposal_info'])) {
+                    $docs['proposal_info'] = ['organizer' => $event->organizer];
+                }
+                $docs['proposal_info']['proposal_pdf'] = $proposalRel;
             }
-            $docs['proposal_info']['proposal_pdf'] = $proposalRel;
-        }
 
-        $medalCategories = $this->parseUploadedExcelFiles($request->file('medal_files', []), $event->title);
-        if (!empty($medalCategories)) {
-            $rekapPayload = [
-                'title' => 'REKAPITULASI PEROLEHAN MEDALI & JUARA UMUM — ' . Str::upper($event->title),
-                'established_date' => $event->date_display,
-                'venue' => $event->venue,
-                'jenjang_list' => array_map(fn ($c) => $c['label'], $medalCategories),
-                'categories' => $medalCategories,
-            ];
+            $medalCategories = $this->parseUploadedExcelFiles($request->file('medal_files', []), $event->title);
+            if (!empty($medalCategories)) {
+                $rekapPayload = [
+                    'title' => 'REKAPITULASI PEROLEHAN MEDALI & JUARA UMUM — ' . Str::upper($event->title),
+                    'established_date' => $event->date_display,
+                    'venue' => $event->venue,
+                    'jenjang_list' => array_map(fn ($c) => $c['label'], $medalCategories),
+                    'categories' => $medalCategories,
+                ];
 
-            // Preserve upcoming_stats (Statistik + Kontingen + Jadwal Partai) if present!
-            if (!empty($docs['upcoming_stats'])) {
-                $docs['upcoming_medal_rekap'] = $rekapPayload;
-            } else {
-                $docs['archive_medal_rekap'] = $rekapPayload;
+                // Preserve upcoming_stats (Statistik + Kontingen + Jadwal Partai) if present!
+                if (!empty($docs['upcoming_stats'])) {
+                    $docs['upcoming_medal_rekap'] = $rekapPayload;
+                } else {
+                    $docs['archive_medal_rekap'] = $rekapPayload;
+                }
             }
-        }
 
-        $updates = ['documents' => $docs];
-        if ($request->boolean('mark_finished')) {
-            $updates['status'] = 'finished';
-            $updates['status_label'] = 'Selesai';
-        }
-        if ($request->filled('athletes_count')) {
-            $updates['athletes_count'] = (int) $data['athletes_count'];
-        }
-        if ($request->filled('contingents_count')) {
-            $updates['contingents_count'] = (int) $data['contingents_count'];
-        }
-        if ($request->filled('arenas')) {
-            $updates['arenas'] = (int) $data['arenas'];
-        }
+            $updates = ['documents' => $docs];
+            if ($request->boolean('mark_finished')) {
+                $updates['status'] = 'finished';
+                $updates['status_label'] = 'Selesai';
+            }
+            if ($request->filled('athletes_count')) {
+                $updates['athletes_count'] = (int) $data['athletes_count'];
+            }
+            if ($request->filled('contingents_count')) {
+                $updates['contingents_count'] = (int) $data['contingents_count'];
+            }
+            if ($request->filled('arenas')) {
+                $updates['arenas'] = (int) $data['arenas'];
+            }
 
-        $event->update($updates);
+            $event->update($updates);
 
-        $catMsg = !empty($medalCategories) ? ' (' . count($medalCategories) . ' kategori medali terbaca)' : '';
+            $catMsg = !empty($medalCategories) ? ' (' . count($medalCategories) . ' kategori medali terbaca)' : '';
 
-        return redirect()
-            ->route('dashboard.publisher', ['tab' => 'recap'])
-            ->with('toast', 'Rekapan event "' . $event->title . '" berhasil diterbitkan' . $catMsg . '!')
-            ->with('published_event_url', route('event.detail', $event->slug))
-            ->with('published_event_title', $event->title);
+            return redirect()
+                ->route('dashboard.publisher', ['tab' => 'recap'])
+                ->with('toast', 'Rekapan event "' . $event->title . '" berhasil diterbitkan' . $catMsg . '!')
+                ->with('published_event_url', route('event.detail', $event->slug))
+                ->with('published_event_title', $event->title);
+        } catch (Throwable $e) {
+            return back()
+                ->withInput()
+                ->withErrors(['upload' => 'Gagal menerbitkan rekapan: ' . $e->getMessage()]);
+        }
     }
 
     private function parseUploadedExcelFiles($files, string $eventTitle): array
