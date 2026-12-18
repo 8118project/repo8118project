@@ -34,6 +34,59 @@ class Event extends Model
         return false;
     }
 
+    public function getPosterImageUrlAttribute(): ?string
+    {
+        $docs = is_array($this->documents) ? $this->documents : [];
+        if (!empty($docs['poster_image']) && file_exists(public_path($docs['poster_image']))) {
+            return asset($docs['poster_image']);
+        }
+        foreach (['jpg', 'jpeg', 'png', 'webp'] as $ext) {
+            $rel = "assets/img/events/{$this->slug}-poster.{$ext}";
+            if (file_exists(public_path($rel))) {
+                return asset($rel);
+            }
+        }
+        return null;
+    }
+
+    public function getCalendarBadgeAttribute(): array
+    {
+        $text = strtolower(trim((string) $this->date_display));
+        $abbr = [
+            'januari' => 'JAN', 'jan' => 'JAN',
+            'februari' => 'FEB', 'feb' => 'FEB',
+            'maret' => 'MAR', 'mar' => 'MAR',
+            'april' => 'APR', 'apr' => 'APR',
+            'mei' => 'MEI', 'may' => 'MEI',
+            'juni' => 'JUN', 'jun' => 'JUN',
+            'juli' => 'JUL', 'jul' => 'JUL',
+            'agustus' => 'AGT', 'agt' => 'AGT', 'agu' => 'AGT', 'aug' => 'AGT',
+            'september' => 'SEP', 'sep' => 'SEP',
+            'oktober' => 'OKT', 'okt' => 'OKT', 'oct' => 'OKT',
+            'november' => 'NOV', 'nov' => 'NOV',
+            'desember' => 'DES', 'des' => 'DES', 'dec' => 'DES',
+        ];
+        $monthPattern = implode('|', array_keys($abbr));
+
+        // Match start day of a range like "11 – 13 Desember 2026" or single date "28 Oktober 2026"
+        if (preg_match('/(\d{1,2})(?:\s*[–\-]\s*\d{1,2})?\s+(' . $monthPattern . ')/u', $text, $m)) {
+            return [
+                'month' => $abbr[$m[2]] ?? 'EVT',
+                'day' => str_pad((string) (int) $m[1], 2, '0', STR_PAD_LEFT),
+            ];
+        }
+
+        if (!empty($this->reg_deadline) && ($ts = strtotime((string) $this->reg_deadline)) !== false) {
+            $mMap = [1=>'JAN',2=>'FEB',3=>'MAR',4=>'APR',5=>'MEI',6=>'JUN',7=>'JUL',8=>'AGT',9=>'SEP',10=>'OKT',11=>'NOV',12=>'DES'];
+            return [
+                'month' => $mMap[(int) date('n', $ts)] ?? 'EVT',
+                'day' => date('d', $ts),
+            ];
+        }
+
+        return ['month' => '2026', 'day' => '818'];
+    }
+
     /**
      * Parse the event's end date from Indonesian date_display (e.g. "11 – 13 Desember 2026")
      * into a Unix timestamp for chronological sorting (newest event first).

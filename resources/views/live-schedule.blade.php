@@ -78,32 +78,14 @@
                 <span class="small font-mono text-muted-custom">Klik event untuk melihat statistik, juara, medali &amp; riwayat skor</span>
             </div>
 
-            <div class="history-event-grid">
+            <div class="poster-event-grid">
                 @foreach ($historyEvents as $ev)
-                    <a href="{{ route('live-schedule.event', $ev->slug) }}" class="bento-card glass-card-hover text-decoration-none text-reset d-flex flex-column h-100 overflow-hidden">
-                        <div class="history-card-poster" style="background: {{ $ev->poster_accent }};">
-                            <div class="d-flex justify-content-between align-items-center gap-1">
-                                <span class="history-card-badge bg-success text-white"><i class="fa-solid fa-flag-checkered me-1" aria-hidden="true"></i>SELESAI</span>
-                                <div class="history-card-logo" style="background:{{ $ev->has_custom_logo ? 'rgba(255,255,255,0.94)' : 'rgba(15,23,42,0.55)' }};">
-                                    <img src="{{ $ev->logo_url }}" alt="Logo {{ $ev->title }}">
-                                </div>
-                            </div>
-                            <div>
-                                <h4 class="history-card-title" title="{{ $ev->title }}">{{ $ev->title }}</h4>
-                                <div class="mt-1 text-white opacity-75 text-truncate" style="font-size: 0.68rem;">{{ $ev->date_display }}</div>
-                            </div>
-                        </div>
-                        <div class="history-card-body">
-                            <div class="history-card-meta d-flex flex-column gap-1">
-                                <div class="text-truncate" title="{{ $ev->venue }}"><i class="fa-solid fa-location-dot text-crimson me-1" aria-hidden="true"></i>{{ $ev->venue }}</div>
-                                <div class="font-mono tabular-nums text-truncate" style="font-size: 0.68rem;">
-                                    <strong style="color: var(--text-primary);">{{ number_format($ev->athletes_count) }}</strong> Atlet &middot;
-                                    <strong style="color: var(--text-primary);">{{ $ev->contingents_count }}</strong> Kont.
-                                </div>
-                            </div>
-                            <span class="btn btn-outline-light-custom btn-sm rounded-3 w-100 py-1" style="font-size: 0.74rem;">Lihat Arsip &rarr;</span>
-                        </div>
-                    </a>
+                    @include('partials.event-poster-card', [
+                        'ev' => $ev,
+                        'url' => route('live-schedule.event', $ev->slug),
+                        'showStats' => true,
+                        'cta' => 'LIHAT ARSIP & REKAP',
+                    ])
                 @endforeach
             </div>
         </div>

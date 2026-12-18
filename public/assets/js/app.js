@@ -283,7 +283,7 @@
 
     // 4. GSAP Interactive Mouse Hover (3D Micro-Tilt + Specular Spotlight Glow)
     var interactiveCards = document.querySelectorAll(
-        'main .glass-card-hover, main .bento-card, main .bento-tile, main .phase-card, main .podium-card, main .hero-showcase-card'
+        'main .glass-card-hover, main .bento-card, main .bento-tile, main .phase-card, main .podium-card, main .hero-showcase-card, main .poster-card'
     );
     interactiveCards.forEach(function (card) {
         if (card.closest('.modal, .offcanvas')) return;

@@ -85,41 +85,12 @@
                     <span class="small font-mono text-muted-custom">{{ $openEvents->count() }} Kejuaraan Aktif</span>
                 </div>
 
-                <div class="row g-2 g-sm-3 g-md-4 event-grid-2col">
+                <div class="poster-event-grid">
                     @foreach ($openEvents as $ev)
-                        <div class="col-6 col-md-6 col-lg-4">
-                            <div class="glass-card glass-card-hover h-100 d-flex flex-column overflow-hidden">
-                                <div class="event-poster-box" style="background: {{ $ev->poster_accent }};">
-                                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
-                                        <span class="badge bg-dark font-mono">{{ $ev->level }}</span>
-                                        <span class="badge bg-warning text-dark rounded-pill fw-semibold"><i class="fa-solid fa-door-open me-1"></i>{{ $ev->status_label }}</span>
-                                    </div>
-                                    <div class="d-flex align-items-center gap-3 mt-2 event-poster-head" style="min-width:0;width:100%;">
-                                        <div class="flex-shrink-0 d-flex align-items-center justify-content-center rounded-3 shadow-sm event-poster-logo" style="width:64px;height:64px;padding:6px;background:{{ $ev->has_custom_logo ? 'rgba(255,255,255,0.94)' : 'rgba(15,23,42,0.55)' }};border:1px solid rgba(255,255,255,0.2);">
-                                            <img src="{{ $ev->logo_url }}" alt="Logo {{ $ev->title }}" style="max-width:100%;max-height:100%;object-fit:contain;">
-                                        </div>
-                                        <div class="flex-grow-1" style="min-width:0;overflow-wrap:break-word;word-wrap:break-word;">
-                                            <h5 class="font-display fw-bold fs-5 mb-0 text-white event-poster-title" style="line-height:1.25;white-space:normal;overflow-wrap:break-word;">{{ $ev->title }}</h5>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="p-4 d-flex flex-column flex-grow-1 justify-content-between event-card-body">
-                                    <div>
-                                        <div class="d-flex flex-column gap-1 small text-muted-custom mb-3 font-mono event-card-meta">
-                                            <div><i class="fa-regular fa-calendar text-warning me-2"></i>{{ $ev->date_display }}</div>
-                                            <div><i class="fa-solid fa-location-dot text-crimson me-2"></i>{{ $ev->venue }}</div>
-                                            @if ($ev->reg_deadline_display)
-                                                <div><i class="fa-solid fa-hourglass-half text-info me-2"></i>Batas Daftar: {{ $ev->reg_deadline_display }}</div>
-                                            @endif
-                                        </div>
-                                        <p class="small text-muted-custom mb-3 event-card-excerpt">{{ $ev->excerpt }}</p>
-                                    </div>
-                                    <a href="{{ route('event.detail', $ev->slug) }}" class="btn btn-crimson w-100 rounded-3 fw-semibold event-card-cta">
-                                        Info &amp; Daftar
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
+                        @include('partials.event-poster-card', [
+                            'ev' => $ev,
+                            'cta' => 'DAFTAR & DETAIL',
+                        ])
                     @endforeach
                 </div>
             </div>
@@ -137,39 +108,13 @@
                     <span class="small font-mono text-muted-custom">{{ $upcomingEvents->count() }} Kejuaraan Terjadwal</span>
                 </div>
 
-                <div class="row g-2 g-sm-3 g-md-4 event-grid-2col">
+                <div class="poster-event-grid">
                     @foreach ($upcomingEvents as $ev)
-                        <div class="col-6 col-md-6 col-lg-4">
-                            <div class="glass-card glass-card-hover h-100 d-flex flex-column overflow-hidden border border-info border-opacity-50">
-                                <div class="event-poster-box" style="background: {{ $ev->poster_accent }};">
-                                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
-                                        <span class="badge bg-dark font-mono">{{ $ev->level }}</span>
-                                        <span class="badge bg-info text-dark rounded-pill fw-semibold"><i class="fa-solid fa-lock me-1"></i>{{ $ev->status_label }}</span>
-                                    </div>
-                                    <div class="d-flex align-items-center gap-3 mt-2 event-poster-head" style="min-width:0;width:100%;">
-                                        <div class="flex-shrink-0 d-flex align-items-center justify-content-center rounded-3 shadow-sm event-poster-logo" style="width:64px;height:64px;padding:6px;background:{{ $ev->has_custom_logo ? 'rgba(255,255,255,0.94)' : 'rgba(15,23,42,0.55)' }};border:1px solid rgba(255,255,255,0.2);">
-                                            <img src="{{ $ev->logo_url }}" alt="Logo {{ $ev->title }}" style="max-width:100%;max-height:100%;object-fit:contain;">
-                                        </div>
-                                        <div class="flex-grow-1" style="min-width:0;overflow-wrap:break-word;word-wrap:break-word;">
-                                            <h5 class="font-display fw-bold fs-5 mb-0 text-white event-poster-title" style="line-height:1.25;white-space:normal;overflow-wrap:break-word;">{{ $ev->title }}</h5>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="p-4 d-flex flex-column flex-grow-1 justify-content-between event-card-body">
-                                    <div>
-                                        <div class="d-flex flex-column gap-1 small text-muted-custom mb-3 font-mono">
-                                            <div><i class="fa-regular fa-calendar text-info me-2"></i>Pelaksanaan: {{ $ev->date_display }}</div>
-                                            <div><i class="fa-solid fa-location-dot text-crimson me-2"></i>{{ $ev->venue }}</div>
-                                            <div><i class="fa-solid fa-users text-warning me-2"></i>{{ number_format($ev->athletes_count) }} Atlet · {{ number_format($ev->contingents_count) }} Kontingen · {{ $ev->arenas }} Gelanggang</div>
-                                        </div>
-                                        <p class="small text-muted-custom mb-3">{{ $ev->excerpt }}</p>
-                                    </div>
-                                    <a href="{{ route('event.detail', $ev->slug) }}" class="btn btn-outline-info w-100 rounded-pill fw-semibold">
-                                        <i class="fa-solid fa-list-ul me-1"></i> Lihat Peserta, Kontingen &amp; Jadwal
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
+                        @include('partials.event-poster-card', [
+                            'ev' => $ev,
+                            'showStats' => true,
+                            'cta' => 'LIHAT DETAIL & JADWAL',
+                        ])
                     @endforeach
                 </div>
             </div>
@@ -187,44 +132,14 @@
                     <span class="small font-mono text-muted-custom">{{ $liveEvents->count() }} Kejuaraan Live</span>
                 </div>
 
-                <div class="row g-4">
+                <div class="poster-event-grid">
                     @foreach ($liveEvents as $ev)
-                        <div class="col-md-6 col-lg-4">
-                            <div class="glass-card glass-card-hover h-100 d-flex flex-column overflow-hidden border border-danger border-opacity-50">
-                                <div class="event-poster-box" style="background: {{ $ev->poster_accent }};">
-                                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
-                                        <span class="badge bg-dark font-mono">{{ $ev->level }}</span>
-                                        <span class="badge bg-danger rounded-pill fw-semibold"><i class="fa-solid fa-circle fa-beat-fade me-1" style="font-size:0.55rem;"></i>{{ $ev->status_label }}</span>
-                                    </div>
-                                    <div class="d-flex align-items-center gap-3 mt-2" style="min-width:0;width:100%;">
-                                        <div class="flex-shrink-0 d-flex align-items-center justify-content-center rounded-3 shadow-sm" style="width:64px;height:64px;padding:6px;background:{{ $ev->has_custom_logo ? 'rgba(255,255,255,0.94)' : 'rgba(15,23,42,0.55)' }};border:1px solid rgba(255,255,255,0.2);">
-                                            <img src="{{ $ev->logo_url }}" alt="Logo {{ $ev->title }}" style="max-width:100%;max-height:100%;object-fit:contain;">
-                                        </div>
-                                        <div class="flex-grow-1" style="min-width:0;overflow-wrap:break-word;word-wrap:break-word;">
-                                            <h5 class="font-display fw-bold fs-5 mb-0 text-white" style="line-height:1.25;white-space:normal;overflow-wrap:break-word;">{{ $ev->title }}</h5>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="p-4 d-flex flex-column flex-grow-1 justify-content-between">
-                                    <div>
-                                        <div class="d-flex flex-column gap-1 small text-muted-custom mb-3 font-mono">
-                                            <div><i class="fa-regular fa-calendar text-danger me-2"></i>{{ $ev->date_display }}</div>
-                                            <div><i class="fa-solid fa-location-dot text-crimson me-2"></i>{{ $ev->venue }}</div>
-                                            <div><i class="fa-solid fa-users text-info me-2"></i>{{ number_format($ev->athletes_count) }} Atlet · {{ $ev->arenas }} Gelanggang</div>
-                                        </div>
-                                        <p class="small text-muted-custom mb-3">{{ $ev->excerpt }}</p>
-                                    </div>
-                                    <div class="d-flex gap-2">
-                                        <a href="{{ route('live-schedule.event', $ev->slug) }}" class="btn btn-danger flex-grow-1 rounded-pill fw-semibold">
-                                            <i class="fa-solid fa-tv me-1"></i> Live Schedule
-                                        </a>
-                                        <a href="{{ route('event.detail', $ev->slug) }}" class="btn btn-outline-secondary rounded-pill px-3" title="Detail Event">
-                                            <i class="fa-solid fa-circle-info"></i>
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                        @include('partials.event-poster-card', [
+                            'ev' => $ev,
+                            'url' => route('live-schedule.event', $ev->slug),
+                            'showStats' => true,
+                            'cta' => 'BUKA LIVE SCHEDULE',
+                        ])
                     @endforeach
                 </div>
             </div>
@@ -242,32 +157,13 @@
                     <span class="small font-mono text-muted-custom">{{ $finishedEvents->count() }} History Event</span>
                 </div>
 
-                <div class="history-event-grid">
+                <div class="poster-event-grid">
                     @foreach ($finishedEvents as $ev)
-                        <a href="{{ route('event.detail', $ev->slug) }}" class="glass-card glass-card-hover text-decoration-none text-reset h-100 d-flex flex-column overflow-hidden">
-                            <div class="history-card-poster" style="background: {{ $ev->poster_accent }};">
-                                <div class="d-flex justify-content-between align-items-center gap-1">
-                                    <span class="history-card-badge bg-success text-white"><i class="fa-solid fa-check-circle me-1" aria-hidden="true"></i>{{ $ev->status_label }}</span>
-                                    <div class="history-card-logo" style="background:{{ $ev->has_custom_logo ? 'rgba(255,255,255,0.94)' : 'rgba(15,23,42,0.55)' }};">
-                                        <img src="{{ $ev->logo_url }}" alt="Logo {{ $ev->title }}">
-                                    </div>
-                                </div>
-                                <div>
-                                    <h5 class="history-card-title" title="{{ $ev->title }}">{{ $ev->title }}</h5>
-                                    <div class="mt-1 text-white opacity-75 text-truncate" style="font-size: 0.68rem;">{{ $ev->date_display }}</div>
-                                </div>
-                            </div>
-                            <div class="history-card-body">
-                                <div class="history-card-meta d-flex flex-column gap-1">
-                                    <div class="text-truncate" title="{{ $ev->venue }}"><i class="fa-solid fa-location-dot text-crimson me-1" aria-hidden="true"></i>{{ $ev->venue }}</div>
-                                    <div class="font-mono tabular-nums text-truncate" style="font-size: 0.68rem;">
-                                        <strong style="color: var(--text-primary);">{{ number_format($ev->athletes_count) }}</strong> Atlet &middot;
-                                        <strong style="color: var(--text-primary);">{{ number_format($ev->contingents_count) }}</strong> Kont.
-                                    </div>
-                                </div>
-                                <span class="btn btn-outline-success btn-sm rounded-3 w-100 py-1 fw-semibold" style="font-size: 0.74rem;">Lihat Rekap &rarr;</span>
-                            </div>
-                        </a>
+                        @include('partials.event-poster-card', [
+                            'ev' => $ev,
+                            'showStats' => true,
+                            'cta' => 'LIHAT REKAP & MEDALI',
+                        ])
                     @endforeach
                 </div>
             </div>

@@ -14,6 +14,7 @@ if (!prefersReducedMotion) {
         'main .bento-tile',
         'main .phase-card',
         'main .podium-card',
+        'main .poster-card',
         'main .hero-crest-pill',
         'main .card'
     ].join(', ');
