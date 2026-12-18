@@ -12,7 +12,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@500;700&family=Source+Sans+3:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
-    <link href="{{ asset('assets/css/modern-818.css?v=20261218q') }}" rel="stylesheet">
+    <link href="{{ asset('assets/css/modern-818.css?v=20261218r') }}" rel="stylesheet">
     <script>
         window.APP_BASE_URL = @json(url('/'));
         (function () {
@@ -233,7 +233,7 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.29/dist/lenis.min.js"></script>
-<script src="{{ asset('assets/js/app.js?v=20261218n') }}"></script>
+<script src="{{ asset('assets/js/app.js?v=20261218r') }}"></script>
 <script type="module" src="{{ asset('assets/js/motion-cards.js?v=20261218o') }}"></script>
 @if (session('toast'))
 <script>document.addEventListener('DOMContentLoaded', function(){ showToast818(@json(session('toast'))); });</script>

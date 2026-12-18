@@ -110,18 +110,17 @@
         lenis.on('scroll', function (e) {
             updateScrollUI(e.scroll);
         });
-    } else {
-        var scrollTicking = false;
-        window.addEventListener('scroll', function () {
-            if (!scrollTicking) {
-                scrollTicking = true;
-                window.requestAnimationFrame(function () {
-                    scrollTicking = false;
-                    updateScrollUI(window.scrollY || document.documentElement.scrollTop);
-                });
-            }
-        }, { passive: true });
     }
+    var scrollTicking = false;
+    window.addEventListener('scroll', function () {
+        if (!scrollTicking) {
+            scrollTicking = true;
+            window.requestAnimationFrame(function () {
+                scrollTicking = false;
+                updateScrollUI(window.scrollY || document.documentElement.scrollTop);
+            });
+        }
+    }, { passive: true });
     updateScrollUI(window.scrollY || document.documentElement.scrollTop);
 
     if (backBtn) {
