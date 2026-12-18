@@ -197,24 +197,13 @@
                         </div>
                         <a href="{{ route('live-schedule') }}" class="btn btn-outline-light-custom btn-sm rounded-3 px-3">Lihat Semua History &rarr;</a>
                     </div>
-                    <div class="row g-3">
-                        @foreach ($events2026 as $idx => $ev)
-                            <div class="col-md-6 col-lg-4">
-                                <a href="{{ route('event.detail', $ev->slug) }}" class="hero-crest-pill h-100 text-decoration-none" title="Buka arsip {{ $ev->title }}">
-                                    <div class="flex-shrink-0 d-flex align-items-center justify-content-center rounded-3" style="width:46px;height:46px;padding:4px;background:{{ $ev->has_custom_logo ? 'rgba(255,255,255,0.96)' : 'var(--bg-subtle)' }};">
-                                        <img src="{{ $ev->logo_url }}" alt="{{ $ev->title }}" style="max-width:100%;max-height:100%;object-fit:contain;" loading="lazy">
-                                    </div>
-                                    <div class="flex-grow-1 min-w-0 overflow-hidden">
-                                        <div class="hero-crest-title">{{ $ev->title }}</div>
-                                        <div class="font-mono text-muted-custom text-truncate tabular-nums" style="font-size:0.7rem;">
-                                            <i class="fa-regular fa-calendar text-crimson me-1" aria-hidden="true"></i>{{ $ev->date_display }}
-                                        </div>
-                                        <div class="font-mono text-muted-custom text-truncate tabular-nums" style="font-size:0.68rem;">
-                                            {{ $ev->venue }}@if ($ev->athletes_count > 0) &middot; {{ number_format($ev->athletes_count) }} Atlet @endif
-                                        </div>
-                                    </div>
-                                </a>
-                            </div>
+                    <div class="poster-event-grid">
+                        @foreach ($events2026 as $ev)
+                            @include('partials.event-poster-card', [
+                                'ev' => $ev,
+                                'showStats' => true,
+                                'cta' => 'LIHAT REKAP & ARSIP',
+                            ])
                         @endforeach
                     </div>
                 </div>

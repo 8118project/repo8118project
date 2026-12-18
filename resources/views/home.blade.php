@@ -192,30 +192,23 @@
 @endif
 
 <!-- 3. ARSIP EVENT TERPERCAYA -->
-<section class="py-4">
+<section class="py-5">
     <div class="container-1440">
-        <div class="pt-4 border-top" style="border-color: var(--border-hairline) !important;">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-                <span class="small fw-semibold text-muted-custom">Dipercaya kejuaraan resmi tingkat daerah hingga nasional</span>
-                <a href="{{ route('kejuaraan', ['status' => 'finished']) }}" class="small fw-semibold text-crimson text-decoration-none">Lihat Arsip Event &rarr;</a>
+        <div class="d-flex justify-content-between align-items-end mb-4 flex-wrap gap-3">
+            <div>
+                <h2 class="font-combat display-6 mb-1" style="color: var(--text-primary);">ARSIP EVENT TERLAKSANA</h2>
+                <p class="text-muted-custom mb-0">Dipercaya kejuaraan resmi tingkat daerah hingga nasional.</p>
             </div>
-            <div class="row g-3">
-                @foreach ($recentFinishedEvents as $ev)
-                    <div class="col-sm-6 col-lg-3">
-                        <a href="{{ route('event.detail', $ev->slug) }}" class="hero-crest-pill h-100" title="{{ $ev->title }}">
-                            <div class="flex-shrink-0 d-flex align-items-center justify-content-center rounded-3" style="width:46px;height:46px;padding:4px;background:{{ $ev->has_custom_logo ? 'rgba(255,255,255,0.96)' : 'var(--bg-subtle)' }};">
-                                <img src="{{ $ev->logo_url }}" alt="{{ $ev->title }}" style="max-width:100%;max-height:100%;object-fit:contain;">
-                            </div>
-                            <div class="flex-grow-1 min-w-0 overflow-hidden">
-                                <div class="hero-crest-title">{{ $ev->title }}</div>
-                                <div class="font-mono text-muted-custom text-truncate tabular-nums" style="font-size:0.72rem;">
-                                    {{ $ev->date_display }}@if ($ev->contingents_count > 0) &middot; {{ $ev->contingents_count }} Kontingen @endif
-                                </div>
-                            </div>
-                        </a>
-                    </div>
-                @endforeach
-            </div>
+            <a href="{{ route('kejuaraan', ['status' => 'finished']) }}" class="btn btn-outline-light-custom btn-sm rounded-3 px-3 py-2">Lihat Semua Arsip Event &rarr;</a>
+        </div>
+        <div class="poster-event-grid">
+            @foreach ($recentFinishedEvents as $ev)
+                @include('partials.event-poster-card', [
+                    'ev' => $ev,
+                    'showStats' => true,
+                    'cta' => 'LIHAT REKAP & ARSIP',
+                ])
+            @endforeach
         </div>
     </div>
 </section>
