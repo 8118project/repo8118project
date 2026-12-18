@@ -1615,9 +1615,9 @@ main#mainContent,
 }
 .auth-brutal-card {
     background: #0b0f18;
-    border: 1.5px solid rgba(255, 255, 255, 0.88);
+    border: 1.5px solid rgba(255, 255, 255, 0.55);
     border-radius: 20px;
-    box-shadow: 6px 6px 0 rgba(255, 255, 255, 0.92);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
 }
 .auth-input {
     background-color: #161b26 !important;
@@ -1687,8 +1687,8 @@ main#mainContent,
 }
 [data-theme="light"] .auth-brutal-card {
     background: #ffffff;
-    border-color: #0f172a;
-    box-shadow: 6px 6px 0 #0f172a;
+    border-color: rgba(15, 23, 42, 0.25);
+    box-shadow: 0 16px 36px rgba(15, 23, 42, 0.1);
 }
 [data-theme="light"] .auth-input {
     background-color: #f8fafc !important;

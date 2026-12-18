@@ -7,26 +7,15 @@
 @endphp
 <section class="py-4 py-md-5">
     <div class="container" style="max-width:460px;">
-        <!-- Top Mini-Banner -->
-        <div class="auth-hero-banner mb-3 d-flex align-items-center justify-content-between gap-3">
-            <div class="min-w-0">
-                <div class="font-mono text-gold fw-bold mb-1" style="font-size:0.68rem;letter-spacing:0.11em;">
-                    818PROJECT &middot; DIGITAL SCORING PENCAK SILAT
-                </div>
-                <div class="font-combat lh-1" style="font-size: clamp(1.75rem, 6vw, 2.25rem); color: var(--text-primary);">
-                    SATU AKUN, <span class="text-crimson fst-italic">SEMUA GELANGGANG.</span>
-                </div>
-            </div>
-            <img src="{{ asset('assets/img/logo-818project.png?v=20261218') }}" alt="818project" class="flex-shrink-0" style="height:54px;width:auto;object-fit:contain;">
+        <!-- Top Mini-Banner (Logo Only) -->
+        <div class="auth-hero-banner mb-3 text-center py-3">
+            <img src="{{ asset('assets/img/logo-818project.png?v=20261218') }}" alt="818project" style="height:88px;width:auto;object-fit:contain;">
         </div>
 
-        <!-- Neo-Brutalist Auth Card -->
+        <!-- Auth Card -->
         <div class="auth-brutal-card p-4 p-md-4">
-            <div class="mb-4">
-                <h1 class="font-combat mb-1" style="font-size:2.4rem;line-height:0.98;color:var(--text-primary);">MASUK</h1>
-                <p class="small text-muted-custom mb-0" style="line-height:1.55;">
-                    Selamat datang kembali. Masuk untuk melanjutkan pendaftaran atlet atau mengelola kejuaraan.
-                </p>
+            <div class="mb-3">
+                <h1 class="font-combat mb-0" style="font-size:2.4rem;line-height:0.98;color:var(--text-primary);">MASUK</h1>
             </div>
 
             @if (session('toast'))
