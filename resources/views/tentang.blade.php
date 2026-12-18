@@ -66,7 +66,7 @@
                         <div>
                             <label class="form-label small fw-semibold mb-1 d-block">Layanan yang Dibutuhkan</label>
                             <div class="d-flex flex-wrap gap-2">
-                                @foreach (['Digital Scoring', 'VAR 4-Kamera', 'Live Streaming', 'Portal Event'] as $idx => $svc)
+                                @foreach (['Digital Scoring', 'VAR 4-Kamera', 'Live Streaming', 'Pendaftaran Event', 'Sponsorship', 'Event Organizer'] as $idx => $svc)
                                     <label class="d-inline-flex align-items-center gap-1 px-2 py-1 rounded-2 small" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.14);cursor:pointer;">
                                         <input type="checkbox" name="services[]" value="{{ $svc }}" class="form-check-input m-0" {{ $idx < 2 ? 'checked' : '' }}>
                                         <span>{{ $svc }}</span>
@@ -76,17 +76,17 @@
                         </div>
 
                         <div>
-                            <label for="contactName" class="form-label small fw-semibold mb-1">Nama Panitia / Instansi</label>
-                            <input type="text" id="contactName" name="name" required class="form-control auth-input" placeholder="Contoh: IPSI Kota Surabaya">
+                            <label for="contactName" class="form-label small fw-semibold mb-1">Nama Panitia / Instansi / Nama Event</label>
+                            <input type="text" id="contactName" name="name" required class="form-control auth-input" placeholder="Contoh: IPSI Kota Surabaya / Piala Walikota 2026">
                         </div>
 
                         <div class="row g-2">
-                            <div class="col-sm-7">
+                            <div class="col-sm-6">
                                 <label for="contactWa" class="form-label small fw-semibold mb-1">Nomor WhatsApp</label>
                                 <input type="tel" id="contactWa" name="whatsapp" required class="form-control auth-input" placeholder="08xxxxxxxxxx">
                             </div>
-                            <div class="col-sm-5">
-                                <label for="contactArenas" class="form-label small fw-semibold mb-1">Jml. Gelanggang</label>
+                            <div class="col-sm-6">
+                                <label for="contactArenas" class="form-label small fw-semibold mb-1">Rencana Jml. Gelanggang</label>
                                 <select id="contactArenas" name="arenas" class="form-select auth-input">
                                     <option value="2 Gelanggang">2 Gelanggang</option>
                                     <option value="3 Gelanggang" selected>3 Gelanggang</option>
@@ -278,10 +278,10 @@ document.getElementById('contactForm818').addEventListener('submit', function (e
     var fullMessage = '[' + services + ' | ' + arenas + '] ' + msg;
 
     var waText = 'Halo Tim 818project, saya ingin konsultasi kejuaraan:\n' +
-        '• Panitia/Instansi: ' + name + '\n' +
+        '• Panitia/Instansi/Event: ' + name + '\n' +
         '• No. WA: ' + wa + '\n' +
         '• Layanan: ' + services + '\n' +
-        '• Jumlah Gelanggang: ' + arenas + '\n' +
+        '• Rencana Jml. Gelanggang: ' + arenas + '\n' +
         '• Detail Rencana: ' + msg;
     var waUrl = 'https://wa.me/' + @json(config('silat.wa')) + '?text=' + encodeURIComponent(waText);
 
