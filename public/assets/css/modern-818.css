@@ -945,6 +945,68 @@ body::after {
         padding: 14px;
         min-height: 148px;
     }
+
+    /* Compact 2-Column Mobile Event Cards (Event Akan Datang & Pendaftaran Dibuka) */
+    .event-grid-2col .event-poster-box {
+        padding: 10px;
+        min-height: 118px;
+        gap: 8px;
+    }
+    .event-grid-2col .event-poster-box .badge {
+        font-size: 0.58rem;
+        padding: 3px 6px !important;
+    }
+    .event-grid-2col .event-poster-head {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 6px !important;
+    }
+    .event-grid-2col .event-poster-logo {
+        width: 38px !important;
+        height: 38px !important;
+        padding: 4px !important;
+    }
+    .event-grid-2col .event-poster-title {
+        font-size: 1rem !important;
+        line-height: 1.12 !important;
+    }
+    .event-grid-2col .event-card-body {
+        padding: 10px !important;
+    }
+    .event-grid-2col .event-card-excerpt {
+        font-size: 0.74rem !important;
+        line-height: 1.4 !important;
+        margin-bottom: 8px !important;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    .event-grid-2col .event-card-meta {
+        font-size: 0.69rem !important;
+        gap: 4px !important;
+        margin-bottom: 8px !important;
+    }
+    .event-grid-2col [data-countdown] {
+        margin-bottom: 10px !important;
+    }
+    .event-grid-2col [data-countdown] > div {
+        gap: 4px !important;
+    }
+    .event-grid-2col [data-countdown] > div > div {
+        padding: 4px 2px !important;
+        min-width: 0 !important;
+        flex: 1 1 0;
+    }
+    .event-grid-2col [data-countdown] .fs-5,
+    .event-grid-2col [data-countdown] .fs-4,
+    .event-grid-2col [data-countdown] strong {
+        font-size: 0.85rem !important;
+    }
+    .event-grid-2col .event-card-cta {
+        font-size: 0.74rem !important;
+        padding: 7px 8px !important;
+    }
 }
 
 .reveal-item {

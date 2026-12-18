@@ -135,8 +135,8 @@
             <a href="{{ route('kejuaraan', ['status' => 'upcoming']) }}" class="btn btn-outline-light-custom btn-sm rounded-3 px-3 py-2">Semua Agenda ({{ $totalEvents }}) &rarr;</a>
         </div>
 
-        @php $upColClass = $upcomingEvents->count() >= 3 ? 'col-md-6 col-lg-4' : 'col-md-6'; @endphp
-        <div class="row g-4">
+        @php $upColClass = $upcomingEvents->count() >= 3 ? 'col-6 col-md-6 col-lg-4' : 'col-6 col-md-6'; @endphp
+        <div class="row g-2 g-sm-3 g-md-4 event-grid-2col">
             @foreach ($upcomingEvents as $ev)
                 <div class="{{ $upColClass }}">
                     <article class="bento-card glass-card-hover h-100 d-flex flex-column overflow-hidden">
@@ -147,26 +147,26 @@
                                     {{ $ev->status_label }}
                                 </span>
                             </div>
-                            <div class="d-flex align-items-center gap-3 mt-2" style="min-width:0;width:100%;">
-                                <div class="flex-shrink-0 d-flex align-items-center justify-content-center rounded-3" style="width:64px;height:64px;padding:6px;background:rgba(255,255,255,0.96);">
+                            <div class="d-flex align-items-center gap-3 mt-2 event-poster-head" style="min-width:0;width:100%;">
+                                <div class="flex-shrink-0 d-flex align-items-center justify-content-center rounded-3 event-poster-logo" style="width:64px;height:64px;padding:6px;background:rgba(255,255,255,0.96);">
                                     <img src="{{ $ev->logo_url }}" alt="Logo {{ $ev->title }}" style="max-width:100%;max-height:100%;object-fit:contain;">
                                 </div>
                                 <div class="flex-grow-1" style="min-width:0;overflow-wrap:break-word;">
-                                    <h3 class="font-combat fs-3 mb-0 text-white" style="line-height:1.12;white-space:normal;overflow-wrap:break-word;">{{ $ev->title }}</h3>
+                                    <h3 class="font-combat fs-3 mb-0 text-white event-poster-title" style="line-height:1.12;white-space:normal;overflow-wrap:break-word;">{{ $ev->title }}</h3>
                                 </div>
                             </div>
                         </div>
-                        <div class="p-4 d-flex flex-column flex-grow-1 justify-content-between">
+                        <div class="p-4 d-flex flex-column flex-grow-1 justify-content-between event-card-body">
                             <div>
-                                <p class="text-muted-custom mb-3" style="font-size: 0.95rem;">{{ $ev->excerpt }}</p>
-                                <ul class="list-unstyled small text-muted-custom mb-3 d-flex flex-column gap-2">
+                                <p class="text-muted-custom mb-3 event-card-excerpt" style="font-size: 0.95rem;">{{ $ev->excerpt }}</p>
+                                <ul class="list-unstyled small text-muted-custom mb-3 d-flex flex-column gap-2 event-card-meta">
                                     <li><i class="fa-solid fa-calendar text-crimson me-2" aria-hidden="true"></i><strong>Pelaksanaan:</strong> {{ $ev->date_display }}</li>
                                     <li><i class="fa-solid fa-location-dot text-crimson me-2" aria-hidden="true"></i><strong>Lokasi:</strong> {{ $ev->venue }}</li>
                                 </ul>
                                 <div class="mb-3 tabular-nums" data-countdown="{{ $ev->reg_deadline }}"></div>
                             </div>
-                            <a href="{{ route('event.detail', $ev->slug) }}" class="btn btn-outline-light-custom rounded-3 fw-semibold w-100 py-2">
-                                Buka Detail Event &amp; Jadwal &rarr;
+                            <a href="{{ route('event.detail', $ev->slug) }}" class="btn btn-outline-light-custom rounded-3 fw-semibold w-100 py-2 event-card-cta">
+                                Detail Event &rarr;
                             </a>
                         </div>
                     </article>
@@ -338,9 +338,9 @@
             </div>
         </div>
 
-        <div class="row g-4">
+        <div class="row g-2 g-sm-3 g-md-4 event-grid-2col">
             @foreach ($openEvents as $ev)
-                <div class="col-md-6 col-lg-4">
+                <div class="col-6 col-md-6 col-lg-4">
                     <article class="bento-card glass-card-hover h-100 d-flex flex-column overflow-hidden">
                         <div class="event-poster-box" style="background: {{ $ev->poster_accent }};">
                             <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
@@ -349,26 +349,26 @@
                                     {{ $ev->status_label }}
                                 </span>
                             </div>
-                            <div class="d-flex align-items-center gap-3 mt-2" style="min-width:0;width:100%;">
-                                <div class="flex-shrink-0 d-flex align-items-center justify-content-center rounded-3" style="width:58px;height:58px;padding:6px;background:{{ $ev->has_custom_logo ? 'rgba(255,255,255,0.95)' : 'rgba(15,23,42,0.55)' }};">
+                            <div class="d-flex align-items-center gap-3 mt-2 event-poster-head" style="min-width:0;width:100%;">
+                                <div class="flex-shrink-0 d-flex align-items-center justify-content-center rounded-3 event-poster-logo" style="width:58px;height:58px;padding:6px;background:{{ $ev->has_custom_logo ? 'rgba(255,255,255,0.95)' : 'rgba(15,23,42,0.55)' }};">
                                     <img src="{{ $ev->logo_url }}" alt="Logo {{ $ev->title }}" style="max-width:100%;max-height:100%;object-fit:contain;">
                                 </div>
                                 <div class="flex-grow-1" style="min-width:0;overflow-wrap:break-word;">
-                                    <h3 class="font-combat fs-4 mb-0 text-white" style="line-height:1.15;white-space:normal;overflow-wrap:break-word;">{{ $ev->title }}</h3>
+                                    <h3 class="font-combat fs-4 mb-0 text-white event-poster-title" style="line-height:1.15;white-space:normal;overflow-wrap:break-word;">{{ $ev->title }}</h3>
                                 </div>
                             </div>
                         </div>
-                        <div class="p-4 d-flex flex-column flex-grow-1 justify-content-between">
+                        <div class="p-4 d-flex flex-column flex-grow-1 justify-content-between event-card-body">
                             <div>
-                                <p class="small text-muted-custom mb-3">{{ $ev->excerpt }}</p>
-                                <ul class="list-unstyled small text-muted-custom mb-3 d-flex flex-column gap-1">
+                                <p class="small text-muted-custom mb-3 event-card-excerpt">{{ $ev->excerpt }}</p>
+                                <ul class="list-unstyled small text-muted-custom mb-3 d-flex flex-column gap-1 event-card-meta">
                                     <li><i class="fa-solid fa-calendar text-crimson me-2" aria-hidden="true"></i><strong>Pelaksanaan:</strong> {{ $ev->date_display }}</li>
                                     <li><i class="fa-solid fa-hourglass-half text-gold me-2" aria-hidden="true"></i><strong>Tutup Daftar:</strong> {{ $ev->reg_deadline_display }}</li>
                                     <li><i class="fa-solid fa-location-dot text-crimson me-2" aria-hidden="true"></i><strong>Lokasi:</strong> {{ $ev->venue }}</li>
                                 </ul>
                                 <div class="mb-3 tabular-nums" data-countdown="{{ $ev->reg_deadline }}"></div>
                             </div>
-                            <a href="{{ route('event.detail', $ev->slug) }}" class="btn btn-crimson rounded-3 fw-semibold w-100 py-2">
+                            <a href="{{ route('event.detail', $ev->slug) }}" class="btn btn-crimson rounded-3 fw-semibold w-100 py-2 event-card-cta">
                                 Daftar Kontingen &rarr;
                             </a>
                         </div>
