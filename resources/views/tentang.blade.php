@@ -52,27 +52,67 @@
             </div>
 
             <div class="col-lg-5">
-                <div class="bento-card p-4 p-lg-4">
-                    <h2 class="font-display fw-bold fs-4 mb-1" style="color: var(--text-primary);">Hubungi Tim 818project</h2>
-                    <p class="small text-muted-custom mb-4">Kirim detail rencana kejuaraan Anda untuk estimasi perangkat dan jadwal tim onsite.</p>
+                <div class="auth-brutal-card p-4">
+                    <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                        <span class="font-mono text-gold fw-bold" style="font-size:0.7rem;letter-spacing:0.1em;">
+                            <i class="fa-solid fa-headset me-1" aria-hidden="true"></i>KONSULTASI &amp; ESTIMASI
+                        </span>
+                        <span class="badge bg-success bg-opacity-25 text-success border border-success border-opacity-50 font-mono" style="font-size:0.68rem;">RESPON CEPAT WA</span>
+                    </div>
+                    <h2 class="font-combat fs-2 mb-1" style="color: var(--text-primary); line-height: 1;">HUBUNGI TIM 818PROJECT</h2>
+                    <p class="small text-muted-custom mb-3">Isi detail rencana kejuaraan Anda — otomatis tersimpan &amp; langsung terhubung ke WhatsApp Tim 818project.</p>
 
                     <form id="contactForm818" class="d-grid gap-3">
                         <div>
+                            <label class="form-label small fw-semibold mb-1 d-block">Layanan yang Dibutuhkan</label>
+                            <div class="d-flex flex-wrap gap-2">
+                                @foreach (['Digital Scoring', 'VAR 4-Kamera', 'Live Streaming', 'Portal Event'] as $idx => $svc)
+                                    <label class="d-inline-flex align-items-center gap-1 px-2 py-1 rounded-2 small" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.14);cursor:pointer;">
+                                        <input type="checkbox" name="services[]" value="{{ $svc }}" class="form-check-input m-0" {{ $idx < 2 ? 'checked' : '' }}>
+                                        <span>{{ $svc }}</span>
+                                    </label>
+                                @endforeach
+                            </div>
+                        </div>
+
+                        <div>
                             <label for="contactName" class="form-label small fw-semibold mb-1">Nama Panitia / Instansi</label>
-                            <input type="text" id="contactName" name="name" required class="form-control" placeholder="Contoh: IPSI Kota Surabaya">
+                            <input type="text" id="contactName" name="name" required class="form-control auth-input" placeholder="Contoh: IPSI Kota Surabaya">
                         </div>
+
+                        <div class="row g-2">
+                            <div class="col-sm-7">
+                                <label for="contactWa" class="form-label small fw-semibold mb-1">Nomor WhatsApp</label>
+                                <input type="tel" id="contactWa" name="whatsapp" required class="form-control auth-input" placeholder="08xxxxxxxxxx">
+                            </div>
+                            <div class="col-sm-5">
+                                <label for="contactArenas" class="form-label small fw-semibold mb-1">Jml. Gelanggang</label>
+                                <select id="contactArenas" name="arenas" class="form-select auth-input">
+                                    <option value="2 Gelanggang">2 Gelanggang</option>
+                                    <option value="3 Gelanggang" selected>3 Gelanggang</option>
+                                    <option value="4 Gelanggang">4 Gelanggang</option>
+                                    <option value="5+ Gelanggang">5+ Gelanggang</option>
+                                </select>
+                            </div>
+                        </div>
+
                         <div>
-                            <label for="contactWa" class="form-label small fw-semibold mb-1">Nomor WhatsApp</label>
-                            <input type="tel" id="contactWa" name="whatsapp" required class="form-control" placeholder="08xxxxxxxxxx">
+                            <label for="contactMsg" class="form-label small fw-semibold mb-1">Rencana Kejuaraan (Tanggal, Lokasi &amp; Estimasi Atlet)</label>
+                            <textarea id="contactMsg" name="message" rows="3" required class="form-control auth-input" placeholder="Contoh: 18–20 Des 2026 di GOR Jatidiri, estimasi ±1.000 peserta..."></textarea>
                         </div>
-                        <div>
-                            <label for="contactMsg" class="form-label small fw-semibold mb-1">Rencana Kejuaraan</label>
-                            <textarea id="contactMsg" name="message" rows="4" required class="form-control" placeholder="Tuliskan tanggal pelaksanaan, jumlah gelanggang, dan estimasi peserta..."></textarea>
-                        </div>
+
                         <div id="contactFormError" class="small text-danger d-none" role="alert"></div>
-                        <button type="submit" id="contactSubmitBtn" class="btn btn-crimson rounded-3 py-2 fw-semibold">
-                            Kirim Konsultasi
+
+                        <button type="submit" id="contactSubmitBtn" class="btn btn-brutal-crimson py-2-5">
+                            <i class="fa-brands fa-whatsapp me-2" aria-hidden="true"></i>KIRIM &amp; LANJUT KE WHATSAPP
                         </button>
+
+                        <div class="text-center small text-muted-custom">
+                            Atau hubungi langsung:
+                            <a href="https://wa.me/{{ config('silat.wa') }}" target="_blank" rel="noopener" class="text-crimson fw-semibold text-decoration-none">{{ config('silat.phone') }}</a>
+                            &middot;
+                            <a href="https://wa.me/{{ config('silat.wa_2') }}" target="_blank" rel="noopener" class="text-crimson fw-semibold text-decoration-none">{{ config('silat.phone_2') }}</a>
+                        </div>
                     </form>
                 </div>
             </div>
@@ -227,26 +267,45 @@ document.getElementById('contactForm818').addEventListener('submit', function (e
     var errEl = document.getElementById('contactFormError');
     errEl.classList.add('d-none');
     btn.disabled = true;
-    btn.textContent = 'Mengirim...';
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-2"></i>MENGIRIM...';
 
     var fd = new FormData(form);
+    var services = fd.getAll('services[]').join(', ') || 'Digital Scoring & VAR';
+    var arenas = fd.get('arenas') || '3 Gelanggang';
+    var name = (fd.get('name') || '').trim();
+    var wa = (fd.get('whatsapp') || '').trim();
+    var msg = (fd.get('message') || '').trim();
+    var fullMessage = '[' + services + ' | ' + arenas + '] ' + msg;
+
+    var waText = 'Halo Tim 818project, saya ingin konsultasi kejuaraan:\n' +
+        '• Panitia/Instansi: ' + name + '\n' +
+        '• No. WA: ' + wa + '\n' +
+        '• Layanan: ' + services + '\n' +
+        '• Jumlah Gelanggang: ' + arenas + '\n' +
+        '• Detail Rencana: ' + msg;
+    var waUrl = 'https://wa.me/' + @json(config('silat.wa')) + '?text=' + encodeURIComponent(waText);
+
     fetch((window.APP_BASE_URL || '') + '/api/v1/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ name: fd.get('name'), whatsapp: fd.get('whatsapp'), message: fd.get('message') })
+        body: JSON.stringify({ name: name, whatsapp: wa, message: fullMessage })
     })
     .then(function (res) {
-        if (!res.ok) throw new Error('Gagal mengirim pesan. Periksa isian Anda atau hubungi via WhatsApp.');
+        if (!res.ok) throw new Error('Gagal menyimpan pesan. Mengalihkan langsung ke WhatsApp...');
         form.reset();
-        showToast818('Pesan konsultasi berhasil dikirim. Tim 818project akan segera menghubungi Anda.');
+        if (typeof showToast818 === 'function') {
+            showToast818('Konsultasi tersimpan! Membuka WhatsApp Tim 818project...');
+        }
+        window.open(waUrl, '_blank', 'noopener');
     })
     .catch(function (err) {
-        errEl.textContent = err.message || 'Terjadi gangguan jaringan. Silakan coba lagi.';
+        errEl.textContent = err.message || 'Terjadi gangguan jaringan. Silakan lanjut via WhatsApp.';
         errEl.classList.remove('d-none');
+        window.open(waUrl, '_blank', 'noopener');
     })
     .finally(function () {
         btn.disabled = false;
-        btn.textContent = 'Kirim Konsultasi';
+        btn.innerHTML = '<i class="fa-brands fa-whatsapp me-2" aria-hidden="true"></i>KIRIM &amp; LANJUT KE WHATSAPP';
     });
 });
 </script>
