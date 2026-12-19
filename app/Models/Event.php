@@ -15,6 +15,15 @@ class Event extends Model
 
     public function getLogoUrlAttribute(): string
     {
+        $docs = is_array($this->documents) ? $this->documents : [];
+        if (!empty($docs['logo_image'])) {
+            if (str_starts_with($docs['logo_image'], 'media/')) {
+                return asset($docs['logo_image']);
+            }
+            if (file_exists(public_path($docs['logo_image']))) {
+                return asset($docs['logo_image']);
+            }
+        }
         foreach (['png', 'webp', 'jpg', 'jpeg'] as $ext) {
             $rel = "assets/img/events/{$this->slug}.{$ext}";
             if (file_exists(public_path($rel))) {
@@ -26,6 +35,12 @@ class Event extends Model
 
     public function getHasCustomLogoAttribute(): bool
     {
+        $docs = is_array($this->documents) ? $this->documents : [];
+        if (!empty($docs['logo_image'])) {
+            if (str_starts_with($docs['logo_image'], 'media/') || file_exists(public_path($docs['logo_image']))) {
+                return true;
+            }
+        }
         foreach (['png', 'webp', 'jpg', 'jpeg'] as $ext) {
             if (file_exists(public_path("assets/img/events/{$this->slug}.{$ext}"))) {
                 return true;
@@ -37,8 +52,13 @@ class Event extends Model
     public function getPosterImageUrlAttribute(): ?string
     {
         $docs = is_array($this->documents) ? $this->documents : [];
-        if (!empty($docs['poster_image']) && file_exists(public_path($docs['poster_image']))) {
-            return asset($docs['poster_image']);
+        if (!empty($docs['poster_image'])) {
+            if (str_starts_with($docs['poster_image'], 'media/')) {
+                return asset($docs['poster_image']);
+            }
+            if (file_exists(public_path($docs['poster_image']))) {
+                return asset($docs['poster_image']);
+            }
         }
         foreach (['jpg', 'jpeg', 'png', 'webp'] as $ext) {
             $rel = "assets/img/events/{$this->slug}-poster.{$ext}";

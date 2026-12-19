@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\EventMediaController;
 use App\Http\Controllers\EventPublisherController;
 use App\Http\Controllers\PortalController;
 use App\Http\Controllers\WebController;
@@ -18,6 +19,10 @@ Route::get('/berita', [WebController::class, 'berita'])->name('berita');
 Route::get('/berita/{slug}', [WebController::class, 'beritaDetail'])->name('berita.detail');
 Route::get('/tentang', [WebController::class, 'tentang'])->name('tentang');
 Route::get('/sitemap.xml', [WebController::class, 'sitemap'])->name('sitemap');
+Route::get('/media/file/{id}/{filename?}', [EventMediaController::class, 'show'])
+    ->whereNumber('id')
+    ->where('filename', '.*')
+    ->name('media.file');
 
 // Portal Terpadu (Super Admin, Admin 1 Event, Official Kontingen)
 Route::get('/login', [PortalController::class, 'showLogin'])->name('login');

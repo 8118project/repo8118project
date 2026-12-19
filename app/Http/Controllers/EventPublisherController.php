@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Event;
+use App\Models\EventMedia;
 use App\Models\User;
 use App\Services\MedalExcelParser;
 use App\Services\PdfEventParser;
@@ -242,18 +243,21 @@ class EventPublisherController extends Controller
             $bankAcc = trim((string) ($data['bank_acc'] ?? '')) ?: '-';
             $bankHolder = trim((string) ($data['bank_holder'] ?? '')) ?: $organizer;
 
-            $posterRel = $this->saveImageIfUploaded($request->file('poster_file'), "{$slug}-poster");
+            $posterRel = $this->saveImageIfUploaded($request->file('poster_file'), "{$slug}-poster", $slug, 'poster');
             if (!$posterRel && !empty($data['auto_poster_dataurl'])) {
-                $posterRel = $this->saveDataUrlImage($data['auto_poster_dataurl'], "{$slug}-poster");
+                $posterRel = $this->saveDataUrlImage($data['auto_poster_dataurl'], "{$slug}-poster", $slug, 'poster');
             }
-            $this->saveImageIfUploaded($request->file('logo_file'), $slug);
+            $logoRel = $this->saveImageIfUploaded($request->file('logo_file'), $slug, $slug, 'logo');
 
             $docs = [];
             if ($posterRel) {
                 $docs['poster_image'] = $posterRel;
             }
-            $proposalRel = $this->savePdfIfUploaded($request->file('proposal_pdf'), "proposal-{$slug}.pdf");
-            $reportRel = $this->savePdfIfUploaded($request->file('report_pdf'), "report-{$slug}.pdf");
+            if ($logoRel) {
+                $docs['logo_image'] = $logoRel;
+            }
+            $proposalRel = $this->savePdfIfUploaded($request->file('proposal_pdf'), "proposal-{$slug}.pdf", $slug, 'proposal');
+            $reportRel = $this->savePdfIfUploaded($request->file('report_pdf'), "report-{$slug}.pdf", $slug, 'report');
 
             if ($proposalRel || $reportRel) {
                 $docs['proposal_info'] = [
@@ -430,19 +434,21 @@ class EventPublisherController extends Controller
 
             $changedParts = [];
 
-            $posterRel = $this->saveImageIfUploaded($request->file('poster_file'), "{$event->slug}-poster");
+            $posterRel = $this->saveImageIfUploaded($request->file('poster_file'), "{$event->slug}-poster", $event->slug, 'poster');
             if (!$posterRel && !empty($data['auto_poster_dataurl'])) {
-                $posterRel = $this->saveDataUrlImage($data['auto_poster_dataurl'], "{$event->slug}-poster");
+                $posterRel = $this->saveDataUrlImage($data['auto_poster_dataurl'], "{$event->slug}-poster", $event->slug, 'poster');
             }
             if ($posterRel) {
                 $docs['poster_image'] = $posterRel;
                 $changedParts[] = 'Cover Poster';
             }
-            if ($this->saveImageIfUploaded($request->file('logo_file'), $event->slug)) {
+            $logoRel = $this->saveImageIfUploaded($request->file('logo_file'), $event->slug, $event->slug, 'logo');
+            if ($logoRel) {
+                $docs['logo_image'] = $logoRel;
                 $changedParts[] = 'Logo';
             }
 
-            $proposalRel = $this->savePdfIfUploaded($request->file('proposal_pdf'), "proposal-{$event->slug}.pdf");
+            $proposalRel = $this->savePdfIfUploaded($request->file('proposal_pdf'), "proposal-{$event->slug}.pdf", $event->slug, 'proposal');
             if ($proposalRel) {
                 if (!isset($docs['proposal_info']) || !is_array($docs['proposal_info'])) {
                     $docs['proposal_info'] = ['organizer' => trim((string) ($data['organizer'] ?? '')) ?: $event->organizer];
@@ -451,7 +457,7 @@ class EventPublisherController extends Controller
                 $changedParts[] = 'Proposal PDF';
             }
 
-            $reportRel = $this->savePdfIfUploaded($request->file('report_pdf'), "report-{$event->slug}.pdf");
+            $reportRel = $this->savePdfIfUploaded($request->file('report_pdf'), "report-{$event->slug}.pdf", $event->slug, 'report');
             if ($reportRel) {
                 $docs['report_pdf'] = $reportRel;
                 if (!isset($docs['proposal_info']) || !is_array($docs['proposal_info'])) {
@@ -596,9 +602,12 @@ class EventPublisherController extends Controller
             $event = Event::where('slug', $data['event_slug'])->firstOrFail();
             $docs = is_array($event->documents) ? $event->documents : [];
 
-            $this->saveImageIfUploaded($request->file('poster_file'), "{$event->slug}-poster");
+            $posterRel = $this->saveImageIfUploaded($request->file('poster_file'), "{$event->slug}-poster", $event->slug, 'poster');
+            if ($posterRel) {
+                $docs['poster_image'] = $posterRel;
+            }
 
-            $reportRel = $this->savePdfIfUploaded($request->file('report_pdf'), "report-{$event->slug}.pdf");
+            $reportRel = $this->savePdfIfUploaded($request->file('report_pdf'), "report-{$event->slug}.pdf", $event->slug, 'report');
             if ($reportRel) {
                 $docs['report_pdf'] = $reportRel;
                 if (!isset($docs['proposal_info']) || !is_array($docs['proposal_info'])) {
@@ -631,7 +640,7 @@ class EventPublisherController extends Controller
                 }
             }
 
-            $proposalRel = $this->savePdfIfUploaded($request->file('proposal_pdf'), "proposal-{$event->slug}.pdf");
+            $proposalRel = $this->savePdfIfUploaded($request->file('proposal_pdf'), "proposal-{$event->slug}.pdf", $event->slug, 'proposal');
             if ($proposalRel) {
                 if (!isset($docs['proposal_info']) || !is_array($docs['proposal_info'])) {
                     $docs['proposal_info'] = ['organizer' => $event->organizer];
@@ -718,10 +727,11 @@ class EventPublisherController extends Controller
             return [];
         }
 
-        $dir = public_path("assets/docs/{$subdir}/{$slug}");
-        if (!is_dir($dir)) {
-            @mkdir($dir, 0755, true);
-        }
+        $mimeMap = [
+            'pdf' => 'application/pdf',
+            'xlsx' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+            'xls' => 'application/vnd.ms-excel',
+        ];
 
         $saved = [];
         foreach ($files as $idx => $file) {
@@ -737,13 +747,30 @@ class EventPublisherController extends Controller
             $safeBase = Str::slug($base) ?: ($subdir . '-' . ($idx + 1));
             $safeName = $safeBase . '.' . $ext;
             $sizeKb = max(1, (int) round(($file->getSize() ?: 0) / 1024));
-            $file->move($dir, $safeName);
+            $binary = @file_get_contents($file->getRealPath());
+
+            $relPath = null;
+            if ($binary !== false && $binary !== '') {
+                try {
+                    $relPath = EventMedia::storeBinary($slug, $subdir, $safeName, $mimeMap[$ext] ?? 'application/octet-stream', $binary);
+                } catch (Throwable $e) {
+                    $relPath = null;
+                }
+            }
+            if (!$relPath) {
+                $dir = public_path("assets/docs/{$subdir}/{$slug}");
+                if (!is_dir($dir)) {
+                    @mkdir($dir, 0755, true);
+                }
+                $file->move($dir, $safeName);
+                $relPath = "assets/docs/{$subdir}/{$slug}/{$safeName}";
+            }
 
             $label = trim(preg_replace('/[_\-]+/', ' ', $base));
             $saved[] = [
                 'name' => $origName,
                 'label' => $label !== '' ? Str::upper($label) : Str::upper($safeName),
-                'path' => "assets/docs/{$subdir}/{$slug}/{$safeName}",
+                'path' => $relPath,
                 'ext' => $ext,
                 'size_kb' => $sizeKb,
             ];
@@ -756,19 +783,21 @@ class EventPublisherController extends Controller
     {
         $map = [];
         foreach ($existing as $item) {
-            if (!empty($item['path'])) {
-                $map[$item['path']] = $item;
+            if (!empty($item['name']) || !empty($item['path'])) {
+                $k = strtolower((string) ($item['name'] ?? $item['path']));
+                $map[$k] = $item;
             }
         }
         foreach ($incoming as $item) {
-            if (!empty($item['path'])) {
-                $map[$item['path']] = $item;
+            if (!empty($item['name']) || !empty($item['path'])) {
+                $k = strtolower((string) ($item['name'] ?? $item['path']));
+                $map[$k] = $item;
             }
         }
         return array_values($map);
     }
 
-    private function saveDataUrlImage(?string $dataUrl, string $baseName): ?string
+    private function saveDataUrlImage(?string $dataUrl, string $baseName, string $eventSlug = '', string $kind = 'poster'): ?string
     {
         if (!$dataUrl || !preg_match('/^data:image\/(jpeg|jpg|png|webp);base64,(.+)$/is', trim($dataUrl), $m)) {
             return null;
@@ -778,50 +807,69 @@ class EventPublisherController extends Controller
             return null;
         }
         $ext = strtolower($m[1]) === 'jpeg' ? 'jpg' : strtolower($m[1]);
-        $dir = public_path('assets/img/events');
-        if (!is_dir($dir)) {
-            @mkdir($dir, 0755, true);
-        }
-        foreach (['jpg', 'jpeg', 'png', 'webp'] as $oldExt) {
-            $oldPath = $dir . DIRECTORY_SEPARATOR . $baseName . '.' . $oldExt;
-            if (file_exists($oldPath)) {
-                @unlink($oldPath);
-            }
-        }
+        $mime = $ext === 'png' ? 'image/png' : ($ext === 'webp' ? 'image/webp' : 'image/jpeg');
         $fileName = $baseName . '.' . $ext;
-        if (@file_put_contents($dir . DIRECTORY_SEPARATOR . $fileName, $raw) === false) {
-            return null;
+
+        try {
+            return EventMedia::storeBinary($eventSlug ?: $baseName, $kind, $fileName, $mime, $raw);
+        } catch (Throwable $e) {
+            $dir = public_path('assets/img/events');
+            if (!is_dir($dir)) {
+                @mkdir($dir, 0755, true);
+            }
+            if (@file_put_contents($dir . DIRECTORY_SEPARATOR . $fileName, $raw) === false) {
+                return null;
+            }
+            return "assets/img/events/{$fileName}";
         }
-        return "assets/img/events/{$fileName}";
     }
 
-    private function saveImageIfUploaded($file, string $baseName): ?string
+    private function saveImageIfUploaded($file, string $baseName, string $eventSlug = '', string $kind = 'poster'): ?string
     {
         if (!$file || !$file->isValid()) {
             return null;
         }
+        $ext = strtolower($file->getClientOriginalExtension() ?: 'jpg');
+        $fileName = $baseName . '.' . $ext;
+        $mime = $file->getMimeType() ?: ($ext === 'png' ? 'image/png' : ($ext === 'webp' ? 'image/webp' : 'image/jpeg'));
+        $binary = @file_get_contents($file->getRealPath());
+
+        if ($binary !== false && $binary !== '') {
+            try {
+                return EventMedia::storeBinary($eventSlug ?: $baseName, $kind, $fileName, $mime, $binary);
+            } catch (Throwable $e) {
+                // fallback to disk below
+            }
+        }
+
         $dir = public_path('assets/img/events');
         if (!is_dir($dir)) {
             @mkdir($dir, 0755, true);
         }
-        // Remove older extension variants so the new file takes precedence
         foreach (['jpg', 'jpeg', 'png', 'webp'] as $oldExt) {
             $oldPath = $dir . DIRECTORY_SEPARATOR . $baseName . '.' . $oldExt;
             if (file_exists($oldPath)) {
                 @unlink($oldPath);
             }
         }
-        $ext = strtolower($file->getClientOriginalExtension() ?: 'jpg');
-        $fileName = $baseName . '.' . $ext;
         $file->move($dir, $fileName);
         return "assets/img/events/{$fileName}";
     }
 
-    private function savePdfIfUploaded($file, string $fileName): ?string
+    private function savePdfIfUploaded($file, string $fileName, string $eventSlug = '', string $kind = 'pdf'): ?string
     {
         if (!$file || !$file->isValid()) {
             return null;
         }
+        $binary = @file_get_contents($file->getRealPath());
+        if ($binary !== false && $binary !== '') {
+            try {
+                return EventMedia::storeBinary($eventSlug ?: pathinfo($fileName, PATHINFO_FILENAME), $kind, $fileName, 'application/pdf', $binary);
+            } catch (Throwable $e) {
+                // fallback to disk below
+            }
+        }
+
         $dir = public_path('assets/docs');
         if (!is_dir($dir)) {
             @mkdir($dir, 0755, true);
