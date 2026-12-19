@@ -68,7 +68,13 @@
             <div class="col-lg-5 order-1 order-lg-2">
                 <div class="hero-showcase-card p-4">
                     <div class="text-center pb-3 mb-3 border-bottom" style="border-color: var(--border-hairline) !important;">
-                        <img src="{{ asset('assets/img/logo-818project.png?v=20261219') }}" alt="Logo 818project Pencak Silat Scoring dan VAR" class="img-fluid mb-3" style="max-height: 195px; width: auto;">
+                        <div class="hero-logo-stage mb-3" id="heroLogoStage">
+                            <span class="hero-logo-aura" aria-hidden="true"></span>
+                            <div class="hero-logo-float">
+                                <img src="{{ asset('assets/img/logo-818project.png?v=20261219') }}" alt="Logo 818project Pencak Silat Scoring dan VAR" class="img-fluid hero-logo-img" style="max-height: 195px; width: auto;">
+                                <span class="hero-logo-shine" aria-hidden="true"></span>
+                            </div>
+                        </div>
                         <div class="d-flex align-items-center justify-content-between gap-2 text-start">
                             <div>
                                 <div class="font-display fw-bold small lh-1" style="color: var(--text-primary);">Simulasi Papan Skor Arena</div>

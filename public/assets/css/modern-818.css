@@ -2027,4 +2027,82 @@ main#mainContent,
 @media (prefers-reduced-motion: reduce) {
     .hero-gradient-text { animation: none; }
     .reveal-item { opacity: 1; transform: none; filter: none; transition: none; }
+    .hero-logo-float, .hero-logo-aura, .hero-logo-shine { animation: none !important; }
+}
+
+/* Hero Logo Living Motion (Parallax + Breathing Float + Metallic Shine + Crimson Aura) */
+.hero-logo-stage {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 16px;
+    border-radius: 20px;
+    isolation: isolate;
+    will-change: transform;
+}
+.hero-logo-aura {
+    position: absolute;
+    inset: -12% -10%;
+    z-index: 0;
+    pointer-events: none;
+    border-radius: 50%;
+    background: radial-gradient(circle at 46% 52%, rgba(220, 38, 38, 0.36) 0%, rgba(245, 158, 11, 0.14) 38%, rgba(220, 38, 38, 0) 70%);
+    filter: blur(22px);
+    opacity: 0.65;
+    animation: heroLogoAuraPulse 4.8s ease-in-out infinite;
+    will-change: transform, opacity;
+}
+.hero-logo-float {
+    position: relative;
+    z-index: 1;
+    display: inline-block;
+    overflow: hidden;
+    border-radius: 14px;
+    animation: heroLogoFloat 4.6s ease-in-out infinite;
+    will-change: transform;
+}
+.hero-logo-img {
+    display: block;
+    position: relative;
+    z-index: 1;
+    filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 18px rgba(220, 38, 38, 0.22));
+    transition: filter 0.35s ease;
+}
+.hero-logo-stage:hover .hero-logo-img {
+    filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 26px rgba(239, 68, 68, 0.42));
+}
+.hero-logo-shine {
+    position: absolute;
+    top: -20%;
+    left: -75%;
+    width: 48%;
+    height: 140%;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(
+        112deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.04) 36%,
+        rgba(255, 255, 255, 0.32) 50%,
+        rgba(255, 255, 255, 0.04) 64%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    transform: skewX(-22deg);
+    mix-blend-mode: screen;
+    animation: heroLogoShineSweep 5.4s cubic-bezier(0.25, 0.1, 0.25, 1) infinite;
+}
+@keyframes heroLogoFloat {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(0, -6px, 0); }
+}
+@keyframes heroLogoAuraPulse {
+    0%, 100% { opacity: 0.55; transform: scale(0.96); }
+    50% { opacity: 0.88; transform: scale(1.06); }
+}
+@keyframes heroLogoShineSweep {
+    0%, 62% { left: -75%; opacity: 0; }
+    66% { opacity: 1; }
+    92% { left: 135%; opacity: 0.9; }
+    100% { left: 145%; opacity: 0; }
 }

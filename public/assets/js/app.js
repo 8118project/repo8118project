@@ -390,7 +390,58 @@
         });
     });
 
-    // 5. Live Ticking Hero Scoreboard Preview on Homepage
+    // 5. Hero Logo ScrollTrigger Parallax + Subtle Magnetic Response
+    var heroLogoStage = document.getElementById('heroLogoStage');
+    if (heroLogoStage && !prefersReduced) {
+        var heroLogoAura = heroLogoStage.querySelector('.hero-logo-aura');
+        if (hasGsap && hasST) {
+            gsap.to(heroLogoStage, {
+                y: -14,
+                scale: 1.055,
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: heroLogoStage.closest('.hero-showcase-card') || heroLogoStage,
+                    start: 'top bottom',
+                    end: 'bottom top',
+                    scrub: 0.9
+                }
+            });
+            if (heroLogoAura) {
+                gsap.to(heroLogoAura, {
+                    scale: 1.18,
+                    opacity: 0.95,
+                    ease: 'none',
+                    scrollTrigger: {
+                        trigger: heroLogoStage.closest('.hero-showcase-card') || heroLogoStage,
+                        start: 'top 80%',
+                        end: 'bottom top',
+                        scrub: 0.9
+                    }
+                });
+            }
+        }
+        if (hasGsap && isFinePointer) {
+            var lxTo = gsap.quickTo(heroLogoStage, 'x', { duration: 0.45, ease: 'power3.out' });
+            var lrxTo = gsap.quickTo(heroLogoStage, 'rotationX', { duration: 0.45, ease: 'power3.out' });
+            var lryTo = gsap.quickTo(heroLogoStage, 'rotationY', { duration: 0.45, ease: 'power3.out' });
+            heroLogoStage.addEventListener('pointermove', function (e) {
+                var r = heroLogoStage.getBoundingClientRect();
+                var nx = ((e.clientX - r.left) / r.width) - 0.5;
+                var ny = ((e.clientY - r.top) / r.height) - 0.5;
+                gsap.set(heroLogoStage, { transformPerspective: 900 });
+                lxTo(nx * 8);
+                lryTo(nx * 6);
+                lrxTo(-ny * 5);
+            });
+            heroLogoStage.addEventListener('pointerleave', function () {
+                lxTo(0);
+                lryTo(0);
+                lrxTo(0);
+            });
+        }
+    }
+
+    // 5b. Live Ticking Hero Scoreboard Preview on Homepage
     var heroTimerEl = document.getElementById('heroTimer');
     if (heroTimerEl) {
         var heroSec = 88; // 01:28
