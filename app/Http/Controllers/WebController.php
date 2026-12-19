@@ -326,9 +326,9 @@ class WebController extends Controller
         if ($ev->status === 'finished') {
             return $this->liveScheduleEvent($slug);
         }
-        // Closed registration / upcoming events (or open event that already has full structured Report Data)
+        // Closed registration / upcoming events (or open event that has full Report Data or Proposal Info)
         $docs = is_array($ev->documents) ? $ev->documents : [];
-        if ($ev->status === 'upcoming' || ($ev->status === 'open' && !empty($docs['upcoming_stats']))) {
+        if ($ev->status === 'upcoming' || ($ev->status === 'open' && (!empty($docs['upcoming_stats']) || !empty($docs['proposal_info'])))) {
             if (!empty($docs['proposal_info']) && empty($docs['upcoming_stats'])) {
                 return view('event-proposal', [
                     'event' => $ev,

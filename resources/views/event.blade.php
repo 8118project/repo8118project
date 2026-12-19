@@ -42,7 +42,7 @@
     <div class="container-1440">
         @include('partials.event-extra-docs', ['event' => $ev])
         <div class="row g-4">
-            <div class="col-lg-7">
+            <div class="{{ $ev->poster_image_url ? 'col-lg-8' : 'col-lg-7' }}">
                 <div class="bento-card p-4 h-100">
                     <h2 class="font-display fw-bold fs-4 mb-3" style="color: var(--text-primary);">Syarat Berkas &amp; Dokumen</h2>
                     <ul class="small text-muted-custom mb-0">
@@ -52,7 +52,13 @@
                     </ul>
                 </div>
             </div>
-            <div class="col-lg-5">
+            <div class="{{ $ev->poster_image_url ? 'col-lg-4' : 'col-lg-5' }}">
+                @if ($ev->poster_image_url)
+                    <div class="bento-card p-3">
+                        <div class="small font-mono text-muted-custom text-center mb-2">POSTER RESMI KEJUARAAN</div>
+                        <img src="{{ $ev->poster_image_url }}" alt="Poster {{ $ev->title }}" class="img-fluid rounded-3 shadow w-100">
+                    </div>
+                @else
                 <div class="bento-card overflow-hidden">
                     <div class="p-3 px-4 border-bottom" style="border-color: var(--border-hairline) !important;"><h2 class="font-display fw-bold fs-5 mb-0" style="color: var(--text-primary);">Perolehan Medali</h2></div>
                     <div class="table-responsive">
@@ -66,6 +72,7 @@
                         </table>
                     </div>
                 </div>
+                @endif
             </div>
         </div>
     </div>
