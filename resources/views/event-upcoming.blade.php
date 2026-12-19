@@ -42,8 +42,9 @@
             <div class="row g-3 align-items-center">
                 <div class="col-lg-8">
                     <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center gap-3">
-                        <div class="flex-shrink-0 d-flex align-items-center justify-content-center rounded-4 shadow" style="width:96px;height:96px;padding:8px;background:{{ $event->has_custom_logo ? 'rgba(255,255,255,0.95)' : 'rgba(15,23,42,0.55)' }};border:2px solid rgba(255,255,255,0.25);">
-                            <img src="{{ $event->logo_url }}" alt="Logo {{ $event->title }}" style="max-width:100%;max-height:100%;object-fit:contain;">
+                        @php $kopUsePoster = !$event->has_custom_logo && !empty($event->poster_image_url); @endphp
+                        <div class="flex-shrink-0 d-flex align-items-center justify-content-center rounded-4 shadow overflow-hidden" style="width:96px;height:96px;padding:{{ $kopUsePoster ? '0' : '8px' }};background:{{ $event->has_custom_logo ? 'rgba(255,255,255,0.95)' : 'rgba(15,23,42,0.55)' }};border:2px solid rgba(255,255,255,0.25);">
+                            <img src="{{ $kopUsePoster ? $event->poster_image_url : $event->logo_url }}" alt="Logo {{ $event->title }}" style="{{ $kopUsePoster ? 'width:100%;height:100%;object-fit:cover;' : 'max-width:100%;max-height:100%;object-fit:contain;' }}">
                         </div>
                         <div class="min-w-0">
                             <div class="d-flex flex-wrap gap-2 mb-2">

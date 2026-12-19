@@ -294,10 +294,14 @@
                                     <thead><tr><th>Event</th><th>Status</th><th class="text-end">Aksi</th></tr></thead>
                                     <tbody>
                                         @foreach ($allEvents as $e)
+                                            @php
+                                                $evThumb = $e->has_custom_logo ? $e->logo_url : ($e->poster_image_url ?: $e->logo_url);
+                                                $evIsPoster = !$e->has_custom_logo && !empty($e->poster_image_url);
+                                            @endphp
                                             <tr>
                                                 <td>
                                                     <div class="d-flex align-items-center gap-2">
-                                                        <img src="{{ $e->logo_url }}" alt="" style="width:36px;height:36px;object-fit:contain;background:#fff;border-radius:8px;padding:2px;">
+                                                        <img src="{{ $evThumb }}" alt="" style="width:40px;height:40px;object-fit:{{ $evIsPoster ? 'cover' : 'contain' }};background:#fff;border-radius:8px;padding:{{ $evIsPoster ? '0' : '2px' }};">
                                                         <div>
                                                             <div class="fw-bold small">{{ \Illuminate\Support\Str::limit($e->title, 52) }}</div>
                                                             <div class="small text-muted-custom font-mono">{{ $e->date_display }} · {{ $e->city }}</div>
