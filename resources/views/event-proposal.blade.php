@@ -65,15 +65,22 @@
                 </div>
                 <div class="col-lg-4">
                     <div class="p-3 rounded-4 bg-dark bg-opacity-50 border border-white border-opacity-25 text-center">
+                        @php
+                            $countdownTarget = $isOpen
+                                ? $event->reg_deadline
+                                : ($event->eventStartTimestamp() !== PHP_INT_MAX
+                                    ? date('Y-m-d 08:00:00', $event->eventStartTimestamp())
+                                    : $event->reg_deadline);
+                        @endphp
                         <div class="small font-mono {{ $isOpen ? 'text-warning' : 'text-info' }} fw-bold mb-1">
                             <i class="fa-solid fa-clock me-1"></i>{{ $isOpen ? 'BATAS PENDAFTARAN' : 'MENUJU HARI PELAKSANAAN' }}
                         </div>
                         <div class="small opacity-75 mb-2">{{ $isOpen ? $event->reg_deadline_display : $event->date_display }}</div>
-                        <div data-countdown="{{ $event->reg_deadline }}" class="mb-2"></div>
+                        <div data-countdown="{{ $countdownTarget }}" class="mb-2"></div>
                         @if ($event->athletes_count > 0)
                             <div class="small font-mono text-gold">Target Peserta: {{ number_format($event->athletes_count) }} Pesilat</div>
                         @else
-                            <div class="small font-mono text-gold">{{ $event->arenas }} Gelanggang &middot; Digital Scoring &amp; VAR</div>
+                            <div class="small font-mono text-gold">{{ $event->arenas }} Gelanggang &middot; Digital Scoring 818project</div>
                         @endif
                     </div>
                 </div>

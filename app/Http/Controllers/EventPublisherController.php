@@ -362,7 +362,7 @@ class EventPublisherController extends Controller
                 'bank_holder' => $bankHolder,
                 'requirements' => [
                     'Mengikuti ketentuan resmi pada Proposal Kejuaraan.',
-                    'Menggunakan sistem Digital Scoring & VAR 818project.',
+                    'Menggunakan sistem Digital Scoring 818project.',
                 ],
                 'documents' => $docs,
             ]);
