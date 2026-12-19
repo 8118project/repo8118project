@@ -46,8 +46,10 @@ class EventPublisherController extends Controller
             $propInfo = is_array($docs['proposal_info'] ?? null) ? $docs['proposal_info'] : [];
             $proposalPdf = $propInfo['proposal_pdf'] ?? null;
             $reportPdf = $docs['report_pdf'] ?? ($propInfo['report_pdf'] ?? null);
-            $hasMedal = !empty($docs['archive_medal_rekap']) || !empty($docs['upcoming_medal_rekap']);
+            $hasMedal = !empty($docs['archive_medal_rekap']) || !empty($docs['upcoming_medal_rekap']) || !empty($docs['medal_files']);
             $hasStats = !empty($docs['upcoming_stats']) || !empty($docs['archive_report']);
+            $scheduleFilesCount = is_array($docs['schedule_files'] ?? null) ? count($docs['schedule_files']) : 0;
+            $medalFilesCount = is_array($docs['medal_files'] ?? null) ? count($docs['medal_files']) : 0;
             $regDate = '';
             if (!empty($e->reg_deadline)) {
                 $ts = strtotime((string) $e->reg_deadline);
@@ -84,6 +86,8 @@ class EventPublisherController extends Controller
                 'report_pdf_url' => $reportPdf ? asset($reportPdf) : null,
                 'has_medal' => $hasMedal,
                 'has_stats' => $hasStats,
+                'schedule_files_count' => $scheduleFilesCount,
+                'medal_files_count' => $medalFilesCount,
             ];
         })->keyBy('slug');
 
@@ -106,9 +110,19 @@ class EventPublisherController extends Controller
         }
 
         $categories = [];
+        $docFiles = [];
         $errors = [];
         foreach ($files as $file) {
             if (!$file || !$file->isValid()) {
+                continue;
+            }
+            $ext = strtolower((string) $file->getClientOriginalExtension());
+            if ($ext !== 'xlsx') {
+                $docFiles[] = [
+                    'name' => $file->getClientOriginalName(),
+                    'ext' => strtoupper($ext ?: 'FILE'),
+                    'size_kb' => max(1, (int) round(($file->getSize() ?: 0) / 1024)),
+                ];
                 continue;
             }
             try {
@@ -125,8 +139,9 @@ class EventPublisherController extends Controller
         }
 
         return response()->json([
-            'ok' => count($categories) > 0,
+            'ok' => count($categories) > 0 || count($docFiles) > 0,
             'categories' => $this->excelParser->sortCategories($categories),
+            'doc_files' => $docFiles,
             'errors' => $errors,
         ]);
     }
@@ -182,7 +197,8 @@ class EventPublisherController extends Controller
             'logo_file' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:4096',
             'proposal_pdf' => 'nullable|file|mimes:pdf|max:25600',
             'report_pdf' => 'nullable|file|mimes:pdf|max:25600',
-            'medal_files.*' => 'nullable|file|max:15360',
+            'schedule_files.*' => 'nullable|file|mimes:pdf,xlsx,xls|max:25600',
+            'medal_files.*' => 'nullable|file|mimes:pdf,xlsx,xls|max:25600',
         ]);
 
         try {
@@ -257,8 +273,19 @@ class EventPublisherController extends Controller
                 }
             }
 
-            // Optional Excel medal recap uploaded right away
-            $medalCategories = $this->parseUploadedExcelFiles($request->file('medal_files', []), $data['title']);
+            // Optional multi-file Schedule documents (PDF / Excel)
+            $savedSchedules = $this->saveMultiDocuments($request->file('schedule_files', []), 'schedules', $slug);
+            if (!empty($savedSchedules)) {
+                $docs['schedule_files'] = $savedSchedules;
+            }
+
+            // Optional Medal recap files (Excel .xlsx parsed + PDF/Excel saved as downloadable docs)
+            $uploadedMedalFiles = $request->file('medal_files', []);
+            $medalCategories = $this->parseUploadedExcelFiles($uploadedMedalFiles, $data['title']);
+            $savedMedalDocs = $this->saveMultiDocuments($uploadedMedalFiles, 'medals', $slug);
+            if (!empty($savedMedalDocs)) {
+                $docs['medal_files'] = $savedMedalDocs;
+            }
             if (!empty($medalCategories)) {
                 $rekapPayload = [
                     'title' => 'REKAPITULASI PEROLEHAN MEDALI & JUARA UMUM — ' . Str::upper($data['title']),
@@ -372,7 +399,10 @@ class EventPublisherController extends Controller
             'logo_file' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:4096',
             'proposal_pdf' => 'nullable|file|mimes:pdf|max:25600',
             'report_pdf' => 'nullable|file|mimes:pdf|max:25600',
-            'medal_files.*' => 'nullable|file|max:15360',
+            'schedule_files.*' => 'nullable|file|mimes:pdf,xlsx,xls|max:25600',
+            'medal_files.*' => 'nullable|file|mimes:pdf,xlsx,xls|max:25600',
+            'replace_schedules' => 'nullable|boolean',
+            'replace_medals' => 'nullable|boolean',
         ]);
 
         try {
@@ -439,7 +469,27 @@ class EventPublisherController extends Controller
                 }
             }
 
-            $medalCategories = $this->parseUploadedExcelFiles($request->file('medal_files', []), $data['title']);
+            // Multi-file Schedule documents (PDF / Excel)
+            $savedSchedules = $this->saveMultiDocuments($request->file('schedule_files', []), 'schedules', $event->slug);
+            if (!empty($savedSchedules)) {
+                $existingScheds = (!$request->boolean('replace_schedules') && is_array($docs['schedule_files'] ?? null))
+                    ? $docs['schedule_files']
+                    : [];
+                $docs['schedule_files'] = $this->mergeDocEntries($existingScheds, $savedSchedules);
+                $changedParts[] = count($savedSchedules) . ' File Jadwal';
+            }
+
+            // Multi-file Medal recap (Excel .xlsx parsed into tables + PDF/Excel saved as downloadable docs)
+            $uploadedMedalFiles = $request->file('medal_files', []);
+            $medalCategories = $this->parseUploadedExcelFiles($uploadedMedalFiles, $data['title']);
+            $savedMedalDocs = $this->saveMultiDocuments($uploadedMedalFiles, 'medals', $event->slug);
+            if (!empty($savedMedalDocs)) {
+                $existingMedDocs = (!$request->boolean('replace_medals') && is_array($docs['medal_files'] ?? null))
+                    ? $docs['medal_files']
+                    : [];
+                $docs['medal_files'] = $this->mergeDocEntries($existingMedDocs, $savedMedalDocs);
+                $changedParts[] = count($savedMedalDocs) . ' File Rekap Medali';
+            }
             if (!empty($medalCategories)) {
                 $rekapPayload = [
                     'title' => 'REKAPITULASI PEROLEHAN MEDALI & JUARA UMUM — ' . Str::upper($data['title']),
@@ -453,7 +503,7 @@ class EventPublisherController extends Controller
                 } else {
                     $docs['archive_medal_rekap'] = $rekapPayload;
                 }
-                $changedParts[] = count($medalCategories) . ' Kategori Medali Excel';
+                $changedParts[] = count($medalCategories) . ' Tabel Medali Excel';
             }
 
             $organizer = trim((string) ($data['organizer'] ?? '')) ?: $event->organizer;
@@ -632,6 +682,9 @@ class EventPublisherController extends Controller
             if (!$file || !$file->isValid()) {
                 continue;
             }
+            if (strtolower((string) $file->getClientOriginalExtension()) !== 'xlsx') {
+                continue;
+            }
             $parsed[] = $this->excelParser->parseSingleFile(
                 $file->getRealPath(),
                 $file->getClientOriginalName(),
@@ -640,6 +693,62 @@ class EventPublisherController extends Controller
         }
 
         return $this->excelParser->sortCategories($parsed);
+    }
+
+    private function saveMultiDocuments($files, string $subdir, string $slug): array
+    {
+        if (!is_array($files) || count($files) === 0) {
+            return [];
+        }
+
+        $dir = public_path("assets/docs/{$subdir}/{$slug}");
+        if (!is_dir($dir)) {
+            @mkdir($dir, 0755, true);
+        }
+
+        $saved = [];
+        foreach ($files as $idx => $file) {
+            if (!$file || !$file->isValid()) {
+                continue;
+            }
+            $origName = $file->getClientOriginalName();
+            $ext = strtolower((string) $file->getClientOriginalExtension());
+            if (!in_array($ext, ['pdf', 'xlsx', 'xls'], true)) {
+                continue;
+            }
+            $base = pathinfo($origName, PATHINFO_FILENAME);
+            $safeBase = Str::slug($base) ?: ($subdir . '-' . ($idx + 1));
+            $safeName = $safeBase . '.' . $ext;
+            $sizeKb = max(1, (int) round(($file->getSize() ?: 0) / 1024));
+            $file->move($dir, $safeName);
+
+            $label = trim(preg_replace('/[_\-]+/', ' ', $base));
+            $saved[] = [
+                'name' => $origName,
+                'label' => $label !== '' ? Str::upper($label) : Str::upper($safeName),
+                'path' => "assets/docs/{$subdir}/{$slug}/{$safeName}",
+                'ext' => $ext,
+                'size_kb' => $sizeKb,
+            ];
+        }
+
+        return $saved;
+    }
+
+    private function mergeDocEntries(array $existing, array $incoming): array
+    {
+        $map = [];
+        foreach ($existing as $item) {
+            if (!empty($item['path'])) {
+                $map[$item['path']] = $item;
+            }
+        }
+        foreach ($incoming as $item) {
+            if (!empty($item['path'])) {
+                $map[$item['path']] = $item;
+            }
+        }
+        return array_values($map);
     }
 
     private function saveImageIfUploaded($file, string $baseName): ?string

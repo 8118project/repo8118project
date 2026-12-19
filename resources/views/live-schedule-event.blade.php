@@ -45,6 +45,8 @@
             </div>
         </div>
 
+        @include('partials.event-extra-docs', ['event' => $event])
+
         <!-- Live Match Grid -->
         <div class="row g-3 mb-5" id="liveScheduleGrid">
             @foreach ($matches as $m)

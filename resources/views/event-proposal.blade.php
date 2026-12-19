@@ -53,6 +53,8 @@
             </div>
         </div>
 
+        @include('partials.event-extra-docs', ['event' => $event])
+
         <div class="row g-4">
             <!-- Left Main Content -->
             <div class="col-lg-8">

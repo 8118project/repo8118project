@@ -27,6 +27,9 @@
     $matchDisplayCount = $matches->count() > 0 ? $matches->count() : (int)($stats['total_matches'] ?? 0);
     $contingentDisplayCount = count($contingents) > 0 ? count($contingents) : (int)($stats['contingents'] ?? $event->contingents_count);
     $kontHasKategori = !empty($contingents) && array_key_exists('kategori', $contingents[0]);
+    $eventDocs = is_array($event->documents) ? $event->documents : [];
+    $scheduleFiles = is_array($eventDocs['schedule_files'] ?? null) ? $eventDocs['schedule_files'] : [];
+    $medalFiles = is_array($eventDocs['medal_files'] ?? null) ? $eventDocs['medal_files'] : [];
 @endphp
 <section class="py-4">
     <div class="container-1440">
@@ -60,7 +63,7 @@
                                 <i class="fa-solid fa-calendar text-gold me-1"></i>{{ $event->date_display }} &middot;
                                 <i class="fa-solid fa-location-dot text-gold ms-2 me-1"></i>{{ $event->venue }}
                             </div>
-                            @if (!empty($proposal['proposal_pdf']) || !empty($proposal['report_pdf']))
+                            @if (!empty($proposal['proposal_pdf']) || !empty($proposal['report_pdf']) || count($scheduleFiles) > 0 || count($medalFiles) > 0)
                                 <div class="d-flex flex-wrap gap-2 mt-3">
                                     @if (!empty($proposal['proposal_pdf']))
                                         <a href="{{ asset($proposal['proposal_pdf']) }}" target="_blank" rel="noopener" class="btn btn-sm btn-crimson rounded-pill px-3 fw-semibold">
@@ -71,6 +74,16 @@
                                         <a href="{{ asset($proposal['report_pdf']) }}" target="_blank" rel="noopener" class="btn btn-sm btn-outline-light rounded-pill px-3 fw-semibold">
                                             <i class="fa-solid fa-file-lines me-1"></i>Report Data &amp; Rekap (PDF)
                                         </a>
+                                    @endif
+                                    @if (count($scheduleFiles) > 0)
+                                        <button type="button" onclick="document.querySelector('[data-bs-target=\'#up-jadwal\']')?.click(); document.getElementById('up-jadwal')?.scrollIntoView({behavior:'smooth'});" class="btn btn-sm btn-outline-info rounded-pill px-3 fw-semibold">
+                                            <i class="fa-solid fa-calendar-days me-1"></i>Jadwal Pertandingan ({{ count($scheduleFiles) }} File)
+                                        </button>
+                                    @endif
+                                    @if (count($medalFiles) > 0)
+                                        <button type="button" onclick="document.querySelector('[data-bs-target=\'#up-medali\']')?.click(); document.getElementById('up-medali')?.scrollIntoView({behavior:'smooth'});" class="btn btn-sm btn-outline-warning rounded-pill px-3 fw-semibold">
+                                            <i class="fa-solid fa-medal me-1"></i>Rekap Medali ({{ count($medalFiles) }} File)
+                                        </button>
                                     @endif
                                 </div>
                             @endif
@@ -100,7 +113,8 @@
         </div>
 
         @php
-            $hasMedalRekap = !empty($medalRekap['categories']);
+            $hasMedalRekap = !empty($medalRekap['categories']) || count($medalFiles) > 0;
+            $hasJadwalTab = $matches->count() > 0 || count($scheduleFiles) > 0;
             $medalDefaultActive = $hasMedalRekap && $event->status === 'finished';
         @endphp
 
@@ -114,8 +128,8 @@
             @if (count($categories) > 0)
                 <li class="nav-item"><button class="nav-link rounded-3 px-3 text-nowrap" data-bs-toggle="pill" data-bs-target="#up-kelas" type="button"><i class="fa-solid fa-layer-group me-1"></i>3. Kelas &amp; Kategori ({{ count($categories) }})</button></li>
             @endif
-            @if ($matches->count() > 0)
-                <li class="nav-item"><button class="nav-link rounded-3 px-3 text-nowrap" data-bs-toggle="pill" data-bs-target="#up-jadwal" type="button"><i class="fa-solid fa-calendar-days me-1"></i>4. Jadwal Partai ({{ $matches->count() }})</button></li>
+            @if ($hasJadwalTab)
+                <li class="nav-item"><button class="nav-link rounded-3 px-3 text-nowrap" data-bs-toggle="pill" data-bs-target="#up-jadwal" type="button"><i class="fa-solid fa-calendar-days me-1"></i>4. Jadwal Pertandingan @if ($matches->count() > 0)({{ $matches->count() }})@elseif (count($scheduleFiles) > 0)({{ count($scheduleFiles) }} File)@endif</button></li>
             @endif
             @if (!empty($proposal))
                 <li class="nav-item"><button class="nav-link rounded-3 px-3 text-nowrap" data-bs-toggle="pill" data-bs-target="#up-proposal" type="button"><i class="fa-solid fa-file-contract me-1"></i>Proposal &amp; Info Panitia</button></li>
@@ -126,6 +140,8 @@
             @if ($hasMedalRekap)
             <!-- TAB 0: REKAP MEDALI & JUARA UMUM -->
             <div class="tab-pane fade {{ $medalDefaultActive ? 'show active' : '' }}" id="up-medali">
+                @include('partials.event-extra-docs', ['event' => $event, 'only' => 'medals'])
+                @if (!empty($medalRekap['categories']))
                 <div class="bento-card p-3 p-md-4 mb-4">
                     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                         <div>
@@ -206,6 +222,7 @@
                         </div>
                     @endforeach
                 </div>
+                @endif
             </div>
             @endif
 
@@ -567,7 +584,10 @@
             </div>
 
             <!-- TAB 4: JADWAL PARTAI TERJADWAL (FORMAT TANDING & JURUS PENCAKSILAT) -->
+            @if ($hasJadwalTab)
             <div class="tab-pane fade" id="up-jadwal">
+                @include('partials.event-extra-docs', ['event' => $event, 'only' => 'schedules'])
+                @if ($matches->count() > 0)
                 <div class="bento-card p-4">
                     <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
                         <div class="d-flex flex-wrap align-items-center gap-2">
@@ -690,7 +710,9 @@
                         @endforeach
                     </div>
                 </div>
+                @endif
             </div>
+            @endif
             @if (!empty($proposal))
             <!-- TAB PROPOSAL & INFORMASI PANITIA -->
             <div class="tab-pane fade" id="up-proposal">

@@ -36,6 +36,8 @@
             </div>
         </div>
 
+        @include('partials.event-extra-docs', ['event' => $event])
+
         <!-- 5 Navigation Tabs -->
         <ul class="nav nav-pills gap-2 mb-4 flex-nowrap overflow-auto pb-2" role="tablist">
             <li class="nav-item"><button class="nav-link active rounded-3 px-3 text-nowrap" data-bs-toggle="pill" data-bs-target="#hist-stats" type="button"><i class="fa-solid fa-chart-pie me-1"></i>1. Statistik</button></li>

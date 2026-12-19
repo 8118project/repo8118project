@@ -40,6 +40,7 @@
 
 <section class="py-5">
     <div class="container-1440">
+        @include('partials.event-extra-docs', ['event' => $ev])
         <div class="row g-4">
             <div class="col-lg-7">
                 <div class="bento-card p-4 h-100">

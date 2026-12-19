@@ -95,20 +95,25 @@
                         </div>
 
                         <div class="row g-3 align-items-start">
-                            <div class="col-md-4">
+                            <div class="col-md-6 col-lg-3">
                                 <label class="form-label small fw-semibold"><i class="fa-solid fa-file-pdf text-danger me-1" aria-hidden="true"></i>Proposal Event (PDF)</label>
                                 <input type="file" name="proposal_pdf" id="inpProposalPdf" accept=".pdf" class="form-control">
                                 <div class="form-text text-muted-custom" style="font-size:0.72rem;">Otomatis deteksi info event &amp; cover poster halaman 1.</div>
                             </div>
-                            <div class="col-md-4">
+                            <div class="col-md-6 col-lg-3">
                                 <label class="form-label small fw-semibold"><i class="fa-solid fa-chart-pie text-info me-1" aria-hidden="true"></i>Report Data Statistik (PDF)</label>
                                 <input type="file" name="report_pdf" id="inpReportPdf" accept=".pdf" class="form-control">
-                                <div class="form-text text-muted-custom" style="font-size:0.72rem;">Otomatis deteksi total peserta, kontingen &amp; status Selesai.</div>
+                                <div class="form-text text-muted-custom" style="font-size:0.72rem;">Otomatis deteksi peserta, kontingen &amp; tabel statistik.</div>
                             </div>
-                            <div class="col-md-4">
-                                <label class="form-label small fw-semibold"><i class="fa-solid fa-file-excel text-success me-1" aria-hidden="true"></i>Excel Rekap Medali (<code>.xlsx</code>, opsional)</label>
-                                <input type="file" name="medal_files[]" accept=".xlsx" multiple class="form-control">
-                                <div class="form-text text-muted-custom" style="font-size:0.72rem;">Opsional: bisa pilih sekaligus semua jenjang.</div>
+                            <div class="col-md-6 col-lg-3">
+                                <label class="form-label small fw-semibold"><i class="fa-solid fa-calendar-days text-warning me-1" aria-hidden="true"></i>Jadwal Pertandingan (PDF/Excel)</label>
+                                <input type="file" name="schedule_files[]" accept=".pdf,.xlsx,.xls" multiple class="form-control">
+                                <div class="form-text text-muted-custom" style="font-size:0.72rem;">Multi-file: bisa pilih banyak gelanggang sekaligus.</div>
+                            </div>
+                            <div class="col-md-6 col-lg-3">
+                                <label class="form-label small fw-semibold"><i class="fa-solid fa-medal text-success me-1" aria-hidden="true"></i>Rekap Medali (PDF/Excel)</label>
+                                <input type="file" name="medal_files[]" accept=".pdf,.xlsx,.xls" multiple class="form-control">
+                                <div class="form-text text-muted-custom" style="font-size:0.72rem;">Multi-file: <code>.xlsx</code> ter-parse tabel + <code>.pdf</code> tampil unduh resmi.</div>
                             </div>
                         </div>
 
@@ -279,20 +284,33 @@
                                 </div>
 
                                 <div class="row g-3">
-                                    <div class="col-md-4">
+                                    <div class="col-md-6 col-lg-3">
                                         <label class="form-label small fw-semibold"><i class="fa-solid fa-file-pdf text-danger me-1" aria-hidden="true"></i>Proposal Terbaru (PDF)</label>
                                         <input type="file" name="proposal_pdf" id="editProposalPdf" accept=".pdf" class="form-control">
-                                        <div class="form-text text-muted-custom" style="font-size:0.72rem;">Mengganti file Proposal PDF lama + opsional update info &amp; cover.</div>
+                                        <div class="form-text text-muted-custom" style="font-size:0.72rem;">Mengganti Proposal PDF lama + opsional update info &amp; cover.</div>
                                     </div>
-                                    <div class="col-md-4">
+                                    <div class="col-md-6 col-lg-3">
                                         <label class="form-label small fw-semibold"><i class="fa-solid fa-chart-pie text-info me-1" aria-hidden="true"></i>Report Data Terbaru (PDF)</label>
                                         <input type="file" name="report_pdf" id="editReportPdf" accept=".pdf" class="form-control">
-                                        <div class="form-text text-muted-custom" style="font-size:0.72rem;">Otomatis update statistik, tabel Jenjang, Gelanggang &amp; daftar kontingen.</div>
+                                        <div class="form-text text-muted-custom" style="font-size:0.72rem;">Update statistik, Jenjang, Gelanggang &amp; daftar kontingen.</div>
                                     </div>
-                                    <div class="col-md-4">
-                                        <label class="form-label small fw-semibold"><i class="fa-solid fa-file-excel text-success me-1" aria-hidden="true"></i>Excel Rekap Medali (<code>.xlsx</code>, multi-file)</label>
-                                        <input type="file" name="medal_files[]" id="recapMedalFiles" accept=".xlsx" multiple class="form-control">
-                                        <div class="form-text text-muted-custom" style="font-size:0.72rem;">Pilih 1–6 file Excel per jenjang sekaligus.</div>
+                                    <div class="col-md-6 col-lg-3">
+                                        <label class="form-label small fw-semibold"><i class="fa-solid fa-calendar-days text-warning me-1" aria-hidden="true"></i>Jadwal Pertandingan (PDF/Excel)</label>
+                                        <input type="file" name="schedule_files[]" id="editScheduleFiles" accept=".pdf,.xlsx,.xls" multiple class="form-control">
+                                        <div class="form-text text-muted-custom" style="font-size:0.72rem;">Bisa pilih lebih dari 1 file (mis. G1, G2, G3...).</div>
+                                        <div class="form-check mt-1">
+                                            <input class="form-check-input" type="checkbox" name="replace_schedules" value="1" id="chkReplaceSched">
+                                            <label class="form-check-label text-muted-custom" for="chkReplaceSched" style="font-size:0.72rem;">Ganti semua jadwal lama</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 col-lg-3">
+                                        <label class="form-label small fw-semibold"><i class="fa-solid fa-medal text-success me-1" aria-hidden="true"></i>Rekap Medali (PDF/Excel)</label>
+                                        <input type="file" name="medal_files[]" id="recapMedalFiles" accept=".pdf,.xlsx,.xls" multiple class="form-control">
+                                        <div class="form-text text-muted-custom" style="font-size:0.72rem;">Bisa <code>.pdf</code> &amp; <code>.xlsx</code>/<code>.xls</code> sekaligus (multi-file).</div>
+                                        <div class="form-check mt-1">
+                                            <input class="form-check-input" type="checkbox" name="replace_medals" value="1" id="chkReplaceMedals">
+                                            <label class="form-check-label text-muted-custom" for="chkReplaceMedals" style="font-size:0.72rem;">Ganti semua file medali lama</label>
+                                        </div>
                                     </div>
                                     <div class="col-md-6">
                                         <label class="form-label small fw-semibold"><i class="fa-solid fa-image text-warning me-1" aria-hidden="true"></i>Ganti Cover Poster (JPG/PNG/WebP)</label>
@@ -700,7 +718,8 @@
                 : '<span class="badge bg-secondary bg-opacity-50 font-mono">Report PDF: Belum ada</span>');
             if (ev.poster_url) b.push('<span class="badge bg-success font-mono">Cover Poster ✓</span>');
             if (ev.has_stats) b.push('<span class="badge bg-primary font-mono">Statistik Report ✓</span>');
-            if (ev.has_medal) b.push('<span class="badge bg-warning text-dark font-mono">Rekap Medali ✓</span>');
+            if (ev.schedule_files_count > 0) b.push('<span class="badge bg-warning text-dark font-mono">Jadwal (' + ev.schedule_files_count + ' file) ✓</span>');
+            if (ev.has_medal) b.push('<span class="badge bg-warning text-dark font-mono">Rekap Medali' + (ev.medal_files_count > 0 ? ' (' + ev.medal_files_count + ' file)' : '') + ' ✓</span>');
             editDocsBadges.innerHTML = b.join('');
             editDocsBar.classList.remove('d-none');
         }
@@ -846,8 +865,10 @@
                 return;
             }
 
-            statusEl.textContent = data.categories.length + ' kategori siap diterbitkan';
-            bodyEl.innerHTML = data.categories.map(function (cat) {
+            const totalCats = (data.categories || []).length;
+            const totalDocs = (data.doc_files || []).length;
+            statusEl.textContent = (totalCats > 0 ? totalCats + ' tabel Excel' : '') + (totalCats > 0 && totalDocs > 0 ? ' + ' : '') + (totalDocs > 0 ? totalDocs + ' dokumen PDF/XLS' : '') + ' siap diterbitkan';
+            const catCards = (data.categories || []).map(function (cat) {
                 const topHtml = (cat.top3 || []).map(function (r) {
                     return '<div>#' + r.rank + ' <strong>' + r.contingent + '</strong> <span class="font-mono text-gold">(' + r.gold + 'E ' + r.silver + 'P ' + r.bronze + 'Pr)</span></div>';
                 }).join('');
@@ -855,7 +876,14 @@
                     '<div class="d-flex justify-content-between align-items-center mb-1"><strong class="text-white">' + cat.label + '</strong><span class="badge bg-success font-mono">' + cat.count + ' kontingen</span></div>' +
                     '<div class="text-muted-custom" style="font-size:0.74rem;line-height:1.45;">' + topHtml + '</div>' +
                     '</div></div>';
-            }).join('');
+            });
+            const docCards = (data.doc_files || []).map(function (df) {
+                return '<div class="col-md-6 col-lg-4"><div class="p-2 rounded-2 h-100" style="background:var(--bg-card-solid);border:1px solid var(--border-hairline);">' +
+                    '<div class="d-flex justify-content-between align-items-center mb-1"><strong class="text-white text-truncate">' + df.name + '</strong><span class="badge bg-danger font-mono">' + df.ext + '</span></div>' +
+                    '<div class="text-muted-custom" style="font-size:0.74rem;">Dokumen resmi (' + df.size_kb + ' KB) siap tampil di halaman event.</div>' +
+                    '</div></div>';
+            });
+            bodyEl.innerHTML = catCards.concat(docCards).join('');
         } catch (err) {
             statusEl.textContent = 'Error koneksi';
             bodyEl.innerHTML = '<div class="col-12 text-danger">Gagal memproses file Excel.</div>';

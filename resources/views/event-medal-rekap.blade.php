@@ -51,6 +51,7 @@
         </div>
 
         <!-- 4 KPI Summary Cards -->
+        @include('partials.event-extra-docs', ['event' => $event])
         <div class="row g-3 mb-4">
             <div class="col-6 col-lg-3">
                 <div class="bento-card p-4 text-center h-100">
