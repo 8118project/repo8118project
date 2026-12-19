@@ -36,7 +36,7 @@
                 <div class="row g-2">
                     <div class="col-sm-6">
                         <label for="regPass" class="form-label small fw-semibold mb-1">Kata Sandi</label>
-                        <input type="password" id="regPass" name="password" required minlength="6" autocomplete="new-password" class="form-control auth-input" placeholder="Min. 6 karakter">
+                        <input type="password" id="regPass" name="password" required minlength="8" autocomplete="new-password" class="form-control auth-input" placeholder="Min. 8 karakter">
                     </div>
                     <div class="col-sm-6">
                         <label for="regPassConfirm" class="form-label small fw-semibold mb-1">Ulangi Kata Sandi</label>

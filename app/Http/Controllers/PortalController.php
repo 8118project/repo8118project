@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Throwable;
 
@@ -25,28 +26,27 @@ class PortalController extends Controller
 
     public function login(Request $request)
     {
-        // Quick demo login buttons — hanya aktif saat APP_DEBUG=true (nonaktifkan di server produksi)
-        $demoRole = $request->input('demo_role');
-        if (config('app.debug') && in_array($demoRole, ['super_admin', 'event_admin', 'official'], true)) {
-            $demoUser = User::where('role', $demoRole)->first();
-            if ($demoUser) {
-                Auth::login($demoUser);
-                $request->session()->regenerate();
-                $this->syncSessionUser($demoUser);
-                return redirect()->route('dashboard')->with('toast', 'Masuk sebagai ' . $demoUser->roleLabel() . ' (' . $demoUser->name . ')');
-            }
-        }
-
         $credentials = $request->validate([
             'email' => 'required|email',
             'password' => 'required|string',
         ]);
 
+        $throttleKey = 'login:' . strtolower(trim($credentials['email'])) . '|' . $request->ip();
+        if (RateLimiter::tooManyAttempts($throttleKey, 5)) {
+            $seconds = RateLimiter::availableIn($throttleKey);
+            return back()
+                ->withErrors(['email' => "Terlalu banyak percobaan login gagal. Silakan coba lagi dalam {$seconds} detik."])
+                ->withInput($request->only('email'));
+        }
+
         if (Auth::attempt($credentials, true)) {
+            RateLimiter::clear($throttleKey);
             $request->session()->regenerate();
             $this->syncSessionUser(Auth::user());
             return redirect()->route('dashboard')->with('toast', 'Selamat datang, ' . Auth::user()->name . '!');
         }
+
+        RateLimiter::hit($throttleKey, 60);
 
         return back()->withErrors(['email' => 'Email atau kata sandi tidak sesuai.'])->withInput($request->only('email'));
     }
@@ -61,13 +61,23 @@ class PortalController extends Controller
 
     public function register(Request $request)
     {
+        $regKey = 'register:' . $request->ip();
+        if (RateLimiter::tooManyAttempts($regKey, 5)) {
+            $seconds = RateLimiter::availableIn($regKey);
+            return back()
+                ->withErrors(['email' => "Terlalu banyak pendaftaran dari perangkat ini. Coba lagi dalam {$seconds} detik."])
+                ->withInput($request->except('password', 'password_confirmation'));
+        }
+
         $data = $request->validate([
             'name' => 'required|string|max:120',
             'contingent' => 'required|string|max:140',
             'phone' => 'required|string|max:30',
             'email' => 'required|email|unique:users,email',
-            'password' => 'required|string|min:6|confirmed',
+            'password' => 'required|string|min:8|confirmed',
         ]);
+
+        RateLimiter::hit($regKey, 600);
 
         $user = User::create([
             'name' => $data['name'],
@@ -95,6 +105,15 @@ class PortalController extends Controller
 
     public function sendResetLink(Request $request)
     {
+        $resetKey = 'pwd-reset:' . $request->ip();
+        if (RateLimiter::tooManyAttempts($resetKey, 5)) {
+            $seconds = RateLimiter::availableIn($resetKey);
+            return back()
+                ->withErrors(['email' => "Terlalu banyak permintaan reset sandi. Coba lagi dalam {$seconds} detik."])
+                ->withInput();
+        }
+        RateLimiter::hit($resetKey, 600);
+
         $data = $request->validate([
             'email' => 'required|email',
         ]);
@@ -151,7 +170,7 @@ class PortalController extends Controller
         $data = $request->validate([
             'token' => 'required|string',
             'email' => 'required|email',
-            'password' => 'required|string|min:6|confirmed',
+            'password' => 'required|string|min:8|confirmed',
         ]);
 
         $record = DB::table('password_reset_tokens')->where('email', $data['email'])->first();
@@ -528,7 +547,7 @@ class PortalController extends Controller
         $data = $request->validate([
             'name' => 'required|string|max:120',
             'email' => 'required|email|unique:users,email',
-            'password' => 'required|string|min:6',
+            'password' => 'required|string|min:8',
             'role' => 'required|in:super_admin,event_admin,official',
             'assigned_event_slug' => 'nullable|string|exists:events,slug',
             'contingent' => 'nullable|string|max:140',
@@ -557,7 +576,7 @@ class PortalController extends Controller
         if (!Auth::check() || !Auth::user()->isSuperAdmin()) abort(403);
 
         $data = $request->validate([
-            'new_password' => 'nullable|string|min:6|max:60',
+            'new_password' => 'nullable|string|min:8|max:60',
         ]);
 
         $target = User::findOrFail($id);

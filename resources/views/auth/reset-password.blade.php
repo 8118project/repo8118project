@@ -24,11 +24,11 @@
                 </div>
                 <div>
                     <label for="resetPass" class="form-label small fw-semibold mb-1">Kata Sandi Baru</label>
-                    <input type="password" id="resetPass" name="password" required minlength="6" autocomplete="new-password" class="form-control auth-input" placeholder="Minimal 6 karakter">
+                    <input type="password" id="resetPass" name="password" required minlength="8" autocomplete="new-password" class="form-control auth-input" placeholder="Minimal 8 karakter">
                 </div>
                 <div>
                     <label for="resetPassConfirm" class="form-label small fw-semibold mb-1">Ulangi Kata Sandi Baru</label>
-                    <input type="password" id="resetPassConfirm" name="password_confirmation" required minlength="6" autocomplete="new-password" class="form-control auth-input" placeholder="Ulangi kata sandi baru">
+                    <input type="password" id="resetPassConfirm" name="password_confirmation" required minlength="8" autocomplete="new-password" class="form-control auth-input" placeholder="Ulangi kata sandi baru">
                 </div>
                 <button type="submit" class="btn btn-brutal-crimson py-2-5">
                     SIMPAN KATA SANDI BARU
