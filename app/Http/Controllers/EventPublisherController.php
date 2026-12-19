@@ -172,34 +172,39 @@ class EventPublisherController extends Controller
         }
 
         $data = $request->validate([
-            'title' => 'required|string|max:180',
-            'level' => 'required|string|max:120',
+            'title' => 'required|string|max:255',
+            'level' => 'nullable|string|max:160',
             'status' => 'required|in:open,upcoming,live,finished',
-            'date_display' => 'required|string|max:80',
-            'tm_date' => 'nullable|string|max:80',
+            'date_display' => 'nullable|string|max:160',
+            'tm_date' => 'nullable|string|max:120',
             'reg_deadline' => 'nullable|date',
-            'reg_deadline_display' => 'nullable|string|max:80',
-            'venue' => 'required|string|max:180',
-            'city' => 'nullable|string|max:100',
-            'organizer' => 'nullable|string|max:160',
+            'reg_deadline_display' => 'nullable|string|max:120',
+            'venue' => 'nullable|string|max:255',
+            'city' => 'nullable|string|max:160',
+            'organizer' => 'nullable|string|max:255',
             'athletes_count' => 'nullable|integer|min:0',
             'contingents_count' => 'nullable|integer|min:0',
             'arenas' => 'nullable|integer|min:1|max:20',
             'fee_tanding' => 'nullable|integer|min:0',
             'fee_seni' => 'nullable|integer|min:0',
-            'bank_name' => 'nullable|string|max:60',
-            'bank_acc' => 'nullable|string|max:60',
-            'bank_holder' => 'nullable|string|max:120',
-            'excerpt' => 'nullable|string|max:400',
-            'description' => 'nullable|string|max:2000',
-            'poster_accent' => 'nullable|string|max:160',
+            'bank_name' => 'nullable|string|max:100',
+            'bank_acc' => 'nullable|string|max:180',
+            'bank_holder' => 'nullable|string|max:180',
+            'excerpt' => 'nullable|string|max:1000',
+            'description' => 'nullable|string|max:3000',
+            'poster_accent' => 'nullable|string|max:180',
             'poster_file' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:8192',
+            'auto_poster_dataurl' => 'nullable|string',
             'logo_file' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:4096',
             'proposal_pdf' => 'nullable|file|mimes:pdf|max:25600',
             'report_pdf' => 'nullable|file|mimes:pdf|max:25600',
             'schedule_files.*' => 'nullable|file|mimes:pdf,xlsx,xls|max:25600',
             'medal_files.*' => 'nullable|file|mimes:pdf,xlsx,xls|max:25600',
         ]);
+
+        $data['level'] = trim((string) ($data['level'] ?? '')) ?: 'Nasional · Prestasi & Pemasalan';
+        $data['date_display'] = trim((string) ($data['date_display'] ?? '')) ?: date('d M Y');
+        $data['venue'] = trim((string) ($data['venue'] ?? '')) ?: 'GOR Arena Pertandingan';
 
         try {
             $slug = Str::slug($data['title']);
@@ -237,10 +242,16 @@ class EventPublisherController extends Controller
             $bankAcc = trim((string) ($data['bank_acc'] ?? '')) ?: '-';
             $bankHolder = trim((string) ($data['bank_holder'] ?? '')) ?: $organizer;
 
-            $this->saveImageIfUploaded($request->file('poster_file'), "{$slug}-poster");
+            $posterRel = $this->saveImageIfUploaded($request->file('poster_file'), "{$slug}-poster");
+            if (!$posterRel && !empty($data['auto_poster_dataurl'])) {
+                $posterRel = $this->saveDataUrlImage($data['auto_poster_dataurl'], "{$slug}-poster");
+            }
             $this->saveImageIfUploaded($request->file('logo_file'), $slug);
 
             $docs = [];
+            if ($posterRel) {
+                $docs['poster_image'] = $posterRel;
+            }
             $proposalRel = $this->savePdfIfUploaded($request->file('proposal_pdf'), "proposal-{$slug}.pdf");
             $reportRel = $this->savePdfIfUploaded($request->file('report_pdf'), "report-{$slug}.pdf");
 
@@ -376,26 +387,27 @@ class EventPublisherController extends Controller
 
         $data = $request->validate([
             'event_slug' => 'required|exists:events,slug',
-            'title' => 'required|string|max:180',
-            'level' => 'required|string|max:120',
+            'title' => 'required|string|max:255',
+            'level' => 'required|string|max:160',
             'status' => 'required|in:open,upcoming,live,finished',
-            'date_display' => 'required|string|max:80',
-            'tm_date' => 'nullable|string|max:80',
+            'date_display' => 'required|string|max:160',
+            'tm_date' => 'nullable|string|max:120',
             'reg_deadline' => 'nullable|date',
-            'reg_deadline_display' => 'nullable|string|max:80',
-            'venue' => 'required|string|max:180',
-            'city' => 'nullable|string|max:100',
-            'organizer' => 'nullable|string|max:160',
+            'reg_deadline_display' => 'nullable|string|max:120',
+            'venue' => 'required|string|max:255',
+            'city' => 'nullable|string|max:160',
+            'organizer' => 'nullable|string|max:255',
             'athletes_count' => 'nullable|integer|min:0',
             'contingents_count' => 'nullable|integer|min:0',
             'arenas' => 'nullable|integer|min:1|max:20',
             'fee_tanding' => 'nullable|integer|min:0',
-            'bank_name' => 'nullable|string|max:60',
-            'bank_acc' => 'nullable|string|max:120',
-            'bank_holder' => 'nullable|string|max:120',
-            'excerpt' => 'nullable|string|max:400',
-            'description' => 'nullable|string|max:2000',
+            'bank_name' => 'nullable|string|max:100',
+            'bank_acc' => 'nullable|string|max:180',
+            'bank_holder' => 'nullable|string|max:180',
+            'excerpt' => 'nullable|string|max:1000',
+            'description' => 'nullable|string|max:3000',
             'poster_file' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:8192',
+            'auto_poster_dataurl' => 'nullable|string',
             'logo_file' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:4096',
             'proposal_pdf' => 'nullable|file|mimes:pdf|max:25600',
             'report_pdf' => 'nullable|file|mimes:pdf|max:25600',
@@ -418,7 +430,12 @@ class EventPublisherController extends Controller
 
             $changedParts = [];
 
-            if ($this->saveImageIfUploaded($request->file('poster_file'), "{$event->slug}-poster")) {
+            $posterRel = $this->saveImageIfUploaded($request->file('poster_file'), "{$event->slug}-poster");
+            if (!$posterRel && !empty($data['auto_poster_dataurl'])) {
+                $posterRel = $this->saveDataUrlImage($data['auto_poster_dataurl'], "{$event->slug}-poster");
+            }
+            if ($posterRel) {
+                $docs['poster_image'] = $posterRel;
                 $changedParts[] = 'Cover Poster';
             }
             if ($this->saveImageIfUploaded($request->file('logo_file'), $event->slug)) {
@@ -749,6 +766,33 @@ class EventPublisherController extends Controller
             }
         }
         return array_values($map);
+    }
+
+    private function saveDataUrlImage(?string $dataUrl, string $baseName): ?string
+    {
+        if (!$dataUrl || !preg_match('/^data:image\/(jpeg|jpg|png|webp);base64,(.+)$/is', trim($dataUrl), $m)) {
+            return null;
+        }
+        $raw = base64_decode($m[2], true);
+        if ($raw === false || strlen($raw) < 256 || strlen($raw) > 8 * 1024 * 1024) {
+            return null;
+        }
+        $ext = strtolower($m[1]) === 'jpeg' ? 'jpg' : strtolower($m[1]);
+        $dir = public_path('assets/img/events');
+        if (!is_dir($dir)) {
+            @mkdir($dir, 0755, true);
+        }
+        foreach (['jpg', 'jpeg', 'png', 'webp'] as $oldExt) {
+            $oldPath = $dir . DIRECTORY_SEPARATOR . $baseName . '.' . $oldExt;
+            if (file_exists($oldPath)) {
+                @unlink($oldPath);
+            }
+        }
+        $fileName = $baseName . '.' . $ext;
+        if (@file_put_contents($dir . DIRECTORY_SEPARATOR . $fileName, $raw) === false) {
+            return null;
+        }
+        return "assets/img/events/{$fileName}";
     }
 
     private function saveImageIfUploaded($file, string $baseName): ?string

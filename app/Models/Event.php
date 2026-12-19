@@ -175,6 +175,14 @@ class Event extends Model
                 return $ts;
             }
         }
+        if (preg_match('/(' . $monthPattern . ')\s+(\d{4})/u', $text, $m)) {
+            $month = $months[$m[1]] ?? 1;
+            $year = (int) $m[2];
+            $ts = mktime(0, 0, 0, $month, 28, $year);
+            if ($ts !== false) {
+                return $ts;
+            }
+        }
 
         if (!empty($this->reg_deadline)) {
             $ts = strtotime((string) $this->reg_deadline);
@@ -183,6 +191,6 @@ class Event extends Model
             }
         }
 
-        return 0;
+        return $this->created_at ? $this->created_at->timestamp : 0;
     }
 }

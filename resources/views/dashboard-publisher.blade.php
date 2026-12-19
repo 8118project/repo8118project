@@ -79,6 +79,7 @@
                     <input type="hidden" name="bank_name" id="inpBankName" value="">
                     <input type="hidden" name="bank_holder" id="inpBankHolder" value="">
                     <input type="hidden" name="parsed_report_json" id="inpParsedReportJson" value="">
+                    <input type="hidden" name="auto_poster_dataurl" id="inpAutoPosterDataUrl" value="">
 
                     <!-- INSTANT AUTO-DETECT DROPZONE -->
                     <div class="p-3 p-md-4 rounded-4 mb-4" style="background: linear-gradient(135deg, rgba(220,38,38,0.12) 0%, rgba(16,20,29,0.85) 55%, rgba(37,99,235,0.12) 100%); border: 1px solid rgba(220,38,38,0.38);">
@@ -235,6 +236,7 @@
                     <input type="hidden" name="reg_deadline_display" id="editRegDeadlineDisplay" value="">
                     <input type="hidden" name="bank_name" id="editBankName" value="">
                     <input type="hidden" name="bank_holder" id="editBankHolder" value="">
+                    <input type="hidden" name="auto_poster_dataurl" id="editAutoPosterDataUrl" value="">
 
                     <h2 class="font-combat fs-3 mb-1" style="color: var(--text-primary);">EDIT EVENT &amp; UPLOAD DOKUMEN TERBARU (BERJALAN / SELESAI)</h2>
                     <p class="small text-muted-custom mb-4">Pilih event yang sedang berjalan, akan datang, maupun sudah selesai. Anda bisa memperbarui <strong>Proposal PDF revisi</strong>, <strong>Report Data PDF terbaru</strong>, <strong>Excel Rekap Medali</strong>, <strong>Cover Poster / Logo</strong>, serta mengedit seluruh detail event secara langsung.</p>
@@ -461,36 +463,40 @@
         return window.Tesseract;
     }
 
-    async function ocrPdfPages(pdf, limit, onStatus) {
-        const Tess = await ensureTesseract();
-        const ocrLimit = Math.min(limit, 15);
-        const worker = await Tess.createWorker('eng');
-        await worker.setParameters({
-            tessedit_pageseg_mode: '6',
-            preserve_interword_spaces: '1'
-        });
-        const pageTexts = [];
+    async function ocrPdfPages(pdf, limit, onStatus, maxOcrPages = 8) {
         try {
-            for (let p = 1; p <= ocrLimit; p++) {
-                if (onStatus) onStatus('PDF berupa gambar (Print to PDF / Scan) — membaca OCR halaman ' + p + '/' + ocrLimit + '...');
-                const page = await pdf.getPage(p);
-                const vp0 = page.getViewport({ scale: 1 });
-                const scale = Math.min(3.0, 2200 / vp0.width);
-                const vp = page.getViewport({ scale });
-                const canvas = document.createElement('canvas');
-                canvas.width = Math.round(vp.width);
-                canvas.height = Math.round(vp.height);
-                await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
-                const { data } = await worker.recognize(canvas);
-                pageTexts.push((data && data.text) ? data.text : '');
+            const Tess = await ensureTesseract();
+            const ocrLimit = Math.min(limit, maxOcrPages);
+            const worker = await Tess.createWorker('eng');
+            await worker.setParameters({
+                tessedit_pageseg_mode: '6',
+                preserve_interword_spaces: '1'
+            });
+            const pageTexts = [];
+            try {
+                for (let p = 1; p <= ocrLimit; p++) {
+                    if (onStatus) onStatus('PDF berupa gambar (Print to PDF / Scan) — membaca OCR halaman ' + p + '/' + ocrLimit + '...');
+                    const page = await pdf.getPage(p);
+                    const vp0 = page.getViewport({ scale: 1 });
+                    const scale = Math.min(2.6, 1900 / vp0.width);
+                    const vp = page.getViewport({ scale });
+                    const canvas = document.createElement('canvas');
+                    canvas.width = Math.round(vp.width);
+                    canvas.height = Math.round(vp.height);
+                    await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
+                    const { data } = await worker.recognize(canvas);
+                    pageTexts.push((data && data.text) ? data.text : '');
+                }
+            } finally {
+                await worker.terminate();
             }
-        } finally {
-            await worker.terminate();
+            return { text: pageTexts.join('\n=== PAGE BREAK ===\n'), isOcr: true };
+        } catch (ocrErr) {
+            return { text: '', isOcr: true };
         }
-        return { text: pageTexts.join('\n=== PAGE BREAK ===\n'), isOcr: true };
     }
 
-    async function readPdfText(file, maxPages = 30, onStatus = null) {
+    async function readPdfText(file, maxPages = 30, onStatus = null, maxOcrPages = 8) {
         if (!file || !window.pdfjsLib) return { text: '', isOcr: false };
         const buf = await file.arrayBuffer();
         const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
@@ -522,30 +528,54 @@
         const joined = pageTexts.join('\n=== PAGE BREAK ===\n');
         const cleanLen = joined.replace(/=== PAGE BREAK ===|\s+/g, '').length;
         if (cleanLen < 120) {
-            return await ocrPdfPages(pdf, limit, onStatus);
+            return await ocrPdfPages(pdf, limit, onStatus, maxOcrPages);
         }
         return { text: joined, isOcr: false };
     }
 
     async function renderCoverPoster(file) {
         if (!file || !window.pdfjsLib) return null;
-        const buf = await file.arrayBuffer();
-        const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
-        const page = await pdf.getPage(1);
-        const vp0 = page.getViewport({ scale: 1 });
-        const scale = Math.min(2.2, 850 / vp0.width);
-        const vp = page.getViewport({ scale });
-        const canvas = document.createElement('canvas');
-        canvas.width = Math.round(vp.width);
-        canvas.height = Math.round(vp.height);
-        await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
+        try {
+            const buf = await file.arrayBuffer();
+            const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+            const page = await pdf.getPage(1);
+            const vp0 = page.getViewport({ scale: 1 });
+            const scale = Math.min(2.0, 820 / vp0.width);
+            const vp = page.getViewport({ scale });
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(vp.width);
+            canvas.height = Math.round(vp.height);
+            await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.84);
 
-        return new Promise((resolve) => {
-            canvas.toBlob((blob) => {
-                if (!blob) return resolve(null);
-                const coverFile = new File([blob], 'auto-cover-poster.jpg', { type: 'image/jpeg' });
-                resolve({ file: coverFile, dataUrl: canvas.toDataURL('image/jpeg', 0.84) });
-            }, 'image/jpeg', 0.86);
+            return await new Promise((resolve) => {
+                canvas.toBlob((blob) => {
+                    const coverFile = blob ? new File([blob], 'auto-cover-poster.jpg', { type: 'image/jpeg' }) : null;
+                    resolve({ file: coverFile, dataUrl });
+                }, 'image/jpeg', 0.84);
+            });
+        } catch (err) {
+            return null;
+        }
+    }
+
+    function cleanTitleFromFilename(fname) {
+        if (!fname) return '';
+        return fname
+            .replace(/\.pdf$/i, '')
+            .replace(/^(proposal|juknis|report|rekap|data|kegiatan|kejuaraan)[\s_\-]+/i, '')
+            .replace(/[_\-]+/g, ' ')
+            .replace(/\(\d+\)/g, '')
+            .replace(/\s+/g, ' ')
+            .trim();
+    }
+
+    const autoPosterField = document.getElementById('inpAutoPosterDataUrl');
+    if (posterInput) {
+        posterInput.addEventListener('change', function () {
+            if (posterInput.files && posterInput.files.length > 0 && autoPosterField) {
+                autoPosterField.value = '';
+            }
         });
     }
 
@@ -555,30 +585,46 @@
         if (!propFile && !repFile) return;
 
         detectBox.classList.remove('d-none');
-        detectStatus.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-1"></i>Membaca seluruh halaman PDF &amp; mengekstrak tabel statistik...';
+        detectStatus.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-1"></i>Mengekstrak cover halaman 1 &amp; membaca PDF...';
         detectSummary.textContent = '';
 
-        try {
-            const setProgress = (msg) => {
-                detectStatus.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-1"></i>' + msg;
-            };
-            const propRes = propFile ? await readPdfText(propFile, 30, setProgress) : { text: '', isOcr: false };
-            const repRes = repFile ? await readPdfText(repFile, 30, setProgress) : { text: '', isOcr: false };
-            const propText = propRes.text;
-            const repText = repRes.text;
+        // Quick fallback title from filename immediately so form is never empty
+        const titleEl = document.getElementById('inpTitle');
+        if (titleEl && !titleEl.value.trim()) {
+            titleEl.value = cleanTitleFromFilename((propFile || repFile).name);
+        }
 
-            // Auto-render Page 1 of Proposal PDF (or Report PDF) into cover poster if manual poster not set
+        try {
+            // STEP 1: Render Cover Poster FIRST (instant, < 0.3s) before heavy text/OCR
             const coverSource = propFile || repFile;
             if (coverSource && posterInput && (!posterInput.files || posterInput.files.length === 0)) {
                 const rendered = await renderCoverPoster(coverSource);
                 if (rendered) {
-                    const dt = new DataTransfer();
-                    dt.items.add(rendered.file);
-                    posterInput.files = dt.files;
-                    posterPreview.src = rendered.dataUrl;
-                    posterPreview.classList.remove('d-none');
+                    if (autoPosterField && rendered.dataUrl) {
+                        autoPosterField.value = rendered.dataUrl;
+                    }
+                    if (rendered.file) {
+                        try {
+                            const dt = new DataTransfer();
+                            dt.items.add(rendered.file);
+                            posterInput.files = dt.files;
+                        } catch (dtErr) { /* autoPosterField fallback handles it */ }
+                    }
+                    if (rendered.dataUrl) {
+                        posterPreview.src = rendered.dataUrl;
+                        posterPreview.classList.remove('d-none');
+                    }
                 }
             }
+
+            // STEP 2: Read text / OCR (Proposal max 5 OCR pages, Report max 10 OCR pages)
+            const setProgress = (msg) => {
+                detectStatus.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-1"></i>' + msg;
+            };
+            const propRes = propFile ? await readPdfText(propFile, 25, setProgress, 5) : { text: '', isOcr: false };
+            const repRes = repFile ? await readPdfText(repFile, 30, setProgress, 10) : { text: '', isOcr: false };
+            const propText = propRes.text;
+            const repText = repRes.text;
 
             const res = await fetch(@json(route('dashboard.publisher.autodetect')), {
                 method: 'POST',
@@ -734,32 +780,50 @@
         }
     }
 
+    const editAutoPosterField = document.getElementById('editAutoPosterDataUrl');
+    if (editPosterInput) {
+        editPosterInput.addEventListener('change', function () {
+            if (editPosterInput.files && editPosterInput.files.length > 0 && editAutoPosterField) {
+                editAutoPosterField.value = '';
+            }
+        });
+    }
+
     async function runEditPdfAutoDetect() {
         const propFile = editPropInput && editPropInput.files ? editPropInput.files[0] : null;
         const repFile = editRepInput && editRepInput.files ? editRepInput.files[0] : null;
         if (!propFile && !repFile) return;
 
         editDetectBox.classList.remove('d-none');
-        editDetectStatus.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-1"></i>Membaca dokumen PDF terbaru...';
+        editDetectStatus.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-1"></i>Mengekstrak cover &amp; membaca dokumen PDF terbaru...';
         editDetectSummary.textContent = '';
 
         try {
-            const setProg = (msg) => {
-                editDetectStatus.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-1"></i>' + msg;
-            };
-            const propRes = propFile ? await readPdfText(propFile, 30, setProg) : { text: '', isOcr: false };
-            const repRes = repFile ? await readPdfText(repFile, 30, setProg) : { text: '', isOcr: false };
-
             if (propFile && editPosterInput && (!editPosterInput.files || editPosterInput.files.length === 0)) {
                 const rendered = await renderCoverPoster(propFile);
                 if (rendered) {
-                    const dt = new DataTransfer();
-                    dt.items.add(rendered.file);
-                    editPosterInput.files = dt.files;
-                    editPosterPreview.src = rendered.dataUrl;
-                    editPosterPreview.classList.remove('d-none');
+                    if (editAutoPosterField && rendered.dataUrl) {
+                        editAutoPosterField.value = rendered.dataUrl;
+                    }
+                    if (rendered.file) {
+                        try {
+                            const dt = new DataTransfer();
+                            dt.items.add(rendered.file);
+                            editPosterInput.files = dt.files;
+                        } catch (dtErr) { /* fallback via editAutoPosterField */ }
+                    }
+                    if (rendered.dataUrl) {
+                        editPosterPreview.src = rendered.dataUrl;
+                        editPosterPreview.classList.remove('d-none');
+                    }
                 }
             }
+
+            const setProg = (msg) => {
+                editDetectStatus.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-1"></i>' + msg;
+            };
+            const propRes = propFile ? await readPdfText(propFile, 25, setProg, 5) : { text: '', isOcr: false };
+            const repRes = repFile ? await readPdfText(repFile, 30, setProg, 10) : { text: '', isOcr: false };
 
             const res = await fetch(@json(route('dashboard.publisher.autodetect')), {
                 method: 'POST',
