@@ -587,8 +587,8 @@ class DatabaseSeeder extends Seeder
         if (file_exists($popdaPath)) {
             $popda = json_decode(file_get_contents($popdaPath), true);
             if (is_array($popda)) {
-                Event::updateOrCreate(['slug' => 'popda-kab-jepara-2026'], [
-                    'title' => 'POPDA KAB. JEPARA 2026 — CABOR PENCAK SILAT',
+                Event::updateOrCreate(['slug' => 'popda-pencak-silat-kabupaten-jepara-2026'], [
+                    'title' => 'POPDA PENCAK SILAT KABUPATEN JEPARA 2026',
                     'organizer' => 'DISDIKPORA Kab. Jepara · Pengkab IPSI Kab. Jepara',
                     'level' => 'Kabupaten · Prestasi (SD/MI, SMP/MTs, SMA/SMK/MA)',
                     'status' => 'upcoming',

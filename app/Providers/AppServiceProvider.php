@@ -32,24 +32,99 @@ class AppServiceProvider extends ServiceProvider
         }
 
         $flagFile = storage_path('app/.mysql_bootstrapped_v1');
-        if (file_exists($flagFile)) {
+        if (!file_exists($flagFile)) {
+            try {
+                if (!Schema::hasTable('events')) {
+                    Artisan::call('migrate', ['--force' => true]);
+                }
+
+                if (Schema::hasTable('events') && DB::table('events')->count() === 0) {
+                    $this->seedMysqlFromSqliteTemplate();
+                }
+
+                @mkdir(dirname($flagFile), 0755, true);
+                @file_put_contents($flagFile, date('c'));
+            } catch (Throwable $e) {
+                // Do not crash requests if DB is momentarily unavailable
+                report($e);
+            }
+        }
+
+        // One-time sync for POPDA Pencak Silat Kabupaten Jepara 2026 stats, contingents, categories, 115 matches & 4 PDFs
+        $popdaFlag = storage_path('app/.sync_popda_jepara_2026_v1');
+        if (!file_exists($popdaFlag)) {
+            try {
+                $this->syncPopdaJepara2026();
+                @mkdir(dirname($popdaFlag), 0755, true);
+                @file_put_contents($popdaFlag, date('c'));
+            } catch (Throwable $e) {
+                report($e);
+            }
+        }
+    }
+
+    private function syncPopdaJepara2026(): void
+    {
+        if (!Schema::hasTable('events')) {
+            return;
+        }
+        $jsonPath = database_path('seeders/popda_kab_jepara_2026.json');
+        if (!file_exists($jsonPath)) {
+            return;
+        }
+        $data = json_decode((string) file_get_contents($jsonPath), true);
+        if (!is_array($data)) {
             return;
         }
 
-        try {
-            if (!Schema::hasTable('events')) {
-                Artisan::call('migrate', ['--force' => true]);
-            }
+        $ev = DB::table('events')->where('slug', 'popda-pencak-silat-kabupaten-jepara-2026')->first();
+        if (!$ev) {
+            $ev = DB::table('events')
+                ->where('slug', 'like', '%popda%jepara%')
+                ->orWhere('title', 'like', '%POPDA%JEPARA%')
+                ->first();
+        }
+        if (!$ev) {
+            return;
+        }
 
-            if (Schema::hasTable('events') && DB::table('events')->count() === 0) {
-                $this->seedMysqlFromSqliteTemplate();
-            }
+        $docs = json_decode((string) ($ev->documents ?? '{}'), true);
+        if (!is_array($docs)) {
+            $docs = [];
+        }
+        $docs['upcoming_stats'] = $data['upcoming_stats'] ?? [];
+        $docs['upcoming_contingents'] = $data['upcoming_contingents'] ?? [];
+        $docs['upcoming_categories'] = $data['upcoming_categories'] ?? [];
+        $docs['schedule_files'] = [
+            ['label' => 'Bagan Pertandingan & Pool Lengkap (SD/MI, SMP/MTs, SMA/SMK)', 'path' => 'assets/docs/bagan-popda-kab-jepara-2026.pdf', 'ext' => 'PDF', 'size_kb' => 2886],
+            ['label' => 'Jadwal Pertandingan Jenjang SD / MI', 'path' => 'assets/docs/jadwal-sd-mi-popda-kab-jepara-2026.pdf', 'ext' => 'PDF', 'size_kb' => 3123],
+            ['label' => 'Jadwal Pertandingan Jenjang SMP / MTs', 'path' => 'assets/docs/jadwal-smp-mts-popda-kab-jepara-2026.pdf', 'ext' => 'PDF', 'size_kb' => 3134],
+            ['label' => 'Jadwal Pertandingan Jenjang SMA / SMK / MA', 'path' => 'assets/docs/jadwal-sma-smk-popda-kab-jepara-2026.pdf', 'ext' => 'PDF', 'size_kb' => 2587],
+        ];
 
-            @mkdir(dirname($flagFile), 0755, true);
-            @file_put_contents($flagFile, date('c'));
-        } catch (Throwable $e) {
-            // Do not crash requests if DB is momentarily unavailable
-            report($e);
+        DB::table('events')->where('id', $ev->id)->update([
+            'status' => 'upcoming',
+            'status_label' => 'Pendaftaran Ditutup',
+            'athletes_count' => (int) ($data['upcoming_stats']['athletes'] ?? 125),
+            'contingents_count' => (int) ($data['upcoming_stats']['contingents'] ?? 90),
+            'arenas' => (int) ($data['upcoming_stats']['arenas'] ?? 2),
+            'documents' => json_encode($docs, JSON_UNESCAPED_UNICODE),
+            'updated_at' => now(),
+        ]);
+
+        if (Schema::hasTable('live_matches') && !empty($data['matches'])) {
+            $slug = (string) $ev->slug;
+            DB::table('live_matches')->where('event_slug', $slug)->delete();
+            $now = now();
+            foreach (array_chunk($data['matches'], 100) as $chunk) {
+                $rows = array_map(function ($m) use ($slug, $now) {
+                    $m['event_slug'] = $slug;
+                    $m['created_at'] = $now;
+                    $m['updated_at'] = $now;
+                    return $m;
+                }, $chunk);
+                DB::table('live_matches')->insert($rows);
+            }
         }
     }
 
