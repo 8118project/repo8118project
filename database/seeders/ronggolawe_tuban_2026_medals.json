@@ -1,0 +1,2850 @@
+{
+    "title": "REKAPITULASI PEROLEHAN MEDALI KONTINGEN — RONGGOLAWE CHAMPIONSHIP 2026 (PIALA BUPATI TUBAN)",
+    "established_date": "22 Desember 2026",
+    "printed_at": "22 Desember 2026, 16:13 WIB",
+    "venue": "GOR Ranggajaya Anoraga, Kab. Tuban",
+    "jenjang_list": [
+        "Usia Dini",
+        "Usia Dini 1",
+        "Usia Dini 2A",
+        "Usia Dini 2B",
+        "Pra Remaja",
+        "Remaja",
+        "Remaja Prestasi",
+        "Dewasa",
+        "Dewasa Prestasi"
+    ],
+    "categories": [
+        {
+            "key": "overall",
+            "label": "Keseluruhan (Overall)",
+            "full_title": "REKAPITULASI PEROLEHAN MEDALI KONTINGEN — KESELURUHAN (OVERALL) SEMUA JENJANG & PERTANDINGAN",
+            "subtitle": "Gabungan Seluruh Jenjang (Usia Dini, Pra Remaja, Remaja, Remaja Prestasi, Dewasa & Dewasa Prestasi)",
+            "printed_at": "22 Desember 2026, 16:13 WIB",
+            "pdf_path": "assets\/docs\/ronggolawe-tuban-2026\/rekap-medali-keseluruhan-overall.pdf",
+            "pdf_totals": {
+                "gold": 382,
+                "silver": 367,
+                "bronze": 171,
+                "total": 920
+            },
+            "rows": [
+                {
+                    "rank": 1,
+                    "contingent": "TAPAK SUCI PIMDA 095",
+                    "gold": 35,
+                    "silver": 24,
+                    "bronze": 17
+                },
+                {
+                    "rank": 2,
+                    "contingent": "PO TUBAN KOTA",
+                    "gold": 25,
+                    "silver": 25,
+                    "bronze": 14
+                },
+                {
+                    "rank": 3,
+                    "contingent": "GESA ACADEMY",
+                    "gold": 23,
+                    "silver": 14,
+                    "bronze": 6
+                },
+                {
+                    "rank": 4,
+                    "contingent": "PO RENGEL",
+                    "gold": 22,
+                    "silver": 9,
+                    "bronze": 7
+                },
+                {
+                    "rank": 5,
+                    "contingent": "TERATE EL",
+                    "gold": 15,
+                    "silver": 6,
+                    "bronze": 5
+                },
+                {
+                    "rank": 6,
+                    "contingent": "PEJUANG PRESTASI",
+                    "gold": 12,
+                    "silver": 15,
+                    "bronze": 16
+                },
+                {
+                    "rank": 7,
+                    "contingent": "SMPN 1 SINGGAHAN",
+                    "gold": 12,
+                    "silver": 6,
+                    "bronze": 0
+                },
+                {
+                    "rank": 8,
+                    "contingent": "SASANA SOERONONDO",
+                    "gold": 12,
+                    "silver": 5,
+                    "bronze": 6
+                },
+                {
+                    "rank": 9,
+                    "contingent": "IPSI SMABA",
+                    "gold": 9,
+                    "silver": 8,
+                    "bronze": 2
+                },
+                {
+                    "rank": 10,
+                    "contingent": "AKADEMI SILAT IMAM SOEDJA'I",
+                    "gold": 9,
+                    "silver": 6,
+                    "bronze": 2
+                },
+                {
+                    "rank": 11,
+                    "contingent": "MA ALISHLAH",
+                    "gold": 8,
+                    "silver": 9,
+                    "bronze": 0
+                },
+                {
+                    "rank": 12,
+                    "contingent": "MA MATHOLI'UL ANWAR",
+                    "gold": 8,
+                    "silver": 5,
+                    "bronze": 3
+                },
+                {
+                    "rank": 13,
+                    "contingent": "TERAJA",
+                    "gold": 8,
+                    "silver": 3,
+                    "bronze": 3
+                },
+                {
+                    "rank": 14,
+                    "contingent": "TAPAK SUCI BRONDONG",
+                    "gold": 7,
+                    "silver": 6,
+                    "bronze": 5
+                },
+                {
+                    "rank": 15,
+                    "contingent": "AL USWAH",
+                    "gold": 7,
+                    "silver": 4,
+                    "bronze": 6
+                },
+                {
+                    "rank": 16,
+                    "contingent": "TAPAK SUCI UM LAMONGAN",
+                    "gold": 7,
+                    "silver": 4,
+                    "bronze": 0
+                },
+                {
+                    "rank": 17,
+                    "contingent": "UPT SDN KEBONSARI 3 TUBAN KOTA",
+                    "gold": 7,
+                    "silver": 3,
+                    "bronze": 4
+                },
+                {
+                    "rank": 18,
+                    "contingent": "AL MUHIBBIN",
+                    "gold": 6,
+                    "silver": 3,
+                    "bronze": 2
+                },
+                {
+                    "rank": 19,
+                    "contingent": "PENCAK ORGANISASI PLUMPANG",
+                    "gold": 6,
+                    "silver": 2,
+                    "bronze": 2
+                },
+                {
+                    "rank": 20,
+                    "contingent": "SMA MUHAMMADIYAH 6 PACIRAN",
+                    "gold": 6,
+                    "silver": 1,
+                    "bronze": 2
+                },
+                {
+                    "rank": 21,
+                    "contingent": "PSM 548 KESATRIA SAKERA",
+                    "gold": 6,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 22,
+                    "contingent": "TAPAK SUCI SEKARAN",
+                    "gold": 5,
+                    "silver": 16,
+                    "bronze": 7
+                },
+                {
+                    "rank": 23,
+                    "contingent": "KONTINGEN IPSI BANGILAN",
+                    "gold": 5,
+                    "silver": 4,
+                    "bronze": 1
+                },
+                {
+                    "rank": 24,
+                    "contingent": "SMAWAS FIGTER",
+                    "gold": 5,
+                    "silver": 2,
+                    "bronze": 5
+                },
+                {
+                    "rank": 25,
+                    "contingent": "TS JUNIOR CLUB",
+                    "gold": 5,
+                    "silver": 2,
+                    "bronze": 2
+                },
+                {
+                    "rank": 26,
+                    "contingent": "SH TERATE DADAPAN",
+                    "gold": 5,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 27,
+                    "contingent": "TAPAK SUCI UNIT TEBLURU",
+                    "gold": 5,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 28,
+                    "contingent": "MMA FIGHTER",
+                    "gold": 4,
+                    "silver": 8,
+                    "bronze": 0
+                },
+                {
+                    "rank": 29,
+                    "contingent": "MAM 1 PACIRAN",
+                    "gold": 4,
+                    "silver": 7,
+                    "bronze": 1
+                },
+                {
+                    "rank": 30,
+                    "contingent": "SMAN 2 TARUNA PAMONG PRAJA JAWA TIMUR",
+                    "gold": 4,
+                    "silver": 5,
+                    "bronze": 0
+                },
+                {
+                    "rank": 31,
+                    "contingent": "BINPRES SEMUT ABANG",
+                    "gold": 4,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 32,
+                    "contingent": "PRSH KMP",
+                    "gold": 3,
+                    "silver": 8,
+                    "bronze": 5
+                },
+                {
+                    "rank": 33,
+                    "contingent": "PSHT MIS NARRATIVE QURAN",
+                    "gold": 3,
+                    "silver": 4,
+                    "bronze": 4
+                },
+                {
+                    "rank": 34,
+                    "contingent": "KONTINGEN SDIC ASSALAM",
+                    "gold": 3,
+                    "silver": 3,
+                    "bronze": 0
+                },
+                {
+                    "rank": 35,
+                    "contingent": "SD MUHAMMADIYAH 1 BABAT",
+                    "gold": 3,
+                    "silver": 2,
+                    "bronze": 0
+                },
+                {
+                    "rank": 36,
+                    "contingent": "JOKAM MANSHURIN",
+                    "gold": 3,
+                    "silver": 1,
+                    "bronze": 1
+                },
+                {
+                    "rank": 37,
+                    "contingent": "TAPAK SUCI PAYAMAN",
+                    "gold": 3,
+                    "silver": 0,
+                    "bronze": 2
+                },
+                {
+                    "rank": 38,
+                    "contingent": "MAN 1 TUBAN",
+                    "gold": 3,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 39,
+                    "contingent": "SMK PELAYARAN MUHAMMADIYAH",
+                    "gold": 2,
+                    "silver": 5,
+                    "bronze": 0
+                },
+                {
+                    "rank": 40,
+                    "contingent": "TRISKHDJ",
+                    "gold": 2,
+                    "silver": 5,
+                    "bronze": 0
+                },
+                {
+                    "rank": 41,
+                    "contingent": "PERSINAS ASAD TUBAN",
+                    "gold": 2,
+                    "silver": 4,
+                    "bronze": 0
+                },
+                {
+                    "rank": 42,
+                    "contingent": "PAGAR NUSA PP.ROUDLOTUL MUTA'ABBIDIN",
+                    "gold": 2,
+                    "silver": 3,
+                    "bronze": 2
+                },
+                {
+                    "rank": 43,
+                    "contingent": "DARUL ISLAM",
+                    "gold": 2,
+                    "silver": 2,
+                    "bronze": 0
+                },
+                {
+                    "rank": 44,
+                    "contingent": "PAC PAGAR NUSA SOKO",
+                    "gold": 2,
+                    "silver": 2,
+                    "bronze": 0
+                },
+                {
+                    "rank": 45,
+                    "contingent": "PSM JOMBANG",
+                    "gold": 2,
+                    "silver": 2,
+                    "bronze": 0
+                },
+                {
+                    "rank": 46,
+                    "contingent": "SMK MANBAIL FUTUH",
+                    "gold": 2,
+                    "silver": 2,
+                    "bronze": 0
+                },
+                {
+                    "rank": 47,
+                    "contingent": "UNISDA TEAM",
+                    "gold": 2,
+                    "silver": 1,
+                    "bronze": 1
+                },
+                {
+                    "rank": 48,
+                    "contingent": "ATLIT PSHWTM CAB. BOJONEGORO",
+                    "gold": 2,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 49,
+                    "contingent": "KARANGSAWO",
+                    "gold": 2,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 50,
+                    "contingent": "PONPES KARANGASEM",
+                    "gold": 2,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 51,
+                    "contingent": "SKANUSA FIGHTER CLUB",
+                    "gold": 2,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 52,
+                    "contingent": "MTS MUHAMMADIYAH 2 PALANG",
+                    "gold": 2,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 53,
+                    "contingent": "PAGAR NUSA LASEM",
+                    "gold": 2,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 54,
+                    "contingent": "CAKRA RAYA",
+                    "gold": 2,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 55,
+                    "contingent": "MAM 02 PONDOK MODERN PACIRA LAMONGAN",
+                    "gold": 2,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 56,
+                    "contingent": "SMK-TI MUHAMMADIYAH 11 PONDOK MODERN PACIRAN",
+                    "gold": 2,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 57,
+                    "contingent": "UNIVERSITAS SUNAN GRESIK (USG)",
+                    "gold": 2,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 58,
+                    "contingent": "ARPANSA DADAPAN",
+                    "gold": 1,
+                    "silver": 3,
+                    "bronze": 0
+                },
+                {
+                    "rank": 59,
+                    "contingent": "ITBT FIGHTER",
+                    "gold": 1,
+                    "silver": 3,
+                    "bronze": 0
+                },
+                {
+                    "rank": 60,
+                    "contingent": "MTS MUHAMMADIYAH 2 PONDOK KARANGASEM",
+                    "gold": 1,
+                    "silver": 2,
+                    "bronze": 3
+                },
+                {
+                    "rank": 61,
+                    "contingent": "GGA TUBAN",
+                    "gold": 1,
+                    "silver": 2,
+                    "bronze": 1
+                },
+                {
+                    "rank": 62,
+                    "contingent": "EL-SYID SILAT CLUB",
+                    "gold": 1,
+                    "silver": 2,
+                    "bronze": 0
+                },
+                {
+                    "rank": 63,
+                    "contingent": "GARUDA PAKSI",
+                    "gold": 1,
+                    "silver": 2,
+                    "bronze": 0
+                },
+                {
+                    "rank": 64,
+                    "contingent": "TUWIRI KULON",
+                    "gold": 1,
+                    "silver": 2,
+                    "bronze": 0
+                },
+                {
+                    "rank": 65,
+                    "contingent": "PAGARNUSA KECAMATAN WIDANG",
+                    "gold": 1,
+                    "silver": 1,
+                    "bronze": 2
+                },
+                {
+                    "rank": 66,
+                    "contingent": "SMPM 25 PACIRAN",
+                    "gold": 1,
+                    "silver": 1,
+                    "bronze": 1
+                },
+                {
+                    "rank": 67,
+                    "contingent": "MI AL MUBAROK",
+                    "gold": 1,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 68,
+                    "contingent": "SMA MAZRA'ATUL ULUM",
+                    "gold": 1,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 69,
+                    "contingent": "SMKN 1 BRONDONG",
+                    "gold": 1,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 70,
+                    "contingent": "SDN GUNUNG ANYAR",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 71,
+                    "contingent": "SMP AL AMIN PACIRAN",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 72,
+                    "contingent": "BYLENTA EQUESE",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 73,
+                    "contingent": "IKIP PGRI BOJONEGORO",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 74,
+                    "contingent": "KARANGASEM",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 75,
+                    "contingent": "MA NU MAZRO'ATUL ULUM PACIRAN",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 76,
+                    "contingent": "PLUMPANG SILAT CLUB",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 77,
+                    "contingent": "PONDOK MATAN DARUSSALAM DEMAK",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 78,
+                    "contingent": "SDIT AN NUUR SOKO KAB. TUBAN",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 79,
+                    "contingent": "SMA AL AMIN PACIRAN",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 80,
+                    "contingent": "SMAN 1 SUKODADI",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 81,
+                    "contingent": "SMK NU MAZRA'ATUL ULUM PACIRAN",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 82,
+                    "contingent": "TAPAK SUCI BANTUL TIMUR",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 83,
+                    "contingent": "TAPAK SUCI TUNGGUL",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 84,
+                    "contingent": "TKM MAZRA'ATUL ULUM 02 PACIRAN",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 85,
+                    "contingent": "ASSALAM TROPODO",
+                    "gold": 0,
+                    "silver": 9,
+                    "bronze": 0
+                },
+                {
+                    "rank": 86,
+                    "contingent": "PSHT AL KAUKAB",
+                    "gold": 0,
+                    "silver": 5,
+                    "bronze": 0
+                },
+                {
+                    "rank": 87,
+                    "contingent": "LENTA EQUES",
+                    "gold": 0,
+                    "silver": 4,
+                    "bronze": 0
+                },
+                {
+                    "rank": 88,
+                    "contingent": "SBS SILAT CLUB",
+                    "gold": 0,
+                    "silver": 4,
+                    "bronze": 0
+                },
+                {
+                    "rank": 89,
+                    "contingent": "KI DJIETOE CAWANG",
+                    "gold": 0,
+                    "silver": 3,
+                    "bronze": 0
+                },
+                {
+                    "rank": 90,
+                    "contingent": "MAUNG SILAT",
+                    "gold": 0,
+                    "silver": 3,
+                    "bronze": 0
+                },
+                {
+                    "rank": 91,
+                    "contingent": "PPS CIMACAN JAYA MBP",
+                    "gold": 0,
+                    "silver": 3,
+                    "bronze": 0
+                },
+                {
+                    "rank": 92,
+                    "contingent": "PUSAKA DOMAS CAHAYA MEKAR",
+                    "gold": 0,
+                    "silver": 3,
+                    "bronze": 0
+                },
+                {
+                    "rank": 93,
+                    "contingent": "SILAT GHUROBA CLUB",
+                    "gold": 0,
+                    "silver": 3,
+                    "bronze": 0
+                },
+                {
+                    "rank": 94,
+                    "contingent": "TK 'AISYIYAH BUSTANUL ATHFAL BULUBRANGSI",
+                    "gold": 0,
+                    "silver": 3,
+                    "bronze": 0
+                },
+                {
+                    "rank": 95,
+                    "contingent": "UNIVERSITAS PGRI RONGGOLAWE TUBAN",
+                    "gold": 0,
+                    "silver": 3,
+                    "bronze": 0
+                },
+                {
+                    "rank": 96,
+                    "contingent": "TS SURABAYA BARAT",
+                    "gold": 0,
+                    "silver": 2,
+                    "bronze": 2
+                },
+                {
+                    "rank": 97,
+                    "contingent": "UINSA",
+                    "gold": 0,
+                    "silver": 2,
+                    "bronze": 1
+                },
+                {
+                    "rank": 98,
+                    "contingent": "RAKSA BUDHI KARTIM",
+                    "gold": 0,
+                    "silver": 2,
+                    "bronze": 0
+                },
+                {
+                    "rank": 99,
+                    "contingent": "TAPAK SUCI UMRI",
+                    "gold": 0,
+                    "silver": 2,
+                    "bronze": 0
+                },
+                {
+                    "rank": 100,
+                    "contingent": "TRABAS SILAT CLUB",
+                    "gold": 0,
+                    "silver": 2,
+                    "bronze": 0
+                },
+                {
+                    "rank": 101,
+                    "contingent": "MI. MUHAMMADIYAH 03 WERU",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 3
+                },
+                {
+                    "rank": 102,
+                    "contingent": "MIN 2 LAMONGAN",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 1
+                },
+                {
+                    "rank": 103,
+                    "contingent": "111",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 104,
+                    "contingent": "AL-MAAHIRA IIBS MALANG",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 105,
+                    "contingent": "ARRISALAH SAMARINDA",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 106,
+                    "contingent": "BARAGA CAMP",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 107,
+                    "contingent": "BUMIWANGI CLUB",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 108,
+                    "contingent": "CEPEDI KUPANG",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 109,
+                    "contingent": "CEPEDI PENGKAB BENGKULU",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 110,
+                    "contingent": "IPSI MAZRA'ATUL ULUM",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 111,
+                    "contingent": "KINKSHTRID",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 112,
+                    "contingent": "MAUNG SILAT SILIWANGI",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 113,
+                    "contingent": "MBS 1 TULUNGAGUNG",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 114,
+                    "contingent": "MI GUNUNG ANYAR",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 115,
+                    "contingent": "PAGAR NUSA BULAK SUMUR",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 116,
+                    "contingent": "PAGAR NUSA DS. BRINGIN KEC. MONTONG",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 117,
+                    "contingent": "PAGAR NUSA MAMUJU TENGAH",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 118,
+                    "contingent": "PASHTERKA",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 119,
+                    "contingent": "PENCAK SILAT IPB",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 120,
+                    "contingent": "POLBANGTAN MALANG",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 121,
+                    "contingent": "PSHT BRONDONG",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 122,
+                    "contingent": "PSHT NURUL IMAN",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 123,
+                    "contingent": "PSWHTM RANTING WIDANG",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 124,
+                    "contingent": "RUMAH ZAKAT SENEN",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 125,
+                    "contingent": "SANGGAR RUMAH BABA",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 126,
+                    "contingent": "SD MUHAMMADIYAH 07",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 127,
+                    "contingent": "SMA NEGERI 106 JAKARTA",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 128,
+                    "contingent": "SMA WACHID HASYIM 5 SURABAYA",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 129,
+                    "contingent": "SMATA JAYA",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 130,
+                    "contingent": "SMK MUHAMMADIYAH 4 LAMONGAN",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 131,
+                    "contingent": "SMP N 1 TUBAN",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 132,
+                    "contingent": "SMPN 1 PATIANROWO",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 133,
+                    "contingent": "TABAH",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 134,
+                    "contingent": "TAPAK SUCI PMA",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 135,
+                    "contingent": "TERATAI KIDS CANDI SELA",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 136,
+                    "contingent": "UNIVERSITAS KH ABDUL WAHAB HASBULLAH",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 137,
+                    "contingent": "UNIVERSITAS NGUDI WALUYO",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 138,
+                    "contingent": "ZAMANI FIGHTER CLUB",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 139,
+                    "contingent": "ZAMANI FIGHTER CLUB BEKASI",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 140,
+                    "contingent": "PSHT RAYON LEMBOR",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 2
+                },
+                {
+                    "rank": 141,
+                    "contingent": "SMKN 3 BOJONEGORO",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 2
+                },
+                {
+                    "rank": 142,
+                    "contingent": "SMPM JIPAT",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 2
+                },
+                {
+                    "rank": 143,
+                    "contingent": "BEGAWAN FIGHTER",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 144,
+                    "contingent": "BUDI SEJATI",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 145,
+                    "contingent": "BUNGA ISLAM",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 146,
+                    "contingent": "DWS",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 147,
+                    "contingent": "INSTITUT ILMU KESEHATAN NAHDLOTUL ULAMA",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 148,
+                    "contingent": "KITA BISA PUSDIK BINMAS",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 149,
+                    "contingent": "MALUKU FIGHTER",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 150,
+                    "contingent": "MTSM 2 KARANGASEM PACIRAN LAMONGAN",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 151,
+                    "contingent": "PENDHITO WESI KUNING",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 152,
+                    "contingent": "SDN KEMLAGIGEDE",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 153,
+                    "contingent": "SMP NEGERI 1 PACIRAN",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 154,
+                    "contingent": "SMP NEGERI 184 JAKARTA TIMUR",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 155,
+                    "contingent": "UNIVERSITAS DIPONEGORO",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                }
+            ]
+        },
+        {
+            "key": "usia-dini",
+            "label": "Usia Dini (4 Jenjang)",
+            "full_title": "REKAPITULASI PEROLEHAN MEDALI KONTINGEN — GABUNGAN USIA DINI, USIA DINI 1, USIA DINI 2A & USIA DINI 2B",
+            "subtitle": "Gabungan 4 Jenjang Usia Dini (Semua Pertandingan)",
+            "printed_at": "22 Desember 2026, 14:41 WIB",
+            "pdf_path": "assets\/docs\/ronggolawe-tuban-2026\/rekap-medali-usia-dini.pdf",
+            "pdf_totals": {
+                "gold": 114,
+                "silver": 107,
+                "bronze": 70,
+                "total": 291
+            },
+            "rows": [
+                {
+                    "rank": 1,
+                    "contingent": "TERATE EL",
+                    "gold": 15,
+                    "silver": 5,
+                    "bronze": 4
+                },
+                {
+                    "rank": 2,
+                    "contingent": "PO TUBAN KOTA",
+                    "gold": 14,
+                    "silver": 19,
+                    "bronze": 12
+                },
+                {
+                    "rank": 3,
+                    "contingent": "TAPAK SUCI PIMDA 095",
+                    "gold": 12,
+                    "silver": 10,
+                    "bronze": 5
+                },
+                {
+                    "rank": 4,
+                    "contingent": "PO RENGEL",
+                    "gold": 12,
+                    "silver": 7,
+                    "bronze": 5
+                },
+                {
+                    "rank": 5,
+                    "contingent": "GESA ACADEMY",
+                    "gold": 9,
+                    "silver": 4,
+                    "bronze": 4
+                },
+                {
+                    "rank": 6,
+                    "contingent": "TAPAK SUCI BRONDONG",
+                    "gold": 6,
+                    "silver": 3,
+                    "bronze": 4
+                },
+                {
+                    "rank": 7,
+                    "contingent": "UPT SDN KEBONSARI 3 TUBAN KOTA",
+                    "gold": 6,
+                    "silver": 3,
+                    "bronze": 3
+                },
+                {
+                    "rank": 8,
+                    "contingent": "TERAJA",
+                    "gold": 6,
+                    "silver": 0,
+                    "bronze": 2
+                },
+                {
+                    "rank": 9,
+                    "contingent": "SASANA SOERONONDO",
+                    "gold": 5,
+                    "silver": 1,
+                    "bronze": 2
+                },
+                {
+                    "rank": 10,
+                    "contingent": "SMPN 1 SINGGAHAN",
+                    "gold": 4,
+                    "silver": 4,
+                    "bronze": 0
+                },
+                {
+                    "rank": 11,
+                    "contingent": "PSHT MIS NARRATIVE QURAN",
+                    "gold": 3,
+                    "silver": 4,
+                    "bronze": 4
+                },
+                {
+                    "rank": 12,
+                    "contingent": "KONTINGEN SDIC ASSALAM",
+                    "gold": 3,
+                    "silver": 3,
+                    "bronze": 0
+                },
+                {
+                    "rank": 13,
+                    "contingent": "SD MUHAMMADIYAH 1 BABAT",
+                    "gold": 3,
+                    "silver": 2,
+                    "bronze": 0
+                },
+                {
+                    "rank": 14,
+                    "contingent": "AKADEMI SILAT IMAM SOEDJA'I",
+                    "gold": 2,
+                    "silver": 3,
+                    "bronze": 0
+                },
+                {
+                    "rank": 15,
+                    "contingent": "BINPRES SEMUT ABANG",
+                    "gold": 2,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 16,
+                    "contingent": "TS JUNIOR CLUB",
+                    "gold": 2,
+                    "silver": 0,
+                    "bronze": 2
+                },
+                {
+                    "rank": 17,
+                    "contingent": "SMAWAS FIGTER",
+                    "gold": 2,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 18,
+                    "contingent": "PRSH KMP",
+                    "gold": 1,
+                    "silver": 4,
+                    "bronze": 2
+                },
+                {
+                    "rank": 19,
+                    "contingent": "PEJUANG PRESTASI",
+                    "gold": 1,
+                    "silver": 2,
+                    "bronze": 5
+                },
+                {
+                    "rank": 20,
+                    "contingent": "MI AL MUBAROK",
+                    "gold": 1,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 21,
+                    "contingent": "CAKRA RAYA",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 22,
+                    "contingent": "KONTINGEN IPSI BANGILAN",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 23,
+                    "contingent": "SDIT AN NUUR SOKO KAB. TUBAN",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 24,
+                    "contingent": "TAPAK SUCI UNIT TEBLURU",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 25,
+                    "contingent": "TKM MAZRA'ATUL ULUM 02 PACIRAN",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 26,
+                    "contingent": "ASSALAM TROPODO",
+                    "gold": 0,
+                    "silver": 4,
+                    "bronze": 0
+                },
+                {
+                    "rank": 27,
+                    "contingent": "SBS SILAT CLUB",
+                    "gold": 0,
+                    "silver": 4,
+                    "bronze": 0
+                },
+                {
+                    "rank": 28,
+                    "contingent": "TK 'AISYIYAH BUSTANUL ATHFAL BULUBRANGSI",
+                    "gold": 0,
+                    "silver": 3,
+                    "bronze": 0
+                },
+                {
+                    "rank": 29,
+                    "contingent": "TAPAK SUCI SEKARAN",
+                    "gold": 0,
+                    "silver": 2,
+                    "bronze": 4
+                },
+                {
+                    "rank": 30,
+                    "contingent": "TS SURABAYA BARAT",
+                    "gold": 0,
+                    "silver": 2,
+                    "bronze": 2
+                },
+                {
+                    "rank": 31,
+                    "contingent": "PSHT AL KAUKAB",
+                    "gold": 0,
+                    "silver": 2,
+                    "bronze": 0
+                },
+                {
+                    "rank": 32,
+                    "contingent": "PUSAKA DOMAS CAHAYA MEKAR",
+                    "gold": 0,
+                    "silver": 2,
+                    "bronze": 0
+                },
+                {
+                    "rank": 33,
+                    "contingent": "RAKSA BUDHI KARTIM",
+                    "gold": 0,
+                    "silver": 2,
+                    "bronze": 0
+                },
+                {
+                    "rank": 34,
+                    "contingent": "MI. MUHAMMADIYAH 03 WERU",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 3
+                },
+                {
+                    "rank": 35,
+                    "contingent": "MIN 2 LAMONGAN",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 1
+                },
+                {
+                    "rank": 36,
+                    "contingent": "MAUNG SILAT",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 37,
+                    "contingent": "MI GUNUNG ANYAR",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 38,
+                    "contingent": "PAGAR NUSA BULAK SUMUR",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 39,
+                    "contingent": "PASHTERKA",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 40,
+                    "contingent": "PPS CIMACAN JAYA MBP",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 41,
+                    "contingent": "RUMAH ZAKAT SENEN",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 42,
+                    "contingent": "SILAT GHUROBA CLUB",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 43,
+                    "contingent": "ZAMANI FIGHTER CLUB",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 44,
+                    "contingent": "AL MUHIBBIN",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 45,
+                    "contingent": "BUDI SEJATI",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 46,
+                    "contingent": "GGA TUBAN",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 47,
+                    "contingent": "PAGARNUSA KECAMATAN WIDANG",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 48,
+                    "contingent": "PENCAK ORGANISASI PLUMPANG",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 49,
+                    "contingent": "SDN KEMLAGIGEDE",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                }
+            ]
+        },
+        {
+            "key": "pra-remaja",
+            "label": "Pra Remaja",
+            "full_title": "REKAPITULASI PEROLEHAN MEDALI KONTINGEN — JENJANG PRA REMAJA (SEMUA PERTANDINGAN)",
+            "subtitle": "Jenjang Pra Remaja (Semua Pertandingan)",
+            "printed_at": "22 Desember 2026, 09:04 WIB",
+            "pdf_path": "assets\/docs\/ronggolawe-tuban-2026\/rekap-medali-pra-remaja.pdf",
+            "pdf_totals": {
+                "gold": 54,
+                "silver": 51,
+                "bronze": 58,
+                "total": 163
+            },
+            "rows": [
+                {
+                    "rank": 1,
+                    "contingent": "TAPAK SUCI PIMDA 095",
+                    "gold": 9,
+                    "silver": 8,
+                    "bronze": 10
+                },
+                {
+                    "rank": 2,
+                    "contingent": "AL USWAH",
+                    "gold": 7,
+                    "silver": 4,
+                    "bronze": 6
+                },
+                {
+                    "rank": 3,
+                    "contingent": "PO TUBAN KOTA",
+                    "gold": 7,
+                    "silver": 3,
+                    "bronze": 2
+                },
+                {
+                    "rank": 4,
+                    "contingent": "PO RENGEL",
+                    "gold": 7,
+                    "silver": 1,
+                    "bronze": 1
+                },
+                {
+                    "rank": 5,
+                    "contingent": "GESA ACADEMY",
+                    "gold": 3,
+                    "silver": 5,
+                    "bronze": 1
+                },
+                {
+                    "rank": 6,
+                    "contingent": "PENCAK ORGANISASI PLUMPANG",
+                    "gold": 3,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 7,
+                    "contingent": "AKADEMI SILAT IMAM SOEDJA'I",
+                    "gold": 2,
+                    "silver": 2,
+                    "bronze": 2
+                },
+                {
+                    "rank": 8,
+                    "contingent": "KONTINGEN IPSI BANGILAN",
+                    "gold": 2,
+                    "silver": 2,
+                    "bronze": 1
+                },
+                {
+                    "rank": 9,
+                    "contingent": "SMPN 1 SINGGAHAN",
+                    "gold": 2,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 10,
+                    "contingent": "MTS MUHAMMADIYAH 2 PALANG",
+                    "gold": 2,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 11,
+                    "contingent": "MTS MUHAMMADIYAH 2 PONDOK KARANGASEM",
+                    "gold": 1,
+                    "silver": 2,
+                    "bronze": 3
+                },
+                {
+                    "rank": 12,
+                    "contingent": "TS JUNIOR CLUB",
+                    "gold": 1,
+                    "silver": 2,
+                    "bronze": 0
+                },
+                {
+                    "rank": 13,
+                    "contingent": "SMPM 25 PACIRAN",
+                    "gold": 1,
+                    "silver": 1,
+                    "bronze": 1
+                },
+                {
+                    "rank": 14,
+                    "contingent": "DARUL ISLAM",
+                    "gold": 1,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 15,
+                    "contingent": "GGA TUBAN",
+                    "gold": 1,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 16,
+                    "contingent": "PEJUANG PRESTASI",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 10
+                },
+                {
+                    "rank": 17,
+                    "contingent": "SDN GUNUNG ANYAR",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 18,
+                    "contingent": "CAKRA RAYA",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 19,
+                    "contingent": "SMP AL AMIN PACIRAN",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 20,
+                    "contingent": "TAPAK SUCI TUNGGUL",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 21,
+                    "contingent": "TAPAK SUCI SEKARAN",
+                    "gold": 0,
+                    "silver": 6,
+                    "bronze": 2
+                },
+                {
+                    "rank": 22,
+                    "contingent": "LENTA EQUES",
+                    "gold": 0,
+                    "silver": 3,
+                    "bronze": 0
+                },
+                {
+                    "rank": 23,
+                    "contingent": "TAPAK SUCI BRONDONG",
+                    "gold": 0,
+                    "silver": 2,
+                    "bronze": 1
+                },
+                {
+                    "rank": 24,
+                    "contingent": "SMAWAS FIGTER",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 1
+                },
+                {
+                    "rank": 25,
+                    "contingent": "TERATE EL",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 1
+                },
+                {
+                    "rank": 26,
+                    "contingent": "111",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 27,
+                    "contingent": "KINKSHTRID",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 28,
+                    "contingent": "MAUNG SILAT SILIWANGI",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 29,
+                    "contingent": "SASANA SOERONONDO",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 30,
+                    "contingent": "SMPN 1 PATIANROWO",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 31,
+                    "contingent": "PRSH KMP",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 2
+                },
+                {
+                    "rank": 32,
+                    "contingent": "PSHT RAYON LEMBOR",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 2
+                },
+                {
+                    "rank": 33,
+                    "contingent": "SMPM JIPAT",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 2
+                },
+                {
+                    "rank": 34,
+                    "contingent": "JOKAM MANSHURIN",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 35,
+                    "contingent": "MALUKU FIGHTER",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 36,
+                    "contingent": "MTSM 2 KARANGASEM PACIRAN LAMONGAN",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 37,
+                    "contingent": "PENDHITO WESI KUNING",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 38,
+                    "contingent": "SMP NEGERI 1 PACIRAN",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 39,
+                    "contingent": "SMP NEGERI 184 JAKARTA TIMUR",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 40,
+                    "contingent": "UPT SDN KEBONSARI 3 TUBAN KOTA",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 41,
+                    "contingent": "TAPAK SUCI UNIT TEBLURU",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 0
+                }
+            ]
+        },
+        {
+            "key": "remaja",
+            "label": "Remaja & Prestasi",
+            "full_title": "REKAPITULASI PEROLEHAN MEDALI KONTINGEN — GABUNGAN REMAJA & REMAJA PRESTASI (2 JENJANG TERPILIH)",
+            "subtitle": "Gabungan Remaja Pemasalan & Remaja Prestasi (Semua Pertandingan)",
+            "printed_at": "22 Desember 2026, 15:49 WIB",
+            "pdf_path": "assets\/docs\/ronggolawe-tuban-2026\/rekap-medali-remaja.pdf",
+            "pdf_totals": {
+                "gold": 161,
+                "silver": 160,
+                "bronze": 36,
+                "total": 357
+            },
+            "rows": [
+                {
+                    "rank": 1,
+                    "contingent": "TAPAK SUCI PIMDA 095",
+                    "gold": 12,
+                    "silver": 3,
+                    "bronze": 2
+                },
+                {
+                    "rank": 2,
+                    "contingent": "IPSI SMABA",
+                    "gold": 9,
+                    "silver": 8,
+                    "bronze": 2
+                },
+                {
+                    "rank": 3,
+                    "contingent": "GESA ACADEMY",
+                    "gold": 9,
+                    "silver": 5,
+                    "bronze": 1
+                },
+                {
+                    "rank": 4,
+                    "contingent": "PEJUANG PRESTASI",
+                    "gold": 8,
+                    "silver": 11,
+                    "bronze": 1
+                },
+                {
+                    "rank": 5,
+                    "contingent": "MA ALISHLAH",
+                    "gold": 8,
+                    "silver": 9,
+                    "bronze": 0
+                },
+                {
+                    "rank": 6,
+                    "contingent": "MA MATHOLI'UL ANWAR",
+                    "gold": 8,
+                    "silver": 5,
+                    "bronze": 3
+                },
+                {
+                    "rank": 7,
+                    "contingent": "AL MUHIBBIN",
+                    "gold": 6,
+                    "silver": 3,
+                    "bronze": 1
+                },
+                {
+                    "rank": 8,
+                    "contingent": "SMA MUHAMMADIYAH 6 PACIRAN",
+                    "gold": 6,
+                    "silver": 1,
+                    "bronze": 2
+                },
+                {
+                    "rank": 9,
+                    "contingent": "SASANA SOERONONDO",
+                    "gold": 5,
+                    "silver": 2,
+                    "bronze": 1
+                },
+                {
+                    "rank": 10,
+                    "contingent": "SMPN 1 SINGGAHAN",
+                    "gold": 5,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 11,
+                    "contingent": "MMA FIGHTER",
+                    "gold": 4,
+                    "silver": 8,
+                    "bronze": 0
+                },
+                {
+                    "rank": 12,
+                    "contingent": "MAM 1 PACIRAN",
+                    "gold": 4,
+                    "silver": 7,
+                    "bronze": 1
+                },
+                {
+                    "rank": 13,
+                    "contingent": "TAPAK SUCI SEKARAN",
+                    "gold": 4,
+                    "silver": 7,
+                    "bronze": 1
+                },
+                {
+                    "rank": 14,
+                    "contingent": "SMAN 2 TARUNA PAMONG PRAJA JAWA TIMUR",
+                    "gold": 4,
+                    "silver": 5,
+                    "bronze": 0
+                },
+                {
+                    "rank": 15,
+                    "contingent": "PO TUBAN KOTA",
+                    "gold": 4,
+                    "silver": 2,
+                    "bronze": 0
+                },
+                {
+                    "rank": 16,
+                    "contingent": "AKADEMI SILAT IMAM SOEDJA'I",
+                    "gold": 4,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 17,
+                    "contingent": "JOKAM MANSHURIN",
+                    "gold": 3,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 18,
+                    "contingent": "TAPAK SUCI UNIT TEBLURU",
+                    "gold": 3,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 19,
+                    "contingent": "MAN 1 TUBAN",
+                    "gold": 3,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 20,
+                    "contingent": "SMK PELAYARAN MUHAMMADIYAH",
+                    "gold": 2,
+                    "silver": 5,
+                    "bronze": 0
+                },
+                {
+                    "rank": 21,
+                    "contingent": "TRISKHDJ",
+                    "gold": 2,
+                    "silver": 5,
+                    "bronze": 0
+                },
+                {
+                    "rank": 22,
+                    "contingent": "PAGAR NUSA PP.ROUDLOTUL MUTA'ABBIDIN",
+                    "gold": 2,
+                    "silver": 3,
+                    "bronze": 2
+                },
+                {
+                    "rank": 23,
+                    "contingent": "TERAJA",
+                    "gold": 2,
+                    "silver": 2,
+                    "bronze": 1
+                },
+                {
+                    "rank": 24,
+                    "contingent": "KONTINGEN IPSI BANGILAN",
+                    "gold": 2,
+                    "silver": 2,
+                    "bronze": 0
+                },
+                {
+                    "rank": 25,
+                    "contingent": "SMAWAS FIGTER",
+                    "gold": 2,
+                    "silver": 1,
+                    "bronze": 4
+                },
+                {
+                    "rank": 26,
+                    "contingent": "ATLIT PSHWTM CAB. BOJONEGORO",
+                    "gold": 2,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 27,
+                    "contingent": "KARANGSAWO",
+                    "gold": 2,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 28,
+                    "contingent": "PONPES KARANGASEM",
+                    "gold": 2,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 29,
+                    "contingent": "SH TERATE DADAPAN",
+                    "gold": 2,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 30,
+                    "contingent": "SKANUSA FIGHTER CLUB",
+                    "gold": 2,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 31,
+                    "contingent": "TAPAK SUCI PAYAMAN",
+                    "gold": 2,
+                    "silver": 0,
+                    "bronze": 2
+                },
+                {
+                    "rank": 32,
+                    "contingent": "BINPRES SEMUT ABANG",
+                    "gold": 2,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 33,
+                    "contingent": "MAM 02 PONDOK MODERN PACIRA LAMONGAN",
+                    "gold": 2,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 34,
+                    "contingent": "SMK-TI MUHAMMADIYAH 11 PONDOK MODERN PACIRAN",
+                    "gold": 2,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 35,
+                    "contingent": "TS JUNIOR CLUB",
+                    "gold": 2,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 36,
+                    "contingent": "PERSINAS ASAD TUBAN",
+                    "gold": 1,
+                    "silver": 4,
+                    "bronze": 0
+                },
+                {
+                    "rank": 37,
+                    "contingent": "ARPANSA DADAPAN",
+                    "gold": 1,
+                    "silver": 2,
+                    "bronze": 0
+                },
+                {
+                    "rank": 38,
+                    "contingent": "EL-SYID SILAT CLUB",
+                    "gold": 1,
+                    "silver": 2,
+                    "bronze": 0
+                },
+                {
+                    "rank": 39,
+                    "contingent": "SMK MANBAIL FUTUH",
+                    "gold": 1,
+                    "silver": 2,
+                    "bronze": 0
+                },
+                {
+                    "rank": 40,
+                    "contingent": "PO RENGEL",
+                    "gold": 1,
+                    "silver": 1,
+                    "bronze": 1
+                },
+                {
+                    "rank": 41,
+                    "contingent": "UNISDA TEAM",
+                    "gold": 1,
+                    "silver": 1,
+                    "bronze": 1
+                },
+                {
+                    "rank": 42,
+                    "contingent": "DARUL ISLAM",
+                    "gold": 1,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 43,
+                    "contingent": "ITBT FIGHTER",
+                    "gold": 1,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 44,
+                    "contingent": "PENCAK ORGANISASI PLUMPANG",
+                    "gold": 1,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 45,
+                    "contingent": "SMA MAZRA'ATUL ULUM",
+                    "gold": 1,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 46,
+                    "contingent": "SMKN 1 BRONDONG",
+                    "gold": 1,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 47,
+                    "contingent": "TUWIRI KULON",
+                    "gold": 1,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 48,
+                    "contingent": "PAGAR NUSA LASEM",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 49,
+                    "contingent": "KARANGASEM",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 50,
+                    "contingent": "MA NU MAZRO'ATUL ULUM PACIRAN",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 51,
+                    "contingent": "PLUMPANG SILAT CLUB",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 52,
+                    "contingent": "SMA AL AMIN PACIRAN",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 53,
+                    "contingent": "SMAN 1 SUKODADI",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 54,
+                    "contingent": "SMK NU MAZRA'ATUL ULUM PACIRAN",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 55,
+                    "contingent": "UPT SDN KEBONSARI 3 TUBAN KOTA",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 56,
+                    "contingent": "PRSH KMP",
+                    "gold": 0,
+                    "silver": 4,
+                    "bronze": 1
+                },
+                {
+                    "rank": 57,
+                    "contingent": "ASSALAM TROPODO",
+                    "gold": 0,
+                    "silver": 3,
+                    "bronze": 0
+                },
+                {
+                    "rank": 58,
+                    "contingent": "KI DJIETOE CAWANG",
+                    "gold": 0,
+                    "silver": 2,
+                    "bronze": 0
+                },
+                {
+                    "rank": 59,
+                    "contingent": "SILAT GHUROBA CLUB",
+                    "gold": 0,
+                    "silver": 2,
+                    "bronze": 0
+                },
+                {
+                    "rank": 60,
+                    "contingent": "TRABAS SILAT CLUB",
+                    "gold": 0,
+                    "silver": 2,
+                    "bronze": 0
+                },
+                {
+                    "rank": 61,
+                    "contingent": "PAGARNUSA KECAMATAN WIDANG",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 1
+                },
+                {
+                    "rank": 62,
+                    "contingent": "AL-MAAHIRA IIBS MALANG",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 63,
+                    "contingent": "BARAGA CAMP",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 64,
+                    "contingent": "CEPEDI KUPANG",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 65,
+                    "contingent": "GARUDA PAKSI",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 66,
+                    "contingent": "GGA TUBAN",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 67,
+                    "contingent": "IPSI MAZRA'ATUL ULUM",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 68,
+                    "contingent": "LENTA EQUES",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 69,
+                    "contingent": "MBS 1 TULUNGAGUNG",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 70,
+                    "contingent": "PAC PAGAR NUSA SOKO",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 71,
+                    "contingent": "PAGAR NUSA MAMUJU TENGAH",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 72,
+                    "contingent": "PPS CIMACAN JAYA MBP",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 73,
+                    "contingent": "PSHT AL KAUKAB",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 74,
+                    "contingent": "PSHT NURUL IMAN",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 75,
+                    "contingent": "PSWHTM RANTING WIDANG",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 76,
+                    "contingent": "PUSAKA DOMAS CAHAYA MEKAR",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 77,
+                    "contingent": "SANGGAR RUMAH BABA",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 78,
+                    "contingent": "SMA NEGERI 106 JAKARTA",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 79,
+                    "contingent": "SMA WACHID HASYIM 5 SURABAYA",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 80,
+                    "contingent": "SMATA JAYA",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 81,
+                    "contingent": "SMK MUHAMMADIYAH 4 LAMONGAN",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 82,
+                    "contingent": "SMP N 1 TUBAN",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 83,
+                    "contingent": "TABAH",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 84,
+                    "contingent": "TAPAK SUCI BRONDONG",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 85,
+                    "contingent": "TERATAI KIDS CANDI SELA",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 86,
+                    "contingent": "ZAMANI FIGHTER CLUB BEKASI",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 87,
+                    "contingent": "SMKN 3 BOJONEGORO",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 2
+                },
+                {
+                    "rank": 88,
+                    "contingent": "BEGAWAN FIGHTER",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 89,
+                    "contingent": "BUNGA ISLAM",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 90,
+                    "contingent": "DWS",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 91,
+                    "contingent": "SMP AL AMIN PACIRAN",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                }
+            ]
+        },
+        {
+            "key": "dewasa",
+            "label": "Dewasa & Prestasi",
+            "full_title": "REKAPITULASI PEROLEHAN MEDALI KONTINGEN — GABUNGAN DEWASA & DEWASA PRESTASI (2 JENJANG TERPILIH)",
+            "subtitle": "Gabungan Dewasa Pemasalan & Dewasa Prestasi (Semua Pertandingan)",
+            "printed_at": "22 Desember 2026, 16:11 WIB",
+            "pdf_path": "assets\/docs\/ronggolawe-tuban-2026\/rekap-medali-dewasa.pdf",
+            "pdf_totals": {
+                "gold": 53,
+                "silver": 49,
+                "bronze": 7,
+                "total": 109
+            },
+            "rows": [
+                {
+                    "rank": 1,
+                    "contingent": "TAPAK SUCI UM LAMONGAN",
+                    "gold": 7,
+                    "silver": 4,
+                    "bronze": 0
+                },
+                {
+                    "rank": 2,
+                    "contingent": "PSM 548 KESATRIA SAKERA",
+                    "gold": 6,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 3,
+                    "contingent": "SH TERATE DADAPAN",
+                    "gold": 3,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 4,
+                    "contingent": "TAPAK SUCI PIMDA 095",
+                    "gold": 2,
+                    "silver": 3,
+                    "bronze": 0
+                },
+                {
+                    "rank": 5,
+                    "contingent": "PEJUANG PRESTASI",
+                    "gold": 2,
+                    "silver": 2,
+                    "bronze": 0
+                },
+                {
+                    "rank": 6,
+                    "contingent": "PSM JOMBANG",
+                    "gold": 2,
+                    "silver": 2,
+                    "bronze": 0
+                },
+                {
+                    "rank": 7,
+                    "contingent": "SASANA SOERONONDO",
+                    "gold": 2,
+                    "silver": 1,
+                    "bronze": 3
+                },
+                {
+                    "rank": 8,
+                    "contingent": "PAC PAGAR NUSA SOKO",
+                    "gold": 2,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 9,
+                    "contingent": "PENCAK ORGANISASI PLUMPANG",
+                    "gold": 2,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 10,
+                    "contingent": "GESA ACADEMY",
+                    "gold": 2,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 11,
+                    "contingent": "PO RENGEL",
+                    "gold": 2,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 12,
+                    "contingent": "PRSH KMP",
+                    "gold": 2,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 13,
+                    "contingent": "UNIVERSITAS SUNAN GRESIK (USG)",
+                    "gold": 2,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 14,
+                    "contingent": "GARUDA PAKSI",
+                    "gold": 1,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 15,
+                    "contingent": "TAPAK SUCI SEKARAN",
+                    "gold": 1,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 16,
+                    "contingent": "AKADEMI SILAT IMAM SOEDJA'I",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 17,
+                    "contingent": "BYLENTA EQUESE",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 18,
+                    "contingent": "IKIP PGRI BOJONEGORO",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 19,
+                    "contingent": "PAGAR NUSA LASEM",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 20,
+                    "contingent": "PAGARNUSA KECAMATAN WIDANG",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 21,
+                    "contingent": "PERSINAS ASAD TUBAN",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 22,
+                    "contingent": "PONDOK MATAN DARUSSALAM DEMAK",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 23,
+                    "contingent": "SMAWAS FIGTER",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 24,
+                    "contingent": "SMK MANBAIL FUTUH",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 25,
+                    "contingent": "SMPN 1 SINGGAHAN",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 26,
+                    "contingent": "TAPAK SUCI BANTUL TIMUR",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 27,
+                    "contingent": "TAPAK SUCI BRONDONG",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 28,
+                    "contingent": "TAPAK SUCI PAYAMAN",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 29,
+                    "contingent": "TAPAK SUCI UNIT TEBLURU",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 30,
+                    "contingent": "UNISDA TEAM",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 31,
+                    "contingent": "UNIVERSITAS PGRI RONGGOLAWE TUBAN",
+                    "gold": 0,
+                    "silver": 3,
+                    "bronze": 0
+                },
+                {
+                    "rank": 32,
+                    "contingent": "UINSA",
+                    "gold": 0,
+                    "silver": 2,
+                    "bronze": 1
+                },
+                {
+                    "rank": 33,
+                    "contingent": "ASSALAM TROPODO",
+                    "gold": 0,
+                    "silver": 2,
+                    "bronze": 0
+                },
+                {
+                    "rank": 34,
+                    "contingent": "ITBT FIGHTER",
+                    "gold": 0,
+                    "silver": 2,
+                    "bronze": 0
+                },
+                {
+                    "rank": 35,
+                    "contingent": "MAUNG SILAT",
+                    "gold": 0,
+                    "silver": 2,
+                    "bronze": 0
+                },
+                {
+                    "rank": 36,
+                    "contingent": "PSHT AL KAUKAB",
+                    "gold": 0,
+                    "silver": 2,
+                    "bronze": 0
+                },
+                {
+                    "rank": 37,
+                    "contingent": "TAPAK SUCI UMRI",
+                    "gold": 0,
+                    "silver": 2,
+                    "bronze": 0
+                },
+                {
+                    "rank": 38,
+                    "contingent": "ARPANSA DADAPAN",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 39,
+                    "contingent": "ARRISALAH SAMARINDA",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 40,
+                    "contingent": "BUMIWANGI CLUB",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 41,
+                    "contingent": "CEPEDI PENGKAB BENGKULU",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 42,
+                    "contingent": "KI DJIETOE CAWANG",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 43,
+                    "contingent": "PAGAR NUSA DS. BRINGIN KEC. MONTONG",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 44,
+                    "contingent": "PENCAK SILAT IPB",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 45,
+                    "contingent": "PO TUBAN KOTA",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 46,
+                    "contingent": "POLBANGTAN MALANG",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 47,
+                    "contingent": "PPS CIMACAN JAYA MBP",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 48,
+                    "contingent": "PSHT BRONDONG",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 49,
+                    "contingent": "SD MUHAMMADIYAH 07",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 50,
+                    "contingent": "TAPAK SUCI PMA",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 51,
+                    "contingent": "TERAJA",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 52,
+                    "contingent": "TUWIRI KULON",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 53,
+                    "contingent": "UNIVERSITAS KH ABDUL WAHAB HASBULLAH",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 54,
+                    "contingent": "UNIVERSITAS NGUDI WALUYO",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 55,
+                    "contingent": "INSTITUT ILMU KESEHATAN NAHDLOTUL ULAMA",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 56,
+                    "contingent": "KITA BISA PUSDIK BINMAS",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 57,
+                    "contingent": "UNIVERSITAS DIPONEGORO",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                }
+            ]
+        }
+    ]
+}

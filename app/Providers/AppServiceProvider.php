@@ -61,6 +61,58 @@ class AppServiceProvider extends ServiceProvider
                 report($e);
             }
         }
+
+        // One-time sync for Ronggolawe Tuban 2026 official multi-jenjang medal standings & 5 PDFs
+        $ronggolaweFlag = storage_path('app/.sync_ronggolawe_medals_2026_v1');
+        if (!file_exists($ronggolaweFlag)) {
+            try {
+                $this->syncRonggolaweMedals2026();
+                @mkdir(dirname($ronggolaweFlag), 0755, true);
+                @file_put_contents($ronggolaweFlag, date('c'));
+            } catch (Throwable $e) {
+                report($e);
+            }
+        }
+    }
+
+    private function syncRonggolaweMedals2026(): void
+    {
+        if (!Schema::hasTable('events')) {
+            return;
+        }
+        $jsonPath = database_path('seeders/ronggolawe_tuban_2026_medals.json');
+        if (!file_exists($jsonPath)) {
+            return;
+        }
+        $rekap = json_decode((string) file_get_contents($jsonPath), true);
+        if (!is_array($rekap)) {
+            return;
+        }
+
+        $ev = DB::table('events')->where('slug', 'ronggolawe-tuban-2026')->first();
+        if (!$ev) {
+            return;
+        }
+
+        $docs = json_decode((string) ($ev->documents ?? '{}'), true);
+        if (!is_array($docs)) {
+            $docs = [];
+        }
+        $docs['archive_medal_rekap'] = $rekap;
+        $docs['medal_files'] = [
+            ['label' => 'Rekap Medali Keseluruhan (Overall — 155 Kontingen)', 'path' => 'assets/docs/ronggolawe-tuban-2026/rekap-medali-keseluruhan-overall.pdf', 'ext' => 'PDF', 'size_kb' => 3430],
+            ['label' => 'Rekap Medali Usia Dini (4 Jenjang)', 'path' => 'assets/docs/ronggolawe-tuban-2026/rekap-medali-usia-dini.pdf', 'ext' => 'PDF', 'size_kb' => 1300],
+            ['label' => 'Rekap Medali Pra Remaja', 'path' => 'assets/docs/ronggolawe-tuban-2026/rekap-medali-pra-remaja.pdf', 'ext' => 'PDF', 'size_kb' => 1101],
+            ['label' => 'Rekap Medali Remaja & Remaja Prestasi', 'path' => 'assets/docs/ronggolawe-tuban-2026/rekap-medali-remaja.pdf', 'ext' => 'PDF', 'size_kb' => 2117],
+            ['label' => 'Rekap Medali Dewasa & Dewasa Prestasi', 'path' => 'assets/docs/ronggolawe-tuban-2026/rekap-medali-dewasa.pdf', 'ext' => 'PDF', 'size_kb' => 1473],
+        ];
+
+        DB::table('events')->where('id', $ev->id)->update([
+            'status' => 'finished',
+            'status_label' => 'Selesai',
+            'documents' => json_encode($docs, JSON_UNESCAPED_UNICODE),
+            'updated_at' => now(),
+        ]);
     }
 
     private function syncPopdaJepara2026(): void

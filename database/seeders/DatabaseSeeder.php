@@ -636,6 +636,29 @@ class DatabaseSeeder extends Seeder
             }
         }
 
+        // 4h. Import Official Multi-Jenjang Medal Rekap for RONGGOLAWE TUBAN 2026
+        $ronggolaweMedalPath = database_path('seeders/ronggolawe_tuban_2026_medals.json');
+        if (file_exists($ronggolaweMedalPath)) {
+            $rmData = json_decode(file_get_contents($ronggolaweMedalPath), true);
+            $rmEv = Event::where('slug', 'ronggolawe-tuban-2026')->first();
+            if ($rmEv && is_array($rmData)) {
+                $docs = is_array($rmEv->documents) ? $rmEv->documents : [];
+                $docs['archive_medal_rekap'] = $rmData;
+                $docs['medal_files'] = [
+                    ['label' => 'Rekap Medali Keseluruhan (Overall — 155 Kontingen)', 'path' => 'assets/docs/ronggolawe-tuban-2026/rekap-medali-keseluruhan-overall.pdf', 'ext' => 'PDF', 'size_kb' => 3430],
+                    ['label' => 'Rekap Medali Usia Dini (4 Jenjang)', 'path' => 'assets/docs/ronggolawe-tuban-2026/rekap-medali-usia-dini.pdf', 'ext' => 'PDF', 'size_kb' => 1300],
+                    ['label' => 'Rekap Medali Pra Remaja', 'path' => 'assets/docs/ronggolawe-tuban-2026/rekap-medali-pra-remaja.pdf', 'ext' => 'PDF', 'size_kb' => 1101],
+                    ['label' => 'Rekap Medali Remaja & Remaja Prestasi', 'path' => 'assets/docs/ronggolawe-tuban-2026/rekap-medali-remaja.pdf', 'ext' => 'PDF', 'size_kb' => 2117],
+                    ['label' => 'Rekap Medali Dewasa & Dewasa Prestasi', 'path' => 'assets/docs/ronggolawe-tuban-2026/rekap-medali-dewasa.pdf', 'ext' => 'PDF', 'size_kb' => 1473],
+                ];
+                $rmEv->update([
+                    'status' => 'finished',
+                    'status_label' => 'Selesai',
+                    'documents' => $docs,
+                ]);
+            }
+        }
+
         // 5. Akun Portal (RBAC): Super Admin, Admin 1 Event, Official — GANTI KATA SANDI SEBELUM PRODUKSI!
         $accounts = [
             ['name' => 'Super Admin 818', 'email' => 'superadmin@818project.com', 'password' => 'Super818#2026', 'role' => 'super_admin', 'phone' => '081575998118'],
