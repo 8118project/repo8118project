@@ -252,6 +252,7 @@ class PortalController extends Controller
         $jenjangFilter = trim((string) $request->query('jenjang', 'all'));
         $categoryFilter = trim((string) $request->query('category', 'all'));
         $genderFilter = trim((string) $request->query('gender', 'all'));
+        $compTypeFilter = trim((string) $request->query('competition_type', 'all'));
 
         if ($statusFilter !== 'all' && $statusFilter !== '') {
             $regQuery->where('status', $statusFilter);
@@ -267,6 +268,9 @@ class PortalController extends Controller
         }
         if ($genderFilter !== 'all' && $genderFilter !== '') {
             $regQuery->where('gender', $genderFilter);
+        }
+        if ($compTypeFilter !== 'all' && $compTypeFilter !== '') {
+            $regQuery->where('competition_type', $compTypeFilter);
         }
 
         $registrations = $regQuery->get();
@@ -400,6 +404,7 @@ class PortalController extends Controller
             'jenjangFilter' => $jenjangFilter,
             'categoryFilter' => $categoryFilter,
             'genderFilter' => $genderFilter,
+            'compTypeFilter' => $compTypeFilter,
             'filterJenjangs' => $filterJenjangs,
             'filterCategories' => $filterCategories,
             'distJenjang' => $distJenjang,
@@ -447,7 +452,10 @@ class PortalController extends Controller
             'gender' => 'required|in:Putra,Putri',
             'jenjang' => 'required|string|max:80',
             'class_name' => 'required|string|max:120',
+            'competition_type' => 'nullable|string|max:40',
             'weight' => 'nullable|string|max:30',
+            'height' => 'nullable|string|max:30',
+            'age' => 'nullable|string|max:30',
             'birth_date' => 'nullable|string|max:30',
             'school' => 'nullable|string|max:140',
             'contingent' => 'nullable|string|max:140',
@@ -479,6 +487,11 @@ class PortalController extends Controller
             ? $user->contingent
             : trim((string) ($data['contingent'] ?: 'Kontingen 818'));
 
+        $ageVal = trim((string) ($data['age'] ?? ''));
+        if ($ageVal === '' && !empty($data['birth_date']) && ($ts = strtotime($data['birth_date'])) !== false) {
+            $ageVal = (string) max(0, (int) date('Y') - (int) date('Y', $ts));
+        }
+
         $feeAmount = $ev->feeForCategory($data['category']);
         $isPaidNow = $user->isSuperAdmin() && $request->boolean('mark_paid');
         $paidAmount = $isPaidNow ? $feeAmount : 0;
@@ -495,7 +508,10 @@ class PortalController extends Controller
             'gender' => $data['gender'],
             'jenjang' => $data['jenjang'],
             'class_name' => $data['class_name'],
+            'competition_type' => strtoupper(trim((string) ($data['competition_type'] ?: 'PEMASALAN'))),
             'weight' => $data['weight'] ?? null,
+            'height' => $data['height'] ?? null,
+            'age' => $ageVal !== '' ? $ageVal : null,
             'birth_date' => $data['birth_date'] ?? null,
             'school' => $data['school'] ?? null,
             'payment_proof' => $proofPath,
@@ -535,7 +551,10 @@ class PortalController extends Controller
             'gender' => 'required|in:Putra,Putri',
             'jenjang' => 'required|string|max:80',
             'class_name' => 'required|string|max:120',
+            'competition_type' => 'nullable|string|max:40',
             'weight' => 'nullable|string|max:30',
+            'height' => 'nullable|string|max:30',
+            'age' => 'nullable|string|max:30',
             'birth_date' => 'nullable|string|max:30',
             'school' => 'nullable|string|max:140',
             'payment_proof' => 'nullable|file|mimes:jpg,jpeg,png,webp,pdf|max:4096',
@@ -559,13 +578,21 @@ class PortalController extends Controller
             }
         }
 
+        $ageVal = trim((string) ($data['age'] ?? ''));
+        if ($ageVal === '' && !empty($data['birth_date']) && ($ts = strtotime($data['birth_date'])) !== false) {
+            $ageVal = (string) max(0, (int) date('Y') - (int) date('Y', $ts));
+        }
+
         $updates = [
             'name' => strtoupper(trim($data['name'])),
             'category' => $data['category'],
             'gender' => $data['gender'],
             'jenjang' => $data['jenjang'],
             'class_name' => $data['class_name'],
+            'competition_type' => strtoupper(trim((string) ($data['competition_type'] ?: ($reg->competition_type ?: 'PEMASALAN')))),
             'weight' => $data['weight'] ?? null,
+            'height' => $data['height'] ?? null,
+            'age' => $ageVal !== '' ? $ageVal : null,
             'birth_date' => $data['birth_date'] ?? null,
             'school' => $data['school'] ?? null,
             'fee_amount' => $newFee,
@@ -803,11 +830,15 @@ class PortalController extends Controller
             if (empty($classes)) {
                 $classes = [$name];
             }
-            $categories[] = [
+            $entry = [
                 'name' => $name,
                 'fee' => $fee,
                 'classes' => $classes,
             ];
+            if (!empty($cat['classes_by_jenjang']) && is_array($cat['classes_by_jenjang'])) {
+                $entry['classes_by_jenjang'] = $cat['classes_by_jenjang'];
+            }
+            $categories[] = $entry;
             $lower = strtolower($name);
             if ($firstTandingFee === null && str_contains($lower, 'tanding')) {
                 $firstTandingFee = $fee;
@@ -821,12 +852,14 @@ class PortalController extends Controller
             return redirect()->route('dashboard', ['tab' => 'reg-config'])->withErrors(['config_json' => 'Minimal harus ada 1 jenjang dan 1 kategori.']);
         }
 
+        $compTypes = array_values(array_filter(array_map(fn ($x) => strtoupper(trim((string) $x)), (array) ($decoded['competition_types'] ?? ['PEMASALAN', 'PRESTASI']))));
         $allowedDocs = ['photo', 'akta', 'ktp', 'health', 'parent_consent'];
         $requiredDocs = array_values(array_intersect($allowedDocs, (array) ($decoded['required_docs'] ?? [])));
 
         $docs = is_array($ev->documents) ? $ev->documents : [];
         $docs['reg_config'] = [
             'jenjang' => $jenjang,
+            'competition_types' => !empty($compTypes) ? $compTypes : ['PEMASALAN', 'PRESTASI'],
             'categories' => $categories,
             'required_docs' => $requiredDocs,
         ];
@@ -863,9 +896,9 @@ class PortalController extends Controller
         return response()->stream(function () use ($sampleJenjang, $sampleCat1, $sampleClass1, $sampleCat2, $sampleClass2) {
             $out = fopen('php://output', 'w');
             fprintf($out, chr(0xEF) . chr(0xBB) . chr(0xBF));
-            fputcsv($out, ['Nama Atlet', 'Kategori', 'Gender', 'Jenjang', 'Kelas', 'Berat (kg)', 'Tgl Lahir (YYYY-MM-DD)', 'Sekolah / Instansi']);
-            fputcsv($out, ['BUDI SANTOSO', $sampleCat1, 'Putra', $sampleJenjang, $sampleClass1, '45', '2011-05-12', 'SMPN 1 JEPARA']);
-            fputcsv($out, ['SITI AISYAH', $sampleCat2, 'Putri', $sampleJenjang, $sampleClass2, '42', '2011-08-20', 'SMPN 1 JEPARA']);
+            fputcsv($out, ['NO', 'KONTINGEN', 'NAMA', 'TGL LAHIR', 'UMUR', 'TINGGI', 'BERAT', 'JENIS KELAMIN', 'KATEGORI TINGKAT PENDIDIKAN', 'KATEGORI LOMBA', 'KATEGORI KELAS', 'PEMASALAN/PRESTASI']);
+            fputcsv($out, [1, 'KONTINGEN CONTOH', 'BUDI SANTOSO', '2011-05-12', '15 TAHUN', '165 CM', '52 KG', 'LAKI - LAKI', $sampleJenjang, $sampleCat1, $sampleClass1, 'PEMASALAN']);
+            fputcsv($out, [2, 'KONTINGEN CONTOH', 'SITI AISYAH', '2011-08-20', '15 TAHUN', '156 CM', '47 KG', 'PEREMPUAN', $sampleJenjang, $sampleCat2, $sampleClass2, 'PRESTASI']);
             fclose($out);
         }, 200, $headers);
     }
@@ -891,7 +924,7 @@ class PortalController extends Controller
             return redirect()->route('dashboard', ['tab' => 'add'])->with('toast', 'Pendaftaran untuk event ini sudah ditutup.');
         }
 
-        $contingentName = $user->isOfficial() && !empty($user->contingent)
+        $defaultContingent = $user->isOfficial() && !empty($user->contingent)
             ? $user->contingent
             : trim((string) ($data['contingent'] ?: 'Kontingen 818'));
 
@@ -903,6 +936,9 @@ class PortalController extends Controller
         }
 
         $delim = substr_count($lines[0], ';') > substr_count($lines[0], ',') ? ';' : ',';
+        $headerCols = array_map(fn ($h) => strtoupper(trim((string) $h)), str_getcsv($lines[0], $delim));
+        $isDataUtamaFormat = in_array('KONTINGEN', $headerCols, true) || in_array('TINGGI', $headerCols, true) || in_array('KATEGORI LOMBA', $headerCols, true);
+
         $imported = 0;
         $totalFeeAdded = 0;
 
@@ -910,18 +946,42 @@ class PortalController extends Controller
             $line = trim($lines[$i]);
             if ($line === '') continue;
             $cols = str_getcsv($line, $delim);
-            $name = strtoupper(trim((string) ($cols[0] ?? '')));
-            if ($name === '') continue;
 
-            $category = trim((string) ($cols[1] ?? 'Tanding')) ?: 'Tanding';
-            $genderRaw = strtolower(trim((string) ($cols[2] ?? 'Putra')));
-            $gender = str_contains($genderRaw, 'putri') || $genderRaw === 'p' || $genderRaw === 'f' ? 'Putri' : 'Putra';
-            $jenjang = trim((string) ($cols[3] ?? 'Remaja')) ?: 'Remaja';
-            $className = trim((string) ($cols[4] ?? 'Kelas A')) ?: 'Kelas A';
-            $weight = trim((string) ($cols[5] ?? '')) ?: null;
-            $birthDate = trim((string) ($cols[6] ?? '')) ?: null;
-            $school = trim((string) ($cols[7] ?? '')) ?: null;
+            if ($isDataUtamaFormat) {
+                // Format DATA UTAMA: NO | KONTINGEN | NAMA | TGL LAHIR | UMUR | TINGGI | BERAT | JENIS KELAMIN | KATEGORI TINGKAT PENDIDIKAN | KATEGORI LOMBA | KATEGORI KELAS | PEMASALAN/PRESTASI
+                $offset = (strtoupper(trim((string) ($headerCols[0] ?? ''))) === 'NO') ? 1 : 0;
+                $rowKont = trim((string) ($cols[$offset] ?? ''));
+                $name = strtoupper(trim((string) ($cols[$offset + 1] ?? '')));
+                if ($name === '') continue;
+                $birthDate = trim((string) ($cols[$offset + 2] ?? '')) ?: null;
+                $age = trim((string) ($cols[$offset + 3] ?? '')) ?: null;
+                $height = trim((string) ($cols[$offset + 4] ?? '')) ?: null;
+                $weight = trim((string) ($cols[$offset + 5] ?? '')) ?: null;
+                $genderRaw = strtolower(trim((string) ($cols[$offset + 6] ?? 'Putra')));
+                $jenjang = trim((string) ($cols[$offset + 7] ?? 'REMAJA / SMA (14-17 TAHUN)')) ?: 'REMAJA / SMA (14-17 TAHUN)';
+                $category = trim((string) ($cols[$offset + 8] ?? 'TANDING')) ?: 'TANDING';
+                $className = trim((string) ($cols[$offset + 9] ?? 'A')) ?: 'A';
+                $compType = strtoupper(trim((string) ($cols[$offset + 10] ?? 'PEMASALAN'))) ?: 'PEMASALAN';
+                $contingentName = ($user->isSuperAdmin() && $rowKont !== '') ? $rowKont : $defaultContingent;
+                $school = null;
+            } else {
+                // Legacy 8-column format
+                $name = strtoupper(trim((string) ($cols[0] ?? '')));
+                if ($name === '') continue;
+                $category = trim((string) ($cols[1] ?? 'TANDING')) ?: 'TANDING';
+                $genderRaw = strtolower(trim((string) ($cols[2] ?? 'Putra')));
+                $jenjang = trim((string) ($cols[3] ?? 'Remaja')) ?: 'Remaja';
+                $className = trim((string) ($cols[4] ?? 'Kelas A')) ?: 'Kelas A';
+                $weight = trim((string) ($cols[5] ?? '')) ?: null;
+                $birthDate = trim((string) ($cols[6] ?? '')) ?: null;
+                $school = trim((string) ($cols[7] ?? '')) ?: null;
+                $age = null;
+                $height = null;
+                $compType = 'PEMASALAN';
+                $contingentName = $defaultContingent;
+            }
 
+            $gender = (str_contains($genderRaw, 'putri') || str_contains($genderRaw, 'perempuan') || $genderRaw === 'p' || $genderRaw === 'f') ? 'Putri' : 'Putra';
             $feeAmount = $ev->feeForCategory($category);
             $totalFeeAdded += $feeAmount;
 
@@ -936,7 +996,10 @@ class PortalController extends Controller
                 'gender' => $gender,
                 'jenjang' => $jenjang,
                 'class_name' => $className,
+                'competition_type' => $compType,
                 'weight' => $weight,
+                'height' => $height,
+                'age' => $age,
                 'birth_date' => $birthDate,
                 'school' => $school,
                 'fee_amount' => $feeAmount,
@@ -1029,7 +1092,7 @@ class PortalController extends Controller
             $q->where('event_slug', $request->query('event'));
             $filename .= '_' . $request->query('event');
         }
-        foreach (['status', 'payment_status', 'jenjang', 'category', 'gender'] as $flt) {
+        foreach (['status', 'payment_status', 'jenjang', 'category', 'gender', 'competition_type'] as $flt) {
             $val = trim((string) $request->query($flt, 'all'));
             if ($val !== 'all' && $val !== '') {
                 $q->where($flt, $val);
@@ -1045,10 +1108,32 @@ class PortalController extends Controller
         return response()->stream(function () use ($rows) {
             $out = fopen('php://output', 'w');
             fprintf($out, chr(0xEF) . chr(0xBB) . chr(0xBF));
-            fputcsv($out, ['QR Code', 'Nama Atlet', 'Kontingen', 'Event', 'Kategori', 'Gender', 'Jenjang', 'Kelas', 'Berat', 'Tgl Lahir', 'Sekolah', 'Biaya (Rp)', 'Terbayar (Rp)', 'Kurang (Rp)', 'Status Bayar', 'Catatan Bayar', 'Status Verifikasi', 'Catatan Verifikator', 'Verifikator']);
-            foreach ($rows as $r) {
+            fputcsv($out, ['NO', 'KONTINGEN', 'NAMA', 'TGL LAHIR', 'UMUR', 'TINGGI', 'BERAT', 'JENIS KELAMIN', 'KATEGORI TINGKAT PENDIDIKAN', 'KATEGORI LOMBA', 'KATEGORI KELAS', 'PEMASALAN/PRESTASI', 'QR CODE', 'EVENT', 'BIAYA (RP)', 'TERBAYAR (RP)', 'KURANG (RP)', 'STATUS BAYAR', 'STATUS VERIFIKASI', 'CATATAN']);
+            foreach ($rows as $idx => $r) {
                 $rem = max(0, (int) $r->fee_amount - (int) $r->paid_amount);
-                fputcsv($out, [$r->qr_code, $r->name, $r->contingent, $r->event_name, $r->category, $r->gender, $r->jenjang, $r->class_name, $r->weight, $r->birth_date, $r->school, $r->fee_amount, $r->paid_amount, $rem, $r->payment_status ?: 'Belum Bayar', $r->payment_note, $r->status, $r->verifier_note, $r->verified_by]);
+                $jk = strcasecmp((string) $r->gender, 'Putri') === 0 ? 'PEREMPUAN' : 'LAKI - LAKI';
+                fputcsv($out, [
+                    $idx + 1,
+                    $r->contingent,
+                    $r->name,
+                    $r->birth_date,
+                    $r->age,
+                    $r->height,
+                    $r->weight,
+                    $jk,
+                    $r->jenjang,
+                    $r->category,
+                    $r->class_name,
+                    $r->competition_type ?: 'PEMASALAN',
+                    $r->qr_code,
+                    $r->event_name,
+                    $r->fee_amount,
+                    $r->paid_amount,
+                    $rem,
+                    $r->payment_status ?: 'Belum Bayar',
+                    $r->status,
+                    $r->verifier_note ?: $r->payment_note,
+                ]);
             }
             fclose($out);
         }, 200, $headers);

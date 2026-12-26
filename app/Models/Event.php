@@ -227,32 +227,48 @@ class Event extends Model
         $feeSeni = (int) ($this->fee_seni ?: 250000);
 
         $default = [
-            'jenjang' => ['Usia Dini 1', 'Usia Dini 2', 'Pra Remaja', 'Remaja', 'Dewasa'],
+            'jenjang' => [
+                'USIA DINI 1A (5-6 TAHUN)',
+                'USIA DINI 1B (7-9 TAHUN)',
+                'USIA DINI 2 (10-12 TAHUN)',
+                'PRA REMAJA / SMP (12-14 TAHUN)',
+                'REMAJA / SMA (14-17 TAHUN)',
+                'MAHASISWA / UMUM / DEWASA',
+            ],
+            'competition_types' => ['PEMASALAN', 'PRESTASI'],
             'categories' => [
                 [
-                    'name' => 'Tanding',
+                    'name' => 'TANDING',
                     'fee' => $feeTanding,
-                    'classes' => ['Kelas Under A', 'Kelas A', 'Kelas B', 'Kelas C', 'Kelas D', 'Kelas E', 'Kelas F', 'Kelas G', 'Kelas H', 'Kelas I', 'Kelas J', 'Kelas Bebas'],
+                    'classes' => ['BEBAS (UNDER 26 KG)', 'A (26 KG - 28 KG)', 'B (28 KG - 30 KG)', 'C (30 KG - 32 KG)', 'D (32 KG - 34 KG)', 'E (34 KG - 36 KG)', 'F (36 KG - 38 KG)', 'G (38 KG - 40 KG)', 'H (40 KG - 42 KG)', 'I (42 KG - 44 KG)', 'J (44 KG - 46 KG)', 'K (46 KG - 48 KG)', 'L (48 KG - 50 KG)', 'M (50 KG - 52 KG)', 'N (52 KG - 54 KG)', 'O (54 KG - 56 KG)', 'P (56 KG - 58 KG)', 'OPEN'],
+                    'classes_by_jenjang' => [
+                        'USIA DINI 1A (5-6 TAHUN)' => ['BEBAS (UNDER 18 KG)', 'A (18 KG - 20 KG)', 'B (20 KG - 22 KG)', 'C (22 KG - 24 KG)', 'D (24 KG - 26 KG)', 'E (26 KG - 28 KG)', 'F (28 KG - 30 KG)', 'G (30 KG - 32 KG)', 'H (32 KG - 34 KG)', 'I (34 KG - 36 KG)', 'J (36 KG - 38 KG)', 'K (38 KG - 40 KG)', 'L (42 KG - 45 KG)'],
+                        'USIA DINI 1B (7-9 TAHUN)' => ['BEBAS (UNDER 26 KG)', 'A (26 KG - 28 KG)', 'B (28 KG - 30 KG)', 'C (30 KG - 32 KG)', 'D (32 KG - 34 KG)', 'E (34 KG - 36 KG)', 'F (36 KG - 38 KG)', 'G (38 KG - 40 KG)', 'H (40 KG - 42 KG)', 'I (42 KG - 44 KG)', 'J (44 KG - 46 KG)', 'K (46 KG - 48 KG)', 'L (48 KG - 50 KG)', 'M (50 KG - 52 KG)', 'N (52 KG - 54 KG)', 'O (54 KG - 56 KG)', 'P (56 KG - 58 KG)', 'Q (58 KG - 60 KG)', 'R (60 KG - 62 KG)', 'OPEN (64 KG - 68 KG)'],
+                        'USIA DINI 2 (10-12 TAHUN)' => ['BEBAS (UNDER 26 KG)', 'A (26 KG - 28 KG)', 'B (28 KG - 30 KG)', 'C (30 KG - 32 KG)', 'D (32 KG - 34 KG)', 'E (34 KG - 36 KG)', 'F (36 KG - 38 KG)', 'G (38 KG - 40 KG)', 'H (40 KG - 42 KG)', 'I (42 KG - 44 KG)', 'J (44 KG - 46 KG)', 'K (46 KG - 48 KG)', 'L (48 KG - 50 KG)', 'M (50 KG - 52 KG)', 'N (52 KG - 54 KG)', 'O (54 KG - 56 KG)', 'P (56 KG - 58 KG)', 'Q (58 KG - 60 KG)', 'R (60 KG - 62 KG)', 'OPEN (64 KG - 68 KG)'],
+                        'PRA REMAJA / SMP (12-14 TAHUN)' => ['BEBAS (UNDER 30 KG)', 'A (30 KG - 33 KG)', 'B (33 KG - 36 KG)', 'C (36 KG - 39 KG)', 'D (39 KG - 42 KG)', 'E (42 KG - 45 KG)', 'F (45 KG - 48 KG)', 'G (48 KG - 51 KG)', 'H (51 KG - 54 KG)', 'I (54 KG - 57 KG)', 'J (57 KG - 60 KG)', 'K (60 KG - 63 KG)', 'L (63 KG - 66 KG)', 'M (66 KG - 69 KG)', 'N (69 KG - 72 KG)', 'O (72 KG - 75 KG)', 'P (75 KG - 78 KG)', 'OPEN (78 KG - 84 KG)'],
+                        'REMAJA / SMA (14-17 TAHUN)' => ['BEBAS (UNDER 39 KG)', 'A (39 KG - 43 KG)', 'B (43 KG - 47 KG)', 'C (47 KG - 51 KG)', 'D (51 KG - 55 KG)', 'E (55 KG - 59 KG)', 'F (59 KG - 63 KG)', 'G (63 KG - 67 KG)', 'H (67 KG - 71 KG)', 'I (71 KG - 75 KG)', 'J (75 KG - 79 KG)', 'K (79 KG - 83 KG)', 'L (83 KG - 87 KG)', 'OPEN 1 (87 KG - 100 KG)'],
+                        'MAHASISWA / UMUM / DEWASA' => ['BEBAS (UNDER 45 KG)', 'A (45 KG - 50 KG)', 'B (50 KG - 55 KG)', 'C (55 KG - 60 KG)', 'D (60 KG - 65 KG)', 'E (65 KG - 70 KG)', 'F (70 KG - 75 KG)', 'G (75 KG - 80 KG)', 'H (80 KG - 85 KG)', 'I (85 KG - 90 KG)', 'J (90 KG - 95 KG)', 'OPEN 1 (95 KG - 110 KG)', 'OPEN 2 (DIATAS 110 KG)'],
+                    ],
                 ],
                 [
-                    'name' => 'Seni Tunggal',
+                    'name' => 'SENI TUNGGAL',
                     'fee' => $feeSeni,
-                    'classes' => ['Tunggal Tangan Kosong', 'Tunggal Bersenjata', 'Tunggal Lengkap'],
+                    'classes' => ['TUNGGAL TANGAN KOSONG', 'TUNGGAL BERSENJATA', 'TUNGGAL BAKU IPSI'],
                 ],
                 [
-                    'name' => 'Seni Ganda',
+                    'name' => 'TUNGGAL BEBAS',
+                    'fee' => $feeSeni,
+                    'classes' => ['TUNGGAL BEBAS TANGAN KOSONG', 'TUNGGAL BEBAS BERSENJATA'],
+                ],
+                [
+                    'name' => 'SENI GANDA',
                     'fee' => (int) round($feeSeni * 1.5),
-                    'classes' => ['Ganda Tangan Kosong', 'Ganda Bersenjata', 'Ganda Lengkap'],
+                    'classes' => ['GANDA TANGAN KOSONG', 'GANDA BERSENJATA', 'GANDA FULL'],
                 ],
                 [
-                    'name' => 'Seni Regu',
+                    'name' => 'SENI BEREGU',
                     'fee' => (int) round($feeSeni * 2),
-                    'classes' => ['Regu Putra / Putri (3 Atlet)'],
-                ],
-                [
-                    'name' => 'Solo Kreatif',
-                    'fee' => $feeSeni,
-                    'classes' => ['Solo Kreatif'],
+                    'classes' => ['SENI BEREGU'],
                 ],
             ],
             'required_docs' => ['photo', 'akta', 'ktp', 'health', 'parent_consent'],
@@ -263,6 +279,7 @@ class Event extends Model
         }
 
         $jenjang = array_values(array_filter(array_map('trim', (array) ($cfg['jenjang'] ?? []))));
+        $compTypes = array_values(array_filter(array_map(fn ($x) => strtoupper(trim((string) $x)), (array) ($cfg['competition_types'] ?? $default['competition_types']))));
         $categories = [];
         foreach ((array) ($cfg['categories'] ?? []) as $cat) {
             if (!is_array($cat)) {
@@ -273,11 +290,15 @@ class Event extends Model
                 continue;
             }
             $classes = array_values(array_filter(array_map('trim', (array) ($cat['classes'] ?? []))));
-            $categories[] = [
+            $entry = [
                 'name' => $name,
                 'fee' => max(0, (int) ($cat['fee'] ?? 0)),
                 'classes' => !empty($classes) ? $classes : [$name],
             ];
+            if (!empty($cat['classes_by_jenjang']) && is_array($cat['classes_by_jenjang'])) {
+                $entry['classes_by_jenjang'] = $cat['classes_by_jenjang'];
+            }
+            $categories[] = $entry;
         }
 
         $requiredDocs = array_values(array_intersect(
@@ -287,6 +308,7 @@ class Event extends Model
 
         return [
             'jenjang' => !empty($jenjang) ? $jenjang : $default['jenjang'],
+            'competition_types' => !empty($compTypes) ? $compTypes : $default['competition_types'],
             'categories' => !empty($categories) ? $categories : $default['categories'],
             'required_docs' => $requiredDocs,
         ];

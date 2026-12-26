@@ -44,6 +44,7 @@
         'jenjang' => $jenjangFilter !== 'all' ? $jenjangFilter : null,
         'category' => $categoryFilter !== 'all' ? $categoryFilter : null,
         'gender' => $genderFilter !== 'all' ? $genderFilter : null,
+        'competition_type' => ($compTypeFilter ?? 'all') !== 'all' ? $compTypeFilter : null,
     ]);
 @endphp
 
@@ -227,8 +228,15 @@
                             <div class="col-6 col-md-4 col-xl-2">
                                 <select name="gender" class="form-select form-select-sm bg-dark text-white border-secondary" onchange="this.form.submit()">
                                     <option value="all">Semua Gender</option>
-                                    <option value="Putra" @selected($genderFilter === 'Putra')>Putra</option>
-                                    <option value="Putri" @selected($genderFilter === 'Putri')>Putri</option>
+                                    <option value="Putra" @selected($genderFilter === 'Putra')>Putra (Laki-laki)</option>
+                                    <option value="Putri" @selected($genderFilter === 'Putri')>Putri (Perempuan)</option>
+                                </select>
+                            </div>
+                            <div class="col-6 col-md-4 col-xl-2">
+                                <select name="competition_type" class="form-select form-select-sm bg-dark text-white border-secondary" onchange="this.form.submit()">
+                                    <option value="all">Pemasalan / Prestasi</option>
+                                    <option value="PEMASALAN" @selected(($compTypeFilter ?? 'all') === 'PEMASALAN')>PEMASALAN</option>
+                                    <option value="PRESTASI" @selected(($compTypeFilter ?? 'all') === 'PRESTASI')>PRESTASI</option>
                                 </select>
                             </div>
                             <div class="col-6 col-md-4 col-xl-2">
@@ -282,7 +290,13 @@
                                             <div class="fw-bold">{{ $r->name }}</div>
                                             <div class="small">
                                                 <span style="color: {{ $isPutri ? '#f472b6' : '#38bdf8' }};"><i class="fa-solid {{ $isPutri ? 'fa-venus' : 'fa-mars' }} me-1"></i>{{ $r->gender }}</span>
-                                                <span class="text-muted-custom"> · {{ $r->jenjang }}@if ($r->weight) · {{ $r->weight }} kg @endif</span>
+                                                <span class="text-muted-custom"> · {{ $r->jenjang }}</span>
+                                            </div>
+                                            <div class="small text-muted-custom font-mono" style="font-size:0.72rem;">
+                                                @if ($r->age)<span>{{ $r->age }}</span>@endif
+                                                @if ($r->height)<span> · TB {{ $r->height }}</span>@endif
+                                                @if ($r->weight)<span> · BB {{ $r->weight }}</span>@endif
+                                                @if ($r->birth_date)<span> · {{ $r->birth_date }}</span>@endif
                                             </div>
                                             @if ($r->school)<div class="small text-muted-custom">{{ $r->school }}</div>@endif
                                             @if (!empty($docs))
@@ -298,7 +312,8 @@
                                         @unless ($isOfficial)<td class="small fw-semibold">{{ $r->contingent }}</td>@endunless
                                         @unless ($isEvAdmin)<td class="small">{{ \Illuminate\Support\Str::limit($r->event_name, 34) }}</td>@endunless
                                         <td>
-                                            <span class="badge {{ stripos($r->category, 'seni') !== false || stripos($r->category, 'jurus') !== false || stripos($r->category, 'solo') !== false ? 'bg-warning text-dark' : 'bg-primary' }} font-mono">{{ $r->category }}</span>
+                                            <span class="badge {{ stripos($r->category, 'seni') !== false || stripos($r->category, 'jurus') !== false || stripos($r->category, 'solo') !== false || stripos($r->category, 'tunggal') !== false ? 'bg-warning text-dark' : 'bg-primary' }} font-mono">{{ $r->category }}</span>
+                                            <span class="badge {{ strtoupper((string)$r->competition_type) === 'PRESTASI' ? 'bg-danger' : 'bg-secondary' }} font-mono" style="font-size:0.65rem;">{{ $r->competition_type ?: 'PEMASALAN' }}</span>
                                             <div class="small text-muted-custom mt-1">{{ $r->class_name }}</div>
                                         </td>
                                         <td class="tabular-nums">
@@ -353,7 +368,10 @@
                                                             data-gender="{{ $r->gender }}"
                                                             data-jenjang="{{ $r->jenjang }}"
                                                             data-class="{{ $r->class_name }}"
+                                                            data-comptype="{{ $r->competition_type ?: 'PEMASALAN' }}"
                                                             data-weight="{{ $r->weight }}"
+                                                            data-height="{{ $r->height }}"
+                                                            data-age="{{ $r->age }}"
                                                             data-birth="{{ $r->birth_date }}"
                                                             data-school="{{ $r->school }}"
                                                             title="Edit data atlet &amp; berkas">
@@ -399,13 +417,17 @@
                                         @endforeach
                                     </select>
                                 </div>
-                                <div class="col-md-7">
+                                <div class="col-md-6">
                                     <label class="small font-mono text-muted-custom">NAMA LENGKAP ATLET</label>
                                     <input type="text" name="name" required class="form-control bg-transparent text-reset border-secondary" placeholder="Sesuai KK / Akta Kelahiran">
                                 </div>
-                                <div class="col-md-5">
-                                    <label class="small font-mono text-muted-custom">TANGGAL LAHIR (OPSIONAL)</label>
-                                    <input type="date" name="birth_date" class="form-control bg-transparent text-reset border-secondary">
+                                <div class="col-md-4">
+                                    <label class="small font-mono text-muted-custom">TANGGAL LAHIR</label>
+                                    <input type="date" name="birth_date" id="addBirthDate" class="form-control bg-transparent text-reset border-secondary">
+                                </div>
+                                <div class="col-md-2">
+                                    <label class="small font-mono text-muted-custom">UMUR</label>
+                                    <input type="text" name="age" id="addAge" class="form-control bg-transparent text-reset border-secondary" placeholder="Auto">
                                 </div>
                                 @if ($isSuper)
                                     <div class="col-12">
@@ -414,27 +436,38 @@
                                     </div>
                                 @endif
                                 <div class="col-md-4">
-                                    <label class="small font-mono text-muted-custom">JENJANG USIA</label>
-                                    <select name="jenjang" id="addJenjang" required class="form-select bg-dark text-white border-secondary"></select>
-                                </div>
-                                <div class="col-md-4">
-                                    <label class="small font-mono text-muted-custom">KATEGORI &amp; BIAYA</label>
-                                    <select name="category" id="addCategory" required class="form-select bg-dark text-white border-secondary"></select>
-                                </div>
-                                <div class="col-md-4">
-                                    <label class="small font-mono text-muted-custom">GENDER</label>
-                                    <select name="gender" required class="form-select bg-dark text-white border-secondary">
-                                        <option value="Putra">Putra</option>
-                                        <option value="Putri">Putri</option>
-                                    </select>
-                                </div>
-                                <div class="col-md-8">
-                                    <label class="small font-mono text-muted-custom">KELAS / NOMOR PERTANDINGAN</label>
-                                    <select name="class_name" id="addClassName" required class="form-select bg-dark text-white border-secondary"></select>
+                                    <label class="small font-mono text-muted-custom">TINGGI BADAN (CM)</label>
+                                    <input type="text" name="height" class="form-control bg-transparent text-reset border-secondary" placeholder="mis. 158 CM">
                                 </div>
                                 <div class="col-md-4">
                                     <label class="small font-mono text-muted-custom">BERAT BADAN (KG)</label>
-                                    <input type="text" name="weight" class="form-control bg-transparent text-reset border-secondary" placeholder="mis. 42.5">
+                                    <input type="text" name="weight" id="addWeight" class="form-control bg-transparent text-reset border-secondary" placeholder="mis. 54">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="small font-mono text-muted-custom">JENIS KELAMIN</label>
+                                    <select name="gender" required class="form-select bg-dark text-white border-secondary">
+                                        <option value="Putra">Laki - Laki (Putra)</option>
+                                        <option value="Putri">Perempuan (Putri)</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="small font-mono text-muted-custom">TINGKAT PENDIDIKAN / JENJANG</label>
+                                    <select name="jenjang" id="addJenjang" required class="form-select bg-dark text-white border-secondary"></select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="small font-mono text-muted-custom">KATEGORI LOMBA &amp; BIAYA</label>
+                                    <select name="category" id="addCategory" required class="form-select bg-dark text-white border-secondary"></select>
+                                </div>
+                                <div class="col-md-8">
+                                    <label class="small font-mono text-muted-custom">KATEGORI KELAS <span class="text-info" style="font-size:0.68rem;">(otomatis sesuai berat badan)</span></label>
+                                    <select name="class_name" id="addClassName" required class="form-select bg-dark text-white border-secondary"></select>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="small font-mono text-muted-custom">PEMASALAN / PRESTASI</label>
+                                    <select name="competition_type" id="addCompType" required class="form-select bg-dark text-white border-secondary">
+                                        <option value="PEMASALAN">PEMASALAN</option>
+                                        <option value="PRESTASI">PRESTASI</option>
+                                    </select>
                                 </div>
                                 <div class="col-12">
                                     <label class="small font-mono text-muted-custom">SEKOLAH / INSTANSI (OPSIONAL)</label>
@@ -963,36 +996,51 @@
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button>
             </div>
             <div class="modal-body row g-3">
-                <div class="col-md-7">
+                <div class="col-md-6">
                     <label class="small font-mono text-muted-custom">NAMA LENGKAP ATLET</label>
                     <input type="text" name="name" id="editAthName" required class="form-control bg-transparent text-white border-secondary">
                 </div>
-                <div class="col-md-5">
+                <div class="col-md-4">
                     <label class="small font-mono text-muted-custom">TANGGAL LAHIR</label>
                     <input type="date" name="birth_date" id="editAthBirth" class="form-control bg-transparent text-white border-secondary">
                 </div>
-                <div class="col-md-4">
-                    <label class="small font-mono text-muted-custom">JENJANG</label>
-                    <select name="jenjang" id="editAthJenjang" required class="form-select bg-dark text-white border-secondary"></select>
+                <div class="col-md-2">
+                    <label class="small font-mono text-muted-custom">UMUR</label>
+                    <input type="text" name="age" id="editAthAge" class="form-control bg-transparent text-white border-secondary">
                 </div>
                 <div class="col-md-4">
-                    <label class="small font-mono text-muted-custom">KATEGORI</label>
-                    <select name="category" id="editAthCategory" required class="form-select bg-dark text-white border-secondary"></select>
+                    <label class="small font-mono text-muted-custom">TINGGI (CM)</label>
+                    <input type="text" name="height" id="editAthHeight" class="form-control bg-transparent text-white border-secondary">
+                </div>
+                <div class="col-md-4">
+                    <label class="small font-mono text-muted-custom">BERAT (KG)</label>
+                    <input type="text" name="weight" id="editAthWeight" class="form-control bg-transparent text-white border-secondary">
                 </div>
                 <div class="col-md-4">
                     <label class="small font-mono text-muted-custom">GENDER</label>
                     <select name="gender" id="editAthGender" required class="form-select bg-dark text-white border-secondary">
-                        <option value="Putra">Putra</option>
-                        <option value="Putri">Putri</option>
+                        <option value="Putra">Laki - Laki (Putra)</option>
+                        <option value="Putri">Perempuan (Putri)</option>
                     </select>
+                </div>
+                <div class="col-md-6">
+                    <label class="small font-mono text-muted-custom">JENJANG</label>
+                    <select name="jenjang" id="editAthJenjang" required class="form-select bg-dark text-white border-secondary"></select>
+                </div>
+                <div class="col-md-6">
+                    <label class="small font-mono text-muted-custom">KATEGORI</label>
+                    <select name="category" id="editAthCategory" required class="form-select bg-dark text-white border-secondary"></select>
                 </div>
                 <div class="col-md-8">
                     <label class="small font-mono text-muted-custom">KELAS / NOMOR</label>
                     <select name="class_name" id="editAthClass" required class="form-select bg-dark text-white border-secondary"></select>
                 </div>
                 <div class="col-md-4">
-                    <label class="small font-mono text-muted-custom">BERAT (KG)</label>
-                    <input type="text" name="weight" id="editAthWeight" class="form-control bg-transparent text-white border-secondary">
+                    <label class="small font-mono text-muted-custom">PEMASALAN / PRESTASI</label>
+                    <select name="competition_type" id="editAthCompType" class="form-select bg-dark text-white border-secondary">
+                        <option value="PEMASALAN">PEMASALAN</option>
+                        <option value="PRESTASI">PRESTASI</option>
+                    </select>
                 </div>
                 <div class="col-12">
                     <label class="small font-mono text-muted-custom">SEKOLAH / INSTANSI</label>
@@ -1102,15 +1150,18 @@
             selCat.appendChild(opt);
         }
 
-        populateClassSelect(evSlug, selCat.value, selClass, keepVals ? keepVals.class_name : null);
+        populateClassSelect(evSlug, selCat.value, selClass, keepVals ? keepVals.class_name : null, selJenjang.value);
         return meta;
     }
 
-    function populateClassSelect(evSlug, catName, selClass, keepClass) {
+    function populateClassSelect(evSlug, catName, selClass, keepClass, jenjangVal) {
         const meta = EVENT_CONFIGS[evSlug];
         const cats = (meta && meta.config && meta.config.categories) ? meta.config.categories : [];
         const found = cats.find(c => c.name === catName) || cats[0];
-        const classes = (found && found.classes) ? found.classes : [catName || 'Kelas A'];
+        let classes = (found && found.classes) ? found.classes : [catName || 'Kelas A'];
+        if (found && found.classes_by_jenjang && jenjangVal && found.classes_by_jenjang[jenjangVal]) {
+            classes = found.classes_by_jenjang[jenjangVal];
+        }
 
         selClass.innerHTML = '';
         classes.forEach(function (cl) {
@@ -1124,6 +1175,32 @@
             opt.value = keepClass; opt.textContent = keepClass; opt.selected = true;
             selClass.appendChild(opt);
         }
+    }
+
+    function autoSelectClassByWeight(weightStr, selClass) {
+        const w = parseFloat(String(weightStr || '').replace(',', '.').replace(/[^0-9.]/g, ''));
+        if (isNaN(w) || w <= 0 || !selClass) return;
+        const opts = Array.from(selClass.options);
+        for (const opt of opts) {
+            const txt = opt.value.toUpperCase();
+            const mUnder = txt.match(/UNDER\s*(\d+(?:\.\d+)?)/);
+            if (mUnder && w < parseFloat(mUnder[1])) { selClass.value = opt.value; return; }
+            const mRange = txt.match(/(\d+(?:\.\d+)?)\s*KG?\s*-\s*(\d+(?:\.\d+)?)/);
+            if (mRange && w >= parseFloat(mRange[1]) && w <= parseFloat(mRange[2])) { selClass.value = opt.value; return; }
+            const mAbove = txt.match(/DIATAS\s*(\d+(?:\.\d+)?)/);
+            if (mAbove && w > parseFloat(mAbove[1])) { selClass.value = opt.value; return; }
+        }
+    }
+
+    function calcAgeFromDob(dobStr) {
+        if (!dobStr) return '';
+        const d = new Date(dobStr);
+        if (isNaN(d.getTime())) return '';
+        const now = new Date();
+        let age = now.getFullYear() - d.getFullYear();
+        const m = now.getMonth() - d.getMonth();
+        if (m < 0 || (m === 0 && now.getDate() < d.getDate())) age--;
+        return age >= 0 ? (age + ' TAHUN') : '';
     }
 
     const addEv = document.getElementById('addEventSlug');
@@ -1170,10 +1247,29 @@
             populateEventSelects(this.value, addJ, addC, addK);
             updateAddCalculator();
         });
+        addJ.addEventListener('change', function () {
+            populateClassSelect(addEv.value, addC.value, addK, null, this.value);
+            const wEl = document.getElementById('addWeight');
+            if (wEl && wEl.value) autoSelectClassByWeight(wEl.value, addK);
+        });
         addC.addEventListener('change', function () {
-            populateClassSelect(addEv.value, this.value, addK);
+            populateClassSelect(addEv.value, this.value, addK, null, addJ.value);
+            const wEl = document.getElementById('addWeight');
+            if (wEl && wEl.value) autoSelectClassByWeight(wEl.value, addK);
             updateAddCalculator();
         });
+        const addDob = document.getElementById('addBirthDate');
+        const addAge = document.getElementById('addAge');
+        if (addDob && addAge) {
+            addDob.addEventListener('change', function () {
+                const a = calcAgeFromDob(this.value);
+                if (a) addAge.value = a;
+            });
+        }
+        const addW = document.getElementById('addWeight');
+        if (addW) {
+            addW.addEventListener('input', function () { autoSelectClassByWeight(this.value, addK); });
+        }
         populateEventSelects(addEv.value, addJ, addC, addK);
         updateAddCalculator();
     }
@@ -1200,9 +1296,13 @@
             editActiveEvent = btn.dataset.event;
             document.getElementById('editAthName').value = btn.dataset.name || '';
             document.getElementById('editAthBirth').value = btn.dataset.birth || '';
+            document.getElementById('editAthAge').value = btn.dataset.age || '';
+            document.getElementById('editAthHeight').value = btn.dataset.height || '';
             document.getElementById('editAthGender').value = btn.dataset.gender || 'Putra';
             document.getElementById('editAthWeight').value = btn.dataset.weight || '';
             document.getElementById('editAthSchool').value = btn.dataset.school || '';
+            const ctEl = document.getElementById('editAthCompType');
+            if (ctEl) ctEl.value = btn.dataset.comptype || 'PEMASALAN';
             if (editJ && editC && editK) {
                 populateEventSelects(editActiveEvent, editJ, editC, editK, {
                     jenjang: btn.dataset.jenjang,
@@ -1212,9 +1312,12 @@
             }
         });
     });
-    if (editC && editK) {
+    if (editJ && editC && editK) {
+        editJ.addEventListener('change', function () {
+            if (editActiveEvent) populateClassSelect(editActiveEvent, editC.value, editK, null, this.value);
+        });
         editC.addEventListener('change', function () {
-            if (editActiveEvent) populateClassSelect(editActiveEvent, this.value, editK);
+            if (editActiveEvent) populateClassSelect(editActiveEvent, this.value, editK, null, editJ.value);
         });
     }
 

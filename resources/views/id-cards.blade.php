@@ -100,7 +100,9 @@
                                     <div class="d-flex flex-wrap gap-1 mt-2">
                                         <span class="badge bg-dark" style="font-size:0.68rem;">{{ $a->jenjang }}</span>
                                         <span class="badge {{ $a->gender === 'Putri' ? 'bg-danger' : 'bg-primary' }}" style="font-size:0.68rem;">{{ $a->gender }}</span>
-                                        @if ($a->weight)<span class="badge bg-secondary" style="font-size:0.68rem;">{{ $a->weight }} kg</span>@endif
+                                        <span class="badge {{ strtoupper((string)$a->competition_type) === 'PRESTASI' ? 'bg-danger' : 'bg-info text-dark' }}" style="font-size:0.68rem;">{{ $a->competition_type ?: 'PEMASALAN' }}</span>
+                                        @if ($a->height)<span class="badge bg-secondary" style="font-size:0.68rem;">{{ $a->height }}</span>@endif
+                                        @if ($a->weight)<span class="badge bg-secondary" style="font-size:0.68rem;">{{ $a->weight }}</span>@endif
                                     </div>
                                 </div>
                             </div>

@@ -97,6 +97,36 @@ class AppServiceProvider extends ServiceProvider
                 report($e);
             }
         }
+
+        // One-time zero-SSH column upgrade for DATA UTAMA fields (age, height, competition_type)
+        $regDataUtamaFlag = storage_path('app/.migrate_reg_data_utama_v1');
+        if (!file_exists($regDataUtamaFlag)) {
+            try {
+                $this->ensureRegistrationDataUtamaColumns();
+                @mkdir(dirname($regDataUtamaFlag), 0755, true);
+                @file_put_contents($regDataUtamaFlag, date('c'));
+            } catch (Throwable $e) {
+                report($e);
+            }
+        }
+    }
+
+    private function ensureRegistrationDataUtamaColumns(): void
+    {
+        if (!Schema::hasTable('registrations')) {
+            return;
+        }
+        Schema::table('registrations', function (\Illuminate\Database\Schema\Blueprint $table) {
+            if (!Schema::hasColumn('registrations', 'age')) {
+                $table->string('age', 30)->nullable()->after('birth_date');
+            }
+            if (!Schema::hasColumn('registrations', 'height')) {
+                $table->string('height', 30)->nullable()->after('age');
+            }
+            if (!Schema::hasColumn('registrations', 'competition_type')) {
+                $table->string('competition_type', 40)->default('PEMASALAN')->index()->after('class_name');
+            }
+        });
     }
 
     private function ensureRegistrationBillingColumns(): void
