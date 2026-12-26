@@ -117,23 +117,67 @@
             $hasMedalRekap = !empty($medalRekap['categories']) || count($medalFiles) > 0;
             $hasJadwalTab = $matches->count() > 0 || count($scheduleFiles) > 0;
             $medalDefaultActive = $hasMedalRekap && $event->status === 'finished';
+            $tabCount = 2
+                + ($hasMedalRekap ? 1 : 0)
+                + (count($categories) > 0 ? 1 : 0)
+                + ($hasJadwalTab ? 1 : 0)
+                + (!empty($proposal) ? 1 : 0);
+            $tabColsMd = ($tabCount === 4) ? 2 : min(3, $tabCount);
         @endphp
 
-        <!-- Navigation Tabs -->
-        <ul class="nav nav-pills gap-2 mb-4 flex-wrap" role="tablist">
+        <style>
+            .event-tabs-bar {
+                display: grid;
+                grid-template-columns: repeat(var(--tab-cols, 6), minmax(0, 1fr));
+                gap: 0.5rem;
+            }
+            .event-tabs-bar .nav-item {
+                display: flex;
+                min-width: 0;
+            }
+            .event-tabs-bar .nav-link {
+                width: 100%;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 0.35rem;
+                text-align: center;
+                padding: 0.65rem 0.75rem !important;
+                font-size: 0.85rem;
+                line-height: 1.25;
+                white-space: normal;
+            }
+            @media (max-width: 1199.98px) {
+                .event-tabs-bar {
+                    grid-template-columns: repeat(var(--tab-cols-md, 3), minmax(0, 1fr));
+                }
+            }
+            @media (max-width: 767.98px) {
+                .event-tabs-bar {
+                    grid-template-columns: repeat(2, minmax(0, 1fr));
+                }
+                .event-tabs-bar .nav-link {
+                    font-size: 0.8rem;
+                    padding: 0.55rem 0.5rem !important;
+                }
+            }
+        </style>
+
+        <!-- Navigation Tabs (Dynamic Symmetrical Grid) -->
+        <ul class="nav nav-pills mb-4 event-tabs-bar" style="--tab-cols: {{ $tabCount }}; --tab-cols-md: {{ $tabColsMd }};" role="tablist">
             @if ($hasMedalRekap)
-                <li class="nav-item"><button class="nav-link {{ $medalDefaultActive ? 'active' : '' }} rounded-3 px-3 text-nowrap" data-bs-toggle="pill" data-bs-target="#up-medali" type="button"><i class="fa-solid fa-trophy me-1"></i>Rekap Medali &amp; Juara Umum</button></li>
+                <li class="nav-item"><button class="nav-link {{ $medalDefaultActive ? 'active' : '' }} rounded-3" data-bs-toggle="pill" data-bs-target="#up-medali" type="button"><i class="fa-solid fa-trophy"></i><span>Rekap Medali &amp; Juara Umum</span></button></li>
             @endif
-            <li class="nav-item"><button class="nav-link {{ $medalDefaultActive ? '' : 'active' }} rounded-3 px-3 text-nowrap" data-bs-toggle="pill" data-bs-target="#up-stats" type="button"><i class="fa-solid fa-chart-pie me-1"></i>1. Statistik Peserta</button></li>
-            <li class="nav-item"><button class="nav-link rounded-3 px-3 text-nowrap" data-bs-toggle="pill" data-bs-target="#up-kontingen" type="button"><i class="fa-solid fa-users me-1"></i>2. Daftar Kontingen ({{ count($contingents) }})</button></li>
+            <li class="nav-item"><button class="nav-link {{ $medalDefaultActive ? '' : 'active' }} rounded-3" data-bs-toggle="pill" data-bs-target="#up-stats" type="button"><i class="fa-solid fa-chart-pie"></i><span>1. Statistik Peserta</span></button></li>
+            <li class="nav-item"><button class="nav-link rounded-3" data-bs-toggle="pill" data-bs-target="#up-kontingen" type="button"><i class="fa-solid fa-users"></i><span>2. Daftar Kontingen ({{ count($contingents) }})</span></button></li>
             @if (count($categories) > 0)
-                <li class="nav-item"><button class="nav-link rounded-3 px-3 text-nowrap" data-bs-toggle="pill" data-bs-target="#up-kelas" type="button"><i class="fa-solid fa-layer-group me-1"></i>3. Kelas &amp; Kategori ({{ count($categories) }})</button></li>
+                <li class="nav-item"><button class="nav-link rounded-3" data-bs-toggle="pill" data-bs-target="#up-kelas" type="button"><i class="fa-solid fa-layer-group"></i><span>3. Kelas &amp; Kategori ({{ count($categories) }})</span></button></li>
             @endif
             @if ($hasJadwalTab)
-                <li class="nav-item"><button class="nav-link rounded-3 px-3 text-nowrap" data-bs-toggle="pill" data-bs-target="#up-jadwal" type="button"><i class="fa-solid {{ $isFinished ? 'fa-list-ol' : 'fa-calendar-days' }} me-1"></i>{{ $isFinished ? '4. Hasil Skor & Jadwal' : '4. Jadwal Pertandingan' }} @if ($matches->count() > 0)({{ $matches->count() }})@elseif (count($scheduleFiles) > 0)({{ count($scheduleFiles) }} File)@endif</button></li>
+                <li class="nav-item"><button class="nav-link rounded-3" data-bs-toggle="pill" data-bs-target="#up-jadwal" type="button"><i class="fa-solid {{ $isFinished ? 'fa-list-ol' : 'fa-calendar-days' }}"></i><span>{{ $isFinished ? '4. Hasil Skor & Jadwal' : '4. Jadwal Pertandingan' }} @if ($matches->count() > 0)({{ $matches->count() }})@elseif (count($scheduleFiles) > 0)({{ count($scheduleFiles) }} File)@endif</span></button></li>
             @endif
             @if (!empty($proposal))
-                <li class="nav-item"><button class="nav-link rounded-3 px-3 text-nowrap" data-bs-toggle="pill" data-bs-target="#up-proposal" type="button"><i class="fa-solid fa-file-contract me-1"></i>Proposal &amp; Info Panitia</button></li>
+                <li class="nav-item"><button class="nav-link rounded-3" data-bs-toggle="pill" data-bs-target="#up-proposal" type="button"><i class="fa-solid fa-file-contract"></i><span>Proposal &amp; Info Panitia</span></button></li>
             @endif
         </ul>
 

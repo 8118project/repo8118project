@@ -38,13 +38,51 @@
 
         @include('partials.event-extra-docs', ['event' => $event])
 
-        <!-- 5 Navigation Tabs -->
-        <ul class="nav nav-pills gap-2 mb-4 flex-wrap" role="tablist">
-            <li class="nav-item"><button class="nav-link active rounded-3 px-3 text-nowrap" data-bs-toggle="pill" data-bs-target="#hist-stats" type="button"><i class="fa-solid fa-chart-pie me-1"></i>1. Statistik</button></li>
-            <li class="nav-item"><button class="nav-link rounded-3 px-3 text-nowrap" data-bs-toggle="pill" data-bs-target="#hist-juara" type="button"><i class="fa-solid fa-trophy me-1"></i>2. Daftar Juara ({{ count($winners) }})</button></li>
-            <li class="nav-item"><button class="nav-link rounded-3 px-3 text-nowrap" data-bs-toggle="pill" data-bs-target="#hist-medali" type="button"><i class="fa-solid fa-medal me-1"></i>3. Rekapan Medali ({{ count($medals) }})</button></li>
-            <li class="nav-item"><button class="nav-link rounded-3 px-3 text-nowrap" data-bs-toggle="pill" data-bs-target="#hist-bagan" type="button"><i class="fa-solid fa-sitemap me-1"></i>4. Bagan ({{ count($bracketsByClass) }} Kelas)</button></li>
-            <li class="nav-item"><button class="nav-link rounded-3 px-3 text-nowrap" data-bs-toggle="pill" data-bs-target="#hist-matches" type="button"><i class="fa-solid fa-list-check me-1"></i>5. Hasil Scoring ({{ $matches->count() }})</button></li>
+        <style>
+            .event-tabs-bar {
+                display: grid;
+                grid-template-columns: repeat(var(--tab-cols, 5), minmax(0, 1fr));
+                gap: 0.5rem;
+            }
+            .event-tabs-bar .nav-item {
+                display: flex;
+                min-width: 0;
+            }
+            .event-tabs-bar .nav-link {
+                width: 100%;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 0.35rem;
+                text-align: center;
+                padding: 0.65rem 0.75rem !important;
+                font-size: 0.85rem;
+                line-height: 1.25;
+                white-space: normal;
+            }
+            @media (max-width: 1199.98px) {
+                .event-tabs-bar {
+                    grid-template-columns: repeat(3, minmax(0, 1fr));
+                }
+            }
+            @media (max-width: 767.98px) {
+                .event-tabs-bar {
+                    grid-template-columns: repeat(2, minmax(0, 1fr));
+                }
+                .event-tabs-bar .nav-link {
+                    font-size: 0.8rem;
+                    padding: 0.55rem 0.5rem !important;
+                }
+            }
+        </style>
+
+        <!-- 5 Navigation Tabs (Dynamic Symmetrical Grid) -->
+        <ul class="nav nav-pills mb-4 event-tabs-bar" style="--tab-cols: 5;" role="tablist">
+            <li class="nav-item"><button class="nav-link active rounded-3" data-bs-toggle="pill" data-bs-target="#hist-stats" type="button"><i class="fa-solid fa-chart-pie"></i><span>1. Statistik</span></button></li>
+            <li class="nav-item"><button class="nav-link rounded-3" data-bs-toggle="pill" data-bs-target="#hist-juara" type="button"><i class="fa-solid fa-trophy"></i><span>2. Daftar Juara ({{ count($winners) }})</span></button></li>
+            <li class="nav-item"><button class="nav-link rounded-3" data-bs-toggle="pill" data-bs-target="#hist-medali" type="button"><i class="fa-solid fa-medal"></i><span>3. Rekapan Medali ({{ count($medals) }})</span></button></li>
+            <li class="nav-item"><button class="nav-link rounded-3" data-bs-toggle="pill" data-bs-target="#hist-bagan" type="button"><i class="fa-solid fa-sitemap"></i><span>4. Bagan ({{ count($bracketsByClass) }} Kelas)</span></button></li>
+            <li class="nav-item"><button class="nav-link rounded-3" data-bs-toggle="pill" data-bs-target="#hist-matches" type="button"><i class="fa-solid fa-list-check"></i><span>5. Hasil Scoring ({{ $matches->count() }})</span></button></li>
         </ul>
 
         <div class="tab-content">
