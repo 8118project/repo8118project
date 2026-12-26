@@ -204,6 +204,62 @@ class PortalController extends Controller
         return redirect()->route('login')->with('toast', 'Anda telah keluar dari Portal 818.');
     }
 
+    public function updateProfile(Request $request)
+    {
+        if (!Auth::check()) {
+            return redirect()->route('login');
+        }
+
+        /** @var User $user */
+        $user = Auth::user();
+
+        $data = $request->validate([
+            'name' => 'required|string|max:120',
+            'email' => 'required|email|unique:users,email,' . $user->id,
+            'phone' => 'nullable|string|max:30',
+            'contingent' => 'nullable|string|max:140',
+            'current_password' => 'nullable|string',
+            'new_password' => 'nullable|string|min:8|max:60|confirmed',
+        ], [
+            'email.unique' => 'Email tersebut sudah digunakan oleh akun lain.',
+            'new_password.min' => 'Kata sandi baru minimal 8 karakter.',
+            'new_password.confirmed' => 'Konfirmasi kata sandi baru tidak cocok.',
+        ]);
+
+        $updates = [
+            'name' => trim($data['name']),
+            'email' => strtolower(trim($data['email'])),
+            'phone' => isset($data['phone']) ? trim((string) $data['phone']) : null,
+        ];
+
+        if ($user->isOfficial() && !empty(trim((string) ($data['contingent'] ?? '')))) {
+            $oldKont = $user->contingent;
+            $newKont = trim((string) $data['contingent']);
+            $updates['contingent'] = $newKont;
+            if ($oldKont && strcasecmp($oldKont, $newKont) !== 0) {
+                Registration::where('user_id', $user->id)->update(['contingent' => strtoupper($newKont)]);
+            }
+        }
+
+        $changedPass = false;
+        if (!empty($data['new_password'])) {
+            if (empty($data['current_password']) || !Hash::check($data['current_password'], $user->password)) {
+                return back()->withErrors(['current_password' => 'Kata sandi saat ini tidak sesuai.']);
+            }
+            $updates['password'] = Hash::make($data['new_password']);
+            $changedPass = true;
+        }
+
+        $user->update($updates);
+        $this->syncSessionUser($user->fresh());
+
+        $msg = $changedPass
+            ? 'Data profil & kata sandi Anda berhasil diperbarui!'
+            : 'Data profil akun Anda berhasil diperbarui!';
+
+        return redirect()->route('dashboard')->with('toast', $msg);
+    }
+
     public function changeOwnPassword(Request $request)
     {
         if (!Auth::check()) {

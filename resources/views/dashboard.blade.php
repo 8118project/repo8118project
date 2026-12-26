@@ -113,7 +113,7 @@
                     <a href="{{ route('dashboard.export.csv', $exportParams) }}" class="btn btn-outline-light-custom btn-sm rounded-pill px-3"><i class="fa-solid fa-file-csv me-1"></i>Export CSV</a>
                 @endif
                 <a href="{{ route('kejuaraan') }}" class="btn btn-outline-light-custom btn-sm rounded-pill px-3">Direktori Event</a>
-                <button type="button" class="btn btn-outline-info btn-sm rounded-pill px-3" data-bs-toggle="modal" data-bs-target="#modalChangeOwnPass"><i class="fa-solid fa-key me-1"></i>Ganti Sandi</button>
+                <button type="button" class="btn btn-outline-info btn-sm rounded-pill px-3" data-bs-toggle="modal" data-bs-target="#modalEditProfile"><i class="fa-solid fa-user-gear me-1"></i>Edit Profil</button>
                 <a href="{{ route('logout') }}" class="btn btn-outline-danger btn-sm rounded-pill px-3"><i class="fa-solid fa-right-from-bracket me-1"></i>Keluar</a>
             </div>
         </div>
@@ -1015,32 +1015,59 @@
 @endsection
 
 @push('modals')
-<!-- Modal Ganti Kata Sandi Sendiri (Official, Admin Event, Super Admin) -->
-<div class="modal fade" id="modalChangeOwnPass" tabindex="-1" aria-hidden="true">
+<!-- Modal Edit Profil & Ganti Kata Sandi (Official, Admin Event, Super Admin) -->
+<div class="modal fade" id="modalEditProfile" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-        <form method="post" action="{{ route('dashboard.password.update') }}" class="modal-content bg-dark text-white border border-secondary">
+        <form method="post" action="{{ route('dashboard.profile.update') }}" class="modal-content bg-dark text-white border border-secondary">
             @csrf @method('PATCH')
             <div class="modal-header border-secondary border-opacity-50">
-                <h5 class="modal-title font-combat fs-4"><i class="fa-solid fa-key text-info me-2"></i>GANTI KATA SANDI SAYA</h5>
+                <h5 class="modal-title font-combat fs-4"><i class="fa-solid fa-user-gear text-info me-2"></i>EDIT PROFIL &amp; KATA SANDI</h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button>
             </div>
             <div class="modal-body d-grid gap-3">
+                <div class="small font-mono text-info fw-bold">DATA AKUN {{ strtoupper($user->roleLabel()) }}</div>
                 <div>
-                    <label class="form-label small font-mono text-muted-custom">KATA SANDI SAAT INI</label>
-                    <input type="password" name="current_password" required class="form-control bg-transparent text-white border-secondary" placeholder="Masukkan kata sandi lama">
+                    <label class="form-label small font-mono text-muted-custom mb-1">NAMA LENGKAP</label>
+                    <input type="text" name="name" value="{{ $user->name }}" required class="form-control form-control-sm bg-transparent text-white border-secondary">
                 </div>
-                <div>
-                    <label class="form-label small font-mono text-muted-custom">KATA SANDI BARU (MIN. 8 KARAKTER)</label>
-                    <input type="password" name="new_password" required minlength="8" class="form-control bg-transparent text-white border-secondary" placeholder="Minimal 8 karakter">
+                <div class="row g-2">
+                    <div class="col-md-6">
+                        <label class="form-label small font-mono text-muted-custom mb-1">EMAIL</label>
+                        <input type="email" name="email" value="{{ $user->email }}" required class="form-control form-control-sm bg-transparent text-white border-secondary">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label small font-mono text-muted-custom mb-1">NO. WHATSAPP / HP</label>
+                        <input type="text" name="phone" value="{{ $user->phone }}" class="form-control form-control-sm bg-transparent text-white border-secondary" placeholder="08xxxxxxxxxx">
+                    </div>
                 </div>
+                @if ($isOfficial)
                 <div>
-                    <label class="form-label small font-mono text-muted-custom">KONFIRMASI KATA SANDI BARU</label>
-                    <input type="password" name="new_password_confirmation" required minlength="8" class="form-control bg-transparent text-white border-secondary" placeholder="Ulangi kata sandi baru">
+                    <label class="form-label small font-mono text-muted-custom mb-1">NAMA KONTINGEN</label>
+                    <input type="text" name="contingent" value="{{ $user->contingent }}" required class="form-control form-control-sm bg-transparent text-white border-secondary">
+                    <div class="form-text text-muted-custom" style="font-size:0.72rem;">Jika diubah, nama kontingen pada data atlet Anda ikut disinkronkan.</div>
+                </div>
+                @endif
+
+                <hr class="border-secondary my-1">
+                <div class="small font-mono text-warning fw-bold"><i class="fa-solid fa-key me-1"></i>GANTI KATA SANDI (OPSIONAL — KOSONGKAN JIKA TIDAK DIUBAH)</div>
+                <div>
+                    <label class="form-label small font-mono text-muted-custom mb-1">KATA SANDI SAAT INI</label>
+                    <input type="password" name="current_password" class="form-control form-control-sm bg-transparent text-white border-secondary" placeholder="Wajib diisi jika ingin mengganti sandi">
+                </div>
+                <div class="row g-2">
+                    <div class="col-md-6">
+                        <label class="form-label small font-mono text-muted-custom mb-1">KATA SANDI BARU</label>
+                        <input type="password" name="new_password" minlength="8" class="form-control form-control-sm bg-transparent text-white border-secondary" placeholder="Min. 8 karakter">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label small font-mono text-muted-custom mb-1">KONFIRMASI SANDI BARU</label>
+                        <input type="password" name="new_password_confirmation" minlength="8" class="form-control form-control-sm bg-transparent text-white border-secondary" placeholder="Ulangi sandi baru">
+                    </div>
                 </div>
             </div>
             <div class="modal-footer border-secondary border-opacity-50">
                 <button type="button" class="btn btn-outline-light btn-sm rounded-3" data-bs-dismiss="modal">Batal</button>
-                <button type="submit" class="btn btn-crimson btn-sm fw-bold rounded-3 px-4"><i class="fa-solid fa-floppy-disk me-1"></i>Simpan Sandi Baru</button>
+                <button type="submit" class="btn btn-crimson btn-sm fw-bold rounded-3 px-4"><i class="fa-solid fa-floppy-disk me-1"></i>Simpan Perubahan</button>
             </div>
         </form>
     </div>
