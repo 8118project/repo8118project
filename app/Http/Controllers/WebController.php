@@ -25,7 +25,7 @@ class WebController extends Controller
         $recentFinishedEvents = Event::where('status', 'finished')
             ->get()
             ->sortByDesc(fn (Event $e) => sprintf('%012d-%012d-%06d', $e->eventEndTimestamp(), $e->updated_at?->timestamp ?? 0, $e->id))
-            ->take(8)
+            ->take(12)
             ->values();
         $totalEvents = Event::count();
         $liveEventsCount = Event::where('status', 'live')->count();
