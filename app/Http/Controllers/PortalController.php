@@ -237,20 +237,41 @@ class PortalController extends Controller
             });
         } else {
             // Super Admin can filter by event
-            $evFilter = trim((string)$request->query('event', 'all'));
+            $evFilter = trim((string) $request->query('event', 'all'));
             if ($evFilter !== 'all' && $evFilter !== '') {
                 $regQuery->where('event_slug', $evFilter);
             }
         }
 
-        $statusFilter = trim((string)$request->query('status', 'all'));
+        // Additional filters: status, payment_status, jenjang, category, gender
+        $eventFilter = $user->isEventAdmin()
+            ? (string) ($user->assigned_event_slug ?? 'all')
+            : trim((string) $request->query('event', 'all'));
+        $statusFilter = trim((string) $request->query('status', 'all'));
+        $paymentFilter = trim((string) $request->query('payment_status', 'all'));
+        $jenjangFilter = trim((string) $request->query('jenjang', 'all'));
+        $categoryFilter = trim((string) $request->query('category', 'all'));
+        $genderFilter = trim((string) $request->query('gender', 'all'));
+
         if ($statusFilter !== 'all' && $statusFilter !== '') {
             $regQuery->where('status', $statusFilter);
+        }
+        if ($paymentFilter !== 'all' && $paymentFilter !== '') {
+            $regQuery->where('payment_status', $paymentFilter);
+        }
+        if ($jenjangFilter !== 'all' && $jenjangFilter !== '') {
+            $regQuery->where('jenjang', $jenjangFilter);
+        }
+        if ($categoryFilter !== 'all' && $categoryFilter !== '') {
+            $regQuery->where('category', $categoryFilter);
+        }
+        if ($genderFilter !== 'all' && $genderFilter !== '') {
+            $regQuery->where('gender', $genderFilter);
         }
 
         $registrations = $regQuery->get();
 
-        // Summary counts (unfiltered by statusFilter for KPI cards)
+        // Scoped summary (respects role + eventFilter for Super Admin)
         $kpiBase = Registration::query();
         if ($user->isEventAdmin()) {
             $kpiBase->where('event_slug', $user->assigned_event_slug ?? '__none__');
@@ -261,15 +282,107 @@ class PortalController extends Controller
                     $q->orWhere('contingent', $user->contingent);
                 }
             });
+        } elseif ($eventFilter !== 'all' && $eventFilter !== '') {
+            $kpiBase->where('event_slug', $eventFilter);
         }
         $allScopedRegs = $kpiBase->get();
+
+        $totalFee = (int) $allScopedRegs->sum('fee_amount');
+        $totalPaid = (int) $allScopedRegs->sum('paid_amount');
+        $totalRemaining = max(0, $totalFee - $totalPaid);
+
         $kpi = [
             'total' => $allScopedRegs->count(),
             'verified' => $allScopedRegs->where('status', 'Terverifikasi')->count(),
             'pending' => $allScopedRegs->where('status', 'Menunggu Verifikasi')->count(),
             'revision' => $allScopedRegs->whereIn('status', ['Perlu Revisi', 'Ditolak'])->count(),
-            'contingents' => $allScopedRegs->pluck('contingent')->unique()->count(),
+            'contingents' => $allScopedRegs->pluck('contingent')->filter()->unique()->count(),
+            'total_fee' => $totalFee,
+            'total_paid' => $totalPaid,
+            'total_remaining' => $totalRemaining,
+            'paid_count' => $allScopedRegs->where('payment_status', 'Lunas')->count(),
+            'dp_count' => $allScopedRegs->where('payment_status', 'DP / Kurang')->count(),
+            'unpaid_count' => $allScopedRegs->filter(fn ($r) => empty($r->payment_status) || $r->payment_status === 'Belum Bayar')->count(),
         ];
+
+        // Distinct filter dropdown options from scoped registrations
+        $filterJenjangs = $allScopedRegs->pluck('jenjang')->filter()->unique()->sort()->values();
+        $filterCategories = $allScopedRegs->pluck('category')->filter()->unique()->sort()->values();
+
+        // Distribution summary by Jenjang and by Category
+        $distJenjang = $allScopedRegs->groupBy(fn ($r) => $r->jenjang ?: 'Lainnya')->map(fn ($g) => [
+            'count' => $g->count(),
+            'putra' => $g->where('gender', 'Putra')->count(),
+            'putri' => $g->where('gender', 'Putri')->count(),
+            'lunas' => $g->where('payment_status', 'Lunas')->count(),
+        ])->sortKeys();
+
+        $distCategory = $allScopedRegs->groupBy(fn ($r) => $r->category ?: 'Lainnya')->map(fn ($g) => [
+            'count' => $g->count(),
+            'fee' => (int) $g->sum('fee_amount'),
+            'paid' => (int) $g->sum('paid_amount'),
+        ])->sortKeys();
+
+        // Per-Contingent + Event Billing Summary (for Invoice & Admin Keuangan)
+        $contingentSummary = [];
+        foreach ($allScopedRegs->groupBy(fn ($r) => ($r->event_slug ?: '-') . '||' . strtoupper(trim((string) $r->contingent))) as $grp) {
+            $first = $grp->first();
+            $feeSum = (int) $grp->sum('fee_amount');
+            $paidSum = (int) $grp->sum('paid_amount');
+            $remSum = max(0, $feeSum - $paidSum);
+            $catBreakdown = $grp->groupBy('category')->map(fn ($cg) => [
+                'count' => $cg->count(),
+                'fee' => (int) $cg->sum('fee_amount'),
+            ])->toArray();
+            $proofs = $grp->pluck('payment_proof')->filter()->unique()->values()->toArray();
+            $payStatus = $feeSum === 0 || ($paidSum >= $feeSum && $feeSum > 0)
+                ? 'Lunas'
+                : ($paidSum > 0 ? 'DP / Kurang' : 'Belum Bayar');
+
+            $contingentSummary[] = [
+                'event_slug' => (string) ($first->event_slug ?? ''),
+                'event_name' => (string) ($first->event_name ?? '-'),
+                'contingent' => strtoupper(trim((string) ($first->contingent ?? '-'))),
+                'athletes_count' => $grp->count(),
+                'verified_count' => $grp->where('status', 'Terverifikasi')->count(),
+                'lunas_count' => $grp->where('payment_status', 'Lunas')->count(),
+                'fee_total' => $feeSum,
+                'paid_total' => $paidSum,
+                'remaining_total' => $remSum,
+                'payment_status' => $payStatus,
+                'categories' => $catBreakdown,
+                'proofs' => $proofs,
+                'athlete_ids' => $grp->pluck('id')->values()->toArray(),
+                'payment_note' => (string) ($grp->pluck('payment_note')->filter()->last() ?? ''),
+            ];
+        }
+        usort($contingentSummary, fn ($a, $b) => ($b['remaining_total'] <=> $a['remaining_total']) ?: ($b['athletes_count'] <=> $a['athletes_count']));
+
+        // Dynamic registration configs per event (for JS dropdowns, fee calculator, and Super Admin builder)
+        $eventConfigs = [];
+        foreach ($allEvents as $e) {
+            $eventConfigs[$e->slug] = [
+                'id' => $e->id,
+                'slug' => $e->slug,
+                'title' => $e->title,
+                'status' => $e->status,
+                'bank_name' => $e->bank_name ?: 'Bank Panitia',
+                'bank_acc' => $e->bank_acc ?: '-',
+                'bank_holder' => $e->bank_holder ?: $e->organizer,
+                'config' => $e->registrationConfig(),
+            ];
+        }
+
+        // Official's existing billing per event for live calculator on registration form
+        $myBillingByEvent = [];
+        foreach ($allScopedRegs->groupBy('event_slug') as $evSlug => $grp) {
+            $myBillingByEvent[$evSlug] = [
+                'count' => $grp->count(),
+                'fee' => (int) $grp->sum('fee_amount'),
+                'paid' => (int) $grp->sum('paid_amount'),
+                'remaining' => max(0, (int) $grp->sum('fee_amount') - (int) $grp->sum('paid_amount')),
+            ];
+        }
 
         $users = $user->isSuperAdmin() ? User::orderByRaw("CASE role WHEN 'super_admin' THEN 1 WHEN 'event_admin' THEN 2 ELSE 3 END")->orderByDesc('id')->get() : collect();
 
@@ -281,9 +394,40 @@ class PortalController extends Controller
             'registrations' => $registrations,
             'kpi' => $kpi,
             'users' => $users,
-            'eventFilter' => (string)$request->query('event', 'all'),
+            'eventFilter' => $eventFilter,
             'statusFilter' => $statusFilter,
+            'paymentFilter' => $paymentFilter,
+            'jenjangFilter' => $jenjangFilter,
+            'categoryFilter' => $categoryFilter,
+            'genderFilter' => $genderFilter,
+            'filterJenjangs' => $filterJenjangs,
+            'filterCategories' => $filterCategories,
+            'distJenjang' => $distJenjang,
+            'distCategory' => $distCategory,
+            'contingentSummary' => $contingentSummary,
+            'eventConfigs' => $eventConfigs,
+            'myBillingByEvent' => $myBillingByEvent,
+            'activeTab' => (string) $request->query('tab', 'reg'),
         ]);
+    }
+
+    private function storeUploadedFile(Request $request, string $field, string $subdir, string $prefix): ?string
+    {
+        if (!$request->hasFile($field)) {
+            return null;
+        }
+        $file = $request->file($field);
+        if (!$file || !$file->isValid()) {
+            return null;
+        }
+        $dir = public_path('assets/uploads/' . $subdir);
+        if (!is_dir($dir)) {
+            @mkdir($dir, 0755, true);
+        }
+        $ext = strtolower((string) $file->getClientOriginalExtension()) ?: 'bin';
+        $fname = $prefix . '_' . time() . '_' . Str::random(6) . '.' . $ext;
+        $file->move($dir, $fname);
+        return 'assets/uploads/' . $subdir . '/' . $fname;
     }
 
     public function storeAthlete(Request $request)
@@ -292,7 +436,6 @@ class PortalController extends Controller
         /** @var User $user */
         $user = Auth::user();
 
-        // Event Admin is read/verify only, cannot register athletes for other contingents unless Super Admin or Official
         if ($user->isEventAdmin()) {
             return redirect()->route('dashboard')->with('toast', 'Akun Admin Event khusus untuk pemantauan & verifikasi pendaftaran.');
         }
@@ -300,32 +443,46 @@ class PortalController extends Controller
         $data = $request->validate([
             'name' => 'required|string|max:120',
             'event_slug' => 'required|string|exists:events,slug',
-            'category' => 'required|string|max:40',
+            'category' => 'required|string|max:80',
             'gender' => 'required|in:Putra,Putri',
-            'jenjang' => 'required|string|max:60',
+            'jenjang' => 'required|string|max:80',
             'class_name' => 'required|string|max:120',
             'weight' => 'nullable|string|max:30',
+            'birth_date' => 'nullable|string|max:30',
             'school' => 'nullable|string|max:140',
             'contingent' => 'nullable|string|max:140',
             'payment_proof' => 'nullable|file|mimes:jpg,jpeg,png,webp,pdf|max:4096',
+            'doc_photo' => 'nullable|file|mimes:jpg,jpeg,png,webp|max:4096',
+            'doc_akta' => 'nullable|file|mimes:jpg,jpeg,png,webp,pdf|max:4096',
+            'doc_ktp' => 'nullable|file|mimes:jpg,jpeg,png,webp,pdf|max:4096',
+            'doc_health' => 'nullable|file|mimes:jpg,jpeg,png,webp,pdf|max:4096',
+            'doc_parent_consent' => 'nullable|file|mimes:jpg,jpeg,png,webp,pdf|max:4096',
+            'mark_paid' => 'nullable|boolean',
         ]);
 
         $ev = Event::where('slug', $data['event_slug'])->firstOrFail();
-        if ($ev->status !== 'open') {
+        if ($ev->status !== 'open' && !$user->isSuperAdmin()) {
             return redirect()->route('dashboard')->with('toast', 'Pendaftaran untuk event ini sudah ditutup.');
         }
 
-        $proofPath = null;
-        if ($request->hasFile('payment_proof')) {
-            $file = $request->file('payment_proof');
-            $fname = 'proof_' . time() . '_' . Str::random(6) . '.' . $file->getClientOriginalExtension();
-            $file->move(public_path('assets/uploads/proofs'), $fname);
-            $proofPath = 'assets/uploads/proofs/' . $fname;
+        $proofPath = $this->storeUploadedFile($request, 'payment_proof', 'proofs', 'proof');
+
+        $docsMap = [];
+        foreach (['photo' => 'doc_photo', 'akta' => 'doc_akta', 'ktp' => 'doc_ktp', 'health' => 'doc_health', 'parent_consent' => 'doc_parent_consent'] as $key => $field) {
+            $path = $this->storeUploadedFile($request, $field, 'docs', $key);
+            if ($path) {
+                $docsMap[$key] = $path;
+            }
         }
 
         $contingentName = $user->isOfficial() && !empty($user->contingent)
             ? $user->contingent
-            : trim((string)($data['contingent'] ?: 'Kontingen 818'));
+            : trim((string) ($data['contingent'] ?: 'Kontingen 818'));
+
+        $feeAmount = $ev->feeForCategory($data['category']);
+        $isPaidNow = $user->isSuperAdmin() && $request->boolean('mark_paid');
+        $paidAmount = $isPaidNow ? $feeAmount : 0;
+        $paymentStatus = ($feeAmount === 0 || $isPaidNow) ? 'Lunas' : 'Belum Bayar';
 
         Registration::create([
             'user_id' => $user->id,
@@ -339,14 +496,96 @@ class PortalController extends Controller
             'jenjang' => $data['jenjang'],
             'class_name' => $data['class_name'],
             'weight' => $data['weight'] ?? null,
+            'birth_date' => $data['birth_date'] ?? null,
             'school' => $data['school'] ?? null,
             'payment_proof' => $proofPath,
+            'fee_amount' => $feeAmount,
+            'paid_amount' => $paidAmount,
+            'payment_status' => $paymentStatus,
+            'documents_json' => !empty($docsMap) ? $docsMap : null,
             'status' => $user->isSuperAdmin() ? 'Terverifikasi' : 'Menunggu Verifikasi',
             'verified_by' => $user->isSuperAdmin() ? $user->name : null,
             'verified_at' => $user->isSuperAdmin() ? now() : null,
         ]);
 
-        return redirect()->route('dashboard')->with('toast', 'Atlet berhasil didaftarkan & menunggu verifikasi panitia!');
+        return redirect()->route('dashboard', ['tab' => 'add'])->with('toast', 'Atlet ' . strtoupper(trim($data['name'])) . ' berhasil didaftarkan (Biaya: Rp ' . number_format($feeAmount, 0, ',', '.') . ').');
+    }
+
+    public function updateAthlete(Request $request, int $id)
+    {
+        if (!Auth::check()) return redirect()->route('login');
+        /** @var User $user */
+        $user = Auth::user();
+
+        if ($user->isEventAdmin()) {
+            abort(403, 'Admin Event tidak dapat mengubah data atlet.');
+        }
+
+        $reg = Registration::findOrFail($id);
+        if ($user->isOfficial()) {
+            $owns = ($reg->user_id === $user->id) || (!empty($user->contingent) && strcasecmp($reg->contingent, $user->contingent) === 0);
+            if (!$owns || $reg->status === 'Terverifikasi') {
+                return redirect()->route('dashboard')->with('toast', 'Data atlet yang sudah terverifikasi tidak dapat diubah oleh Official.');
+            }
+        }
+
+        $data = $request->validate([
+            'name' => 'required|string|max:120',
+            'category' => 'required|string|max:80',
+            'gender' => 'required|in:Putra,Putri',
+            'jenjang' => 'required|string|max:80',
+            'class_name' => 'required|string|max:120',
+            'weight' => 'nullable|string|max:30',
+            'birth_date' => 'nullable|string|max:30',
+            'school' => 'nullable|string|max:140',
+            'payment_proof' => 'nullable|file|mimes:jpg,jpeg,png,webp,pdf|max:4096',
+            'doc_photo' => 'nullable|file|mimes:jpg,jpeg,png,webp|max:4096',
+            'doc_akta' => 'nullable|file|mimes:jpg,jpeg,png,webp,pdf|max:4096',
+            'doc_ktp' => 'nullable|file|mimes:jpg,jpeg,png,webp,pdf|max:4096',
+            'doc_health' => 'nullable|file|mimes:jpg,jpeg,png,webp,pdf|max:4096',
+            'doc_parent_consent' => 'nullable|file|mimes:jpg,jpeg,png,webp,pdf|max:4096',
+        ]);
+
+        $ev = Event::where('slug', $reg->event_slug)->first();
+        $newFee = $ev ? $ev->feeForCategory($data['category']) : (int) $reg->fee_amount;
+        $paid = (int) $reg->paid_amount;
+        $payStatus = ($newFee === 0 || $paid >= $newFee) ? 'Lunas' : ($paid > 0 ? 'DP / Kurang' : 'Belum Bayar');
+
+        $docsMap = is_array($reg->documents_json) ? $reg->documents_json : [];
+        foreach (['photo' => 'doc_photo', 'akta' => 'doc_akta', 'ktp' => 'doc_ktp', 'health' => 'doc_health', 'parent_consent' => 'doc_parent_consent'] as $key => $field) {
+            $path = $this->storeUploadedFile($request, $field, 'docs', $key);
+            if ($path) {
+                $docsMap[$key] = $path;
+            }
+        }
+
+        $updates = [
+            'name' => strtoupper(trim($data['name'])),
+            'category' => $data['category'],
+            'gender' => $data['gender'],
+            'jenjang' => $data['jenjang'],
+            'class_name' => $data['class_name'],
+            'weight' => $data['weight'] ?? null,
+            'birth_date' => $data['birth_date'] ?? null,
+            'school' => $data['school'] ?? null,
+            'fee_amount' => $newFee,
+            'payment_status' => $payStatus,
+            'documents_json' => !empty($docsMap) ? $docsMap : null,
+        ];
+
+        $proofPath = $this->storeUploadedFile($request, 'payment_proof', 'proofs', 'proof');
+        if ($proofPath) {
+            $updates['payment_proof'] = $proofPath;
+        }
+
+        // If Official resubmits a revised athlete, reset to Menunggu Verifikasi
+        if ($user->isOfficial() && in_array($reg->status, ['Perlu Revisi', 'Ditolak'], true)) {
+            $updates['status'] = 'Menunggu Verifikasi';
+        }
+
+        $reg->update($updates);
+
+        return redirect()->route('dashboard')->with('toast', 'Data atlet ' . $reg->name . ' berhasil diperbarui.');
     }
 
     public function verifyAthlete(Request $request, int $id)
@@ -361,7 +600,6 @@ class PortalController extends Controller
 
         $reg = Registration::findOrFail($id);
 
-        // Enforce 1-event scope for event_admin
         if ($user->isEventAdmin() && $reg->event_slug !== $user->assigned_event_slug) {
             abort(403, 'Anda hanya berwenang memverifikasi pendaftaran untuk event yang ditugaskan kepada Anda.');
         }
@@ -369,16 +607,385 @@ class PortalController extends Controller
         $data = $request->validate([
             'status' => 'required|in:Menunggu Verifikasi,Terverifikasi,Perlu Revisi,Ditolak',
             'verifier_note' => 'nullable|string|max:500',
+            'payment_status' => 'nullable|in:Belum Bayar,DP / Kurang,Lunas',
+            'paid_amount' => 'nullable|integer|min:0',
+            'payment_note' => 'nullable|string|max:255',
         ]);
+
+        $fee = (int) $reg->fee_amount;
+        $payStatus = $data['payment_status'] ?? $reg->payment_status ?? 'Belum Bayar';
+        $paidAmount = isset($data['paid_amount']) ? (int) $data['paid_amount'] : (int) $reg->paid_amount;
+
+        if ($payStatus === 'Lunas' && $paidAmount < $fee) {
+            $paidAmount = $fee;
+        } elseif ($payStatus === 'Belum Bayar') {
+            $paidAmount = 0;
+        } elseif ($paidAmount >= $fee && $fee > 0) {
+            $payStatus = 'Lunas';
+        } elseif ($paidAmount > 0 && $paidAmount < $fee) {
+            $payStatus = 'DP / Kurang';
+        }
 
         $reg->update([
             'status' => $data['status'],
             'verifier_note' => $data['verifier_note'] ?? null,
+            'payment_status' => $payStatus,
+            'paid_amount' => $paidAmount,
+            'payment_note' => $data['payment_note'] ?? $reg->payment_note,
             'verified_by' => $user->name,
             'verified_at' => now(),
         ]);
 
-        return redirect()->route('dashboard')->with('toast', 'Status pendaftaran ' . $reg->name . ' diperbarui menjadi: ' . $data['status']);
+        return redirect()->route('dashboard')->with('toast', 'Status & pembayaran ' . $reg->name . ' diperbarui (' . $data['status'] . ' · ' . $payStatus . ').');
+    }
+
+    public function uploadCollectivePayment(Request $request)
+    {
+        if (!Auth::check()) return redirect()->route('login');
+        /** @var User $user */
+        $user = Auth::user();
+
+        if ($user->isEventAdmin()) {
+            abort(403);
+        }
+
+        $data = $request->validate([
+            'event_slug' => 'required|string|exists:events,slug',
+            'athlete_ids' => 'required|array|min:1',
+            'athlete_ids.*' => 'integer',
+            'transfer_amount' => 'nullable|integer|min:0',
+            'payment_note' => 'nullable|string|max:255',
+            'payment_proof' => 'required|file|mimes:jpg,jpeg,png,webp,pdf|max:4096',
+        ]);
+
+        $proofPath = $this->storeUploadedFile($request, 'payment_proof', 'proofs', 'kolektif');
+        if (!$proofPath) {
+            return redirect()->route('dashboard', ['tab' => 'billing'])->withErrors(['payment_proof' => 'Gagal mengunggah bukti transfer.']);
+        }
+
+        $q = Registration::where('event_slug', $data['event_slug'])
+            ->whereIn('id', $data['athlete_ids']);
+
+        if ($user->isOfficial()) {
+            $q->where(function ($sub) use ($user) {
+                $sub->where('user_id', $user->id);
+                if (!empty($user->contingent)) {
+                    $sub->orWhere('contingent', $user->contingent);
+                }
+            });
+        }
+
+        $regs = $q->get();
+        if ($regs->isEmpty()) {
+            return redirect()->route('dashboard', ['tab' => 'billing'])->with('toast', 'Tidak ada atlet valid yang dipilih.');
+        }
+
+        $noteParts = ['Transfer Kolektif (' . $regs->count() . ' atlet)'];
+        if (!empty($data['transfer_amount'])) {
+            $noteParts[] = 'Nominal Rp ' . number_format((int) $data['transfer_amount'], 0, ',', '.');
+        }
+        if (!empty($data['payment_note'])) {
+            $noteParts[] = trim((string) $data['payment_note']);
+        }
+        $noteStr = implode(' · ', $noteParts);
+
+        foreach ($regs as $r) {
+            $r->update([
+                'payment_proof' => $proofPath,
+                'payment_note' => $noteStr,
+            ]);
+        }
+
+        return redirect()->route('dashboard', ['tab' => 'billing'])->with('toast', 'Bukti transfer kolektif berhasil diunggah untuk ' . $regs->count() . ' atlet & menunggu konfirmasi panitia!');
+    }
+
+    public function verifyContingentPayment(Request $request)
+    {
+        if (!Auth::check()) return redirect()->route('login');
+        /** @var User $user */
+        $user = Auth::user();
+
+        if (!$user->isSuperAdmin() && !$user->isEventAdmin()) {
+            abort(403);
+        }
+
+        $data = $request->validate([
+            'event_slug' => 'required|string',
+            'contingent' => 'required|string',
+            'mode' => 'required|in:lunas_all,set_amount,reset_unpaid',
+            'paid_total' => 'nullable|integer|min:0',
+            'payment_note' => 'nullable|string|max:255',
+        ]);
+
+        if ($user->isEventAdmin() && $data['event_slug'] !== $user->assigned_event_slug) {
+            abort(403);
+        }
+
+        $regs = Registration::where('event_slug', $data['event_slug'])
+            ->whereRaw('UPPER(TRIM(contingent)) = ?', [strtoupper(trim($data['contingent']))])
+            ->orderBy('id')
+            ->get();
+
+        if ($regs->isEmpty()) {
+            return redirect()->route('dashboard', ['tab' => 'billing'])->with('toast', 'Data kontingen tidak ditemukan.');
+        }
+
+        $note = trim((string) ($data['payment_note'] ?? ''));
+
+        if ($data['mode'] === 'lunas_all') {
+            foreach ($regs as $r) {
+                $r->update([
+                    'paid_amount' => (int) $r->fee_amount,
+                    'payment_status' => 'Lunas',
+                    'payment_note' => $note !== '' ? $note : ($r->payment_note ?: 'Lunas Kolektif (' . $user->name . ')'),
+                    'verified_by' => $user->name,
+                    'verified_at' => now(),
+                ]);
+            }
+            $msg = 'Seluruh ' . $regs->count() . ' atlet kontingen ' . $data['contingent'] . ' ditandai LUNAS!';
+        } elseif ($data['mode'] === 'reset_unpaid') {
+            foreach ($regs as $r) {
+                $r->update([
+                    'paid_amount' => 0,
+                    'payment_status' => 'Belum Bayar',
+                    'payment_note' => $note !== '' ? $note : null,
+                ]);
+            }
+            $msg = 'Status pembayaran kontingen ' . $data['contingent'] . ' direset ke Belum Bayar.';
+        } else {
+            $budget = max(0, (int) ($data['paid_total'] ?? 0));
+            foreach ($regs as $r) {
+                $fee = (int) $r->fee_amount;
+                $alloc = min($fee, $budget);
+                $budget = max(0, $budget - $alloc);
+                $st = ($fee === 0 || $alloc >= $fee) ? 'Lunas' : ($alloc > 0 ? 'DP / Kurang' : 'Belum Bayar');
+                $r->update([
+                    'paid_amount' => $alloc,
+                    'payment_status' => $st,
+                    'payment_note' => $note !== '' ? $note : $r->payment_note,
+                    'verified_by' => $user->name,
+                    'verified_at' => now(),
+                ]);
+            }
+            $msg = 'Nominal terbayar Rp ' . number_format((int) ($data['paid_total'] ?? 0), 0, ',', '.') . ' berhasil diterapkan ke kontingen ' . $data['contingent'] . '.';
+        }
+
+        return redirect()->route('dashboard', ['tab' => 'billing'])->with('toast', $msg);
+    }
+
+    public function saveEventRegConfig(Request $request, int $id)
+    {
+        if (!Auth::check() || !Auth::user()->isSuperAdmin()) {
+            abort(403);
+        }
+
+        $ev = Event::findOrFail($id);
+        $data = $request->validate([
+            'config_json' => 'required|string',
+        ]);
+
+        $decoded = json_decode($data['config_json'], true);
+        if (!is_array($decoded)) {
+            return redirect()->route('dashboard', ['tab' => 'reg-config'])->withErrors(['config_json' => 'Format konfigurasi tidak valid.']);
+        }
+
+        $jenjang = array_values(array_filter(array_map(fn ($x) => trim((string) $x), (array) ($decoded['jenjang'] ?? []))));
+        $categories = [];
+        $firstTandingFee = null;
+        $firstSeniFee = null;
+
+        foreach ((array) ($decoded['categories'] ?? []) as $cat) {
+            if (!is_array($cat)) continue;
+            $name = trim((string) ($cat['name'] ?? ''));
+            if ($name === '') continue;
+            $fee = max(0, (int) ($cat['fee'] ?? 0));
+            $classes = array_values(array_filter(array_map(fn ($x) => trim((string) $x), (array) ($cat['classes'] ?? []))));
+            if (empty($classes)) {
+                $classes = [$name];
+            }
+            $categories[] = [
+                'name' => $name,
+                'fee' => $fee,
+                'classes' => $classes,
+            ];
+            $lower = strtolower($name);
+            if ($firstTandingFee === null && str_contains($lower, 'tanding')) {
+                $firstTandingFee = $fee;
+            }
+            if ($firstSeniFee === null && (str_contains($lower, 'seni') || str_contains($lower, 'jurus') || str_contains($lower, 'tunggal'))) {
+                $firstSeniFee = $fee;
+            }
+        }
+
+        if (empty($jenjang) || empty($categories)) {
+            return redirect()->route('dashboard', ['tab' => 'reg-config'])->withErrors(['config_json' => 'Minimal harus ada 1 jenjang dan 1 kategori.']);
+        }
+
+        $allowedDocs = ['photo', 'akta', 'ktp', 'health', 'parent_consent'];
+        $requiredDocs = array_values(array_intersect($allowedDocs, (array) ($decoded['required_docs'] ?? [])));
+
+        $docs = is_array($ev->documents) ? $ev->documents : [];
+        $docs['reg_config'] = [
+            'jenjang' => $jenjang,
+            'categories' => $categories,
+            'required_docs' => $requiredDocs,
+        ];
+
+        $updates = ['documents' => $docs];
+        if ($firstTandingFee !== null) $updates['fee_tanding'] = $firstTandingFee;
+        if ($firstSeniFee !== null) $updates['fee_seni'] = $firstSeniFee;
+        $ev->update($updates);
+
+        return redirect()->route('dashboard', ['tab' => 'reg-config'])->with('toast', 'Konfigurasi jenjang, kategori, kelas & biaya untuk "' . $ev->title . '" berhasil disimpan!');
+    }
+
+    public function downloadCsvTemplate(Request $request)
+    {
+        if (!Auth::check()) return redirect()->route('login');
+        $slug = trim((string) $request->query('event', ''));
+        $ev = $slug !== '' ? Event::where('slug', $slug)->first() : Event::where('status', 'open')->first();
+        $cfg = $ev ? $ev->registrationConfig() : [
+            'jenjang' => ['Remaja'],
+            'categories' => [['name' => 'Tanding', 'classes' => ['Kelas B']]],
+        ];
+
+        $sampleJenjang = $cfg['jenjang'][0] ?? 'Remaja';
+        $sampleCat1 = $cfg['categories'][0]['name'] ?? 'Tanding';
+        $sampleClass1 = $cfg['categories'][0]['classes'][0] ?? 'Kelas B';
+        $sampleCat2 = $cfg['categories'][1]['name'] ?? $sampleCat1;
+        $sampleClass2 = $cfg['categories'][1]['classes'][0] ?? $sampleClass1;
+
+        $headers = [
+            'Content-Type' => 'text/csv; charset=UTF-8',
+            'Content-Disposition' => 'attachment; filename="template_import_atlet_818project.csv"',
+        ];
+
+        return response()->stream(function () use ($sampleJenjang, $sampleCat1, $sampleClass1, $sampleCat2, $sampleClass2) {
+            $out = fopen('php://output', 'w');
+            fprintf($out, chr(0xEF) . chr(0xBB) . chr(0xBF));
+            fputcsv($out, ['Nama Atlet', 'Kategori', 'Gender', 'Jenjang', 'Kelas', 'Berat (kg)', 'Tgl Lahir (YYYY-MM-DD)', 'Sekolah / Instansi']);
+            fputcsv($out, ['BUDI SANTOSO', $sampleCat1, 'Putra', $sampleJenjang, $sampleClass1, '45', '2011-05-12', 'SMPN 1 JEPARA']);
+            fputcsv($out, ['SITI AISYAH', $sampleCat2, 'Putri', $sampleJenjang, $sampleClass2, '42', '2011-08-20', 'SMPN 1 JEPARA']);
+            fclose($out);
+        }, 200, $headers);
+    }
+
+    public function importAthletesCsv(Request $request)
+    {
+        if (!Auth::check()) return redirect()->route('login');
+        /** @var User $user */
+        $user = Auth::user();
+
+        if ($user->isEventAdmin()) {
+            abort(403);
+        }
+
+        $data = $request->validate([
+            'event_slug' => 'required|string|exists:events,slug',
+            'contingent' => 'nullable|string|max:140',
+            'csv_file' => 'required|file|mimes:csv,txt|max:4096',
+        ]);
+
+        $ev = Event::where('slug', $data['event_slug'])->firstOrFail();
+        if ($ev->status !== 'open' && !$user->isSuperAdmin()) {
+            return redirect()->route('dashboard', ['tab' => 'add'])->with('toast', 'Pendaftaran untuk event ini sudah ditutup.');
+        }
+
+        $contingentName = $user->isOfficial() && !empty($user->contingent)
+            ? $user->contingent
+            : trim((string) ($data['contingent'] ?: 'Kontingen 818'));
+
+        $raw = file_get_contents($request->file('csv_file')->getRealPath());
+        $raw = preg_replace('/^\xEF\xBB\xBF/', '', (string) $raw);
+        $lines = preg_split('/\r\n|\r|\n/', trim($raw));
+        if (!$lines || count($lines) < 2) {
+            return redirect()->route('dashboard', ['tab' => 'add'])->withErrors(['csv_file' => 'File CSV kosong atau tidak memiliki baris data.']);
+        }
+
+        $delim = substr_count($lines[0], ';') > substr_count($lines[0], ',') ? ';' : ',';
+        $imported = 0;
+        $totalFeeAdded = 0;
+
+        for ($i = 1; $i < count($lines); $i++) {
+            $line = trim($lines[$i]);
+            if ($line === '') continue;
+            $cols = str_getcsv($line, $delim);
+            $name = strtoupper(trim((string) ($cols[0] ?? '')));
+            if ($name === '') continue;
+
+            $category = trim((string) ($cols[1] ?? 'Tanding')) ?: 'Tanding';
+            $genderRaw = strtolower(trim((string) ($cols[2] ?? 'Putra')));
+            $gender = str_contains($genderRaw, 'putri') || $genderRaw === 'p' || $genderRaw === 'f' ? 'Putri' : 'Putra';
+            $jenjang = trim((string) ($cols[3] ?? 'Remaja')) ?: 'Remaja';
+            $className = trim((string) ($cols[4] ?? 'Kelas A')) ?: 'Kelas A';
+            $weight = trim((string) ($cols[5] ?? '')) ?: null;
+            $birthDate = trim((string) ($cols[6] ?? '')) ?: null;
+            $school = trim((string) ($cols[7] ?? '')) ?: null;
+
+            $feeAmount = $ev->feeForCategory($category);
+            $totalFeeAdded += $feeAmount;
+
+            Registration::create([
+                'user_id' => $user->id,
+                'qr_code' => '818-' . strtoupper(Str::random(6)),
+                'name' => $name,
+                'contingent' => strtoupper($contingentName),
+                'event_name' => $ev->title,
+                'event_slug' => $ev->slug,
+                'category' => $category,
+                'gender' => $gender,
+                'jenjang' => $jenjang,
+                'class_name' => $className,
+                'weight' => $weight,
+                'birth_date' => $birthDate,
+                'school' => $school,
+                'fee_amount' => $feeAmount,
+                'paid_amount' => 0,
+                'payment_status' => $feeAmount === 0 ? 'Lunas' : 'Belum Bayar',
+                'status' => $user->isSuperAdmin() ? 'Terverifikasi' : 'Menunggu Verifikasi',
+                'verified_by' => $user->isSuperAdmin() ? $user->name : null,
+                'verified_at' => $user->isSuperAdmin() ? now() : null,
+            ]);
+            $imported++;
+        }
+
+        return redirect()->route('dashboard')->with('toast', "Berhasil mengimpor {$imported} atlet via CSV (Total Tagihan: Rp " . number_format($totalFeeAdded, 0, ',', '.') . ').');
+    }
+
+    public function idCards(Request $request)
+    {
+        if (!Auth::check()) return redirect()->route('login');
+        /** @var User $user */
+        $user = Auth::user();
+
+        $q = Registration::query()->orderBy('contingent')->orderBy('name');
+
+        if ($user->isEventAdmin()) {
+            $q->where('event_slug', $user->assigned_event_slug ?? '__none__');
+        } elseif ($user->isOfficial()) {
+            $q->where(function ($sub) use ($user) {
+                $sub->where('user_id', $user->id);
+                if (!empty($user->contingent)) {
+                    $sub->orWhere('contingent', $user->contingent);
+                }
+            });
+        }
+
+        if ($request->filled('id')) {
+            $q->where('id', (int) $request->query('id'));
+        }
+        if ($request->filled('event') && $request->query('event') !== 'all') {
+            $q->where('event_slug', (string) $request->query('event'));
+        }
+        if ($request->filled('contingent')) {
+            $q->whereRaw('UPPER(TRIM(contingent)) = ?', [strtoupper(trim((string) $request->query('contingent')))]);
+        }
+
+        $athletes = $q->get();
+        return view('id-cards', [
+            'athletes' => $athletes,
+            'user' => $user,
+        ]);
     }
 
     public function deleteAthlete(int $id)
@@ -422,6 +1029,12 @@ class PortalController extends Controller
             $q->where('event_slug', $request->query('event'));
             $filename .= '_' . $request->query('event');
         }
+        foreach (['status', 'payment_status', 'jenjang', 'category', 'gender'] as $flt) {
+            $val = trim((string) $request->query($flt, 'all'));
+            if ($val !== 'all' && $val !== '') {
+                $q->where($flt, $val);
+            }
+        }
 
         $rows = $q->get();
         $headers = [
@@ -432,9 +1045,10 @@ class PortalController extends Controller
         return response()->stream(function () use ($rows) {
             $out = fopen('php://output', 'w');
             fprintf($out, chr(0xEF) . chr(0xBB) . chr(0xBF));
-            fputcsv($out, ['QR Code', 'Nama Atlet', 'Kontingen', 'Event', 'Kategori', 'Gender', 'Jenjang', 'Kelas', 'Berat', 'Sekolah', 'Status', 'Catatan Verifikator', 'Verifikator']);
+            fputcsv($out, ['QR Code', 'Nama Atlet', 'Kontingen', 'Event', 'Kategori', 'Gender', 'Jenjang', 'Kelas', 'Berat', 'Tgl Lahir', 'Sekolah', 'Biaya (Rp)', 'Terbayar (Rp)', 'Kurang (Rp)', 'Status Bayar', 'Catatan Bayar', 'Status Verifikasi', 'Catatan Verifikator', 'Verifikator']);
             foreach ($rows as $r) {
-                fputcsv($out, [$r->qr_code, $r->name, $r->contingent, $r->event_name, $r->category, $r->gender, $r->jenjang, $r->class_name, $r->weight, $r->school, $r->status, $r->verifier_note, $r->verified_by]);
+                $rem = max(0, (int) $r->fee_amount - (int) $r->paid_amount);
+                fputcsv($out, [$r->qr_code, $r->name, $r->contingent, $r->event_name, $r->category, $r->gender, $r->jenjang, $r->class_name, $r->weight, $r->birth_date, $r->school, $r->fee_amount, $r->paid_amount, $rem, $r->payment_status ?: 'Belum Bayar', $r->payment_note, $r->status, $r->verifier_note, $r->verified_by]);
             }
             fclose($out);
         }, 200, $headers);

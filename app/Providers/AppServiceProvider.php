@@ -85,6 +85,45 @@ class AppServiceProvider extends ServiceProvider
                 report($e);
             }
         }
+
+        // One-time zero-SSH column upgrade for registrations (billing, payment status & athlete documents)
+        $regBillingFlag = storage_path('app/.migrate_reg_billing_docs_v1');
+        if (!file_exists($regBillingFlag)) {
+            try {
+                $this->ensureRegistrationBillingColumns();
+                @mkdir(dirname($regBillingFlag), 0755, true);
+                @file_put_contents($regBillingFlag, date('c'));
+            } catch (Throwable $e) {
+                report($e);
+            }
+        }
+    }
+
+    private function ensureRegistrationBillingColumns(): void
+    {
+        if (!Schema::hasTable('registrations')) {
+            return;
+        }
+        Schema::table('registrations', function (\Illuminate\Database\Schema\Blueprint $table) {
+            if (!Schema::hasColumn('registrations', 'birth_date')) {
+                $table->string('birth_date', 30)->nullable()->after('weight');
+            }
+            if (!Schema::hasColumn('registrations', 'fee_amount')) {
+                $table->unsignedInteger('fee_amount')->default(0)->after('payment_proof');
+            }
+            if (!Schema::hasColumn('registrations', 'paid_amount')) {
+                $table->unsignedInteger('paid_amount')->default(0)->after('fee_amount');
+            }
+            if (!Schema::hasColumn('registrations', 'payment_status')) {
+                $table->string('payment_status', 30)->default('Belum Bayar')->index()->after('paid_amount');
+            }
+            if (!Schema::hasColumn('registrations', 'payment_note')) {
+                $table->string('payment_note', 255)->nullable()->after('payment_status');
+            }
+            if (!Schema::hasColumn('registrations', 'documents_json')) {
+                $table->text('documents_json')->nullable()->after('payment_note');
+            }
+        });
     }
 
     private function syncPopdaJeparaMedals2026(): void

@@ -213,4 +213,97 @@ class Event extends Model
 
         return $this->created_at ? $this->created_at->timestamp : 0;
     }
+
+    /**
+     * Dynamic registration configuration (jenjang, categories with fees & classes, required docs).
+     * Falls back to a clean PB IPSI default if the event has not been customized yet.
+     */
+    public function registrationConfig(): array
+    {
+        $docs = is_array($this->documents) ? $this->documents : [];
+        $cfg = is_array($docs['reg_config'] ?? null) ? $docs['reg_config'] : null;
+
+        $feeTanding = (int) ($this->fee_tanding ?: 250000);
+        $feeSeni = (int) ($this->fee_seni ?: 250000);
+
+        $default = [
+            'jenjang' => ['Usia Dini 1', 'Usia Dini 2', 'Pra Remaja', 'Remaja', 'Dewasa'],
+            'categories' => [
+                [
+                    'name' => 'Tanding',
+                    'fee' => $feeTanding,
+                    'classes' => ['Kelas Under A', 'Kelas A', 'Kelas B', 'Kelas C', 'Kelas D', 'Kelas E', 'Kelas F', 'Kelas G', 'Kelas H', 'Kelas I', 'Kelas J', 'Kelas Bebas'],
+                ],
+                [
+                    'name' => 'Seni Tunggal',
+                    'fee' => $feeSeni,
+                    'classes' => ['Tunggal Tangan Kosong', 'Tunggal Bersenjata', 'Tunggal Lengkap'],
+                ],
+                [
+                    'name' => 'Seni Ganda',
+                    'fee' => (int) round($feeSeni * 1.5),
+                    'classes' => ['Ganda Tangan Kosong', 'Ganda Bersenjata', 'Ganda Lengkap'],
+                ],
+                [
+                    'name' => 'Seni Regu',
+                    'fee' => (int) round($feeSeni * 2),
+                    'classes' => ['Regu Putra / Putri (3 Atlet)'],
+                ],
+                [
+                    'name' => 'Solo Kreatif',
+                    'fee' => $feeSeni,
+                    'classes' => ['Solo Kreatif'],
+                ],
+            ],
+            'required_docs' => ['photo', 'akta', 'ktp', 'health', 'parent_consent'],
+        ];
+
+        if (!$cfg) {
+            return $default;
+        }
+
+        $jenjang = array_values(array_filter(array_map('trim', (array) ($cfg['jenjang'] ?? []))));
+        $categories = [];
+        foreach ((array) ($cfg['categories'] ?? []) as $cat) {
+            if (!is_array($cat)) {
+                continue;
+            }
+            $name = trim((string) ($cat['name'] ?? ''));
+            if ($name === '') {
+                continue;
+            }
+            $classes = array_values(array_filter(array_map('trim', (array) ($cat['classes'] ?? []))));
+            $categories[] = [
+                'name' => $name,
+                'fee' => max(0, (int) ($cat['fee'] ?? 0)),
+                'classes' => !empty($classes) ? $classes : [$name],
+            ];
+        }
+
+        $requiredDocs = array_values(array_intersect(
+            ['photo', 'akta', 'ktp', 'health', 'parent_consent'],
+            (array) ($cfg['required_docs'] ?? $default['required_docs'])
+        ));
+
+        return [
+            'jenjang' => !empty($jenjang) ? $jenjang : $default['jenjang'],
+            'categories' => !empty($categories) ? $categories : $default['categories'],
+            'required_docs' => $requiredDocs,
+        ];
+    }
+
+    public function feeForCategory(string $categoryName): int
+    {
+        $cfg = $this->registrationConfig();
+        $target = strtolower(trim($categoryName));
+        foreach ($cfg['categories'] as $cat) {
+            if (strtolower(trim($cat['name'])) === $target) {
+                return (int) $cat['fee'];
+            }
+        }
+        if (str_contains($target, 'seni') || str_contains($target, 'jurus') || str_contains($target, 'tunggal') || str_contains($target, 'ganda') || str_contains($target, 'regu')) {
+            return (int) ($this->fee_seni ?: 0);
+        }
+        return (int) ($this->fee_tanding ?: 0);
+    }
 }

@@ -13,13 +13,68 @@
         'Perlu Revisi' => 'bg-info text-dark',
         'Ditolak' => 'bg-danger',
     ];
+    $payColors = [
+        'Lunas' => 'bg-success',
+        'DP / Kurang' => 'bg-warning text-dark',
+        'Belum Bayar' => 'bg-danger',
+    ];
     $statusLabelMap = [
         'open' => ['Pendaftaran Dibuka', 'bg-warning text-dark'],
         'upcoming' => ['Akan Datang', 'bg-info text-dark'],
         'live' => ['Sedang Berlangsung', 'bg-danger'],
         'finished' => ['Selesai', 'bg-success'],
     ];
+    $docLabels = [
+        'photo' => ['Foto', 'fa-image'],
+        'akta' => ['Akta/KK', 'fa-file-lines'],
+        'ktp' => ['KTP/KIA', 'fa-id-card'],
+        'health' => ['Sehat', 'fa-heart-pulse'],
+        'parent_consent' => ['Izin Ortu', 'fa-file-signature'],
+    ];
+    $tabCount = 2 // Data Pendaftaran + Tagihan & Pembayaran
+        + (($isOfficial || $isSuper) ? 1 : 0) // Daftarkan Atlet
+        + ($isSuper ? 3 : 0); // Atur Kelas & Biaya + Kelola Event + Kelola Akun
+    $tabColsMd = ($tabCount === 4) ? 2 : min(3, $tabCount);
+    $curTab = $activeTab ?? 'reg';
+    $rp = fn ($n) => 'Rp ' . number_format((int) $n, 0, ',', '.');
+    $exportParams = array_filter([
+        'event' => $eventFilter !== 'all' ? $eventFilter : null,
+        'status' => $statusFilter !== 'all' ? $statusFilter : null,
+        'payment_status' => $paymentFilter !== 'all' ? $paymentFilter : null,
+        'jenjang' => $jenjangFilter !== 'all' ? $jenjangFilter : null,
+        'category' => $categoryFilter !== 'all' ? $categoryFilter : null,
+        'gender' => $genderFilter !== 'all' ? $genderFilter : null,
+    ]);
 @endphp
+
+<style>
+    .dash-tabs-bar {
+        display: grid;
+        grid-template-columns: repeat(var(--tab-cols, 6), minmax(0, 1fr));
+        gap: 0.5rem;
+    }
+    .dash-tabs-bar .nav-item { display: flex; min-width: 0; }
+    .dash-tabs-bar .nav-link {
+        width: 100%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.35rem;
+        text-align: center;
+        padding: 0.65rem 0.7rem !important;
+        font-size: 0.84rem;
+        line-height: 1.25;
+        white-space: normal;
+    }
+    @media (max-width: 1199.98px) {
+        .dash-tabs-bar { grid-template-columns: repeat(var(--tab-cols-md, 3), minmax(0, 1fr)); }
+    }
+    @media (max-width: 767.98px) {
+        .dash-tabs-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .dash-tabs-bar .nav-link { font-size: 0.78rem; padding: 0.55rem 0.45rem !important; }
+    }
+</style>
+
 <section class="py-4">
     <div class="container-1440">
 
@@ -45,94 +100,184 @@
                 </h2>
                 <div class="small text-muted-custom">Login sebagai <strong>{{ $user->name }}</strong> ({{ $user->email }})</div>
                 @if ($isEvAdmin)
-                    <div class="small text-info font-mono mt-1"><i class="fa-solid fa-lock me-1"></i>Akses terbatas: hanya memantau &amp; memverifikasi pendaftaran event ini.</div>
+                    <div class="small text-info font-mono mt-1"><i class="fa-solid fa-lock me-1"></i>Akses terbatas: memantau, memverifikasi peserta &amp; pembayaran event ini.</div>
                 @endif
             </div>
             <div class="d-flex flex-wrap gap-2">
                 @if ($isSuper)
                     <a href="{{ route('dashboard.publisher') }}" class="btn btn-crimson btn-sm rounded-pill px-3"><i class="fa-solid fa-cloud-arrow-up me-1" aria-hidden="true"></i>Upload Event &amp; Rekapan Instan</a>
                 @endif
+                <a href="{{ route('dashboard.id-cards', $eventFilter !== 'all' ? ['event' => $eventFilter] : []) }}" target="_blank" class="btn btn-outline-warning btn-sm rounded-pill px-3"><i class="fa-solid fa-id-card me-1"></i>Cetak ID Card</a>
                 @if ($canVerify)
-                    <a href="{{ route('dashboard.export.csv', ['event' => $eventFilter]) }}" class="btn btn-outline-light-custom btn-sm rounded-pill px-3"><i class="fa-solid fa-file-csv me-1"></i>Export CSV</a>
+                    <a href="{{ route('dashboard.export.csv', $exportParams) }}" class="btn btn-outline-light-custom btn-sm rounded-pill px-3"><i class="fa-solid fa-file-csv me-1"></i>Export CSV</a>
                 @endif
                 <a href="{{ route('kejuaraan') }}" class="btn btn-outline-light-custom btn-sm rounded-pill px-3">Direktori Event</a>
                 <a href="{{ route('logout') }}" class="btn btn-outline-danger btn-sm rounded-pill px-3"><i class="fa-solid fa-right-from-bracket me-1"></i>Keluar</a>
             </div>
         </div>
 
-        <!-- KPI -->
-        <div class="row g-3 mb-4 tabular-nums">
+        <!-- KPI Row 1: Peserta & Verifikasi -->
+        <div class="row g-3 mb-3 tabular-nums">
             @foreach ([
-                ['Total Pendaftaran', $kpi['total'], 'text-gold'],
-                ['Terverifikasi', $kpi['verified'], 'text-success'],
-                ['Menunggu Verifikasi', $kpi['pending'], 'text-warning'],
-                ['Revisi / Ditolak', $kpi['revision'], 'text-danger'],
-                ['Kontingen', $kpi['contingents'], 'text-info'],
+                ['Total Atlet', $kpi['total'], 'text-gold', 'Peserta terdaftar'],
+                ['Kontingen', $kpi['contingents'], 'text-info', 'Tim / Perguruan'],
+                ['Terverifikasi', $kpi['verified'], 'text-success', 'Lolos verifikasi'],
+                ['Menunggu', $kpi['pending'], 'text-warning', 'Belum dicek'],
+                ['Revisi / Ditolak', $kpi['revision'], 'text-danger', 'Perlu perbaikan'],
             ] as $k)
                 <div class="col-6 col-lg">
                     <div class="bento-card p-3 text-center h-100">
                         <div class="small text-muted-custom">{{ $k[0] }}</div>
                         <div class="font-combat display-6 {{ $k[2] }}">{{ number_format($k[1]) }}</div>
+                        <div class="small text-muted-custom" style="font-size:0.72rem;">{{ $k[3] }}</div>
                     </div>
                 </div>
             @endforeach
         </div>
 
-        <!-- Tabs -->
-        <ul class="nav nav-pills gap-2 mb-4 flex-nowrap overflow-auto pb-2">
-            <li class="nav-item"><button class="nav-link active rounded-3 px-3 text-nowrap" data-bs-toggle="pill" data-bs-target="#tab-reg" type="button"><i class="fa-solid fa-clipboard-list me-1"></i>Data Pendaftaran ({{ $registrations->count() }})</button></li>
+        <!-- KPI Row 2: Keuangan & Status Bayar -->
+        <div class="row g-3 mb-4 tabular-nums">
+            <div class="col-md-4">
+                <div class="bento-card p-3 h-100 d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="small font-mono text-muted-custom">TOTAL TAGIHAN PENDAFTARAN</div>
+                        <div class="font-combat fs-3 text-gold">{{ $rp($kpi['total_fee']) }}</div>
+                        <div class="small text-muted-custom">{{ number_format($kpi['total']) }} atlet terdaftar</div>
+                    </div>
+                    <i class="fa-solid fa-file-invoice-dollar fa-2x text-gold opacity-50"></i>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="bento-card p-3 h-100 d-flex justify-content-between align-items-center" style="border-color: rgba(34,197,94,0.35);">
+                    <div>
+                        <div class="small font-mono text-success">SUDAH LUNAS / TERBAYAR</div>
+                        <div class="font-combat fs-3 text-success">{{ $rp($kpi['total_paid']) }}</div>
+                        <div class="small text-muted-custom"><strong>{{ $kpi['paid_count'] }}</strong> atlet Lunas</div>
+                    </div>
+                    <i class="fa-solid fa-circle-check fa-2x text-success opacity-50"></i>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="bento-card p-3 h-100 d-flex justify-content-between align-items-center" style="border-color: rgba(239,68,68,0.35);">
+                    <div>
+                        <div class="small font-mono text-danger">KURANG BAYAR / BELUM LUNAS</div>
+                        <div class="font-combat fs-3 text-danger">{{ $rp($kpi['total_remaining']) }}</div>
+                        <div class="small text-muted-custom"><strong>{{ $kpi['dp_count'] }}</strong> DP/Kurang · <strong>{{ $kpi['unpaid_count'] }}</strong> Belum Bayar</div>
+                    </div>
+                    <i class="fa-solid fa-wallet fa-2x text-danger opacity-50"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Symmetrical Dynamic Navigation Tabs -->
+        <ul class="nav nav-pills mb-4 dash-tabs-bar" style="--tab-cols: {{ $tabCount }}; --tab-cols-md: {{ $tabColsMd }};" role="tablist">
+            <li class="nav-item"><button class="nav-link {{ $curTab === 'reg' ? 'active' : '' }} rounded-3" data-bs-toggle="pill" data-bs-target="#tab-reg" type="button"><i class="fa-solid fa-clipboard-list"></i><span>Data Pendaftaran ({{ $registrations->count() }})</span></button></li>
             @if ($isOfficial || $isSuper)
-                <li class="nav-item"><button class="nav-link rounded-3 px-3 text-nowrap" data-bs-toggle="pill" data-bs-target="#tab-add" type="button"><i class="fa-solid fa-user-plus me-1"></i>Daftarkan Atlet</button></li>
+                <li class="nav-item"><button class="nav-link {{ $curTab === 'add' ? 'active' : '' }} rounded-3" data-bs-toggle="pill" data-bs-target="#tab-add" type="button"><i class="fa-solid fa-user-plus"></i><span>Daftarkan Atlet &amp; Import</span></button></li>
             @endif
+            <li class="nav-item"><button class="nav-link {{ $curTab === 'billing' ? 'active' : '' }} rounded-3" data-bs-toggle="pill" data-bs-target="#tab-billing" type="button"><i class="fa-solid fa-money-bill-wave"></i><span>Tagihan &amp; Pembayaran ({{ count($contingentSummary) }})</span></button></li>
             @if ($isSuper)
-                <li class="nav-item"><button class="nav-link rounded-3 px-3 text-nowrap" data-bs-toggle="pill" data-bs-target="#tab-events" type="button"><i class="fa-solid fa-calendar-plus me-1"></i>Kelola Event ({{ $allEvents->count() }})</button></li>
-                <li class="nav-item"><button class="nav-link rounded-3 px-3 text-nowrap" data-bs-toggle="pill" data-bs-target="#tab-users" type="button"><i class="fa-solid fa-users-gear me-1"></i>Kelola Akun ({{ $users->count() }})</button></li>
+                <li class="nav-item"><button class="nav-link {{ $curTab === 'reg-config' ? 'active' : '' }} rounded-3" data-bs-toggle="pill" data-bs-target="#tab-reg-config" type="button"><i class="fa-solid fa-sliders"></i><span>Atur Kelas &amp; Biaya</span></button></li>
+                <li class="nav-item"><button class="nav-link {{ $curTab === 'events' ? 'active' : '' }} rounded-3" data-bs-toggle="pill" data-bs-target="#tab-events" type="button"><i class="fa-solid fa-calendar-plus"></i><span>Kelola Event ({{ $allEvents->count() }})</span></button></li>
+                <li class="nav-item"><button class="nav-link {{ $curTab === 'users' ? 'active' : '' }} rounded-3" data-bs-toggle="pill" data-bs-target="#tab-users" type="button"><i class="fa-solid fa-users-gear"></i><span>Kelola Akun ({{ $users->count() }})</span></button></li>
             @endif
         </ul>
 
         <div class="tab-content">
-            <!-- TAB: DATA PENDAFTARAN -->
-            <div class="tab-pane fade show active" id="tab-reg">
+            <!-- TAB 1: DATA PENDAFTARAN + MULTI FILTER -->
+            <div class="tab-pane fade {{ $curTab === 'reg' ? 'show active' : '' }}" id="tab-reg">
                 <div class="bento-card overflow-hidden">
-                    <form method="get" action="{{ route('dashboard') }}" class="p-3 px-4 border-bottom border-secondary border-opacity-25 d-flex flex-wrap gap-2 align-items-center justify-content-between">
-                        <h5 class="font-display fw-bold fs-4 mb-0">{{ $isOfficial ? 'ATLET KONTINGEN SAYA' : 'DATA PENDAFTARAN MASUK' }}</h5>
-                        <div class="d-flex flex-wrap gap-2">
+                    <form method="get" action="{{ route('dashboard') }}" class="p-3 px-4 border-bottom border-secondary border-opacity-25">
+                        <div class="d-flex flex-wrap gap-2 align-items-center justify-content-between mb-3">
+                            <h5 class="font-display fw-bold fs-4 mb-0">{{ $isOfficial ? 'ATLET KONTINGEN SAYA' : 'MONITORING PENDAFTARAN MASUK' }}</h5>
+                            <div class="d-flex flex-wrap gap-2">
+                                <input type="text" id="regSearch" class="form-control form-control-sm bg-transparent text-reset border-secondary" style="width:220px;" placeholder="Cari nama, kontingen, kelas, QR...">
+                                @if ($eventFilter !== 'all' || $statusFilter !== 'all' || $paymentFilter !== 'all' || $jenjangFilter !== 'all' || $categoryFilter !== 'all' || $genderFilter !== 'all')
+                                    <a href="{{ route('dashboard') }}" class="btn btn-sm btn-outline-light rounded-pill px-3"><i class="fa-solid fa-rotate-left me-1"></i>Reset Filter</a>
+                                @endif
+                            </div>
+                        </div>
+                        <div class="row g-2">
                             @if ($isSuper)
-                                <select name="event" aria-label="Filter event" class="form-select form-select-sm" style="width:auto;max-width:260px;" onchange="this.form.submit()">
+                            <div class="col-6 col-md-4 col-xl-2">
+                                <select name="event" class="form-select form-select-sm bg-dark text-white border-secondary" onchange="this.form.submit()">
                                     <option value="all">Semua Event</option>
                                     @foreach ($allEvents as $e)
-                                        <option value="{{ $e->slug }}" @selected($eventFilter === $e->slug)>{{ \Illuminate\Support\Str::limit($e->title, 40) }}</option>
+                                        <option value="{{ $e->slug }}" @selected($eventFilter === $e->slug)>{{ \Illuminate\Support\Str::limit($e->title, 34) }}</option>
                                     @endforeach
                                 </select>
+                            </div>
                             @endif
-                            <select name="status" aria-label="Filter status" class="form-select form-select-sm" style="width:auto;" onchange="this.form.submit()">
-                                <option value="all">Semua Status</option>
-                                @foreach (array_keys($statusColors) as $st)
-                                    <option value="{{ $st }}" @selected($statusFilter === $st)>{{ $st }}</option>
-                                @endforeach
-                            </select>
-                            <input type="text" id="regSearch" class="form-control form-control-sm bg-transparent text-reset border-secondary" style="width:200px;" placeholder="Cari nama / kontingen...">
+                            <div class="col-6 col-md-4 col-xl-2">
+                                <select name="jenjang" class="form-select form-select-sm bg-dark text-white border-secondary" onchange="this.form.submit()">
+                                    <option value="all">Semua Jenjang</option>
+                                    @foreach ($filterJenjangs as $fj)
+                                        <option value="{{ $fj }}" @selected($jenjangFilter === $fj)>{{ $fj }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="col-6 col-md-4 col-xl-2">
+                                <select name="category" class="form-select form-select-sm bg-dark text-white border-secondary" onchange="this.form.submit()">
+                                    <option value="all">Semua Kategori</option>
+                                    @foreach ($filterCategories as $fc)
+                                        <option value="{{ $fc }}" @selected($categoryFilter === $fc)>{{ $fc }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="col-6 col-md-4 col-xl-2">
+                                <select name="gender" class="form-select form-select-sm bg-dark text-white border-secondary" onchange="this.form.submit()">
+                                    <option value="all">Semua Gender</option>
+                                    <option value="Putra" @selected($genderFilter === 'Putra')>Putra</option>
+                                    <option value="Putri" @selected($genderFilter === 'Putri')>Putri</option>
+                                </select>
+                            </div>
+                            <div class="col-6 col-md-4 col-xl-2">
+                                <select name="status" class="form-select form-select-sm bg-dark text-white border-secondary" onchange="this.form.submit()">
+                                    <option value="all">Status Verifikasi</option>
+                                    @foreach (array_keys($statusColors) as $st)
+                                        <option value="{{ $st }}" @selected($statusFilter === $st)>{{ $st }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="col-6 col-md-4 col-xl-2">
+                                <select name="payment_status" class="form-select form-select-sm bg-dark text-white border-secondary" onchange="this.form.submit()">
+                                    <option value="all">Status Bayar</option>
+                                    @foreach (array_keys($payColors) as $ps)
+                                        <option value="{{ $ps }}" @selected($paymentFilter === $ps)>{{ $ps }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
                         </div>
                     </form>
+
                     <div class="table-responsive">
                         <table class="table table-818 align-middle mb-0" id="regTable">
                             <thead>
                                 <tr>
-                                    <th>QR</th>
-                                    <th>Atlet</th>
+                                    <th>QR / ID</th>
+                                    <th>Atlet &amp; Berkas</th>
                                     @unless ($isOfficial)<th>Kontingen</th>@endunless
                                     @unless ($isEvAdmin)<th>Event</th>@endunless
                                     <th>Kategori / Kelas</th>
-                                    <th>Bukti Bayar</th>
-                                    <th>Status</th>
+                                    <th>Biaya &amp; Pembayaran</th>
+                                    <th>Verifikasi</th>
                                     <th class="text-end">Aksi</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @forelse ($registrations as $r)
-                                    @php $isPutri = strcasecmp((string)$r->gender, 'Putri') === 0; @endphp
-                                    <tr data-text="{{ strtolower($r->name . ' ' . $r->contingent . ' ' . $r->class_name . ' ' . $r->qr_code) }}">
-                                        <td class="font-mono small text-info">{{ $r->qr_code }}</td>
+                                    @php
+                                        $isPutri = strcasecmp((string)$r->gender, 'Putri') === 0;
+                                        $pStatus = $r->payment_status ?: 'Belum Bayar';
+                                        $rem = $r->remaining_amount;
+                                        $docs = $r->docs;
+                                        $canEditThis = $isSuper || ($isOfficial && $r->status !== 'Terverifikasi');
+                                    @endphp
+                                    <tr data-text="{{ strtolower($r->name . ' ' . $r->contingent . ' ' . $r->class_name . ' ' . $r->category . ' ' . $r->jenjang . ' ' . $r->qr_code) }}">
+                                        <td>
+                                            <div class="font-mono small text-info fw-bold">{{ $r->qr_code }}</div>
+                                            <a href="{{ route('dashboard.id-cards', ['id' => $r->id]) }}" target="_blank" class="btn btn-sm btn-outline-warning rounded-pill px-2 py-0 mt-1" style="font-size:0.7rem;" title="Cetak ID Card Atlet"><i class="fa-solid fa-id-card me-1"></i>ID Card</a>
+                                        </td>
                                         <td>
                                             <div class="fw-bold">{{ $r->name }}</div>
                                             <div class="small">
@@ -140,50 +285,92 @@
                                                 <span class="text-muted-custom"> · {{ $r->jenjang }}@if ($r->weight) · {{ $r->weight }} kg @endif</span>
                                             </div>
                                             @if ($r->school)<div class="small text-muted-custom">{{ $r->school }}</div>@endif
+                                            @if (!empty($docs))
+                                                <div class="d-flex flex-wrap gap-1 mt-1">
+                                                    @foreach ($docs as $dk => $dpath)
+                                                        <a href="{{ asset($dpath) }}" target="_blank" rel="noopener" class="badge bg-dark border border-secondary text-info text-decoration-none" style="font-size:0.65rem;">
+                                                            <i class="fa-solid {{ $docLabels[$dk][1] ?? 'fa-file' }} me-1"></i>{{ $docLabels[$dk][0] ?? $dk }}
+                                                        </a>
+                                                    @endforeach
+                                                </div>
+                                            @endif
                                         </td>
                                         @unless ($isOfficial)<td class="small fw-semibold">{{ $r->contingent }}</td>@endunless
-                                        @unless ($isEvAdmin)<td class="small">{{ \Illuminate\Support\Str::limit($r->event_name, 38) }}</td>@endunless
+                                        @unless ($isEvAdmin)<td class="small">{{ \Illuminate\Support\Str::limit($r->event_name, 34) }}</td>@endunless
                                         <td>
-                                            <span class="badge {{ $r->category === 'Seni' ? 'bg-warning text-dark' : 'bg-primary' }} font-mono">{{ $r->category }}</span>
+                                            <span class="badge {{ stripos($r->category, 'seni') !== false || stripos($r->category, 'jurus') !== false || stripos($r->category, 'solo') !== false ? 'bg-warning text-dark' : 'bg-primary' }} font-mono">{{ $r->category }}</span>
                                             <div class="small text-muted-custom mt-1">{{ $r->class_name }}</div>
                                         </td>
-                                        <td>
+                                        <td class="tabular-nums">
+                                            <div class="small fw-bold text-gold">{{ $rp($r->fee_amount) }}</div>
+                                            <span class="badge {{ $payColors[$pStatus] ?? 'bg-secondary' }}" style="font-size:0.68rem;">{{ $pStatus }}</span>
+                                            @if ($rem > 0 && $r->paid_amount > 0)
+                                                <div class="small text-warning" style="font-size:0.7rem;">Bayar: {{ $rp($r->paid_amount) }} · Kurang: {{ $rp($rem) }}</div>
+                                            @endif
                                             @if ($r->payment_proof)
-                                                <a href="{{ asset($r->payment_proof) }}" target="_blank" rel="noopener" class="btn btn-sm btn-outline-info rounded-pill px-2"><i class="fa-solid fa-receipt me-1"></i>Lihat</a>
-                                            @else
-                                                <span class="small text-muted-custom">—</span>
+                                                <div class="mt-1"><a href="{{ asset($r->payment_proof) }}" target="_blank" rel="noopener" class="btn btn-sm btn-outline-info rounded-pill px-2 py-0" style="font-size:0.68rem;"><i class="fa-solid fa-receipt me-1"></i>Bukti</a></div>
+                                            @endif
+                                            @if ($r->payment_note)
+                                                <div class="small text-muted-custom mt-1" style="font-size:0.66rem;max-width:170px;">{{ $r->payment_note }}</div>
                                             @endif
                                         </td>
                                         <td>
                                             <span class="badge {{ $statusColors[$r->status] ?? 'bg-secondary' }}">{{ $r->status }}</span>
-                                            @if ($r->verifier_note)<div class="small text-muted-custom mt-1" style="max-width:180px;">&ldquo;{{ $r->verifier_note }}&rdquo;</div>@endif
-                                            @if ($r->verified_by)<div class="small font-mono text-muted-custom" style="font-size:0.66rem;">oleh {{ $r->verified_by }}</div>@endif
+                                            @if ($r->verifier_note)<div class="small text-muted-custom mt-1" style="max-width:170px;">&ldquo;{{ $r->verifier_note }}&rdquo;</div>@endif
+                                            @if ($r->verified_by)<div class="small font-mono text-muted-custom" style="font-size:0.64rem;">oleh {{ $r->verified_by }}</div>@endif
                                         </td>
-                                        <td class="text-end" style="min-width:230px;">
+                                        <td class="text-end" style="min-width:240px;">
                                             @if ($canVerify)
-                                                <form method="post" action="{{ route('dashboard.athletes.verify', $r->id) }}" class="d-flex flex-column gap-1 align-items-end">
+                                                <form method="post" action="{{ route('dashboard.athletes.verify', $r->id) }}" class="d-flex flex-column gap-1 align-items-end mb-1">
                                                     @csrf @method('PATCH')
                                                     <div class="d-flex gap-1">
-                                                        <select name="status" class="form-select form-select-sm bg-dark text-white border-secondary" style="width:auto;">
+                                                        <select name="status" class="form-select form-select-sm bg-dark text-white border-secondary" style="width:auto;font-size:0.75rem;">
                                                             @foreach (array_keys($statusColors) as $st)
                                                                 <option value="{{ $st }}" @selected($r->status === $st)>{{ $st }}</option>
                                                             @endforeach
                                                         </select>
-                                                        <button type="submit" class="btn btn-sm btn-crimson rounded-pill px-2" title="Simpan status"><i class="fa-solid fa-check"></i></button>
+                                                        <select name="payment_status" class="form-select form-select-sm bg-dark text-white border-secondary" style="width:auto;font-size:0.75rem;">
+                                                            @foreach (array_keys($payColors) as $ps)
+                                                                <option value="{{ $ps }}" @selected($pStatus === $ps)>{{ $ps }}</option>
+                                                            @endforeach
+                                                        </select>
+                                                        <button type="submit" class="btn btn-sm btn-crimson rounded-pill px-2" title="Simpan verifikasi &amp; bayar"><i class="fa-solid fa-check"></i></button>
                                                     </div>
-                                                    <input type="text" name="verifier_note" value="{{ $r->verifier_note }}" class="form-control form-control-sm bg-transparent text-reset border-secondary" placeholder="Catatan (opsional)">
+                                                    <div class="d-flex gap-1 w-100">
+                                                        <input type="number" name="paid_amount" value="{{ $r->paid_amount }}" min="0" class="form-control form-control-sm bg-transparent text-reset border-secondary" style="max-width:110px;font-size:0.74rem;" placeholder="Terbayar Rp" title="Nominal terbayar (Rp)">
+                                                        <input type="text" name="verifier_note" value="{{ $r->verifier_note }}" class="form-control form-control-sm bg-transparent text-reset border-secondary" style="font-size:0.74rem;" placeholder="Catatan panitia">
+                                                    </div>
                                                 </form>
                                             @endif
-                                            @if (!$isEvAdmin && !($isOfficial && $r->status === 'Terverifikasi'))
-                                                <form method="post" action="{{ route('dashboard.athletes.destroy', $r->id) }}" class="d-inline mt-1" onsubmit="return confirm('Hapus data atlet ini?');">
-                                                    @csrf @method('DELETE')
-                                                    <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-2"><i class="fa-solid fa-trash"></i></button>
-                                                </form>
-                                            @endif
+                                            <div class="d-inline-flex gap-1">
+                                                @if ($canEditThis)
+                                                    <button type="button" class="btn btn-sm btn-outline-info rounded-pill px-2 btn-edit-athlete"
+                                                            data-bs-toggle="modal" data-bs-target="#modalEditAthlete"
+                                                            data-action="{{ route('dashboard.athletes.update', $r->id) }}"
+                                                            data-event="{{ $r->event_slug }}"
+                                                            data-name="{{ $r->name }}"
+                                                            data-category="{{ $r->category }}"
+                                                            data-gender="{{ $r->gender }}"
+                                                            data-jenjang="{{ $r->jenjang }}"
+                                                            data-class="{{ $r->class_name }}"
+                                                            data-weight="{{ $r->weight }}"
+                                                            data-birth="{{ $r->birth_date }}"
+                                                            data-school="{{ $r->school }}"
+                                                            title="Edit data atlet &amp; berkas">
+                                                        <i class="fa-solid fa-pen"></i>
+                                                    </button>
+                                                @endif
+                                                @if (!$isEvAdmin && !($isOfficial && $r->status === 'Terverifikasi'))
+                                                    <form method="post" action="{{ route('dashboard.athletes.destroy', $r->id) }}" class="d-inline" onsubmit="return confirm('Hapus data atlet ini?');">
+                                                        @csrf @method('DELETE')
+                                                        <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-2" title="Hapus"><i class="fa-solid fa-trash"></i></button>
+                                                    </form>
+                                                @endif
+                                            </div>
                                         </td>
                                     </tr>
                                 @empty
-                                    <tr><td colspan="8" class="text-center text-muted-custom py-5">Belum ada data pendaftaran.</td></tr>
+                                    <tr><td colspan="8" class="text-center text-muted-custom py-5">Belum ada data pendaftaran yang sesuai filter.</td></tr>
                                 @endforelse
                             </tbody>
                         </table>
@@ -191,74 +378,109 @@
                 </div>
             </div>
 
-            <!-- TAB: DAFTARKAN ATLET (Official & Super Admin) -->
+            <!-- TAB 2: DAFTARKAN ATLET (DROPDOWN DINAMIS + KALKULATOR BIAYA + DOKUMEN + IMPORT CSV) -->
             @if ($isOfficial || $isSuper)
-            <div class="tab-pane fade" id="tab-add">
+            <div class="tab-pane fade {{ $curTab === 'add' ? 'show active' : '' }}" id="tab-add">
                 <div class="row g-4">
                     <div class="col-lg-7">
                         <div class="bento-card p-4">
-                            <h5 class="font-display fw-bold fs-4 mb-3">FORM PENDAFTARAN ATLET</h5>
-                            @if ($registrableEvents->isEmpty())
+                            <h5 class="font-display fw-bold fs-4 mb-3"><i class="fa-solid fa-user-plus text-crimson me-2"></i>FORM PENDAFTARAN ATLET</h5>
+                            @php $formEvents = $isSuper ? $allEvents->whereIn('status', ['open', 'upcoming']) : $registrableEvents; @endphp
+                            @if ($formEvents->isEmpty())
                                 <div class="alert alert-warning small mb-0">Belum ada event yang membuka pendaftaran saat ini.</div>
                             @else
-                            <form method="post" action="{{ route('dashboard.athletes.store') }}" enctype="multipart/form-data" class="row g-3">
+                            <form method="post" action="{{ route('dashboard.athletes.store') }}" enctype="multipart/form-data" class="row g-3" id="addAthleteForm">
                                 @csrf
                                 <div class="col-12">
                                     <label class="small font-mono text-muted-custom">EVENT TUJUAN</label>
-                                    <select name="event_slug" required class="form-select bg-dark text-white border-secondary">
-                                        @foreach ($registrableEvents as $e)
+                                    <select name="event_slug" id="addEventSlug" required class="form-select bg-dark text-white border-secondary">
+                                        @foreach ($formEvents as $e)
                                             <option value="{{ $e->slug }}">{{ $e->title }} — {{ $e->status_label }}</option>
                                         @endforeach
                                     </select>
                                 </div>
-                                <div class="col-12">
+                                <div class="col-md-7">
                                     <label class="small font-mono text-muted-custom">NAMA LENGKAP ATLET</label>
-                                    <input type="text" name="name" required class="form-control bg-transparent text-reset border-secondary" placeholder="Sesuai KK / Akta">
+                                    <input type="text" name="name" required class="form-control bg-transparent text-reset border-secondary" placeholder="Sesuai KK / Akta Kelahiran">
+                                </div>
+                                <div class="col-md-5">
+                                    <label class="small font-mono text-muted-custom">TANGGAL LAHIR (OPSIONAL)</label>
+                                    <input type="date" name="birth_date" class="form-control bg-transparent text-reset border-secondary">
                                 </div>
                                 @if ($isSuper)
                                     <div class="col-12">
                                         <label class="small font-mono text-muted-custom">KONTINGEN</label>
-                                        <input type="text" name="contingent" required class="form-control bg-transparent text-reset border-secondary" placeholder="Nama kontingen">
+                                        <input type="text" name="contingent" required class="form-control bg-transparent text-reset border-secondary" placeholder="Nama kontingen / perguruan / sekolah">
                                     </div>
                                 @endif
                                 <div class="col-md-4">
-                                    <label class="small font-mono text-muted-custom">KATEGORI</label>
-                                    <select name="category" class="form-select bg-dark text-white border-secondary">
-                                        <option value="Tanding">Tanding</option>
-                                        <option value="Seni">Seni / Jurus</option>
-                                    </select>
+                                    <label class="small font-mono text-muted-custom">JENJANG USIA</label>
+                                    <select name="jenjang" id="addJenjang" required class="form-select bg-dark text-white border-secondary"></select>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="small font-mono text-muted-custom">KATEGORI &amp; BIAYA</label>
+                                    <select name="category" id="addCategory" required class="form-select bg-dark text-white border-secondary"></select>
                                 </div>
                                 <div class="col-md-4">
                                     <label class="small font-mono text-muted-custom">GENDER</label>
-                                    <select name="gender" class="form-select bg-dark text-white border-secondary">
+                                    <select name="gender" required class="form-select bg-dark text-white border-secondary">
                                         <option value="Putra">Putra</option>
                                         <option value="Putri">Putri</option>
                                     </select>
                                 </div>
-                                <div class="col-md-4">
-                                    <label class="small font-mono text-muted-custom">JENJANG USIA</label>
-                                    <select name="jenjang" class="form-select bg-dark text-white border-secondary">
-                                        @foreach (['Pra Usia Dini', 'Usia Dini 1', 'Usia Dini 2', 'Pra Remaja', 'Remaja', 'Dewasa'] as $j)
-                                            <option>{{ $j }}</option>
-                                        @endforeach
-                                    </select>
-                                </div>
                                 <div class="col-md-8">
-                                    <label class="small font-mono text-muted-custom">KELAS / NOMOR</label>
-                                    <input type="text" name="class_name" required class="form-control bg-transparent text-reset border-secondary" placeholder="mis. Kelas B / Tunggal Tangan Kosong">
+                                    <label class="small font-mono text-muted-custom">KELAS / NOMOR PERTANDINGAN</label>
+                                    <select name="class_name" id="addClassName" required class="form-select bg-dark text-white border-secondary"></select>
                                 </div>
                                 <div class="col-md-4">
                                     <label class="small font-mono text-muted-custom">BERAT BADAN (KG)</label>
-                                    <input type="text" name="weight" class="form-control bg-transparent text-reset border-secondary" placeholder="mis. 38.5">
+                                    <input type="text" name="weight" class="form-control bg-transparent text-reset border-secondary" placeholder="mis. 42.5">
                                 </div>
                                 <div class="col-12">
                                     <label class="small font-mono text-muted-custom">SEKOLAH / INSTANSI (OPSIONAL)</label>
-                                    <input type="text" name="school" class="form-control bg-transparent text-reset border-secondary">
+                                    <input type="text" name="school" class="form-control bg-transparent text-reset border-secondary" placeholder="mis. SMPN 1 Jepara / Universitas ...">
                                 </div>
+
+                                <!-- Dokumen Persyaratan per Atlet -->
+                                <div class="col-12 pt-2 border-top border-secondary border-opacity-25">
+                                    <div class="small font-mono text-info fw-bold mb-2"><i class="fa-solid fa-folder-open me-1"></i>DOKUMEN PERSYARATAN ATLET (OPSIONAL · JPG/PNG/PDF maks 4 MB)</div>
+                                    <div class="row g-2" id="addDocsGrid">
+                                        <div class="col-md-6" data-doc="photo">
+                                            <label class="small text-muted-custom">Pas Foto 3×4 (untuk ID Card)</label>
+                                            <input type="file" name="doc_photo" accept=".jpg,.jpeg,.png,.webp" class="form-control form-control-sm bg-transparent text-reset border-secondary">
+                                        </div>
+                                        <div class="col-md-6" data-doc="akta">
+                                            <label class="small text-muted-custom">Akta Kelahiran / KK</label>
+                                            <input type="file" name="doc_akta" accept=".jpg,.jpeg,.png,.webp,.pdf" class="form-control form-control-sm bg-transparent text-reset border-secondary">
+                                        </div>
+                                        <div class="col-md-6" data-doc="ktp">
+                                            <label class="small text-muted-custom">KTP / KIA / Kartu Pelajar</label>
+                                            <input type="file" name="doc_ktp" accept=".jpg,.jpeg,.png,.webp,.pdf" class="form-control form-control-sm bg-transparent text-reset border-secondary">
+                                        </div>
+                                        <div class="col-md-6" data-doc="health">
+                                            <label class="small text-muted-custom">Surat Keterangan Sehat</label>
+                                            <input type="file" name="doc_health" accept=".jpg,.jpeg,.png,.webp,.pdf" class="form-control form-control-sm bg-transparent text-reset border-secondary">
+                                        </div>
+                                        <div class="col-md-6" data-doc="parent_consent">
+                                            <label class="small text-muted-custom">Surat Izin Orang Tua / Wali</label>
+                                            <input type="file" name="doc_parent_consent" accept=".jpg,.jpeg,.png,.webp,.pdf" class="form-control form-control-sm bg-transparent text-reset border-secondary">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="small text-muted-custom">Bukti Transfer (bisa kolektif di Tab Tagihan)</label>
+                                            <input type="file" name="payment_proof" accept=".jpg,.jpeg,.png,.webp,.pdf" class="form-control form-control-sm bg-transparent text-reset border-secondary">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                @if ($isSuper)
                                 <div class="col-12">
-                                    <label class="small font-mono text-muted-custom">BUKTI PEMBAYARAN (JPG/PNG/PDF, maks 4 MB)</label>
-                                    <input type="file" name="payment_proof" accept=".jpg,.jpeg,.png,.webp,.pdf" class="form-control bg-transparent text-reset border-secondary">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="mark_paid" value="1" id="chkMarkPaid">
+                                        <label class="form-check-label small" for="chkMarkPaid">Langsung tandai <strong>LUNAS</strong></label>
+                                    </div>
                                 </div>
+                                @endif
+
                                 <div class="col-12 d-grid">
                                     <button type="submit" class="btn btn-crimson rounded-pill fw-bold py-2"><i class="fa-solid fa-paper-plane me-2"></i>Kirim Pendaftaran Atlet</button>
                                 </div>
@@ -266,25 +488,321 @@
                             @endif
                         </div>
                     </div>
-                    <div class="col-lg-5">
-                        <div class="bento-card p-4 h-100">
-                            <h5 class="font-display fw-bold fs-5 mb-3"><i class="fa-solid fa-circle-info text-info me-2"></i>ALUR PENDAFTARAN</h5>
-                            <ol class="small text-muted-custom ps-3 d-flex flex-column gap-2 mb-3">
-                                <li>Official mengisi data atlet &amp; mengunggah bukti bayar.</li>
-                                <li>Status awal: <span class="badge bg-warning text-dark">Menunggu Verifikasi</span>.</li>
-                                <li>Admin Event memeriksa berkas &rarr; <span class="badge bg-success">Terverifikasi</span>, <span class="badge bg-info text-dark">Perlu Revisi</span>, atau <span class="badge bg-danger">Ditolak</span>.</li>
-                                <li>Atlet terverifikasi mendapat Kode QR dan masuk proses drawing bagan.</li>
-                            </ol>
-                            <div class="small text-muted-custom">Data yang sudah <strong>Terverifikasi</strong> tidak dapat dihapus Official — hubungi panitia bila perlu perubahan.</div>
+
+                    <div class="col-lg-5 d-flex flex-column gap-4">
+                        <!-- Live Fee Calculator -->
+                        <div class="bento-card p-4" style="border-color: rgba(250,204,21,0.35);">
+                            <h5 class="font-display fw-bold fs-5 mb-3"><i class="fa-solid fa-calculator text-gold me-2"></i>ESTIMASI BIAYA PENDAFTARAN</h5>
+                            <div class="p-3 rounded-3 mb-3" style="background: rgba(15,23,42,0.55); border: 1px solid rgba(255,255,255,0.08);">
+                                <div class="d-flex justify-content-between small mb-1">
+                                    <span class="text-muted-custom">Biaya Atlet Ini (<span id="calcCatName">-</span>)</span>
+                                    <strong class="font-mono text-gold fs-5" id="calcThisFee">Rp 0</strong>
+                                </div>
+                                <hr class="border-secondary my-2">
+                                <div class="d-flex justify-content-between small mb-1">
+                                    <span class="text-muted-custom">Atlet Terdaftar di Event Ini</span>
+                                    <span class="font-mono" id="calcExistCount">0 atlet</span>
+                                </div>
+                                <div class="d-flex justify-content-between small mb-1">
+                                    <span class="text-muted-custom">Tagihan Sebelumnya</span>
+                                    <span class="font-mono" id="calcExistFee">Rp 0</span>
+                                </div>
+                                <div class="d-flex justify-content-between small mb-1">
+                                    <span class="text-muted-custom">Estimasi Total Setelah Tambah</span>
+                                    <strong class="font-mono text-info" id="calcNewTotal">Rp 0</strong>
+                                </div>
+                                <div class="d-flex justify-content-between small">
+                                    <span class="text-muted-custom">Sudah Dibayar</span>
+                                    <span class="font-mono text-success" id="calcPaid">Rp 0</span>
+                                </div>
+                            </div>
+                            <div class="small text-muted-custom mb-2"><strong class="text-white">Daftar Tarif Event:</strong></div>
+                            <div id="calcTarifList" class="d-flex flex-column gap-1 small mb-3"></div>
+                            <div class="p-2 px-3 rounded-3 small" style="background: rgba(56,189,248,0.08); border: 1px solid rgba(56,189,248,0.25);">
+                                <div class="fw-bold text-info mb-1"><i class="fa-solid fa-building-columns me-1"></i>Rekening Pembayaran</div>
+                                <div id="calcBankInfo" class="font-mono">-</div>
+                            </div>
+                        </div>
+
+                        <!-- Import Massal CSV -->
+                        <div class="bento-card p-4">
+                            <h5 class="font-display fw-bold fs-5 mb-2"><i class="fa-solid fa-file-import text-info me-2"></i>IMPORT MASSAL ATLET (CSV)</h5>
+                            <p class="small text-muted-custom mb-3">Punya banyak atlet? Unduh template CSV, isi di Excel lalu simpan sebagai <code>.csv</code> dan unggah di sini. Biaya &amp; QR otomatis terhitung!</p>
+                            @if ($formEvents->isNotEmpty())
+                            <form method="post" action="{{ route('dashboard.athletes.import') }}" enctype="multipart/form-data" class="d-grid gap-2">
+                                @csrf
+                                <select name="event_slug" id="impEventSlug" required class="form-select form-select-sm bg-dark text-white border-secondary">
+                                    @foreach ($formEvents as $e)
+                                        <option value="{{ $e->slug }}">{{ \Illuminate\Support\Str::limit($e->title, 44) }}</option>
+                                    @endforeach
+                                </select>
+                                @if ($isSuper)
+                                    <input type="text" name="contingent" required class="form-control form-control-sm bg-transparent text-reset border-secondary" placeholder="Nama Kontingen">
+                                @endif
+                                <input type="file" name="csv_file" accept=".csv,.txt" required class="form-control form-control-sm bg-transparent text-reset border-secondary">
+                                <div class="d-flex gap-2 mt-1">
+                                    <a href="{{ route('dashboard.athletes.template') }}" id="btnDownloadCsvTpl" class="btn btn-outline-light btn-sm rounded-pill px-3 flex-fill"><i class="fa-solid fa-download me-1"></i>Template CSV</a>
+                                    <button type="submit" class="btn btn-crimson btn-sm rounded-pill px-3 fw-bold flex-fill"><i class="fa-solid fa-upload me-1"></i>Import CSV</button>
+                                </div>
+                            </form>
+                            @endif
                         </div>
                     </div>
                 </div>
             </div>
             @endif
 
-            <!-- TAB: KELOLA EVENT (Super Admin) -->
+            <!-- TAB 3: TAGIHAN, PEMBAYARAN KOLEKTIF & REKAP KEUANGAN -->
+            <div class="tab-pane fade {{ $curTab === 'billing' ? 'show active' : '' }}" id="tab-billing">
+                <div class="row g-4">
+                    <div class="{{ ($isOfficial || $isSuper) ? 'col-lg-8' : 'col-12' }}">
+                        <div class="bento-card overflow-hidden mb-4">
+                            <div class="p-3 px-4 border-bottom border-secondary border-opacity-25 d-flex flex-wrap justify-content-between align-items-center gap-2">
+                                <div>
+                                    <h5 class="font-display fw-bold fs-4 mb-0"><i class="fa-solid fa-file-invoice-dollar text-gold me-2"></i>{{ $isOfficial ? 'INVOICE & STATUS PEMBAYARAN KONTINGEN' : 'REKAP KEUANGAN & LUNAS PER KONTINGEN' }}</h5>
+                                    <div class="small text-muted-custom">Otomatis dihitung berdasarkan jumlah atlet × tarif kategori masing-masing event.</div>
+                                </div>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-818 align-middle mb-0 tabular-nums">
+                                    <thead>
+                                        <tr>
+                                            <th>Kontingen &amp; Event</th>
+                                            <th>Rincian Atlet</th>
+                                            <th class="text-end">Tagihan</th>
+                                            <th class="text-end">Terbayar</th>
+                                            <th class="text-end">Kurang</th>
+                                            <th class="text-center">Status</th>
+                                            @if ($canVerify)<th class="text-end">Konfirmasi Bayar</th>@endif
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @forelse ($contingentSummary as $cs)
+                                            <tr>
+                                                <td>
+                                                    <div class="fw-bold">{{ $cs['contingent'] }}</div>
+                                                    <div class="small text-muted-custom">{{ \Illuminate\Support\Str::limit($cs['event_name'], 38) }}</div>
+                                                    <div class="d-flex flex-wrap gap-1 mt-1">
+                                                        @foreach ($cs['proofs'] as $idx => $prf)
+                                                            <a href="{{ asset($prf) }}" target="_blank" rel="noopener" class="badge bg-info text-dark text-decoration-none"><i class="fa-solid fa-receipt me-1"></i>Bukti #{{ $idx + 1 }}</a>
+                                                        @endforeach
+                                                        <a href="{{ route('dashboard.id-cards', ['event' => $cs['event_slug'], 'contingent' => $cs['contingent']]) }}" target="_blank" class="badge bg-warning text-dark text-decoration-none"><i class="fa-solid fa-id-card me-1"></i>ID Card ({{ $cs['athletes_count'] }})</a>
+                                                    </div>
+                                                    @if ($cs['payment_note'])
+                                                        <div class="small text-muted-custom mt-1" style="font-size:0.7rem;">{{ $cs['payment_note'] }}</div>
+                                                    @endif
+                                                </td>
+                                                <td class="small">
+                                                    <div class="fw-bold">{{ $cs['athletes_count'] }} Atlet <span class="text-muted-custom fw-normal">({{ $cs['verified_count'] }} verif)</span></div>
+                                                    @foreach ($cs['categories'] as $cName => $cInfo)
+                                                        <div class="text-muted-custom" style="font-size:0.74rem;">{{ $cInfo['count'] }}× {{ $cName }} ({{ $rp($cInfo['fee']) }})</div>
+                                                    @endforeach
+                                                </td>
+                                                <td class="text-end font-mono fw-bold text-gold">{{ $rp($cs['fee_total']) }}</td>
+                                                <td class="text-end font-mono text-success">{{ $rp($cs['paid_total']) }}</td>
+                                                <td class="text-end font-mono fw-bold {{ $cs['remaining_total'] > 0 ? 'text-danger' : 'text-muted-custom' }}">{{ $rp($cs['remaining_total']) }}</td>
+                                                <td class="text-center">
+                                                    <span class="badge {{ $payColors[$cs['payment_status']] ?? 'bg-secondary' }}">{{ $cs['payment_status'] }}</span>
+                                                </td>
+                                                @if ($canVerify)
+                                                <td class="text-end" style="min-width:220px;">
+                                                    <div class="d-flex flex-column gap-1 align-items-end">
+                                                        @if ($cs['remaining_total'] > 0)
+                                                        <form method="post" action="{{ route('dashboard.payments.verify-contingent') }}">
+                                                            @csrf @method('PATCH')
+                                                            <input type="hidden" name="event_slug" value="{{ $cs['event_slug'] }}">
+                                                            <input type="hidden" name="contingent" value="{{ $cs['contingent'] }}">
+                                                            <input type="hidden" name="mode" value="lunas_all">
+                                                            <button type="submit" class="btn btn-sm btn-success rounded-pill px-3 fw-semibold" style="font-size:0.74rem;"><i class="fa-solid fa-check-double me-1"></i>Tandai Lunas Semua</button>
+                                                        </form>
+                                                        @endif
+                                                        <form method="post" action="{{ route('dashboard.payments.verify-contingent') }}" class="d-flex gap-1">
+                                                            @csrf @method('PATCH')
+                                                            <input type="hidden" name="event_slug" value="{{ $cs['event_slug'] }}">
+                                                            <input type="hidden" name="contingent" value="{{ $cs['contingent'] }}">
+                                                            <input type="hidden" name="mode" value="set_amount">
+                                                            <input type="number" name="paid_total" value="{{ $cs['paid_total'] }}" min="0" class="form-control form-control-sm bg-transparent text-reset border-secondary" style="width:115px;font-size:0.74rem;" placeholder="Nominal Rp">
+                                                            <button type="submit" class="btn btn-sm btn-outline-info rounded-pill px-2" style="font-size:0.74rem;" title="Simpan nominal terbayar"><i class="fa-solid fa-floppy-disk"></i></button>
+                                                        </form>
+                                                    </div>
+                                                </td>
+                                                @endif
+                                            </tr>
+                                        @empty
+                                            <tr><td colspan="7" class="text-center text-muted-custom py-4">Belum ada data tagihan kontingen.</td></tr>
+                                        @endforelse
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Rekap Distribusi Jenjang & Kategori -->
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="bento-card p-3 h-100">
+                                    <h6 class="font-display fw-bold mb-2"><i class="fa-solid fa-layer-group text-info me-1"></i>DISTRIBUSI PER JENJANG</h6>
+                                    <div class="table-responsive">
+                                        <table class="table table-818 table-sm align-middle mb-0 small tabular-nums">
+                                            <thead><tr><th>Jenjang</th><th class="text-center">Pa</th><th class="text-center">Pi</th><th class="text-center">Lunas</th><th class="text-end">Total</th></tr></thead>
+                                            <tbody>
+                                                @forelse ($distJenjang as $jName => $dj)
+                                                    <tr>
+                                                        <td class="fw-semibold">{{ $jName }}</td>
+                                                        <td class="text-center text-info">{{ $dj['putra'] }}</td>
+                                                        <td class="text-center" style="color:#f472b6;">{{ $dj['putri'] }}</td>
+                                                        <td class="text-center text-success">{{ $dj['lunas'] }}</td>
+                                                        <td class="text-end fw-bold text-gold">{{ $dj['count'] }}</td>
+                                                    </tr>
+                                                @empty
+                                                    <tr><td colspan="5" class="text-center text-muted-custom py-3">Belum ada data.</td></tr>
+                                                @endforelse
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="bento-card p-3 h-100">
+                                    <h6 class="font-display fw-bold mb-2"><i class="fa-solid fa-tags text-gold me-1"></i>DISTRIBUSI PER KATEGORI</h6>
+                                    <div class="table-responsive">
+                                        <table class="table table-818 table-sm align-middle mb-0 small tabular-nums">
+                                            <thead><tr><th>Kategori</th><th class="text-center">Atlet</th><th class="text-end">Tagihan</th><th class="text-end">Terbayar</th></tr></thead>
+                                            <tbody>
+                                                @forelse ($distCategory as $cName => $dc)
+                                                    <tr>
+                                                        <td class="fw-semibold">{{ $cName }}</td>
+                                                        <td class="text-center fw-bold">{{ $dc['count'] }}</td>
+                                                        <td class="text-end text-gold">{{ $rp($dc['fee']) }}</td>
+                                                        <td class="text-end text-success">{{ $rp($dc['paid']) }}</td>
+                                                    </tr>
+                                                @empty
+                                                    <tr><td colspan="4" class="text-center text-muted-custom py-3">Belum ada data.</td></tr>
+                                                @endforelse
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    @if ($isOfficial || $isSuper)
+                    <div class="col-lg-4">
+                        <div class="bento-card p-4" style="border-color: rgba(56,189,248,0.35);">
+                            <h5 class="font-display fw-bold fs-5 mb-2"><i class="fa-solid fa-receipt text-info me-2"></i>UPLOAD BUKTI BAYAR KOLEKTIF</h5>
+                            <p class="small text-muted-custom mb-3">Unggah 1 bukti transfer sekaligus untuk beberapa/semua atlet Anda yang belum lunas.</p>
+                            @php
+                                $unpaidRegs = $registrations->filter(fn ($r) => ($r->payment_status ?: 'Belum Bayar') !== 'Lunas');
+                            @endphp
+                            @if ($unpaidRegs->isEmpty())
+                                <div class="alert alert-success small mb-0"><i class="fa-solid fa-circle-check me-1"></i>Semua atlet yang tampil saat ini sudah berstatus Lunas!</div>
+                            @else
+                            <form method="post" action="{{ route('dashboard.payments.collective') }}" enctype="multipart/form-data" class="d-grid gap-2">
+                                @csrf
+                                <input type="hidden" name="event_slug" value="{{ $unpaidRegs->first()->event_slug }}">
+                                <div class="small font-mono text-muted-custom">PILIH ATLET YANG DIBAYAR:</div>
+                                <div class="p-2 rounded-3" style="max-height:220px;overflow-y:auto;background:rgba(15,23,42,0.55);border:1px solid rgba(255,255,255,0.1);">
+                                    @foreach ($unpaidRegs as $ur)
+                                        <label class="d-flex justify-content-between align-items-center small py-1 px-1 border-bottom border-secondary border-opacity-25" style="cursor:pointer;">
+                                            <span class="d-flex align-items-center gap-2">
+                                                <input type="checkbox" name="athlete_ids[]" value="{{ $ur->id }}" class="form-check-input mt-0 chk-collective" data-rem="{{ $ur->remaining_amount }}" checked>
+                                                <span><strong>{{ $ur->name }}</strong> <span class="text-muted-custom">({{ $ur->category }})</span></span>
+                                            </span>
+                                            <span class="font-mono text-gold">{{ $rp($ur->remaining_amount) }}</span>
+                                        </label>
+                                    @endforeach
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center small px-2 py-1 rounded bg-dark">
+                                    <span>Total Dipilih:</span>
+                                    <strong class="font-mono text-gold fs-6" id="collectiveTotalDisp">Rp 0</strong>
+                                </div>
+                                <input type="number" name="transfer_amount" id="collectiveTransferInput" min="0" class="form-control form-control-sm bg-transparent text-reset border-secondary" placeholder="Nominal ditransfer (Rp)">
+                                <input type="text" name="payment_note" class="form-control form-control-sm bg-transparent text-reset border-secondary" placeholder="Nama pengirim / catatan transfer">
+                                <label class="small font-mono text-muted-custom mb-0">FILE BUKTI TRANSFER (JPG/PNG/PDF)</label>
+                                <input type="file" name="payment_proof" accept=".jpg,.jpeg,.png,.webp,.pdf" required class="form-control form-control-sm bg-transparent text-reset border-secondary">
+                                <button type="submit" class="btn btn-crimson btn-sm rounded-pill fw-bold mt-1 py-2"><i class="fa-solid fa-cloud-arrow-up me-1"></i>Kirim Bukti Kolektif</button>
+                            </form>
+                            @endif
+                        </div>
+                    </div>
+                    @endif
+                </div>
+            </div>
+
+            <!-- TAB 4: ATUR KELAS, KATEGORI, JENJANG & BIAYA EVENT (SUPER ADMIN DINAMIS) -->
             @if ($isSuper)
-            <div class="tab-pane fade" id="tab-events">
+            <div class="tab-pane fade {{ $curTab === 'reg-config' ? 'show active' : '' }}" id="tab-reg-config">
+                <div class="bento-card p-4">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4 pb-3 border-bottom border-secondary border-opacity-25">
+                        <div>
+                            <h5 class="font-display fw-bold fs-4 mb-1"><i class="fa-solid fa-sliders text-gold me-2"></i>PENGATURAN DINAMIS JENJANG, KATEGORI, KELAS &amp; BIAYA EVENT</h5>
+                            <div class="small text-muted-custom">Atur jenjang, kategori, nominal biaya (Rp), dan daftar kelas yang dibuka per event. Peserta tinggal pilih lewat dropdown!</div>
+                        </div>
+                        <div style="min-width:280px;">
+                            <label class="small font-mono text-muted-custom">PILIH EVENT:</label>
+                            <select id="cfgEventSelect" class="form-select bg-dark text-white border-warning">
+                                @foreach ($allEvents as $e)
+                                    <option value="{{ $e->slug }}" data-id="{{ $e->id }}">{{ $e->title }} ({{ $statusLabelMap[$e->status][0] ?? $e->status }})</option>
+                                @endforeach
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- 1-Click Presets -->
+                    <div class="d-flex flex-wrap align-items-center gap-2 mb-4">
+                        <span class="small font-mono text-muted-custom me-1">PRESET CEPAT:</span>
+                        <button type="button" class="btn btn-sm btn-outline-info rounded-pill px-3" id="btnPresetIpsi"><i class="fa-solid fa-wand-magic-sparkles me-1"></i>IPSI Lengkap (UD1 – Dewasa)</button>
+                        <button type="button" class="btn btn-sm btn-outline-warning rounded-pill px-3" id="btnPresetPopda"><i class="fa-solid fa-school me-1"></i>Pelajar / POPDA (SD, SMP, SMA)</button>
+                        <button type="button" class="btn btn-sm btn-outline-success rounded-pill px-3" id="btnPresetPrestasiPemasalan"><i class="fa-solid fa-trophy me-1"></i>Prestasi + Pemasalan + Festival</button>
+                    </div>
+
+                    <form method="post" action="" id="regConfigForm">
+                        @csrf
+                        <input type="hidden" name="config_json" id="regConfigJsonInput">
+
+                        <!-- 1. Jenjang Usia -->
+                        <div class="mb-4">
+                            <label class="small font-mono text-gold fw-bold d-block mb-2">1. JENJANG USIA YANG DIBUKA</label>
+                            <div id="cfgJenjangChips" class="d-flex flex-wrap gap-2 mb-2"></div>
+                            <div class="input-group input-group-sm" style="max-width:420px;">
+                                <input type="text" id="cfgNewJenjang" class="form-control bg-transparent text-reset border-secondary" placeholder="Tambah jenjang baru (mis. Usia Dini 2A / Mahasiswa)">
+                                <button type="button" id="btnAddJenjang" class="btn btn-outline-light"><i class="fa-solid fa-plus me-1"></i>Tambah</button>
+                            </div>
+                        </div>
+
+                        <!-- 2. Kategori, Biaya & Daftar Kelas -->
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <label class="small font-mono text-gold fw-bold mb-0">2. KATEGORI, NOMINAL BIAYA (RP) &amp; DAFTAR KELAS / NOMOR</label>
+                                <button type="button" id="btnAddCategory" class="btn btn-sm btn-outline-info rounded-pill px-3"><i class="fa-solid fa-plus me-1"></i>Tambah Kategori</button>
+                            </div>
+                            <div id="cfgCategoriesWrap" class="row g-3"></div>
+                        </div>
+
+                        <!-- 3. Dokumen Persyaratan -->
+                        <div class="mb-4">
+                            <label class="small font-mono text-gold fw-bold d-block mb-2">3. DOKUMEN PERSYARATAN YANG DITAMPILKAN DI FORM</label>
+                            <div class="d-flex flex-wrap gap-3" id="cfgDocsChecks">
+                                @foreach ($docLabels as $dk => $dl)
+                                    <label class="form-check form-check-inline small">
+                                        <input class="form-check-input cfg-doc-chk" type="checkbox" value="{{ $dk }}">
+                                        <span class="form-check-label"><i class="fa-solid {{ $dl[1] }} me-1 text-info"></i>{{ $dl[0] }}</span>
+                                    </label>
+                                @endforeach
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-end">
+                            <button type="submit" class="btn btn-crimson rounded-pill px-4 fw-bold"><i class="fa-solid fa-floppy-disk me-2"></i>Simpan Konfigurasi Event</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            @endif
+
+            <!-- TAB 5: KELOLA EVENT (Super Admin) -->
+            @if ($isSuper)
+            <div class="tab-pane fade {{ $curTab === 'events' ? 'show active' : '' }}" id="tab-events">
                 <div class="row g-4">
                     <div class="col-lg-8">
                         <div class="bento-card overflow-hidden">
@@ -309,7 +827,7 @@
                                                     </div>
                                                 </td>
                                                 <td><span class="badge {{ $statusLabelMap[$e->status][1] ?? 'bg-secondary' }}">{{ $statusLabelMap[$e->status][0] ?? $e->status }}</span></td>
-                                                <td class="text-end" style="min-width:240px;">
+                                                <td class="text-end" style="min-width:260px;">
                                                     <form method="post" action="{{ route('dashboard.events.status', $e->id) }}" class="d-inline-flex gap-1">
                                                         @csrf @method('PATCH')
                                                         <select name="status" class="form-select form-select-sm bg-dark text-white border-secondary" style="width:auto;">
@@ -319,7 +837,7 @@
                                                         </select>
                                                         <button class="btn btn-sm btn-crimson rounded-pill px-2" title="Simpan Status"><i class="fa-solid fa-check"></i></button>
                                                     </form>
-                                                    <a href="{{ route('dashboard.publisher', ['tab' => 'edit', 'slug' => $e->slug]) }}" class="btn btn-sm btn-outline-info rounded-pill px-2" title="Edit Event &amp; Upload Dokumen Terbaru"><i class="fa-solid fa-pen-to-square"></i></a>
+                                                    <a href="{{ route('dashboard.publisher', ['tab' => 'edit', 'slug' => $e->slug]) }}" class="btn btn-sm btn-outline-info rounded-pill px-2" title="Edit Event &amp; Upload Dokumen"><i class="fa-solid fa-pen-to-square"></i></a>
                                                     <form method="post" action="{{ route('dashboard.events.destroy', $e->id) }}" class="d-inline" onsubmit="return confirm('Hapus event beserta data tampilannya?');">
                                                         @csrf @method('DELETE')
                                                         <button class="btn btn-sm btn-outline-danger rounded-pill px-2"><i class="fa-solid fa-trash"></i></button>
@@ -361,8 +879,8 @@
                 </div>
             </div>
 
-            <!-- TAB: KELOLA AKUN (Super Admin) -->
-            <div class="tab-pane fade" id="tab-users">
+            <!-- TAB 6: KELOLA AKUN (Super Admin) -->
+            <div class="tab-pane fade {{ $curTab === 'users' ? 'show active' : '' }}" id="tab-users">
                 <div class="row g-4">
                     <div class="col-lg-8">
                         <div class="bento-card overflow-hidden">
@@ -411,7 +929,7 @@
                                 @csrf
                                 <input type="text" name="name" required class="form-control form-control-sm bg-transparent text-reset border-secondary" placeholder="Nama lengkap">
                                 <input type="email" name="email" required class="form-control form-control-sm bg-transparent text-reset border-secondary" placeholder="Email">
-                                <input type="password" name="password" required minlength="6" class="form-control form-control-sm bg-transparent text-reset border-secondary" placeholder="Kata sandi (min. 6)">
+                                <input type="password" name="password" required minlength="8" class="form-control form-control-sm bg-transparent text-reset border-secondary" placeholder="Kata sandi (min. 8)">
                                 <select name="role" id="newUserRole" class="form-select form-select-sm bg-dark text-white border-secondary">
                                     <option value="event_admin">Admin Event (1 event)</option>
                                     <option value="official">Official Kontingen</option>
@@ -434,6 +952,73 @@
     </div>
 </section>
 
+<!-- Modal Edit Atlet (Official & Super Admin) -->
+@if ($isOfficial || $isSuper)
+<div class="modal fade" id="modalEditAthlete" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <form method="post" action="" id="editAthleteForm" enctype="multipart/form-data" class="modal-content bg-dark text-white border border-secondary">
+            @csrf @method('PATCH')
+            <div class="modal-header border-secondary border-opacity-50">
+                <h5 class="modal-title font-combat fs-4"><i class="fa-solid fa-user-pen text-info me-2"></i>EDIT DATA ATLET &amp; BERKAS</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button>
+            </div>
+            <div class="modal-body row g-3">
+                <div class="col-md-7">
+                    <label class="small font-mono text-muted-custom">NAMA LENGKAP ATLET</label>
+                    <input type="text" name="name" id="editAthName" required class="form-control bg-transparent text-white border-secondary">
+                </div>
+                <div class="col-md-5">
+                    <label class="small font-mono text-muted-custom">TANGGAL LAHIR</label>
+                    <input type="date" name="birth_date" id="editAthBirth" class="form-control bg-transparent text-white border-secondary">
+                </div>
+                <div class="col-md-4">
+                    <label class="small font-mono text-muted-custom">JENJANG</label>
+                    <select name="jenjang" id="editAthJenjang" required class="form-select bg-dark text-white border-secondary"></select>
+                </div>
+                <div class="col-md-4">
+                    <label class="small font-mono text-muted-custom">KATEGORI</label>
+                    <select name="category" id="editAthCategory" required class="form-select bg-dark text-white border-secondary"></select>
+                </div>
+                <div class="col-md-4">
+                    <label class="small font-mono text-muted-custom">GENDER</label>
+                    <select name="gender" id="editAthGender" required class="form-select bg-dark text-white border-secondary">
+                        <option value="Putra">Putra</option>
+                        <option value="Putri">Putri</option>
+                    </select>
+                </div>
+                <div class="col-md-8">
+                    <label class="small font-mono text-muted-custom">KELAS / NOMOR</label>
+                    <select name="class_name" id="editAthClass" required class="form-select bg-dark text-white border-secondary"></select>
+                </div>
+                <div class="col-md-4">
+                    <label class="small font-mono text-muted-custom">BERAT (KG)</label>
+                    <input type="text" name="weight" id="editAthWeight" class="form-control bg-transparent text-white border-secondary">
+                </div>
+                <div class="col-12">
+                    <label class="small font-mono text-muted-custom">SEKOLAH / INSTANSI</label>
+                    <input type="text" name="school" id="editAthSchool" class="form-control bg-transparent text-white border-secondary">
+                </div>
+                <div class="col-12 pt-2 border-top border-secondary border-opacity-25">
+                    <div class="small font-mono text-info mb-2">GANTI / LENGKAPI DOKUMEN (OPSIONAL)</div>
+                    <div class="row g-2">
+                        <div class="col-md-4"><label class="small text-muted-custom">Pas Foto</label><input type="file" name="doc_photo" accept=".jpg,.jpeg,.png,.webp" class="form-control form-control-sm bg-transparent text-white border-secondary"></div>
+                        <div class="col-md-4"><label class="small text-muted-custom">Akta / KK</label><input type="file" name="doc_akta" accept=".jpg,.jpeg,.png,.webp,.pdf" class="form-control form-control-sm bg-transparent text-white border-secondary"></div>
+                        <div class="col-md-4"><label class="small text-muted-custom">KTP / KIA</label><input type="file" name="doc_ktp" accept=".jpg,.jpeg,.png,.webp,.pdf" class="form-control form-control-sm bg-transparent text-white border-secondary"></div>
+                        <div class="col-md-4"><label class="small text-muted-custom">Surat Sehat</label><input type="file" name="doc_health" accept=".jpg,.jpeg,.png,.webp,.pdf" class="form-control form-control-sm bg-transparent text-white border-secondary"></div>
+                        <div class="col-md-4"><label class="small text-muted-custom">Izin Ortu</label><input type="file" name="doc_parent_consent" accept=".jpg,.jpeg,.png,.webp,.pdf" class="form-control form-control-sm bg-transparent text-white border-secondary"></div>
+                        <div class="col-md-4"><label class="small text-muted-custom">Bukti Bayar</label><input type="file" name="payment_proof" accept=".jpg,.jpeg,.png,.webp,.pdf" class="form-control form-control-sm bg-transparent text-white border-secondary"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer border-secondary border-opacity-50">
+                <button type="button" class="btn btn-outline-light btn-sm rounded-3" data-bs-dismiss="modal">Batal</button>
+                <button type="submit" class="btn btn-crimson btn-sm fw-bold rounded-3 px-4"><i class="fa-solid fa-floppy-disk me-1"></i>Simpan Perubahan</button>
+            </div>
+        </form>
+    </div>
+</div>
+@endif
+
 @if ($isSuper)
 <!-- Modal Reset Kata Sandi User (Super Admin) -->
 <div class="modal fade" id="modalResetUserPass" tabindex="-1" aria-hidden="true">
@@ -449,7 +1034,7 @@
                     Target akun: <strong class="text-white" id="resetTargetName">-</strong> (<span class="font-mono" id="resetTargetEmail">-</span>)
                 </div>
                 <label for="inpNewUserPass" class="form-label small fw-semibold">Kata Sandi Baru (opsional)</label>
-                <input type="text" name="new_password" id="inpNewUserPass" minlength="6" class="form-control bg-transparent text-white border-secondary" placeholder="Kosongkan untuk buat otomatis (mis. 818-XXXXXX)">
+                <input type="text" name="new_password" id="inpNewUserPass" minlength="8" class="form-control bg-transparent text-white border-secondary" placeholder="Kosongkan untuk buat otomatis (mis. 818-XXXXXX)">
                 <div class="form-text text-muted-custom small mt-1">Jika dikosongkan, sistem otomatis membuat kata sandi sementara dan menampilkannya di notifikasi untuk Anda kirim via WhatsApp.</div>
             </div>
             <div class="modal-footer border-secondary border-opacity-50">
@@ -465,6 +1050,16 @@
 @push('scripts')
 <script>
 (function () {
+    const EVENT_CONFIGS = @json($eventConfigs);
+    const MY_BILLING = @json($myBillingByEvent);
+    const REG_CONFIG_URL_BASE = @json(url('/dashboard/events'));
+    const CSV_TPL_URL = @json(route('dashboard.athletes.template'));
+
+    function fmtRp(n) {
+        return 'Rp ' + (parseInt(n || 0, 10)).toLocaleString('id-ID');
+    }
+
+    // 1. Search table
     var s = document.getElementById('regSearch');
     if (s) s.addEventListener('input', function () {
         var q = this.value.trim().toLowerCase();
@@ -472,6 +1067,319 @@
             tr.style.display = (!q || tr.getAttribute('data-text').indexOf(q) !== -1) ? '' : 'none';
         });
     });
+
+    // 2. Dynamic dropdowns & live fee calculator on Add Athlete form
+    function populateEventSelects(evSlug, selJenjang, selCat, selClass, keepVals) {
+        const meta = EVENT_CONFIGS[evSlug];
+        if (!meta || !meta.config) return null;
+        const cfg = meta.config;
+
+        selJenjang.innerHTML = '';
+        (cfg.jenjang || []).forEach(function (j) {
+            const opt = document.createElement('option');
+            opt.value = j; opt.textContent = j;
+            if (keepVals && keepVals.jenjang === j) opt.selected = true;
+            selJenjang.appendChild(opt);
+        });
+        if (keepVals && keepVals.jenjang && !Array.from(selJenjang.options).some(o => o.value === keepVals.jenjang)) {
+            const opt = document.createElement('option');
+            opt.value = keepVals.jenjang; opt.textContent = keepVals.jenjang; opt.selected = true;
+            selJenjang.appendChild(opt);
+        }
+
+        selCat.innerHTML = '';
+        (cfg.categories || []).forEach(function (c) {
+            const opt = document.createElement('option');
+            opt.value = c.name;
+            opt.textContent = c.name + ' (' + fmtRp(c.fee) + ')';
+            opt.dataset.fee = c.fee;
+            if (keepVals && keepVals.category === c.name) opt.selected = true;
+            selCat.appendChild(opt);
+        });
+        if (keepVals && keepVals.category && !Array.from(selCat.options).some(o => o.value === keepVals.category)) {
+            const opt = document.createElement('option');
+            opt.value = keepVals.category; opt.textContent = keepVals.category; opt.selected = true;
+            selCat.appendChild(opt);
+        }
+
+        populateClassSelect(evSlug, selCat.value, selClass, keepVals ? keepVals.class_name : null);
+        return meta;
+    }
+
+    function populateClassSelect(evSlug, catName, selClass, keepClass) {
+        const meta = EVENT_CONFIGS[evSlug];
+        const cats = (meta && meta.config && meta.config.categories) ? meta.config.categories : [];
+        const found = cats.find(c => c.name === catName) || cats[0];
+        const classes = (found && found.classes) ? found.classes : [catName || 'Kelas A'];
+
+        selClass.innerHTML = '';
+        classes.forEach(function (cl) {
+            const opt = document.createElement('option');
+            opt.value = cl; opt.textContent = cl;
+            if (keepClass && keepClass === cl) opt.selected = true;
+            selClass.appendChild(opt);
+        });
+        if (keepClass && !Array.from(selClass.options).some(o => o.value === keepClass)) {
+            const opt = document.createElement('option');
+            opt.value = keepClass; opt.textContent = keepClass; opt.selected = true;
+            selClass.appendChild(opt);
+        }
+    }
+
+    const addEv = document.getElementById('addEventSlug');
+    const addJ = document.getElementById('addJenjang');
+    const addC = document.getElementById('addCategory');
+    const addK = document.getElementById('addClassName');
+
+    function updateAddCalculator() {
+        if (!addEv || !addC) return;
+        const slug = addEv.value;
+        const meta = EVENT_CONFIGS[slug];
+        if (!meta) return;
+        const cats = (meta.config && meta.config.categories) ? meta.config.categories : [];
+        const activeCat = cats.find(c => c.name === addC.value) || cats[0];
+        const thisFee = activeCat ? parseInt(activeCat.fee || 0, 10) : 0;
+        const existing = MY_BILLING[slug] || { count: 0, fee: 0, paid: 0, remaining: 0 };
+
+        const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+        setTxt('calcCatName', activeCat ? activeCat.name : '-');
+        setTxt('calcThisFee', fmtRp(thisFee));
+        setTxt('calcExistCount', existing.count + ' atlet');
+        setTxt('calcExistFee', fmtRp(existing.fee));
+        setTxt('calcNewTotal', fmtRp(existing.fee + thisFee));
+        setTxt('calcPaid', fmtRp(existing.paid));
+        setTxt('calcBankInfo', (meta.bank_name || '-') + ' · ' + (meta.bank_acc || '-') + ' a.n. ' + (meta.bank_holder || '-'));
+
+        const tarifList = document.getElementById('calcTarifList');
+        if (tarifList) {
+            tarifList.innerHTML = cats.map(c =>
+                '<div class="d-flex justify-content-between"><span>' + c.name + '</span><span class="font-mono text-gold">' + fmtRp(c.fee) + '</span></div>'
+            ).join('');
+        }
+
+        // Toggle required docs visibility
+        const reqDocs = (meta.config && meta.config.required_docs) ? meta.config.required_docs : ['photo', 'akta', 'ktp', 'health', 'parent_consent'];
+        document.querySelectorAll('#addDocsGrid [data-doc]').forEach(function (box) {
+            const dk = box.getAttribute('data-doc');
+            box.style.display = reqDocs.includes(dk) ? '' : 'none';
+        });
+    }
+
+    if (addEv && addJ && addC && addK) {
+        addEv.addEventListener('change', function () {
+            populateEventSelects(this.value, addJ, addC, addK);
+            updateAddCalculator();
+        });
+        addC.addEventListener('change', function () {
+            populateClassSelect(addEv.value, this.value, addK);
+            updateAddCalculator();
+        });
+        populateEventSelects(addEv.value, addJ, addC, addK);
+        updateAddCalculator();
+    }
+
+    // CSV Template link sync
+    const impEv = document.getElementById('impEventSlug');
+    const btnTpl = document.getElementById('btnDownloadCsvTpl');
+    if (impEv && btnTpl) {
+        function syncTpl() { btnTpl.href = CSV_TPL_URL + '?event=' + encodeURIComponent(impEv.value); }
+        impEv.addEventListener('change', syncTpl);
+        syncTpl();
+    }
+
+    // 3. Edit Athlete Modal
+    const editJ = document.getElementById('editAthJenjang');
+    const editC = document.getElementById('editAthCategory');
+    const editK = document.getElementById('editAthClass');
+    let editActiveEvent = null;
+
+    document.querySelectorAll('.btn-edit-athlete').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            const form = document.getElementById('editAthleteForm');
+            if (form) form.action = btn.dataset.action;
+            editActiveEvent = btn.dataset.event;
+            document.getElementById('editAthName').value = btn.dataset.name || '';
+            document.getElementById('editAthBirth').value = btn.dataset.birth || '';
+            document.getElementById('editAthGender').value = btn.dataset.gender || 'Putra';
+            document.getElementById('editAthWeight').value = btn.dataset.weight || '';
+            document.getElementById('editAthSchool').value = btn.dataset.school || '';
+            if (editJ && editC && editK) {
+                populateEventSelects(editActiveEvent, editJ, editC, editK, {
+                    jenjang: btn.dataset.jenjang,
+                    category: btn.dataset.category,
+                    class_name: btn.dataset.class
+                });
+            }
+        });
+    });
+    if (editC && editK) {
+        editC.addEventListener('change', function () {
+            if (editActiveEvent) populateClassSelect(editActiveEvent, this.value, editK);
+        });
+    }
+
+    // 4. Collective Payment live total
+    const chkCol = document.querySelectorAll('.chk-collective');
+    const colDisp = document.getElementById('collectiveTotalDisp');
+    const colInp = document.getElementById('collectiveTransferInput');
+    function updateCollectiveTotal() {
+        let sum = 0;
+        chkCol.forEach(c => { if (c.checked) sum += parseInt(c.dataset.rem || 0, 10); });
+        if (colDisp) colDisp.textContent = fmtRp(sum);
+        if (colInp) colInp.value = sum;
+    }
+    if (chkCol.length) {
+        chkCol.forEach(c => c.addEventListener('change', updateCollectiveTotal));
+        updateCollectiveTotal();
+    }
+
+    // 5. Super Admin Dynamic Registration Configurator
+    const cfgSel = document.getElementById('cfgEventSelect');
+    const cfgForm = document.getElementById('regConfigForm');
+    let cfgState = { jenjang: [], categories: [], required_docs: [] };
+
+    function renderConfigBuilder() {
+        const jWrap = document.getElementById('cfgJenjangChips');
+        const cWrap = document.getElementById('cfgCategoriesWrap');
+        if (!jWrap || !cWrap) return;
+
+        jWrap.innerHTML = '';
+        cfgState.jenjang.forEach(function (j, idx) {
+            const chip = document.createElement('span');
+            chip.className = 'badge bg-dark border border-info px-3 py-2 d-inline-flex align-items-center gap-2';
+            chip.innerHTML = '<span>' + j + '</span><button type="button" class="btn-close btn-close-white" style="font-size:0.55rem;" aria-label="Hapus"></button>';
+            chip.querySelector('button').addEventListener('click', function () {
+                cfgState.jenjang.splice(idx, 1);
+                renderConfigBuilder();
+            });
+            jWrap.appendChild(chip);
+        });
+
+        cWrap.innerHTML = '';
+        cfgState.categories.forEach(function (cat, idx) {
+            const col = document.createElement('div');
+            col.className = 'col-md-6';
+            col.innerHTML =
+                '<div class="p-3 rounded-3 h-100" style="background:rgba(15,23,42,0.55);border:1px solid rgba(255,255,255,0.12);">' +
+                '<div class="d-flex justify-content-between align-items-center gap-2 mb-2">' +
+                '<input type="text" class="form-control form-control-sm bg-transparent text-white border-secondary fw-bold cfg-cat-name" placeholder="Nama Kategori (mis. Tanding)" value="' + (cat.name || '').replace(/"/g, '&quot;') + '">' +
+                '<div class="input-group input-group-sm" style="max-width:170px;"><span class="input-group-text bg-dark text-gold border-secondary">Rp</span><input type="number" min="0" step="5000" class="form-control bg-transparent text-white border-secondary cfg-cat-fee" value="' + (cat.fee || 0) + '"></div>' +
+                '<button type="button" class="btn btn-sm btn-outline-danger rounded-pill px-2 cfg-cat-del" title="Hapus Kategori"><i class="fa-solid fa-trash"></i></button>' +
+                '</div>' +
+                '<label class="small text-muted-custom mb-1">Daftar Kelas / Nomor (pisahkan dengan koma):</label>' +
+                '<textarea rows="2" class="form-control form-control-sm bg-transparent text-white border-secondary cfg-cat-classes" placeholder="Kelas A, Kelas B, Kelas C...">' + (cat.classes || []).join(', ') + '</textarea>' +
+                '</div>';
+            col.querySelector('.cfg-cat-name').addEventListener('input', function () { cfgState.categories[idx].name = this.value; });
+            col.querySelector('.cfg-cat-fee').addEventListener('input', function () { cfgState.categories[idx].fee = parseInt(this.value || 0, 10); });
+            col.querySelector('.cfg-cat-classes').addEventListener('input', function () {
+                cfgState.categories[idx].classes = this.value.split(',').map(s => s.trim()).filter(Boolean);
+            });
+            col.querySelector('.cfg-cat-del').addEventListener('click', function () {
+                cfgState.categories.splice(idx, 1);
+                renderConfigBuilder();
+            });
+            cWrap.appendChild(col);
+        });
+
+        document.querySelectorAll('.cfg-doc-chk').forEach(function (chk) {
+            chk.checked = (cfgState.required_docs || []).includes(chk.value);
+        });
+    }
+
+    function loadEventConfigToBuilder(slug) {
+        const meta = EVENT_CONFIGS[slug];
+        if (!meta || !cfgForm) return;
+        cfgForm.action = REG_CONFIG_URL_BASE + '/' + meta.id + '/reg-config';
+        cfgState = JSON.parse(JSON.stringify(meta.config));
+        renderConfigBuilder();
+    }
+
+    if (cfgSel && cfgForm) {
+        cfgSel.addEventListener('change', function () { loadEventConfigToBuilder(this.value); });
+        loadEventConfigToBuilder(cfgSel.value);
+
+        const btnAddJ = document.getElementById('btnAddJenjang');
+        const inpAddJ = document.getElementById('cfgNewJenjang');
+        if (btnAddJ && inpAddJ) {
+            btnAddJ.addEventListener('click', function () {
+                const v = inpAddJ.value.trim();
+                if (v && !cfgState.jenjang.includes(v)) {
+                    cfgState.jenjang.push(v);
+                    inpAddJ.value = '';
+                    renderConfigBuilder();
+                }
+            });
+        }
+
+        const btnAddC = document.getElementById('btnAddCategory');
+        if (btnAddC) {
+            btnAddC.addEventListener('click', function () {
+                cfgState.categories.push({ name: 'Kategori Baru', fee: 250000, classes: ['Kelas A', 'Kelas B', 'Kelas C'] });
+                renderConfigBuilder();
+            });
+        }
+
+        document.querySelectorAll('.cfg-doc-chk').forEach(function (chk) {
+            chk.addEventListener('change', function () {
+                const set = new Set(cfgState.required_docs || []);
+                if (this.checked) set.add(this.value); else set.delete(this.value);
+                cfgState.required_docs = Array.from(set);
+            });
+        });
+
+        // Presets
+        const pIpsi = document.getElementById('btnPresetIpsi');
+        if (pIpsi) pIpsi.addEventListener('click', function () {
+            cfgState = {
+                jenjang: ['Usia Dini 1', 'Usia Dini 2', 'Pra Remaja', 'Remaja', 'Dewasa'],
+                categories: [
+                    { name: 'Tanding', fee: 250000, classes: ['Kelas Under A', 'Kelas A', 'Kelas B', 'Kelas C', 'Kelas D', 'Kelas E', 'Kelas F', 'Kelas G', 'Kelas H', 'Kelas I', 'Kelas J', 'Kelas Bebas'] },
+                    { name: 'Seni Tunggal', fee: 250000, classes: ['Tunggal Tangan Kosong', 'Tunggal Bersenjata', 'Tunggal Lengkap'] },
+                    { name: 'Seni Ganda', fee: 400000, classes: ['Ganda Tangan Kosong', 'Ganda Bersenjata', 'Ganda Lengkap'] },
+                    { name: 'Seni Regu', fee: 550000, classes: ['Regu Putra / Putri (3 Atlet)'] },
+                    { name: 'Solo Kreatif', fee: 250000, classes: ['Solo Kreatif'] }
+                ],
+                required_docs: ['photo', 'akta', 'ktp', 'health', 'parent_consent']
+            };
+            renderConfigBuilder();
+        });
+
+        const pPopda = document.getElementById('btnPresetPopda');
+        if (pPopda) pPopda.addEventListener('click', function () {
+            cfgState = {
+                jenjang: ['SD / MI', 'SMP / MTs', 'SMA / SMK / MA'],
+                categories: [
+                    { name: 'Tanding Prestasi', fee: 0, classes: ['Kelas A', 'Kelas B', 'Kelas C', 'Kelas D', 'Kelas E', 'Kelas F', 'Kelas G', 'Kelas H', 'Kelas I'] },
+                    { name: 'Jurus Tunggal Prestasi', fee: 0, classes: ['Jurus Tunggal Baku IPSI'] }
+                ],
+                required_docs: ['photo', 'akta', 'ktp', 'health', 'parent_consent']
+            };
+            renderConfigBuilder();
+        });
+
+        const pMix = document.getElementById('btnPresetPrestasiPemasalan');
+        if (pMix) pMix.addEventListener('click', function () {
+            cfgState = {
+                jenjang: ['Usia Dini 1', 'Usia Dini 2A', 'Usia Dini 2B', 'Pra Remaja', 'Remaja', 'Dewasa / Mahasiswa'],
+                categories: [
+                    { name: 'Tanding Pemasalan', fee: 300000, classes: ['Kelas Under A', 'Kelas A', 'Kelas B', 'Kelas C', 'Kelas D', 'Kelas E', 'Kelas F', 'Kelas G', 'Kelas H'] },
+                    { name: 'Tanding Prestasi', fee: 300000, classes: ['Kelas A', 'Kelas B', 'Kelas C', 'Kelas D', 'Kelas E', 'Kelas F', 'Kelas G', 'Kelas H', 'Kelas I', 'Kelas J', 'Kelas Bebas'] },
+                    { name: 'Seni Tunggal', fee: 300000, classes: ['Tunggal Tangan Kosong', 'Tunggal Bersenjata', 'Tunggal Lengkap'] },
+                    { name: 'Seni Ganda', fee: 500000, classes: ['Ganda Tangan Kosong', 'Ganda Bersenjata', 'Ganda Lengkap'] },
+                    { name: 'Seni Regu', fee: 700000, classes: ['Regu (3 Atlet)'] },
+                    { name: 'Festival / Solo Kreatif', fee: 300000, classes: ['Solo Kreatif', 'Festival Perorangan', 'Festival Beregu'] }
+                ],
+                required_docs: ['photo', 'akta', 'ktp', 'health', 'parent_consent']
+            };
+            renderConfigBuilder();
+        });
+
+        cfgForm.addEventListener('submit', function () {
+            document.getElementById('regConfigJsonInput').value = JSON.stringify(cfgState);
+        });
+    }
+
+    // 6. Kelola Akun Role toggle & Reset Password Modal
     var role = document.getElementById('newUserRole');
     function syncRole() {
         if (!role) return;

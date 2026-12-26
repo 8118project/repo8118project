@@ -37,9 +37,16 @@ Route::get('/logout', [PortalController::class, 'logout'])->name('logout');
 
 Route::get('/dashboard', [PortalController::class, 'dashboard'])->name('dashboard');
 Route::post('/dashboard/athletes', [PortalController::class, 'storeAthlete'])->name('dashboard.athletes.store');
+Route::patch('/dashboard/athletes/{id}', [PortalController::class, 'updateAthlete'])->name('dashboard.athletes.update');
 Route::patch('/dashboard/athletes/{id}/verify', [PortalController::class, 'verifyAthlete'])->name('dashboard.athletes.verify');
 Route::delete('/dashboard/athletes/{id}', [PortalController::class, 'deleteAthlete'])->name('dashboard.athletes.destroy');
+Route::post('/dashboard/athletes/import-csv', [PortalController::class, 'importAthletesCsv'])->name('dashboard.athletes.import');
+Route::get('/dashboard/athletes/template-csv', [PortalController::class, 'downloadCsvTemplate'])->name('dashboard.athletes.template');
+Route::post('/dashboard/payments/collective', [PortalController::class, 'uploadCollectivePayment'])->name('dashboard.payments.collective');
+Route::patch('/dashboard/payments/verify-contingent', [PortalController::class, 'verifyContingentPayment'])->name('dashboard.payments.verify-contingent');
+Route::get('/dashboard/id-cards', [PortalController::class, 'idCards'])->name('dashboard.id-cards');
 Route::get('/dashboard/export-csv', [PortalController::class, 'exportCsv'])->name('dashboard.export.csv');
+Route::post('/dashboard/events/{id}/reg-config', [PortalController::class, 'saveEventRegConfig'])->name('dashboard.events.reg-config');
 
 // Super Admin Only: Event Management, Instant Event Publisher & User/Role Management
 Route::get('/dashboard/event-publisher', [EventPublisherController::class, 'index'])->name('dashboard.publisher');
