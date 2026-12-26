@@ -72,6 +72,7 @@
     }
     @media (max-width: 767.98px) {
         .dash-tabs-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .dash-tabs-bar .nav-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
         .dash-tabs-bar .nav-link { font-size: 0.78rem; padding: 0.55rem 0.45rem !important; }
     }
 </style>
@@ -200,7 +201,7 @@
                             </div>
                         </div>
                         <div class="row g-2">
-                            @if ($isSuper)
+                            @if ($isSuper || $isOfficial)
                             <div class="col-6 col-md-4 col-xl-2">
                                 <select name="event" class="form-select form-select-sm bg-dark text-white border-secondary" onchange="this.form.submit()">
                                     <option value="all">Semua Event</option>
@@ -374,6 +375,7 @@
                                                             data-bs-toggle="modal" data-bs-target="#modalEditAthlete"
                                                             data-action="{{ route('dashboard.athletes.update', $r->id) }}"
                                                             data-event="{{ $r->event_slug }}"
+                                                            data-nik="{{ $r->nik }}"
                                                             data-name="{{ $r->name }}"
                                                             data-category="{{ $r->category }}"
                                                             data-gender="{{ $r->gender }}"
@@ -385,6 +387,8 @@
                                                             data-age="{{ $r->age }}"
                                                             data-birth="{{ $r->birth_date }}"
                                                             data-school="{{ $r->school }}"
+                                                            data-customfields='@json($r->custom_fields)'
+                                                            data-docs='@json(collect($r->docs)->map(fn($p) => asset($p)))'
                                                             title="Edit data atlet &amp; berkas">
                                                         <i class="fa-solid fa-pen"></i>
                                                     </button>
@@ -747,19 +751,26 @@
                             <p class="small text-muted-custom mb-3">Unggah 1 bukti transfer sekaligus untuk beberapa/semua atlet Anda yang belum lunas.</p>
                             @php
                                 $unpaidRegs = $registrations->filter(fn ($r) => ($r->payment_status ?: 'Belum Bayar') !== 'Lunas');
+                                $unpaidEventSlugs = $unpaidRegs->pluck('event_slug')->filter()->unique()->values();
                             @endphp
                             @if ($unpaidRegs->isEmpty())
                                 <div class="alert alert-success small mb-0"><i class="fa-solid fa-circle-check me-1"></i>Semua atlet yang tampil saat ini sudah berstatus Lunas!</div>
                             @else
                             <form method="post" action="{{ route('dashboard.payments.collective') }}" enctype="multipart/form-data" class="d-grid gap-2">
                                 @csrf
-                                <input type="hidden" name="event_slug" value="{{ $unpaidRegs->first()->event_slug }}">
+                                <label class="small font-mono text-muted-custom mb-0">EVENT TUJUAN TRANSFER:</label>
+                                <select name="event_slug" id="collectiveEventSel" class="form-select form-select-sm bg-dark text-white border-secondary">
+                                    @foreach ($unpaidEventSlugs as $uSlug)
+                                        <option value="{{ $uSlug }}">{{ \Illuminate\Support\Str::limit($eventConfigs[$uSlug]['title'] ?? $uSlug, 42) }}</option>
+                                    @endforeach
+                                </select>
+                                <div id="collectiveBankBox" class="p-2 px-3 rounded-3 small" style="background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.25);"></div>
                                 <div class="small font-mono text-muted-custom">PILIH ATLET YANG DIBAYAR:</div>
                                 <div class="p-2 rounded-3" style="max-height:220px;overflow-y:auto;background:rgba(15,23,42,0.55);border:1px solid rgba(255,255,255,0.1);">
                                     @foreach ($unpaidRegs as $ur)
-                                        <label class="d-flex justify-content-between align-items-center small py-1 px-1 border-bottom border-secondary border-opacity-25" style="cursor:pointer;">
+                                        <label class="d-flex justify-content-between align-items-center small py-1 px-1 border-bottom border-secondary border-opacity-25 collective-row" data-ev="{{ $ur->event_slug }}" style="cursor:pointer;">
                                             <span class="d-flex align-items-center gap-2">
-                                                <input type="checkbox" name="athlete_ids[]" value="{{ $ur->id }}" class="form-check-input mt-0 chk-collective" data-rem="{{ $ur->remaining_amount }}" checked>
+                                                <input type="checkbox" name="athlete_ids[]" value="{{ $ur->id }}" class="form-check-input mt-0 chk-collective" data-ev="{{ $ur->event_slug }}" data-rem="{{ $ur->remaining_amount }}" checked>
                                                 <span><strong>{{ $ur->name }}</strong> <span class="text-muted-custom">({{ $ur->category }})</span></span>
                                             </span>
                                             <span class="font-mono text-gold">{{ $rp($ur->remaining_amount) }}</span>
@@ -1021,7 +1032,7 @@
 @push('modals')
 <!-- Modal Edit Profil & Ganti Kata Sandi (Official, Admin Event, Super Admin) -->
 <div class="modal fade" id="modalEditProfile" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-fullscreen-sm-down">
         <form method="post" action="{{ route('dashboard.profile.update') }}" class="modal-content bg-dark text-white border border-secondary">
             @csrf @method('PATCH')
             <div class="modal-header border-secondary border-opacity-50">
@@ -1032,22 +1043,22 @@
                 <div class="small font-mono text-info fw-bold">DATA AKUN {{ strtoupper($user->roleLabel()) }}</div>
                 <div>
                     <label class="form-label small font-mono text-muted-custom mb-1">NAMA LENGKAP</label>
-                    <input type="text" name="name" value="{{ $user->name }}" required class="form-control form-control-sm bg-transparent text-white border-secondary">
+                    <input type="text" name="name" value="{{ old('name', $user->name) }}" required class="form-control form-control-sm bg-transparent text-white border-secondary">
                 </div>
                 <div class="row g-2">
                     <div class="col-md-6">
                         <label class="form-label small font-mono text-muted-custom mb-1">EMAIL</label>
-                        <input type="email" name="email" value="{{ $user->email }}" required class="form-control form-control-sm bg-transparent text-white border-secondary">
+                        <input type="email" name="email" value="{{ old('email', $user->email) }}" required class="form-control form-control-sm bg-transparent text-white border-secondary">
                     </div>
                     <div class="col-md-6">
                         <label class="form-label small font-mono text-muted-custom mb-1">NO. WHATSAPP / HP</label>
-                        <input type="text" name="phone" value="{{ $user->phone }}" class="form-control form-control-sm bg-transparent text-white border-secondary" placeholder="08xxxxxxxxxx">
+                        <input type="text" name="phone" value="{{ old('phone', $user->phone) }}" class="form-control form-control-sm bg-transparent text-white border-secondary" placeholder="08xxxxxxxxxx">
                     </div>
                 </div>
                 @if ($isOfficial)
                 <div>
                     <label class="form-label small font-mono text-muted-custom mb-1">NAMA KONTINGEN</label>
-                    <input type="text" name="contingent" value="{{ $user->contingent }}" required class="form-control form-control-sm bg-transparent text-white border-secondary">
+                    <input type="text" name="contingent" value="{{ old('contingent', $user->contingent) }}" required class="form-control form-control-sm bg-transparent text-white border-secondary">
                     <div class="form-text text-muted-custom" style="font-size:0.72rem;">Jika diubah, nama kontingen pada data atlet Anda ikut disinkronkan.</div>
                 </div>
                 @endif
@@ -1080,7 +1091,7 @@
 <!-- Modal Edit Atlet (Official & Super Admin) -->
 @if ($isOfficial || $isSuper)
 <div class="modal fade" id="modalEditAthlete" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable modal-fullscreen-sm-down">
         <form method="post" action="" id="editAthleteForm" enctype="multipart/form-data" class="modal-content bg-dark text-white border border-secondary">
             @csrf @method('PATCH')
             <div class="modal-header border-secondary border-opacity-50">
@@ -1088,6 +1099,10 @@
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button>
             </div>
             <div class="modal-body row g-3">
+                <div class="col-12">
+                    <label class="small font-mono text-info">NIK ATLET (ANGKA 16 DIGIT — OPSIONAL)</label>
+                    <input type="text" name="nik" id="editAthNik" inputmode="numeric" maxlength="20" class="form-control form-control-sm bg-transparent text-white border-secondary font-mono" placeholder="16 digit NIK">
+                </div>
                 <div class="col-md-6">
                     <label class="small font-mono text-muted-custom">NAMA LENGKAP ATLET</label>
                     <input type="text" name="name" id="editAthName" required class="form-control bg-transparent text-white border-secondary">
@@ -1138,15 +1153,16 @@
                     <label class="small font-mono text-muted-custom">SEKOLAH / INSTANSI</label>
                     <input type="text" name="school" id="editAthSchool" class="form-control bg-transparent text-white border-secondary">
                 </div>
+                <div class="col-12 pt-2 border-top border-secondary border-opacity-25" id="editCustomFieldsSection" style="display:none;">
+                    <div class="small font-mono text-warning fw-bold mb-2">KOLOM TAMBAHAN KHUSUS EVENT</div>
+                    <div class="row g-2" id="editCustomFieldsWrap"></div>
+                </div>
                 <div class="col-12 pt-2 border-top border-secondary border-opacity-25">
-                    <div class="small font-mono text-info mb-2">GANTI / LENGKAPI DOKUMEN (OPSIONAL)</div>
-                    <div class="row g-2">
-                        <div class="col-md-4"><label class="small text-muted-custom">Pas Foto</label><input type="file" name="doc_photo" accept=".jpg,.jpeg,.png,.webp" class="form-control form-control-sm bg-transparent text-white border-secondary"></div>
-                        <div class="col-md-4"><label class="small text-muted-custom">Akta / KK</label><input type="file" name="doc_akta" accept=".jpg,.jpeg,.png,.webp,.pdf" class="form-control form-control-sm bg-transparent text-white border-secondary"></div>
-                        <div class="col-md-4"><label class="small text-muted-custom">KTP / KIA</label><input type="file" name="doc_ktp" accept=".jpg,.jpeg,.png,.webp,.pdf" class="form-control form-control-sm bg-transparent text-white border-secondary"></div>
-                        <div class="col-md-4"><label class="small text-muted-custom">Surat Sehat</label><input type="file" name="doc_health" accept=".jpg,.jpeg,.png,.webp,.pdf" class="form-control form-control-sm bg-transparent text-white border-secondary"></div>
-                        <div class="col-md-4"><label class="small text-muted-custom">Izin Ortu</label><input type="file" name="doc_parent_consent" accept=".jpg,.jpeg,.png,.webp,.pdf" class="form-control form-control-sm bg-transparent text-white border-secondary"></div>
-                        <div class="col-md-4"><label class="small text-muted-custom">Bukti Bayar</label><input type="file" name="payment_proof" accept=".jpg,.jpeg,.png,.webp,.pdf" class="form-control form-control-sm bg-transparent text-white border-secondary"></div>
+                    <div class="small font-mono text-info fw-bold mb-2">DOKUMEN PERSYARATAN EVENT (GANTI / LENGKAPI)</div>
+                    <div class="row g-2" id="editDocsGrid"></div>
+                    <div class="mt-2">
+                        <label class="small text-muted-custom">Bukti Bayar Individual (opsional)</label>
+                        <input type="file" name="payment_proof" accept=".jpg,.jpeg,.png,.webp,.pdf" class="form-control form-control-sm bg-transparent text-white border-secondary">
                     </div>
                 </div>
             </div>
@@ -1530,17 +1546,81 @@
         syncTpl();
     }
 
-    // 3. Edit Athlete Modal
+    // 3. Edit Athlete Modal (Dynamic Custom Fields, Dynamic Docs, Auto-Age & Auto-Class)
     const editJ = document.getElementById('editAthJenjang');
     const editC = document.getElementById('editAthCategory');
     const editK = document.getElementById('editAthClass');
+    const editDob = document.getElementById('editAthBirth');
+    const editAge = document.getElementById('editAthAge');
+    const editW = document.getElementById('editAthWeight');
     let editActiveEvent = null;
+
+    function renderEditCustomFields(cfg, savedVals) {
+        const sec = document.getElementById('editCustomFieldsSection');
+        const wrap = document.getElementById('editCustomFieldsWrap');
+        if (!sec || !wrap) return;
+        const fields = Array.isArray(cfg.custom_fields) ? cfg.custom_fields : [];
+        if (fields.length === 0) { sec.style.display = 'none'; wrap.innerHTML = ''; return; }
+        sec.style.display = '';
+        wrap.innerHTML = '';
+        const typeHints = { digits: 'Angka saja', alpha: 'Abjad saja', alphanumeric: 'Angka & Abjad', text: 'Teks bebas', date: 'Tanggal', select: 'Pilihan' };
+        fields.forEach(function (cf) {
+            const val = (savedVals && savedVals[cf.key]) ? String(savedVals[cf.key]) : '';
+            const col = document.createElement('div');
+            col.className = 'col-md-6';
+            const nm = 'custom_fields[' + cf.key + ']';
+            const reqAttr = cf.required ? ' required' : '';
+            let inputHtml = '';
+            if (cf.input_type === 'select') {
+                const opts = (cf.options || []).map(o => '<option value="' + o.replace(/"/g, '&quot;') + '"' + (o === val ? ' selected' : '') + '>' + o + '</option>').join('');
+                inputHtml = '<select name="' + nm + '"' + reqAttr + ' class="form-select form-select-sm bg-dark text-white border-secondary"><option value="">— Pilih ' + cf.label + ' —</option>' + opts + '</select>';
+            } else if (cf.input_type === 'date') {
+                inputHtml = '<input type="date" name="' + nm + '" value="' + val.replace(/"/g, '&quot;') + '"' + reqAttr + ' class="form-control form-control-sm bg-transparent text-white border-secondary">';
+            } else {
+                inputHtml = '<input type="text" name="' + nm + '" value="' + val.replace(/"/g, '&quot;') + '"' + reqAttr + ' data-ctype="' + cf.input_type + '" class="form-control form-control-sm bg-transparent text-white border-secondary dyn-cf-input">';
+            }
+            col.innerHTML = '<label class="small text-muted-custom d-flex justify-content-between"><span>' + cf.label + (cf.required ? ' <span class="text-danger">*</span>' : '') + '</span><span class="badge bg-dark border border-secondary text-info" style="font-size:0.62rem;">' + (typeHints[cf.input_type] || 'Teks') + '</span></label>' + inputHtml;
+            wrap.appendChild(col);
+        });
+        wrap.querySelectorAll('.dyn-cf-input').forEach(function (inp) {
+            inp.addEventListener('input', function () {
+                const t = this.dataset.ctype;
+                if (t === 'digits') this.value = this.value.replace(/[^0-9]/g, '');
+                else if (t === 'alpha') this.value = this.value.replace(/[^A-Za-z\s.'\-]/g, '');
+                else if (t === 'alphanumeric') this.value = this.value.replace(/[^A-Za-z0-9\s\-\/\.]/g, '');
+            });
+        });
+    }
+
+    function renderEditDocs(cfg, existingDocUrls) {
+        const grid = document.getElementById('editDocsGrid');
+        if (!grid) return;
+        const docs = Array.isArray(cfg.doc_requirements) ? cfg.doc_requirements : [];
+        grid.innerHTML = '';
+        docs.forEach(function (dr) {
+            const url = existingDocUrls && existingDocUrls[dr.key] ? existingDocUrls[dr.key] : '';
+            const col = document.createElement('div');
+            col.className = 'col-md-6';
+            const badge = url
+                ? '<div class="small text-success mb-1" style="font-size:0.72rem;"><i class="fa-solid fa-circle-check me-1"></i>Sudah diunggah · <a href="' + url + '" target="_blank" class="text-info">Lihat</a></div>'
+                : '<div class="small text-muted-custom mb-1" style="font-size:0.72rem;">Belum diunggah</div>';
+            col.innerHTML =
+                '<div class="p-2 rounded-3" style="background:rgba(15,23,42,0.45);border:1px solid rgba(255,255,255,0.1);">' +
+                '<label class="small text-light d-block mb-0">' + dr.label + (dr.required ? ' <span class="badge bg-danger" style="font-size:0.6rem;">Wajib</span>' : '') + '</label>' +
+                badge +
+                '<input type="file" name="doc_files[' + dr.key + ']" accept=".jpg,.jpeg,.png,.webp,.pdf" class="form-control form-control-sm bg-transparent text-white border-secondary">' +
+                '</div>';
+            grid.appendChild(col);
+        });
+    }
 
     document.querySelectorAll('.btn-edit-athlete').forEach(function (btn) {
         btn.addEventListener('click', function () {
             const form = document.getElementById('editAthleteForm');
             if (form) form.action = btn.dataset.action;
             editActiveEvent = btn.dataset.event;
+            const nikEl = document.getElementById('editAthNik');
+            if (nikEl) nikEl.value = btn.dataset.nik || '';
             document.getElementById('editAthName').value = btn.dataset.name || '';
             document.getElementById('editAthBirth').value = btn.dataset.birth || '';
             document.getElementById('editAthAge').value = btn.dataset.age || '';
@@ -1557,31 +1637,83 @@
                     class_name: btn.dataset.class
                 });
             }
+            const meta = EVENT_CONFIGS[editActiveEvent];
+            const cfg = (meta && meta.config) ? meta.config : {};
+            let savedCf = {}, savedDocs = {};
+            try { savedCf = JSON.parse(btn.dataset.customfields || '{}'); } catch (e) {}
+            try { savedDocs = JSON.parse(btn.dataset.docs || '{}'); } catch (e) {}
+            renderEditCustomFields(cfg, savedCf);
+            renderEditDocs(cfg, savedDocs);
         });
     });
     if (editJ && editC && editK) {
         editJ.addEventListener('change', function () {
             if (editActiveEvent) populateClassSelect(editActiveEvent, editC.value, editK, null, this.value);
+            if (editW && editW.value) autoSelectClassByWeight(editW.value, editK);
         });
         editC.addEventListener('change', function () {
             if (editActiveEvent) populateClassSelect(editActiveEvent, this.value, editK, null, editJ.value);
+            if (editW && editW.value) autoSelectClassByWeight(editW.value, editK);
         });
     }
+    if (editDob && editAge) {
+        editDob.addEventListener('change', function () {
+            const a = calcAgeFromDob(this.value);
+            if (a) editAge.value = a;
+        });
+    }
+    if (editW && editK) {
+        editW.addEventListener('input', function () { autoSelectClassByWeight(this.value, editK); });
+    }
 
-    // 4. Collective Payment live total
+    // 4. Collective Payment dynamic event filter, bank info & live total
+    const colEvSel = document.getElementById('collectiveEventSel');
+    const colBankBox = document.getElementById('collectiveBankBox');
     const chkCol = document.querySelectorAll('.chk-collective');
+    const colRows = document.querySelectorAll('.collective-row');
     const colDisp = document.getElementById('collectiveTotalDisp');
     const colInp = document.getElementById('collectiveTransferInput');
     function updateCollectiveTotal() {
+        const activeEv = colEvSel ? colEvSel.value : '';
+        if (colBankBox && activeEv && EVENT_CONFIGS[activeEv]) {
+            const m = EVENT_CONFIGS[activeEv];
+            colBankBox.innerHTML = '<div class="fw-bold text-info"><i class="fa-solid fa-building-columns me-1"></i>Rekening Panitia</div><div class="font-mono">' + (m.bank_name || '-') + ' · ' + (m.bank_acc || '-') + ' a.n. ' + (m.bank_holder || '-') + '</div>';
+        }
+        colRows.forEach(row => {
+            const show = !activeEv || row.dataset.ev === activeEv;
+            row.style.display = show ? '' : 'none';
+            const cb = row.querySelector('.chk-collective');
+            if (cb && !show) cb.checked = false;
+        });
         let sum = 0;
-        chkCol.forEach(c => { if (c.checked) sum += parseInt(c.dataset.rem || 0, 10); });
+        chkCol.forEach(c => {
+            if (c.checked && (!activeEv || c.dataset.ev === activeEv)) {
+                sum += parseInt(c.dataset.rem || 0, 10);
+            }
+        });
         if (colDisp) colDisp.textContent = fmtRp(sum);
         if (colInp) colInp.value = sum;
+    }
+    if (colEvSel) {
+        colEvSel.addEventListener('change', function () {
+            const ev = this.value;
+            chkCol.forEach(c => { c.checked = (c.dataset.ev === ev); });
+            updateCollectiveTotal();
+        });
     }
     if (chkCol.length) {
         chkCol.forEach(c => c.addEventListener('change', updateCollectiveTotal));
         updateCollectiveTotal();
     }
+
+    @if ($errors->has('current_password') || $errors->has('new_password'))
+    document.addEventListener('DOMContentLoaded', function () {
+        var pm = document.getElementById('modalEditProfile');
+        if (pm && typeof bootstrap !== 'undefined') {
+            new bootstrap.Modal(pm).show();
+        }
+    });
+    @endif
 
     // 5. Super Admin Dynamic Registration Configurator
     const cfgSel = document.getElementById('cfgEventSelect');

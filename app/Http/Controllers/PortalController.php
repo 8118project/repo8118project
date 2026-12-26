@@ -446,6 +446,10 @@ class PortalController extends Controller
                     $q->orWhere('contingent', $user->contingent);
                 }
             });
+            $evFilterOff = trim((string) $request->query('event', 'all'));
+            if ($evFilterOff !== 'all' && $evFilterOff !== '') {
+                $regQuery->where('event_slug', $evFilterOff);
+            }
         } else {
             // Super Admin can filter by event
             $evFilter = trim((string) $request->query('event', 'all'));
@@ -975,6 +979,7 @@ class PortalController extends Controller
         }
 
         $data = $request->validate([
+            'nik' => 'nullable|regex:/^[0-9]{6,20}$/',
             'name' => 'required|string|max:120',
             'category' => 'required|string|max:80',
             'gender' => 'required|in:Putra,Putri',
@@ -987,11 +992,8 @@ class PortalController extends Controller
             'birth_date' => 'nullable|string|max:30',
             'school' => 'nullable|string|max:140',
             'payment_proof' => 'nullable|file|mimes:jpg,jpeg,png,webp,pdf|max:4096',
-            'doc_photo' => 'nullable|file|mimes:jpg,jpeg,png,webp|max:4096',
-            'doc_akta' => 'nullable|file|mimes:jpg,jpeg,png,webp,pdf|max:4096',
-            'doc_ktp' => 'nullable|file|mimes:jpg,jpeg,png,webp,pdf|max:4096',
-            'doc_health' => 'nullable|file|mimes:jpg,jpeg,png,webp,pdf|max:4096',
-            'doc_parent_consent' => 'nullable|file|mimes:jpg,jpeg,png,webp,pdf|max:4096',
+        ], [
+            'nik.regex' => 'NIK hanya boleh berisi angka (6–20 digit, standar 16 digit).',
         ]);
 
         $ev = Event::where('slug', $reg->event_slug)->first();
@@ -999,12 +1001,34 @@ class PortalController extends Controller
         $paid = (int) $reg->paid_amount;
         $payStatus = ($newFee === 0 || $paid >= $newFee) ? 'Lunas' : ($paid > 0 ? 'DP / Kurang' : 'Belum Bayar');
 
-        $docsMap = is_array($reg->documents_json) ? $reg->documents_json : [];
-        foreach (['photo' => 'doc_photo', 'akta' => 'doc_akta', 'ktp' => 'doc_ktp', 'health' => 'doc_health', 'parent_consent' => 'doc_parent_consent'] as $key => $field) {
-            $path = $this->storeUploadedFile($request, $field, 'docs', $key);
-            if ($path) {
-                $docsMap[$key] = $path;
-            }
+        $customFieldsClean = $ev
+            ? $this->validateCustomFields($request, $ev->registrationConfig())
+            : (is_array($reg->custom_fields_json) ? $reg->custom_fields_json : []);
+
+        $nikClean = isset($data['nik']) ? preg_replace('/[^0-9]/', '', (string) $data['nik']) : ($reg->nik ?: null);
+        if ($nikClean === '') $nikClean = null;
+
+        $existingDocs = is_array($reg->documents_json) ? $reg->documents_json : [];
+        if ($ev) {
+            $docResult = $this->processDynamicDocsAndProfile(
+                $request,
+                $ev,
+                $nikClean,
+                [
+                    'name' => strtoupper(trim($data['name'])),
+                    'birth_date' => $data['birth_date'] ?? null,
+                    'gender' => $data['gender'],
+                    'school' => $data['school'] ?? null,
+                    'contingent' => $reg->contingent,
+                ],
+                $existingDocs,
+                $user->id
+            );
+            $docsMap = $docResult['docs'];
+            $profileId = $docResult['profile_id'] ?: $reg->athlete_profile_id;
+        } else {
+            $docsMap = $existingDocs;
+            $profileId = $reg->athlete_profile_id;
         }
 
         $ageVal = trim((string) ($data['age'] ?? ''));
@@ -1013,6 +1037,8 @@ class PortalController extends Controller
         }
 
         $updates = [
+            'nik' => $nikClean,
+            'athlete_profile_id' => $profileId,
             'name' => strtoupper(trim($data['name'])),
             'category' => $data['category'],
             'gender' => $data['gender'],
@@ -1027,6 +1053,7 @@ class PortalController extends Controller
             'fee_amount' => $newFee,
             'payment_status' => $payStatus,
             'documents_json' => !empty($docsMap) ? $docsMap : null,
+            'custom_fields_json' => !empty($customFieldsClean) ? $customFieldsClean : null,
         ];
 
         $proofPath = $this->storeUploadedFile($request, 'payment_proof', 'proofs', 'proof');
