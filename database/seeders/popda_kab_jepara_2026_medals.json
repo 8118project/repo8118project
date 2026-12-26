@@ -1,0 +1,1484 @@
+{
+    "title": "REKAPITULASI PEROLEHAN MEDALI & JUARA UMUM — POPDA PENCAK SILAT KABUPATEN JEPARA 2026",
+    "established_date": "26 Desember 2026",
+    "venue": "Gedung Wanita Kab. Jepara",
+    "jenjang_list": [
+        "SD \/ MI",
+        "SMP \/ MTs",
+        "SMA \/ SMK \/ MA"
+    ],
+    "categories": [
+        {
+            "key": "overall",
+            "label": "Keseluruhan (Overall)",
+            "full_title": "KLASEMEN PEROLEHAN MEDALI KESELURUHAN (OVERALL) — POPDA PENCAK SILAT KAB. JEPARA 2026",
+            "rows": [
+                {
+                    "rank": 1,
+                    "contingent": "SDIT AL ANWAR MAYONG JEPARA",
+                    "gold": 3,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 2,
+                    "contingent": "SMA NEGERI 1 WELAHAN",
+                    "gold": 1,
+                    "silver": 2,
+                    "bronze": 1
+                },
+                {
+                    "rank": 3,
+                    "contingent": "SMA MUHAMMADIYAH 2 MAYONG",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 4,
+                    "contingent": "MAN 1 JEPARA",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 5,
+                    "contingent": "MTS DARUL ULUM PURWOGONDO",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 6,
+                    "contingent": "MTS ROUDLOTUL MUBTADIIN BALEKAMBANG",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 7,
+                    "contingent": "MTS TAS-HILUL MUHTADIIN",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 8,
+                    "contingent": "MTS. AL ISRO' MINDAHAN",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 9,
+                    "contingent": "SDN 2 KUANYAR",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 10,
+                    "contingent": "SMAN 1 MLONGGO",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 11,
+                    "contingent": "SMK ARRAHMAH PAKIS AJI",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 12,
+                    "contingent": "SMK MUHAMMADIYAH MAYONG",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 13,
+                    "contingent": "SMP N 1 BANGSRI",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 14,
+                    "contingent": "SMPN 1 TAHUNAN",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 15,
+                    "contingent": "MI AL IKHLAS TUBANAN",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 1
+                },
+                {
+                    "rank": 16,
+                    "contingent": "MA DARUL HIKMAH MENGANTI",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 17,
+                    "contingent": "MAS ROUDLOTUL MUBTADIIN",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 18,
+                    "contingent": "MTS MIFTAHUL HUDA NGASEM",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 19,
+                    "contingent": "MTS MIFTAHUL MA'RIFAT",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 20,
+                    "contingent": "MTSN 1 JEPARA",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 21,
+                    "contingent": "SDIT SULA 05",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 22,
+                    "contingent": "SDN 1 KETILENGSINGOLILO",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 23,
+                    "contingent": "SDN 7 TAHUNAN",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 24,
+                    "contingent": "SMA ISLAM NUSANTARA",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 25,
+                    "contingent": "SMK ISLAM JEPARA",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 26,
+                    "contingent": "SMP N 1 DONOROJO",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 27,
+                    "contingent": "SMP NEGERI 1 KALINYAMATAN",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 28,
+                    "contingent": "SMP NEGERI 3 WELAHAN",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 29,
+                    "contingent": "SMPN 1 PAKIS AJI",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 2
+                },
+                {
+                    "rank": 30,
+                    "contingent": "SMPN 1 PECANGAAN",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 2
+                },
+                {
+                    "rank": 31,
+                    "contingent": "SMPN 2 NALUMSARI",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 2
+                },
+                {
+                    "rank": 32,
+                    "contingent": "MA DARUL ULUM",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 33,
+                    "contingent": "MA NURUL ILMI BATEGEDE",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 34,
+                    "contingent": "MI MIFTAHUL HUDA BAWU",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 35,
+                    "contingent": "MIN 2 JEPARA",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 36,
+                    "contingent": "MTS NURUL HUKMAH",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 37,
+                    "contingent": "SD NEGERI 1 LEBUAWU",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 38,
+                    "contingent": "SD NEGERI 2 GEMULUNG",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 39,
+                    "contingent": "SD NEGERI 2 MURYOLOBO",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 40,
+                    "contingent": "SD NEGERI 4 TROSO",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 41,
+                    "contingent": "SDN 1 NALUMSARI",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 42,
+                    "contingent": "SMA N 1 DONOROJO",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 43,
+                    "contingent": "SMA N 1 MAYONG",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 44,
+                    "contingent": "SMAN 1 BANGSRI",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 45,
+                    "contingent": "SMK N 1 JEPARA",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 46,
+                    "contingent": "SMKN 1 JEPARA",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 47,
+                    "contingent": "SMKN 1 KALINYAMATAN",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 48,
+                    "contingent": "SMP N 2 JEPARA",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 49,
+                    "contingent": "SMP NEGERI 1 BANGSRI",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 50,
+                    "contingent": "SMP NEGERI 1 TAHUNAN",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 51,
+                    "contingent": "SMPN 1 KELING",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 52,
+                    "contingent": "SMPN 1 MAYONG",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 53,
+                    "contingent": "SMPN 2 PAKIS AJI",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                }
+            ]
+        },
+        {
+            "key": "sd-mi",
+            "label": "SD \/ MI",
+            "full_title": "KLASEMEN PEROLEHAN MEDALI JENJANG SD \/ MI — POPDA PENCAK SILAT KAB. JEPARA 2026",
+            "rows": [
+                {
+                    "rank": 1,
+                    "contingent": "SDIT AL ANWAR MAYONG JEPARA",
+                    "gold": 3,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 2,
+                    "contingent": "SDN 2 KUANYAR",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 3,
+                    "contingent": "MI AL IKHLAS TUBANAN",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 1
+                },
+                {
+                    "rank": 4,
+                    "contingent": "SDIT SULA 05",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 5,
+                    "contingent": "SDN 1 KETILENGSINGOLILO",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 6,
+                    "contingent": "SDN 7 TAHUNAN",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 7,
+                    "contingent": "MI MIFTAHUL HUDA BAWU",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 8,
+                    "contingent": "MIN 2 JEPARA",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 9,
+                    "contingent": "SD NEGERI 1 LEBUAWU",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 10,
+                    "contingent": "SD NEGERI 2 GEMULUNG",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 11,
+                    "contingent": "SD NEGERI 2 MURYOLOBO",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 12,
+                    "contingent": "SD NEGERI 4 TROSO",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 13,
+                    "contingent": "SDN 1 NALUMSARI",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                }
+            ]
+        },
+        {
+            "key": "smp-mts",
+            "label": "SMP \/ MTs",
+            "full_title": "KLASEMEN PEROLEHAN MEDALI JENJANG SMP \/ MTs — POPDA PENCAK SILAT KAB. JEPARA 2026",
+            "rows": [
+                {
+                    "rank": 1,
+                    "contingent": "MTS DARUL ULUM PURWOGONDO",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 2,
+                    "contingent": "MTS ROUDLOTUL MUBTADIIN BALEKAMBANG",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 3,
+                    "contingent": "MTS TAS-HILUL MUHTADIIN",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 4,
+                    "contingent": "MTS. AL ISRO' MINDAHAN",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 5,
+                    "contingent": "SMP N 1 BANGSRI",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 6,
+                    "contingent": "SMPN 1 TAHUNAN",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 7,
+                    "contingent": "MTS MIFTAHUL HUDA NGASEM",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 8,
+                    "contingent": "MTS MIFTAHUL MA'RIFAT",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 9,
+                    "contingent": "MTSN 1 JEPARA",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 10,
+                    "contingent": "SMP N 1 DONOROJO",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 11,
+                    "contingent": "SMP NEGERI 1 KALINYAMATAN",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 12,
+                    "contingent": "SMP NEGERI 3 WELAHAN",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 13,
+                    "contingent": "SMPN 1 PAKIS AJI",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 2
+                },
+                {
+                    "rank": 14,
+                    "contingent": "SMPN 2 NALUMSARI",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 2
+                },
+                {
+                    "rank": 15,
+                    "contingent": "MTS NURUL HUKMAH",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 16,
+                    "contingent": "SMP N 2 JEPARA",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 17,
+                    "contingent": "SMP NEGERI 1 BANGSRI",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 18,
+                    "contingent": "SMP NEGERI 1 TAHUNAN",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 19,
+                    "contingent": "SMPN 1 KELING",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 20,
+                    "contingent": "SMPN 1 MAYONG",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 21,
+                    "contingent": "SMPN 1 PECANGAAN",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 22,
+                    "contingent": "SMPN 2 PAKIS AJI",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                }
+            ]
+        },
+        {
+            "key": "sma-smk-ma",
+            "label": "SMA \/ SMK \/ MA",
+            "full_title": "KLASEMEN PEROLEHAN MEDALI JENJANG SMA \/ SMK \/ MA — POPDA PENCAK SILAT KAB. JEPARA 2026",
+            "rows": [
+                {
+                    "rank": 1,
+                    "contingent": "SMA NEGERI 1 WELAHAN",
+                    "gold": 1,
+                    "silver": 2,
+                    "bronze": 1
+                },
+                {
+                    "rank": 2,
+                    "contingent": "SMA MUHAMMADIYAH 2 MAYONG",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 3,
+                    "contingent": "MAN 1 JEPARA",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 4,
+                    "contingent": "SMAN 1 MLONGGO",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 5,
+                    "contingent": "SMK ARRAHMAH PAKIS AJI",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 6,
+                    "contingent": "SMK MUHAMMADIYAH MAYONG",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 7,
+                    "contingent": "MA DARUL HIKMAH MENGANTI",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 8,
+                    "contingent": "MAS ROUDLOTUL MUBTADIIN",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 9,
+                    "contingent": "SMA ISLAM NUSANTARA",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 10,
+                    "contingent": "SMK ISLAM JEPARA",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 11,
+                    "contingent": "MA DARUL ULUM",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 12,
+                    "contingent": "MA NURUL ILMI BATEGEDE",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 13,
+                    "contingent": "SMA N 1 DONOROJO",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 14,
+                    "contingent": "SMA N 1 MAYONG",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 15,
+                    "contingent": "SMAN 1 BANGSRI",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 16,
+                    "contingent": "SMK N 1 JEPARA",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 17,
+                    "contingent": "SMKN 1 JEPARA",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 18,
+                    "contingent": "SMKN 1 KALINYAMATAN",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 19,
+                    "contingent": "SMPN 1 PECANGAAN",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                }
+            ]
+        }
+    ],
+    "winners": [
+        {
+            "rank": 1,
+            "medal": "Juara 1 (Emas)",
+            "jenjang": "SD \/ MI",
+            "jenis": "Tanding",
+            "kelas": "G",
+            "gender": "PUTRA",
+            "name": "QIANO AZKA PRAKOSO",
+            "contingent": "SDN 2 KUANYAR",
+            "score": "7"
+        },
+        {
+            "rank": 2,
+            "medal": "Juara 2 (Perak)",
+            "jenjang": "SD \/ MI",
+            "jenis": "Tanding",
+            "kelas": "G",
+            "gender": "PUTRA",
+            "name": "MUHAMMAD MISBAH PRAYOGA",
+            "contingent": "SDN 1 KETILENGSINGOLILO",
+            "score": "5"
+        },
+        {
+            "rank": 3,
+            "medal": "Juara 3 (Perunggu)",
+            "jenjang": "SD \/ MI",
+            "jenis": "Tanding",
+            "kelas": "G",
+            "gender": "PUTRA",
+            "name": "KADEVA ARUNG PALAKKA",
+            "contingent": "MI AL IKHLAS TUBANAN",
+            "score": "5"
+        },
+        {
+            "rank": 3,
+            "medal": "Juara 3 (Perunggu)",
+            "jenjang": "SD \/ MI",
+            "jenis": "Tanding",
+            "kelas": "G",
+            "gender": "PUTRA",
+            "name": "MUHAMMAD YUSUF BIMA",
+            "contingent": "MI MIFTAHUL HUDA BAWU",
+            "score": "5"
+        },
+        {
+            "rank": 1,
+            "medal": "Juara 1 (Emas)",
+            "jenjang": "SD \/ MI",
+            "jenis": "Tanding",
+            "kelas": "G",
+            "gender": "PUTRI",
+            "name": "REAHANA ARSA KAMILA",
+            "contingent": "SDIT AL ANWAR MAYONG JEPARA",
+            "score": "13"
+        },
+        {
+            "rank": 2,
+            "medal": "Juara 2 (Perak)",
+            "jenjang": "SD \/ MI",
+            "jenis": "Tanding",
+            "kelas": "G",
+            "gender": "PUTRI",
+            "name": "HANIIAM MARIIA",
+            "contingent": "MI AL IKHLAS TUBANAN",
+            "score": "-1"
+        },
+        {
+            "rank": 3,
+            "medal": "Juara 3 (Perunggu)",
+            "jenjang": "SD \/ MI",
+            "jenis": "Tanding",
+            "kelas": "G",
+            "gender": "PUTRI",
+            "name": "KEYSHA ANINDYA ZAHRA",
+            "contingent": "SD NEGERI 2 MURYOLOBO",
+            "score": "0"
+        },
+        {
+            "rank": 3,
+            "medal": "Juara 3 (Perunggu)",
+            "jenjang": "SD \/ MI",
+            "jenis": "Tanding",
+            "kelas": "G",
+            "gender": "PUTRI",
+            "name": "NURMA KHOIROTUNNISA",
+            "contingent": "SD NEGERI 2 GEMULUNG",
+            "score": "0"
+        },
+        {
+            "rank": 1,
+            "medal": "Juara 1 (Emas)",
+            "jenjang": "SD \/ MI",
+            "jenis": "Jurus",
+            "kelas": "TUNGGAL",
+            "gender": "PUTRA",
+            "name": "MUHAMMAD AZKA AZFAR",
+            "contingent": "SDIT AL ANWAR MAYONG JEPARA",
+            "score": "417.000"
+        },
+        {
+            "rank": 2,
+            "medal": "Juara 2 (Perak)",
+            "jenjang": "SD \/ MI",
+            "jenis": "Jurus",
+            "kelas": "TUNGGAL",
+            "gender": "PUTRA",
+            "name": "MUHAMMAD ALI AL ASYRAF",
+            "contingent": "SDN 7 TAHUNAN",
+            "score": "406.000"
+        },
+        {
+            "rank": 3,
+            "medal": "Juara 3 (Perunggu)",
+            "jenjang": "SD \/ MI",
+            "jenis": "Jurus",
+            "kelas": "TUNGGAL",
+            "gender": "PUTRA",
+            "name": "MUHAMMAD YUSUF AS SYURA",
+            "contingent": "SD NEGERI 4 TROSO",
+            "score": "380.000"
+        },
+        {
+            "rank": 3,
+            "medal": "Juara 3 (Perunggu)",
+            "jenjang": "SD \/ MI",
+            "jenis": "Jurus",
+            "kelas": "TUNGGAL",
+            "gender": "PUTRA",
+            "name": "RIFQI ABDILLAH AL AZKA",
+            "contingent": "MIN 2 JEPARA",
+            "score": "394.000"
+        },
+        {
+            "rank": 1,
+            "medal": "Juara 1 (Emas)",
+            "jenjang": "SD \/ MI",
+            "jenis": "Jurus",
+            "kelas": "TUNGGAL",
+            "gender": "PUTRI",
+            "name": "DELIMA NUR KARINA",
+            "contingent": "SDIT AL ANWAR MAYONG JEPARA",
+            "score": "404.000"
+        },
+        {
+            "rank": 2,
+            "medal": "Juara 2 (Perak)",
+            "jenjang": "SD \/ MI",
+            "jenis": "Jurus",
+            "kelas": "TUNGGAL",
+            "gender": "PUTRI",
+            "name": "ELISKA WARDANA PUTRI",
+            "contingent": "SDIT SULA 05",
+            "score": "397.000"
+        },
+        {
+            "rank": 3,
+            "medal": "Juara 3 (Perunggu)",
+            "jenjang": "SD \/ MI",
+            "jenis": "Jurus",
+            "kelas": "TUNGGAL",
+            "gender": "PUTRI",
+            "name": "DWI AIRIN RAHMAWATI",
+            "contingent": "SDN 1 NALUMSARI",
+            "score": "374.000"
+        },
+        {
+            "rank": 3,
+            "medal": "Juara 3 (Perunggu)",
+            "jenjang": "SD \/ MI",
+            "jenis": "Jurus",
+            "kelas": "TUNGGAL",
+            "gender": "PUTRI",
+            "name": "SYAKIRA AINAYYA MAHARANI",
+            "contingent": "SD NEGERI 1 LEBUAWU",
+            "score": "379.000"
+        },
+        {
+            "rank": 1,
+            "medal": "Juara 1 (Emas)",
+            "jenjang": "SMP \/ MTs",
+            "jenis": "Tanding",
+            "kelas": "D",
+            "gender": "PUTRA",
+            "name": "AHMAD SYAMSUDIN MUSTOFA",
+            "contingent": "MTS TAS-HILUL MUHTADIIN",
+            "score": "18"
+        },
+        {
+            "rank": 2,
+            "medal": "Juara 2 (Perak)",
+            "jenjang": "SMP \/ MTs",
+            "jenis": "Tanding",
+            "kelas": "D",
+            "gender": "PUTRA",
+            "name": "M. KHOIRUL SUBEKTI",
+            "contingent": "SMP NEGERI 3 WELAHAN",
+            "score": "0"
+        },
+        {
+            "rank": 3,
+            "medal": "Juara 3 (Perunggu)",
+            "jenjang": "SMP \/ MTs",
+            "jenis": "Tanding",
+            "kelas": "D",
+            "gender": "PUTRA",
+            "name": "BAIHAQI JORDAN FIRDAUS",
+            "contingent": "SMP NEGERI 1 BANGSRI",
+            "score": "8"
+        },
+        {
+            "rank": 3,
+            "medal": "Juara 3 (Perunggu)",
+            "jenjang": "SMP \/ MTs",
+            "jenis": "Tanding",
+            "kelas": "D",
+            "gender": "PUTRA",
+            "name": "ILHAM NADHIF AL AFWU",
+            "contingent": "SMPN 2 NALUMSARI",
+            "score": "25"
+        },
+        {
+            "rank": 1,
+            "medal": "Juara 1 (Emas)",
+            "jenjang": "SMP \/ MTs",
+            "jenis": "Tanding",
+            "kelas": "D",
+            "gender": "PUTRI",
+            "name": "AULIA KHOIRUNNISA SAFITRI",
+            "contingent": "MTS ROUDLOTUL MUBTADIIN BALEKAMBANG",
+            "score": "20"
+        },
+        {
+            "rank": 2,
+            "medal": "Juara 2 (Perak)",
+            "jenjang": "SMP \/ MTs",
+            "jenis": "Tanding",
+            "kelas": "D",
+            "gender": "PUTRI",
+            "name": "AINUR RAHMA LAYLIA",
+            "contingent": "MTS MIFTAHUL HUDA NGASEM",
+            "score": "5"
+        },
+        {
+            "rank": 3,
+            "medal": "Juara 3 (Perunggu)",
+            "jenjang": "SMP \/ MTs",
+            "jenis": "Tanding",
+            "kelas": "D",
+            "gender": "PUTRI",
+            "name": "AGHNINA IZZATAL MILLA",
+            "contingent": "MTS NURUL HUKMAH",
+            "score": "-3"
+        },
+        {
+            "rank": 3,
+            "medal": "Juara 3 (Perunggu)",
+            "jenjang": "SMP \/ MTs",
+            "jenis": "Tanding",
+            "kelas": "D",
+            "gender": "PUTRI",
+            "name": "AURELIA YOCELYN",
+            "contingent": "SMPN 1 PAKIS AJI",
+            "score": "6"
+        },
+        {
+            "rank": 1,
+            "medal": "Juara 1 (Emas)",
+            "jenjang": "SMP \/ MTs",
+            "jenis": "Tanding",
+            "kelas": "F",
+            "gender": "PUTRA",
+            "name": "MUHAMMAD HILMAN NAJIB",
+            "contingent": "MTS. AL ISRO' MINDAHAN",
+            "score": "6"
+        },
+        {
+            "rank": 2,
+            "medal": "Juara 2 (Perak)",
+            "jenjang": "SMP \/ MTs",
+            "jenis": "Tanding",
+            "kelas": "F",
+            "gender": "PUTRA",
+            "name": "MUHAMMAD IQBAL SYAIFURROCHMAN",
+            "contingent": "MTSN 1 JEPARA",
+            "score": "0"
+        },
+        {
+            "rank": 3,
+            "medal": "Juara 3 (Perunggu)",
+            "jenjang": "SMP \/ MTs",
+            "jenis": "Tanding",
+            "kelas": "F",
+            "gender": "PUTRA",
+            "name": "FARREL MAHARDYKA SAPUTRA",
+            "contingent": "SMPN 1 KELING",
+            "score": "15"
+        },
+        {
+            "rank": 3,
+            "medal": "Juara 3 (Perunggu)",
+            "jenjang": "SMP \/ MTs",
+            "jenis": "Tanding",
+            "kelas": "F",
+            "gender": "PUTRA",
+            "name": "MUHAMMAD FEBRIAN SAPUTRA",
+            "contingent": "SMPN 2 NALUMSARI",
+            "score": "5"
+        },
+        {
+            "rank": 1,
+            "medal": "Juara 1 (Emas)",
+            "jenjang": "SMP \/ MTs",
+            "jenis": "Tanding",
+            "kelas": "F",
+            "gender": "PUTRI",
+            "name": "BRILIANTY PRAMUDITA",
+            "contingent": "MTS DARUL ULUM PURWOGONDO",
+            "score": "17"
+        },
+        {
+            "rank": 2,
+            "medal": "Juara 2 (Perak)",
+            "jenjang": "SMP \/ MTs",
+            "jenis": "Tanding",
+            "kelas": "F",
+            "gender": "PUTRI",
+            "name": "AFIQAH NURLITA PUTRI ACHMARI",
+            "contingent": "SMP N 1 DONOROJO",
+            "score": "9"
+        },
+        {
+            "rank": 3,
+            "medal": "Juara 3 (Perunggu)",
+            "jenjang": "SMP \/ MTs",
+            "jenis": "Tanding",
+            "kelas": "F",
+            "gender": "PUTRI",
+            "name": "AURELIA CITRA AZ-ZAHWA",
+            "contingent": "SMPN 2 PAKIS AJI",
+            "score": "3"
+        },
+        {
+            "rank": 3,
+            "medal": "Juara 3 (Perunggu)",
+            "jenjang": "SMP \/ MTs",
+            "jenis": "Tanding",
+            "kelas": "F",
+            "gender": "PUTRI",
+            "name": "ZAHRA MADINATUL AQILA",
+            "contingent": "SMP NEGERI 1 TAHUNAN",
+            "score": "5"
+        },
+        {
+            "rank": 1,
+            "medal": "Juara 1 (Emas)",
+            "jenjang": "SMP \/ MTs",
+            "jenis": "Jurus",
+            "kelas": "TUNGGAL",
+            "gender": "PUTRA",
+            "name": "ALKHALIFI KENZIE ABDAN HAQ",
+            "contingent": "SMPN 1 TAHUNAN",
+            "score": "9.835"
+        },
+        {
+            "rank": 2,
+            "medal": "Juara 2 (Perak)",
+            "jenjang": "SMP \/ MTs",
+            "jenis": "Jurus",
+            "kelas": "TUNGGAL",
+            "gender": "PUTRA",
+            "name": "AHSANUL WAFA",
+            "contingent": "SMP NEGERI 1 KALINYAMATAN",
+            "score": "9.750"
+        },
+        {
+            "rank": 3,
+            "medal": "Juara 3 (Perunggu)",
+            "jenjang": "SMP \/ MTs",
+            "jenis": "Jurus",
+            "kelas": "TUNGGAL",
+            "gender": "PUTRA",
+            "name": "GILANG ARIEF WICAKSANA",
+            "contingent": "SMPN 1 MAYONG",
+            "score": "9.705"
+        },
+        {
+            "rank": 3,
+            "medal": "Juara 3 (Perunggu)",
+            "jenjang": "SMP \/ MTs",
+            "jenis": "Jurus",
+            "kelas": "TUNGGAL",
+            "gender": "PUTRA",
+            "name": "ZHAFRAN AZZA HASIBUAN",
+            "contingent": "SMPN 1 PECANGAAN",
+            "score": "9.735"
+        },
+        {
+            "rank": 1,
+            "medal": "Juara 1 (Emas)",
+            "jenjang": "SMP \/ MTs",
+            "jenis": "Jurus",
+            "kelas": "TUNGGAL",
+            "gender": "PUTRI",
+            "name": "SHAKAYLA FAHMIDA AZKADINA",
+            "contingent": "SMP N 1 BANGSRI",
+            "score": "9.765"
+        },
+        {
+            "rank": 2,
+            "medal": "Juara 2 (Perak)",
+            "jenjang": "SMP \/ MTs",
+            "jenis": "Jurus",
+            "kelas": "TUNGGAL",
+            "gender": "PUTRI",
+            "name": "AMELIA ADINADA SAFIRA",
+            "contingent": "MTS MIFTAHUL MA'RIFAT",
+            "score": "9.750"
+        },
+        {
+            "rank": 3,
+            "medal": "Juara 3 (Perunggu)",
+            "jenjang": "SMP \/ MTs",
+            "jenis": "Jurus",
+            "kelas": "TUNGGAL",
+            "gender": "PUTRI",
+            "name": "AMELIA CITRA KIRANA",
+            "contingent": "SMP N 2 JEPARA",
+            "score": "9.680"
+        },
+        {
+            "rank": 3,
+            "medal": "Juara 3 (Perunggu)",
+            "jenjang": "SMP \/ MTs",
+            "jenis": "Jurus",
+            "kelas": "TUNGGAL",
+            "gender": "PUTRI",
+            "name": "ISHA MUTIARA RIZALUL GHINA",
+            "contingent": "SMPN 1 PAKIS AJI",
+            "score": "9.390"
+        },
+        {
+            "rank": 1,
+            "medal": "Juara 1 (Emas)",
+            "jenjang": "SMA \/ SMK \/ MA",
+            "jenis": "Tanding",
+            "kelas": "C",
+            "gender": "PUTRA",
+            "name": "RIAN MAULANA",
+            "contingent": "SMK MUHAMMADIYAH MAYONG",
+            "score": "25"
+        },
+        {
+            "rank": 2,
+            "medal": "Juara 2 (Perak)",
+            "jenjang": "SMA \/ SMK \/ MA",
+            "jenis": "Tanding",
+            "kelas": "C",
+            "gender": "PUTRA",
+            "name": "MAULANA ABDUL BARI'",
+            "contingent": "SMK ISLAM JEPARA",
+            "score": "5"
+        },
+        {
+            "rank": 3,
+            "medal": "Juara 3 (Perunggu)",
+            "jenjang": "SMA \/ SMK \/ MA",
+            "jenis": "Tanding",
+            "kelas": "C",
+            "gender": "PUTRA",
+            "name": "AHMAD AL WAIZ",
+            "contingent": "SMA MUHAMMADIYAH 2 MAYONG",
+            "score": "-3"
+        },
+        {
+            "rank": 3,
+            "medal": "Juara 3 (Perunggu)",
+            "jenjang": "SMA \/ SMK \/ MA",
+            "jenis": "Tanding",
+            "kelas": "C",
+            "gender": "PUTRA",
+            "name": "MUHAMMAD IBRA SYAIFULLAH",
+            "contingent": "MA DARUL ULUM",
+            "score": "8"
+        },
+        {
+            "rank": 1,
+            "medal": "Juara 1 (Emas)",
+            "jenjang": "SMA \/ SMK \/ MA",
+            "jenis": "Tanding",
+            "kelas": "C",
+            "gender": "PUTRI",
+            "name": "MILLATY AZKA LATHIFA",
+            "contingent": "MAN 1 JEPARA",
+            "score": "13"
+        },
+        {
+            "rank": 2,
+            "medal": "Juara 2 (Perak)",
+            "jenjang": "SMA \/ SMK \/ MA",
+            "jenis": "Tanding",
+            "kelas": "C",
+            "gender": "PUTRI",
+            "name": "CANTIKA SALAMAH",
+            "contingent": "SMA NEGERI 1 WELAHAN",
+            "score": "2"
+        },
+        {
+            "rank": 3,
+            "medal": "Juara 3 (Perunggu)",
+            "jenjang": "SMA \/ SMK \/ MA",
+            "jenis": "Tanding",
+            "kelas": "C",
+            "gender": "PUTRI",
+            "name": "ANANDA SULISTIYANI",
+            "contingent": "SMA N 1 MAYONG",
+            "score": "-1"
+        },
+        {
+            "rank": 3,
+            "medal": "Juara 3 (Perunggu)",
+            "jenjang": "SMA \/ SMK \/ MA",
+            "jenis": "Tanding",
+            "kelas": "C",
+            "gender": "PUTRI",
+            "name": "NABIILA NAFIISA SALMA",
+            "contingent": "SMA N 1 DONOROJO",
+            "score": "-2"
+        },
+        {
+            "rank": 1,
+            "medal": "Juara 1 (Emas)",
+            "jenjang": "SMA \/ SMK \/ MA",
+            "jenis": "Tanding",
+            "kelas": "E",
+            "gender": "PUTRA",
+            "name": "NOVA FARDIAN PAMUNGKAS",
+            "contingent": "SMK ARRAHMAH PAKIS AJI",
+            "score": "11"
+        },
+        {
+            "rank": 2,
+            "medal": "Juara 2 (Perak)",
+            "jenjang": "SMA \/ SMK \/ MA",
+            "jenis": "Tanding",
+            "kelas": "E",
+            "gender": "PUTRA",
+            "name": "GANDA BIMANTARA PUTRA",
+            "contingent": "MAS ROUDLOTUL MUBTADIIN",
+            "score": "-8"
+        },
+        {
+            "rank": 3,
+            "medal": "Juara 3 (Perunggu)",
+            "jenjang": "SMA \/ SMK \/ MA",
+            "jenis": "Tanding",
+            "kelas": "E",
+            "gender": "PUTRA",
+            "name": "FANDI ACHMAD YUSUF",
+            "contingent": "SMKN 1 JEPARA",
+            "score": "16"
+        },
+        {
+            "rank": 3,
+            "medal": "Juara 3 (Perunggu)",
+            "jenjang": "SMA \/ SMK \/ MA",
+            "jenis": "Tanding",
+            "kelas": "E",
+            "gender": "PUTRA",
+            "name": "MUHAMMAD AFREDO HIBATULLAH",
+            "contingent": "SMAN 1 BANGSRI",
+            "score": "2"
+        },
+        {
+            "rank": 1,
+            "medal": "Juara 1 (Emas)",
+            "jenjang": "SMA \/ SMK \/ MA",
+            "jenis": "Tanding",
+            "kelas": "E",
+            "gender": "PUTRI",
+            "name": "ANINDIYA SEPTIANI",
+            "contingent": "SMA MUHAMMADIYAH 2 MAYONG",
+            "score": "20"
+        },
+        {
+            "rank": 2,
+            "medal": "Juara 2 (Perak)",
+            "jenjang": "SMA \/ SMK \/ MA",
+            "jenis": "Tanding",
+            "kelas": "E",
+            "gender": "PUTRI",
+            "name": "MELODI ANJELLINA PUTRI",
+            "contingent": "SMA ISLAM NUSANTARA",
+            "score": "5"
+        },
+        {
+            "rank": 3,
+            "medal": "Juara 3 (Perunggu)",
+            "jenjang": "SMA \/ SMK \/ MA",
+            "jenis": "Tanding",
+            "kelas": "E",
+            "gender": "PUTRI",
+            "name": "AMALIA NURUL HIKMAH",
+            "contingent": "MA NURUL ILMI BATEGEDE",
+            "score": "6"
+        },
+        {
+            "rank": 3,
+            "medal": "Juara 3 (Perunggu)",
+            "jenjang": "SMA \/ SMK \/ MA",
+            "jenis": "Tanding",
+            "kelas": "E",
+            "gender": "PUTRI",
+            "name": "ANGELLEA PRISCA MAHARANI",
+            "contingent": "SMK N 1 JEPARA",
+            "score": "0"
+        },
+        {
+            "rank": 1,
+            "medal": "Juara 1 (Emas)",
+            "jenjang": "SMA \/ SMK \/ MA",
+            "jenis": "Jurus",
+            "kelas": "TUNGGAL",
+            "gender": "PUTRA",
+            "name": "OKTAVIANSYA REYHAN SUSANTO",
+            "contingent": "SMAN 1 MLONGGO",
+            "score": "9.745"
+        },
+        {
+            "rank": 2,
+            "medal": "Juara 2 (Perak)",
+            "jenjang": "SMA \/ SMK \/ MA",
+            "jenis": "Jurus",
+            "kelas": "TUNGGAL",
+            "gender": "PUTRA",
+            "name": "AJI IKMALANA",
+            "contingent": "SMA NEGERI 1 WELAHAN",
+            "score": "9.745"
+        },
+        {
+            "rank": 3,
+            "medal": "Juara 3 (Perunggu)",
+            "jenjang": "SMA \/ SMK \/ MA",
+            "jenis": "Jurus",
+            "kelas": "TUNGGAL",
+            "gender": "PUTRA",
+            "name": "AHMAD SAFIK ALFARIZI",
+            "contingent": "SMA NEGERI 1 WELAHAN",
+            "score": "9.735"
+        },
+        {
+            "rank": 1,
+            "medal": "Juara 1 (Emas)",
+            "jenjang": "SMA \/ SMK \/ MA",
+            "jenis": "Jurus",
+            "kelas": "TUNGGAL",
+            "gender": "PUTRI",
+            "name": "ANNISA JAUHAR AULIA YASMIN",
+            "contingent": "SMA NEGERI 1 WELAHAN",
+            "score": "9.790"
+        },
+        {
+            "rank": 2,
+            "medal": "Juara 2 (Perak)",
+            "jenjang": "SMA \/ SMK \/ MA",
+            "jenis": "Jurus",
+            "kelas": "TUNGGAL",
+            "gender": "PUTRI",
+            "name": "APRILLIA PUTRI AZZAHROH",
+            "contingent": "MA DARUL HIKMAH MENGANTI",
+            "score": "9.770"
+        },
+        {
+            "rank": 3,
+            "medal": "Juara 3 (Perunggu)",
+            "jenjang": "SMA \/ SMK \/ MA",
+            "jenis": "Jurus",
+            "kelas": "TUNGGAL",
+            "gender": "PUTRI",
+            "name": "FATIMATUZ ZAHRA",
+            "contingent": "SMPN 1 PECANGAAN",
+            "score": "9.710"
+        },
+        {
+            "rank": 3,
+            "medal": "Juara 3 (Perunggu)",
+            "jenjang": "SMA \/ SMK \/ MA",
+            "jenis": "Jurus",
+            "kelas": "TUNGGAL",
+            "gender": "PUTRI",
+            "name": "FITRI PERMADANI RAFIKA SARI",
+            "contingent": "SMKN 1 KALINYAMATAN",
+            "score": "9.105"
+        }
+    ]
+}

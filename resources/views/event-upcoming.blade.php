@@ -224,6 +224,61 @@
                     @endforeach
                 </div>
                 @endif
+
+                @if (!empty($medalRekap['winners']))
+                @php
+                    $rekapWinners = $medalRekap['winners'];
+                    $winnerJenjangs = array_values(array_unique(array_column($rekapWinners, 'jenjang')));
+                @endphp
+                <div class="bento-card p-3 p-md-4 mb-4">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                        <div>
+                            <h2 class="font-combat fs-3 mb-0"><i class="fa-solid fa-medal text-gold me-2" aria-hidden="true"></i>DAFTAR PERAIH MEDALI ({{ count($rekapWinners) }} ATLET)</h2>
+                            <div class="small text-muted-custom">Rekap resmi juara Emas, Perak, dan Perunggu per kelas pertandingan.</div>
+                        </div>
+                        <div class="d-flex flex-wrap gap-2">
+                            <select id="upWinnerJenjang" class="form-select form-select-sm bg-dark text-white border-secondary" style="width:auto;min-width:160px;">
+                                <option value="all">Semua Jenjang</option>
+                                @foreach ($winnerJenjangs as $wj)
+                                    <option value="{{ strtolower($wj) }}">{{ $wj }}</option>
+                                @endforeach
+                            </select>
+                            <input type="text" id="upWinnerSearch" class="form-control form-control-sm bg-transparent text-reset border-secondary" style="width:240px;" placeholder="Cari atlet, kontingen, kelas...">
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-818 align-middle mb-0" id="upWinnerTable">
+                            <thead>
+                                <tr>
+                                    <th style="width:120px;">Medali</th>
+                                    <th>Nama Atlet</th>
+                                    <th>Kontingen / Sekolah</th>
+                                    <th>Jenjang</th>
+                                    <th>Kategori / Kelas</th>
+                                    <th class="text-center">Gender</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach ($rekapWinners as $w)
+                                    @php
+                                        $wRank = (int)($w['rank'] ?? 3);
+                                        $wBadge = $wRank === 1 ? 'bg-warning text-dark' : ($wRank === 2 ? 'bg-secondary text-white' : 'bg-danger bg-opacity-75 text-white');
+                                        $wLabel = $wRank === 1 ? 'Emas' : ($wRank === 2 ? 'Perak' : 'Perunggu');
+                                    @endphp
+                                    <tr data-jenjang="{{ strtolower((string)($w['jenjang'] ?? '')) }}" data-text="{{ strtolower(($w['name'] ?? '') . ' ' . ($w['contingent'] ?? '') . ' ' . ($w['jenjang'] ?? '') . ' ' . ($w['kelas'] ?? '') . ' ' . ($w['jenis'] ?? '') . ' ' . ($w['gender'] ?? '')) }}">
+                                        <td><span class="badge {{ $wBadge }} rounded-pill px-3 py-1 font-mono fw-bold">{{ $wLabel }}</span></td>
+                                        <td class="fw-bold">{{ $w['name'] ?? '-' }}</td>
+                                        <td class="small">{{ $w['contingent'] ?? '-' }}</td>
+                                        <td class="small font-mono text-info">{{ $w['jenjang'] ?? '-' }}</td>
+                                        <td class="small"><span class="badge bg-dark border border-secondary font-mono me-1">{{ $w['jenis'] ?? 'Tanding' }}</span>Kelas {{ $w['kelas'] ?? '-' }}</td>
+                                        <td class="text-center small font-mono">{{ $w['gender'] ?? '-' }}</td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                @endif
             </div>
             @endif
 
@@ -638,7 +693,10 @@
                                                     <td class="text-center font-mono fw-bold text-gold">{{ $partaiInt }}</td>
                                                     <td class="text-center small font-mono">{{ $m->stage }}</td>
                                                     <td class="text-center">
-                                                        <div class="fw-bold text-info">{{ $m->blue_name }}</div>
+                                                        <div class="fw-bold text-info">
+                                                            {{ $m->blue_name }}
+                                                            @if ($m->winner_corner === 'blue')<span class="badge bg-warning text-dark ms-1 font-mono" style="font-size:0.65rem;">WIN</span>@endif
+                                                        </div>
                                                         <div class="small text-muted-custom">{{ $m->blue_contingent }}</div>
                                                     </td>
                                                     @php
@@ -651,11 +709,19 @@
                                                         @if ($clsBot !== '')<div class="text-muted-custom font-mono" style="font-size:0.72rem;">{{ $clsBot }}</div>@endif
                                                     </td>
                                                     <td class="text-center">
-                                                        <div class="fw-bold text-crimson">{{ $m->red_name }}</div>
+                                                        <div class="fw-bold text-crimson">
+                                                            {{ $m->red_name }}
+                                                            @if ($m->winner_corner === 'red')<span class="badge bg-warning text-dark ms-1 font-mono" style="font-size:0.65rem;">WIN</span>@endif
+                                                        </div>
                                                         <div class="small text-muted-custom">{{ $m->red_contingent }}</div>
                                                     </td>
-                                                    <td class="text-center font-mono text-muted-custom">&mdash;</td>
-                                                    <td class="text-center font-mono text-muted-custom">&mdash;</td>
+                                                    @if ($m->status === 'finished')
+                                                        <td class="text-center font-mono fw-bold {{ $m->winner_corner === 'blue' ? 'text-gold' : 'text-info' }}">{{ $m->blue_score }}</td>
+                                                        <td class="text-center font-mono fw-bold {{ $m->winner_corner === 'red' ? 'text-gold' : 'text-crimson' }}">{{ $m->red_score }}</td>
+                                                    @else
+                                                        <td class="text-center font-mono text-muted-custom">&mdash;</td>
+                                                        <td class="text-center font-mono text-muted-custom">&mdash;</td>
+                                                    @endif
                                                 </tr>
                                             @endforeach
                                         </tbody>
@@ -698,8 +764,23 @@
                                                             <td class="text-center fw-bold">{{ strtoupper($m->blue_name) }}</td>
                                                             <td class="text-center small text-muted-custom">{{ strtoupper($m->blue_contingent) }}</td>
                                                             <td class="text-center font-mono text-muted-custom">&mdash;</td>
-                                                            <td class="text-center font-mono text-muted-custom">&mdash;</td>
-                                                            <td class="text-center font-mono text-muted-custom">&mdash;</td>
+                                                            @if ($m->status === 'finished')
+                                                                <td class="text-center font-mono fw-bold text-gold">{{ $m->blue_score }}</td>
+                                                                <td class="text-center small font-mono">
+                                                                    @if (str_contains((string)$m->timer_display, 'Emas'))
+                                                                        <span class="badge bg-warning text-dark">Emas</span>
+                                                                    @elseif (str_contains((string)$m->timer_display, 'Perak'))
+                                                                        <span class="badge bg-secondary">Perak</span>
+                                                                    @elseif (str_contains((string)$m->timer_display, 'Perunggu'))
+                                                                        <span class="badge bg-danger bg-opacity-75">Perunggu</span>
+                                                                    @else
+                                                                        <span class="text-muted-custom">Selesai</span>
+                                                                    @endif
+                                                                </td>
+                                                            @else
+                                                                <td class="text-center font-mono text-muted-custom">&mdash;</td>
+                                                                <td class="text-center font-mono text-muted-custom">&mdash;</td>
+                                                            @endif
                                                         </tr>
                                                     @endforeach
                                                 </tbody>
@@ -917,6 +998,21 @@ document.addEventListener('DOMContentLoaded', function () {
             });
         });
     }
+
+    // Filter Daftar Peraih Medali (Atlet)
+    const wJenjang = document.getElementById('upWinnerJenjang');
+    const wSearch = document.getElementById('upWinnerSearch');
+    function filterWinners() {
+        const j = wJenjang ? wJenjang.value : 'all';
+        const q = wSearch ? wSearch.value.trim().toLowerCase() : '';
+        document.querySelectorAll('#upWinnerTable tbody tr').forEach(tr => {
+            const okJ = (j === 'all' || tr.dataset.jenjang === j);
+            const okQ = (!q || (tr.dataset.text || '').includes(q));
+            tr.style.display = (okJ && okQ) ? '' : 'none';
+        });
+    }
+    if (wJenjang) wJenjang.addEventListener('change', filterWinners);
+    if (wSearch) wSearch.addEventListener('input', filterWinners);
 });
 </script>
 @endsection

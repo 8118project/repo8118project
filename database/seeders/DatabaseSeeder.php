@@ -582,17 +582,21 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        // 4g. Import Real POPDA KAB. JEPARA 2026 — CABOR PENCAK SILAT (125 Atlet, 90 Sekolah, 115 Partai)
+        // 4g. Import Real POPDA KAB. JEPARA 2026 — CABOR PENCAK SILAT (Selesai · Rekap Medali & 113 Partai)
         $popdaPath = database_path('seeders/popda_kab_jepara_2026.json');
+        $popdaMedalsPath = database_path('seeders/popda_kab_jepara_2026_medals.json');
         if (file_exists($popdaPath)) {
             $popda = json_decode(file_get_contents($popdaPath), true);
+            $popdaMedals = file_exists($popdaMedalsPath)
+                ? json_decode(file_get_contents($popdaMedalsPath), true)
+                : null;
             if (is_array($popda)) {
                 Event::updateOrCreate(['slug' => 'popda-pencak-silat-kabupaten-jepara-2026'], [
                     'title' => 'POPDA PENCAK SILAT KABUPATEN JEPARA 2026',
                     'organizer' => 'DISDIKPORA Kab. Jepara · Pengkab IPSI Kab. Jepara',
                     'level' => 'Kabupaten · Prestasi (SD/MI, SMP/MTs, SMA/SMK/MA)',
-                    'status' => 'upcoming',
-                    'status_label' => 'Pendaftaran Ditutup',
+                    'status' => 'finished',
+                    'status_label' => 'Selesai',
                     'date_display' => '26 Desember 2026',
                     'reg_deadline' => '2026-12-26 08:00:00',
                     'reg_deadline_display' => '24 Desember 2026',
@@ -610,12 +614,13 @@ class DatabaseSeeder extends Seeder
                     'bank_acc' => '-',
                     'bank_holder' => 'POPDA Kab. Jepara 2026',
                     'poster_accent' => 'linear-gradient(135deg, #0f172a 0%, #1d4ed8 55%, #b91c1c 100%)',
-                    'excerpt' => 'POPDA Kab. Jepara 2026 Cabor Pencak Silat diikuti 125 pesilat dari 90 sekolah (SD/MI, SMP/MTs, SMA/SMK/MA) pada 16 kelas prestasi dengan total 115 partai di Gedung Wanita Kab. Jepara.',
-                    'description' => 'Pekan Olahraga Pelajar Daerah (POPDA) Kabupaten Jepara Tahun 2026 Cabang Olahraga Pencak Silat diselenggarakan oleh DISDIKPORA Kab. Jepara bersama Pengkab IPSI Kab. Jepara pada 26 Desember 2026 di Gedung Wanita Kab. Jepara. Diikuti 125 pesilat dari 90 sekolah pada 16 kelas prestasi (89 Tanding & 36 Jurus Tunggal) dengan total 115 partai.',
-                    'documents' => [
+                    'excerpt' => 'POPDA Kab. Jepara 2026 Cabor Pencak Silat telah selesai (113 partai · 63 medali: 16 Emas, 16 Perak, 31 Perunggu). Juara Umum Keseluruhan: SDIT AL ANWAR MAYONG JEPARA (3 Emas) & SMA NEGERI 1 WELAHAN (1 Emas, 2 Perak, 1 Perunggu).',
+                    'description' => 'Pekan Olahraga Pelajar Daerah (POPDA) Kabupaten Jepara Tahun 2026 Cabang Olahraga Pencak Silat diselenggarakan oleh DISDIKPORA Kab. Jepara bersama Pengkab IPSI Kab. Jepara pada 26 Desember 2026 di Gedung Wanita Kab. Jepara. Total 113 partai selesai dengan 63 medali terdistribusi (16 Emas, 16 Perak, 31 Perunggu) untuk 53 kontingen sekolah jenjang SD/MI, SMP/MTs, dan SMA/SMK/MA.',
+                    'documents' => array_filter([
                         'upcoming_stats' => $popda['upcoming_stats'] ?? [],
                         'upcoming_contingents' => $popda['upcoming_contingents'] ?? [],
                         'upcoming_categories' => $popda['upcoming_categories'] ?? [],
+                        'upcoming_medal_rekap' => is_array($popdaMedals) ? $popdaMedals : null,
                         'proposal_info' => $popda['proposal_info'] ?? [],
                         'schedule_files' => [
                             ['label' => 'Bagan Pertandingan & Pool Lengkap (SD/MI, SMP/MTs, SMA/SMK)', 'path' => 'assets/docs/bagan-popda-kab-jepara-2026.pdf', 'ext' => 'PDF', 'size_kb' => 2886],
@@ -623,11 +628,11 @@ class DatabaseSeeder extends Seeder
                             ['label' => 'Jadwal Pertandingan Jenjang SMP / MTs', 'path' => 'assets/docs/jadwal-smp-mts-popda-kab-jepara-2026.pdf', 'ext' => 'PDF', 'size_kb' => 3134],
                             ['label' => 'Jadwal Pertandingan Jenjang SMA / SMK / MA', 'path' => 'assets/docs/jadwal-sma-smk-popda-kab-jepara-2026.pdf', 'ext' => 'PDF', 'size_kb' => 2587],
                         ],
-                    ],
+                    ], fn ($v) => $v !== null),
                     'requirements' => [
                         'Pelajar aktif jenjang SD/MI, SMP/MTs, dan SMA/SMK/MA di Kabupaten Jepara.',
                         'Seluruh nomor pertandingan (16 kelas) menggunakan sistem Prestasi / Gugur (BYE: TOP).',
-                        'Bagan pertandingan dan jadwal resmi tiap jenjang dapat diunduh langsung pada halaman ini.',
+                        'Rekap medali resmi, daftar peraih medali, dan hasil skor pertandingan telah diterbitkan pada halaman ini.',
                     ],
                 ]);
                 foreach (($popda['matches'] ?? []) as $pm) {

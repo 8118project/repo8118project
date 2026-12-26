@@ -1031,9 +1031,11 @@
             "blue_contingent": "SD NEGERI 1 KEMBANG",
             "red_name": "-",
             "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "304.000",
+            "red_score": "0",
+            "status": "finished",
+            "timer_display": "Selesai",
+            "winner_corner": null
         },
         {
             "match_key": "popda-jepara-2026-sd-j2",
@@ -1047,9 +1049,11 @@
             "blue_contingent": "SD NEGERI 4 TROSO",
             "red_name": "-",
             "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "380.000",
+            "red_score": "0",
+            "status": "finished",
+            "timer_display": "Juara 3 (Perunggu)",
+            "winner_corner": null
         },
         {
             "match_key": "popda-jepara-2026-sd-j3",
@@ -1063,9 +1067,11 @@
             "blue_contingent": "SDN 6 KALIPUCANG WETAN",
             "red_name": "-",
             "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "365.000",
+            "red_score": "0",
+            "status": "finished",
+            "timer_display": "Selesai",
+            "winner_corner": null
         },
         {
             "match_key": "popda-jepara-2026-sd-j4",
@@ -1079,9 +1085,11 @@
             "blue_contingent": "SDIT AL ANWAR MAYONG JEPARA",
             "red_name": "-",
             "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "417.000",
+            "red_score": "0",
+            "status": "finished",
+            "timer_display": "Juara 1 (Emas)",
+            "winner_corner": "blue"
         },
         {
             "match_key": "popda-jepara-2026-sd-j5",
@@ -1095,9 +1103,11 @@
             "blue_contingent": "MI MATHOLIBUL HUDA",
             "red_name": "-",
             "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "347.000",
+            "red_score": "0",
+            "status": "finished",
+            "timer_display": "Selesai",
+            "winner_corner": null
         },
         {
             "match_key": "popda-jepara-2026-sd-j6",
@@ -1111,9 +1121,11 @@
             "blue_contingent": "SD NEGERI 1 DORANG",
             "red_name": "-",
             "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "361.000",
+            "red_score": "0",
+            "status": "finished",
+            "timer_display": "Selesai",
+            "winner_corner": null
         },
         {
             "match_key": "popda-jepara-2026-sd-j7",
@@ -1127,9 +1139,11 @@
             "blue_contingent": "SDN 7 TAHUNAN",
             "red_name": "-",
             "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "406.000",
+            "red_score": "0",
+            "status": "finished",
+            "timer_display": "Juara 2 (Perak)",
+            "winner_corner": null
         },
         {
             "match_key": "popda-jepara-2026-sd-j8",
@@ -1143,9 +1157,11 @@
             "blue_contingent": "MIN 2 JEPARA",
             "red_name": "-",
             "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "394.000",
+            "red_score": "0",
+            "status": "finished",
+            "timer_display": "Juara 3 (Perunggu)",
+            "winner_corner": null
         },
         {
             "match_key": "popda-jepara-2026-sd-j9",
@@ -1159,9 +1175,11 @@
             "blue_contingent": "MI AL IKHLAS TUBANAN",
             "red_name": "-",
             "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "338.000",
+            "red_score": "0",
+            "status": "finished",
+            "timer_display": "Selesai",
+            "winner_corner": null
         },
         {
             "match_key": "popda-jepara-2026-sd-j10",
@@ -1175,9 +1193,11 @@
             "blue_contingent": "SDIT SULA 05",
             "red_name": "-",
             "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "397.000",
+            "red_score": "0",
+            "status": "finished",
+            "timer_display": "Juara 2 (Perak)",
+            "winner_corner": null
         },
         {
             "match_key": "popda-jepara-2026-sd-j11",
@@ -1191,9 +1211,11 @@
             "blue_contingent": "SD NEGERI 1 LEBUAWU",
             "red_name": "-",
             "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "379.000",
+            "red_score": "0",
+            "status": "finished",
+            "timer_display": "Juara 3 (Perunggu)",
+            "winner_corner": null
         },
         {
             "match_key": "popda-jepara-2026-sd-j12",
@@ -1207,9 +1229,11 @@
             "blue_contingent": "SDN 1 NALUMSARI",
             "red_name": "-",
             "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "374.000",
+            "red_score": "0",
+            "status": "finished",
+            "timer_display": "Juara 3 (Perunggu)",
+            "winner_corner": null
         },
         {
             "match_key": "popda-jepara-2026-sd-j13",
@@ -1223,9 +1247,11 @@
             "blue_contingent": "SDIT AL ANWAR MAYONG JEPARA",
             "red_name": "-",
             "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "404.000",
+            "red_score": "0",
+            "status": "finished",
+            "timer_display": "Juara 1 (Emas)",
+            "winner_corner": "blue"
         },
         {
             "match_key": "popda-jepara-2026-sd-j14",
@@ -1239,9 +1265,11 @@
             "blue_contingent": "SDN 7 TAHUNAN",
             "red_name": "-",
             "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "358.000",
+            "red_score": "0",
+            "status": "finished",
+            "timer_display": "Selesai",
+            "winner_corner": null
         },
         {
             "match_key": "popda-jepara-2026-sd-j15",
@@ -1255,9 +1283,11 @@
             "blue_contingent": "MIN 2 JEPARA",
             "red_name": "-",
             "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "358.000",
+            "red_score": "0",
+            "status": "finished",
+            "timer_display": "Selesai",
+            "winner_corner": null
         },
         {
             "match_key": "popda-jepara-2026-sd-j16",
@@ -1271,9 +1301,11 @@
             "blue_contingent": "SDN 6 KALIPUCANG WETAN",
             "red_name": "-",
             "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "328.000",
+            "red_score": "0",
+            "status": "finished",
+            "timer_display": "Selesai",
+            "winner_corner": null
         },
         {
             "match_key": "popda-jepara-2026-sd-j17",
@@ -1319,9 +1351,11 @@
             "blue_contingent": "SDN 2 KUANYAR",
             "red_name": "MUHAMMAD ARVINO RIZKI JECO RAMADHAN",
             "red_contingent": "SDN 3 KALIGARANG",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "20",
+            "red_score": "0",
+            "status": "finished",
+            "winner_corner": "blue",
+            "timer_display": "Score 20  - 0"
         },
         {
             "match_key": "popda-jepara-2026-sd-t2",
@@ -1335,9 +1369,11 @@
             "blue_contingent": "SD NEGERI 1 KEDUNG LEPER BANGSRI",
             "red_name": "MUHAMMAD FATKHURROZIQIN",
             "red_contingent": "MI DARUL HIKMAH",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "0",
+            "red_score": "0",
+            "status": "finished",
+            "winner_corner": "blue",
+            "timer_display": "Penalty 0  - 0"
         },
         {
             "match_key": "popda-jepara-2026-sd-t3",
@@ -1351,9 +1387,11 @@
             "blue_contingent": "SD MUHAMMADIYAH KRIYAN",
             "red_name": "MUHAMMAD MISBAH PRAYOGA",
             "red_contingent": "SDN 1 KETILENGSINGOLILO",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "4",
+            "red_score": "12",
+            "status": "finished",
+            "winner_corner": "red",
+            "timer_display": "Score 4  - 12"
         },
         {
             "match_key": "popda-jepara-2026-sd-t4",
@@ -1367,9 +1405,11 @@
             "blue_contingent": "SDN 1 KUWASEN JEPARA",
             "red_name": "HAFIZ RAFASYA PUTRA",
             "red_contingent": "SDN 1 PETEKEYAN",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "21",
+            "red_score": "0",
+            "status": "finished",
+            "winner_corner": "blue",
+            "timer_display": "Score 21  - 0"
         },
         {
             "match_key": "popda-jepara-2026-sd-t5",
@@ -1383,9 +1423,11 @@
             "blue_contingent": "MI AL IKHLAS TUBANAN",
             "red_name": "ALIFIA NAURA FAIDA",
             "red_contingent": "SDIT SULA 05",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "19",
+            "red_score": "17",
+            "status": "finished",
+            "winner_corner": "blue",
+            "timer_display": "Score 19  - 17"
         },
         {
             "match_key": "popda-jepara-2026-sd-t6",
@@ -1399,9 +1441,11 @@
             "blue_contingent": "SDIT AL ANWAR MAYONG JEPARA",
             "red_name": "BELLA PUSPITA RIZQIANI",
             "red_contingent": "SD NEGERI 3 UJUNG BATU JEPARA",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "19",
+            "red_score": "-1",
+            "status": "finished",
+            "winner_corner": "blue",
+            "timer_display": "Score 19  - -1"
         },
         {
             "match_key": "popda-jepara-2026-sd-t7",
@@ -1415,9 +1459,11 @@
             "blue_contingent": "SD NEGERI 2 GEMULUNG",
             "red_name": "MAYSHILA ANDRIYANI",
             "red_contingent": "SD NEGERI 1 GUYANGAN",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "36",
+            "red_score": "20",
+            "status": "finished",
+            "winner_corner": "blue",
+            "timer_display": "Score 36  - 20"
         },
         {
             "match_key": "popda-jepara-2026-sd-t8",
@@ -1429,11 +1475,13 @@
             "round": 2,
             "blue_name": "ARVINO NAZRIL RASHAAD ANDHYMI",
             "blue_contingent": "SD ISLAM BAYT AS SALAM",
-            "red_name": "Pemenang Partai 1",
-            "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "red_name": "QIANO AZKA PRAKOSO",
+            "red_contingent": "SDN 2 KUANYAR",
+            "blue_score": "-1",
+            "red_score": "18",
+            "status": "finished",
+            "winner_corner": "red",
+            "timer_display": "Score -1  - 18"
         },
         {
             "match_key": "popda-jepara-2026-sd-t9",
@@ -1445,11 +1493,13 @@
             "round": 2,
             "blue_name": "MUHAMMAD YUSUF BIMA",
             "blue_contingent": "MI MIFTAHUL HUDA BAWU",
-            "red_name": "Pemenang Partai 2",
-            "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "red_name": "ALI HAIDAR",
+            "red_contingent": "SD NEGERI 1 KEDUNG LEPER BANGSRI",
+            "blue_score": "17",
+            "red_score": "10",
+            "status": "finished",
+            "winner_corner": "blue",
+            "timer_display": "Score 17  - 10"
         },
         {
             "match_key": "popda-jepara-2026-sd-t10",
@@ -1461,11 +1511,13 @@
             "round": 2,
             "blue_name": "MAHARDIKA AL GHAZALI",
             "blue_contingent": "SD NEGERI 1 MURYOLOBO",
-            "red_name": "Pemenang Partai 3",
-            "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "red_name": "MUHAMMAD MISBAH PRAYOGA",
+            "red_contingent": "SDN 1 KETILENGSINGOLILO",
+            "blue_score": "10",
+            "red_score": "11",
+            "status": "finished",
+            "winner_corner": "red",
+            "timer_display": "Score 10  - 11"
         },
         {
             "match_key": "popda-jepara-2026-sd-t11",
@@ -1477,11 +1529,13 @@
             "round": 2,
             "blue_name": "KADEVA ARUNG PALAKKA",
             "blue_contingent": "MI AL IKHLAS TUBANAN",
-            "red_name": "Pemenang Partai 4",
-            "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "red_name": "AHMAD MAULANA IBRAHIM",
+            "red_contingent": "SDN 1 KUWASEN JEPARA",
+            "blue_score": "10",
+            "red_score": "0",
+            "status": "finished",
+            "winner_corner": "blue",
+            "timer_display": "Score 10  - 0"
         },
         {
             "match_key": "popda-jepara-2026-sd-t12",
@@ -1495,9 +1549,11 @@
             "blue_contingent": "SDN 2 SUKODONO",
             "red_name": "KEYSHA ANINDYA ZAHRA",
             "red_contingent": "SD NEGERI 2 MURYOLOBO",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "8",
+            "red_score": "29",
+            "status": "finished",
+            "winner_corner": "red",
+            "timer_display": "Score 8  - 29"
         },
         {
             "match_key": "popda-jepara-2026-sd-t13",
@@ -1509,11 +1565,13 @@
             "round": 2,
             "blue_name": "AISYAH DURROTUN NUFUS",
             "blue_contingent": "SDN 2 PEKALONGAN",
-            "red_name": "Pemenang Partai 5",
-            "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "red_name": "HANIIAM MARIIA",
+            "red_contingent": "MI AL IKHLAS TUBANAN",
+            "blue_score": "4",
+            "red_score": "17",
+            "status": "finished",
+            "winner_corner": "red",
+            "timer_display": "Score 4  - 17"
         },
         {
             "match_key": "popda-jepara-2026-sd-t14",
@@ -1525,11 +1583,13 @@
             "round": 2,
             "blue_name": "KAYSA ARIENA EFENDI",
             "blue_contingent": "SDN 1 SROBYONG",
-            "red_name": "Pemenang Partai 6",
-            "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "red_name": "REAHANA ARSA KAMILA",
+            "red_contingent": "SDIT AL ANWAR MAYONG JEPARA",
+            "blue_score": "0",
+            "red_score": "22",
+            "status": "finished",
+            "winner_corner": "red",
+            "timer_display": "Score 0  - 22"
         },
         {
             "match_key": "popda-jepara-2026-sd-t15",
@@ -1541,11 +1601,13 @@
             "round": 2,
             "blue_name": "ZAHRA ANINDITA PUTRI",
             "blue_contingent": "SDN 6 KALIPUCANG WETAN",
-            "red_name": "Pemenang Partai 7",
-            "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "red_name": "NURMA KHOIROTUNNISA",
+            "red_contingent": "SD NEGERI 2 GEMULUNG",
+            "blue_score": "2",
+            "red_score": "16",
+            "status": "finished",
+            "winner_corner": "red",
+            "timer_display": "Score 2  - 16"
         },
         {
             "match_key": "popda-jepara-2026-sd-t16",
@@ -1555,13 +1617,15 @@
             "class_name": "(SD \/ MI) G PUTRA · PRESTASI",
             "stage": "Semi Final",
             "round": 3,
-            "blue_name": "Pemenang Partai 8",
-            "blue_contingent": "-",
-            "red_name": "Pemenang Partai 9",
-            "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_name": "QIANO AZKA PRAKOSO",
+            "blue_contingent": "SDN 2 KUANYAR",
+            "red_name": "MUHAMMAD YUSUF BIMA",
+            "red_contingent": "MI MIFTAHUL HUDA BAWU",
+            "blue_score": "18",
+            "red_score": "5",
+            "status": "finished",
+            "winner_corner": "blue",
+            "timer_display": "Score 18  - 5"
         },
         {
             "match_key": "popda-jepara-2026-sd-t17",
@@ -1571,13 +1635,15 @@
             "class_name": "(SD \/ MI) G PUTRA · PRESTASI",
             "stage": "Semi Final",
             "round": 3,
-            "blue_name": "Pemenang Partai 10",
-            "blue_contingent": "-",
-            "red_name": "Pemenang Partai 11",
-            "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_name": "MUHAMMAD MISBAH PRAYOGA",
+            "blue_contingent": "SDN 1 KETILENGSINGOLILO",
+            "red_name": "KADEVA ARUNG PALAKKA",
+            "red_contingent": "MI AL IKHLAS TUBANAN",
+            "blue_score": "11",
+            "red_score": "5",
+            "status": "finished",
+            "winner_corner": "blue",
+            "timer_display": "Score 11  - 5"
         },
         {
             "match_key": "popda-jepara-2026-sd-t18",
@@ -1587,13 +1653,15 @@
             "class_name": "(SD \/ MI) G PUTRI · PRESTASI",
             "stage": "Semi Final",
             "round": 3,
-            "blue_name": "Pemenang Partai 12",
-            "blue_contingent": "-",
-            "red_name": "Pemenang Partai 13",
-            "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_name": "KEYSHA ANINDYA ZAHRA",
+            "blue_contingent": "SD NEGERI 2 MURYOLOBO",
+            "red_name": "HANIIAM MARIIA",
+            "red_contingent": "MI AL IKHLAS TUBANAN",
+            "blue_score": "0",
+            "red_score": "20",
+            "status": "finished",
+            "winner_corner": "red",
+            "timer_display": "Score 0  - 20"
         },
         {
             "match_key": "popda-jepara-2026-sd-t19",
@@ -1603,13 +1671,15 @@
             "class_name": "(SD \/ MI) G PUTRI · PRESTASI",
             "stage": "Semi Final",
             "round": 3,
-            "blue_name": "Pemenang Partai 14",
-            "blue_contingent": "-",
-            "red_name": "Pemenang Partai 15",
-            "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_name": "REAHANA ARSA KAMILA",
+            "blue_contingent": "SDIT AL ANWAR MAYONG JEPARA",
+            "red_name": "NURMA KHOIROTUNNISA",
+            "red_contingent": "SD NEGERI 2 GEMULUNG",
+            "blue_score": "22",
+            "red_score": "0",
+            "status": "finished",
+            "winner_corner": "blue",
+            "timer_display": "Score 22  - 0"
         },
         {
             "match_key": "popda-jepara-2026-sd-t20",
@@ -1619,13 +1689,15 @@
             "class_name": "(SD \/ MI) G PUTRA · PRESTASI",
             "stage": "Final",
             "round": 4,
-            "blue_name": "Pemenang Partai 16",
-            "blue_contingent": "-",
-            "red_name": "Pemenang Partai 17",
-            "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_name": "QIANO AZKA PRAKOSO",
+            "blue_contingent": "SDN 2 KUANYAR",
+            "red_name": "MUHAMMAD MISBAH PRAYOGA",
+            "red_contingent": "SDN 1 KETILENGSINGOLILO",
+            "blue_score": "7",
+            "red_score": "5",
+            "status": "finished",
+            "winner_corner": "blue",
+            "timer_display": "Score 7  - 5"
         },
         {
             "match_key": "popda-jepara-2026-sd-t21",
@@ -1635,13 +1707,15 @@
             "class_name": "(SD \/ MI) G PUTRI · PRESTASI",
             "stage": "Final",
             "round": 4,
-            "blue_name": "Pemenang Partai 18",
-            "blue_contingent": "-",
-            "red_name": "Pemenang Partai 19",
-            "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_name": "HANIIAM MARIIA",
+            "blue_contingent": "MI AL IKHLAS TUBANAN",
+            "red_name": "REAHANA ARSA KAMILA",
+            "red_contingent": "SDIT AL ANWAR MAYONG JEPARA",
+            "blue_score": "-1",
+            "red_score": "13",
+            "status": "finished",
+            "winner_corner": "red",
+            "timer_display": "Score -1  - 13"
         },
         {
             "match_key": "popda-jepara-2026-smp-j1",
@@ -1655,9 +1729,11 @@
             "blue_contingent": "SMPN 1 MAYONG",
             "red_name": "-",
             "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "9.705",
+            "red_score": "0",
+            "status": "finished",
+            "timer_display": "Juara 3 (Perunggu)",
+            "winner_corner": null
         },
         {
             "match_key": "popda-jepara-2026-smp-j2",
@@ -1671,9 +1747,11 @@
             "blue_contingent": "SMPN 1 PECANGAAN",
             "red_name": "-",
             "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "9.735",
+            "red_score": "0",
+            "status": "finished",
+            "timer_display": "Juara 3 (Perunggu)",
+            "winner_corner": null
         },
         {
             "match_key": "popda-jepara-2026-smp-j3",
@@ -1687,9 +1765,11 @@
             "blue_contingent": "SMP NEGERI 6 JEPARA",
             "red_name": "-",
             "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "9.660",
+            "red_score": "0",
+            "status": "finished",
+            "timer_display": "Selesai",
+            "winner_corner": null
         },
         {
             "match_key": "popda-jepara-2026-smp-j4",
@@ -1703,9 +1783,11 @@
             "blue_contingent": "SMPN 1 TAHUNAN",
             "red_name": "-",
             "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "9.835",
+            "red_score": "0",
+            "status": "finished",
+            "timer_display": "Juara 1 (Emas)",
+            "winner_corner": "blue"
         },
         {
             "match_key": "popda-jepara-2026-smp-j5",
@@ -1719,9 +1801,11 @@
             "blue_contingent": "SMP NEGERI 1 KALINYAMATAN",
             "red_name": "-",
             "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "9.750",
+            "red_score": "0",
+            "status": "finished",
+            "timer_display": "Juara 2 (Perak)",
+            "winner_corner": null
         },
         {
             "match_key": "popda-jepara-2026-smp-j6",
@@ -1735,9 +1819,11 @@
             "blue_contingent": "MTS MIFTAHUL MA'RIFAT",
             "red_name": "-",
             "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "9.750",
+            "red_score": "0",
+            "status": "finished",
+            "timer_display": "Juara 2 (Perak)",
+            "winner_corner": null
         },
         {
             "match_key": "popda-jepara-2026-smp-j7",
@@ -1751,9 +1837,11 @@
             "blue_contingent": "SMP N 1 BANGSRI",
             "red_name": "-",
             "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "9.765",
+            "red_score": "0",
+            "status": "finished",
+            "timer_display": "Juara 1 (Emas)",
+            "winner_corner": "blue"
         },
         {
             "match_key": "popda-jepara-2026-smp-j8",
@@ -1767,9 +1855,11 @@
             "blue_contingent": "SMP N 2 JEPARA",
             "red_name": "-",
             "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "9.680",
+            "red_score": "0",
+            "status": "finished",
+            "timer_display": "Juara 3 (Perunggu)",
+            "winner_corner": null
         },
         {
             "match_key": "popda-jepara-2026-smp-j9",
@@ -1783,9 +1873,11 @@
             "blue_contingent": "SMPN 1 TAHUNAN",
             "red_name": "-",
             "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "9.225",
+            "red_score": "0",
+            "status": "finished",
+            "timer_display": "Selesai",
+            "winner_corner": null
         },
         {
             "match_key": "popda-jepara-2026-smp-j10",
@@ -1799,9 +1891,11 @@
             "blue_contingent": "SMPN 1 PAKIS AJI",
             "red_name": "-",
             "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "9.390",
+            "red_score": "0",
+            "status": "finished",
+            "timer_display": "Juara 3 (Perunggu)",
+            "winner_corner": null
         },
         {
             "match_key": "popda-jepara-2026-smp-t1",
@@ -1815,9 +1909,11 @@
             "blue_contingent": "SMPN 1 KELING",
             "red_name": "JOHAN PRIWIJAYA",
             "red_contingent": "MTS NURUN NAJAH KEPUK",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "25",
+            "red_score": "4",
+            "status": "finished",
+            "winner_corner": "blue",
+            "timer_display": "Score 25  - 4"
         },
         {
             "match_key": "popda-jepara-2026-smp-t2",
@@ -1831,9 +1927,11 @@
             "blue_contingent": "SMPN 1 MAYONG",
             "red_name": "AURELIA CITRA AZ-ZAHWA",
             "red_contingent": "SMPN 2 PAKIS AJI",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "24",
+            "red_score": "28",
+            "status": "finished",
+            "winner_corner": "red",
+            "timer_display": "Score 24  - 28"
         },
         {
             "match_key": "popda-jepara-2026-smp-t3",
@@ -1847,9 +1945,11 @@
             "blue_contingent": "SMPN 2 NALUMSARI",
             "red_name": "HAFIZ ALDI FIRMANSYAH",
             "red_contingent": "SMP UT BUMI KARTINI JEPARA",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "0",
+            "red_score": "0",
+            "status": "finished",
+            "winner_corner": "blue",
+            "timer_display": "Penalty 0  - 0"
         },
         {
             "match_key": "popda-jepara-2026-smp-t4",
@@ -1863,9 +1963,11 @@
             "blue_contingent": "MTS TAS-HILUL MUHTADIIN",
             "red_name": "ALIF GIBRAN MAULANA YUSUF",
             "red_contingent": "SMP N 2 JEPARA",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "12",
+            "red_score": "9",
+            "status": "finished",
+            "winner_corner": "blue",
+            "timer_display": "Score 12  - 9"
         },
         {
             "match_key": "popda-jepara-2026-smp-t5",
@@ -1879,9 +1981,11 @@
             "blue_contingent": "MTS KRM MARZUKI CEPOGO",
             "red_name": "BAIHAQI JORDAN FIRDAUS",
             "red_contingent": "SMP N 1 BANGSRI",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "9",
+            "red_score": "17",
+            "status": "finished",
+            "winner_corner": "red",
+            "timer_display": "Score 9  - 17"
         },
         {
             "match_key": "popda-jepara-2026-smp-t6",
@@ -1895,9 +1999,11 @@
             "blue_contingent": "MTS ROUDLOTUL MUBTADIIN BALEKAMBANG",
             "red_name": "KASYIVA KURUBA",
             "red_contingent": "SMP WALISONGO PECANGAAN",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "24",
+            "red_score": "9",
+            "status": "finished",
+            "winner_corner": "blue",
+            "timer_display": "Score 24  - 9"
         },
         {
             "match_key": "popda-jepara-2026-smp-t7",
@@ -1911,9 +2017,11 @@
             "blue_contingent": "MTS MIFTAHUL HUDA NGASEM",
             "red_name": "NAYLA TRISTIANA ASHIFA",
             "red_contingent": "SMPN 1 MAYONG",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "20",
+            "red_score": "5",
+            "status": "finished",
+            "winner_corner": "blue",
+            "timer_display": "Score 20  - 5"
         },
         {
             "match_key": "popda-jepara-2026-smp-t8",
@@ -1927,9 +2035,11 @@
             "blue_contingent": "SMPN 1 PECANGAAN",
             "red_name": "AURELIA YOCELYN",
             "red_contingent": "SMPN 1 PAKIS AJI",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "8",
+            "red_score": "15",
+            "status": "finished",
+            "winner_corner": "red",
+            "timer_display": "Score 8  - 15"
         },
         {
             "match_key": "popda-jepara-2026-smp-t9",
@@ -1943,9 +2053,11 @@
             "blue_contingent": "SMPN 2 NALUMSARI",
             "red_name": "ADITYA NAUFAL DARY ABIYYU",
             "red_contingent": "MTS NURUL HIKMAH",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "13",
+            "red_score": "8",
+            "status": "finished",
+            "winner_corner": "blue",
+            "timer_display": "Score 13  - 8"
         },
         {
             "match_key": "popda-jepara-2026-smp-t10",
@@ -1959,9 +2071,11 @@
             "blue_contingent": "SMP N 1 JEPARA",
             "red_name": "MUHAMMAD IQBAL SYAIFURROCHMAN",
             "red_contingent": "MTSN 1 JEPARA",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "-5",
+            "red_score": "2",
+            "status": "finished",
+            "winner_corner": "red",
+            "timer_display": "Penalty -5  - 2"
         },
         {
             "match_key": "popda-jepara-2026-smp-t11",
@@ -1975,9 +2089,11 @@
             "blue_contingent": "MTS. AL ISRO' MINDAHAN",
             "red_name": "BAYU NUR FAUZI",
             "red_contingent": "SMPN 2 NALUMSARI",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "21",
+            "red_score": "-1",
+            "status": "finished",
+            "winner_corner": "blue",
+            "timer_display": "Score 21  - -1"
         },
         {
             "match_key": "popda-jepara-2026-smp-t12",
@@ -1989,11 +2105,13 @@
             "round": 2,
             "blue_name": "ALZAM FAESYA SYARIF",
             "blue_contingent": "SMP N 2 PECANGAAN",
-            "red_name": "Pemenang Partai 1",
-            "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "red_name": "FARREL MAHARDYKA SAPUTRA",
+            "red_contingent": "SMPN 1 KELING",
+            "blue_score": "11",
+            "red_score": "19",
+            "status": "finished",
+            "winner_corner": "red",
+            "timer_display": "Score 11  - 19"
         },
         {
             "match_key": "popda-jepara-2026-smp-t13",
@@ -2007,9 +2125,11 @@
             "blue_contingent": "MTS DARUL ULUM PURWOGONDO",
             "red_name": "YUNIA AMELIA AVIDA",
             "red_contingent": "SMP N 2 KEMBANG",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "14",
+            "red_score": "-1",
+            "status": "finished",
+            "winner_corner": "blue",
+            "timer_display": "Score 14  - -1"
         },
         {
             "match_key": "popda-jepara-2026-smp-t14",
@@ -2023,9 +2143,11 @@
             "blue_contingent": "SMPN 1 PECANGAAN",
             "red_name": "ZAHRA MADINATUL AQILA",
             "red_contingent": "SMPN 1 TAHUNAN",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "12",
+            "red_score": "16",
+            "status": "finished",
+            "winner_corner": "red",
+            "timer_display": "Score 12  - 16"
         },
         {
             "match_key": "popda-jepara-2026-smp-t15",
@@ -2039,9 +2161,11 @@
             "blue_contingent": "SMPN 1 WELAHAN",
             "red_name": "AFIQAH NURLITA PUTRI ACHMARI",
             "red_contingent": "SMP N 1 DONOROJO",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "2",
+            "red_score": "6",
+            "status": "finished",
+            "winner_corner": "red",
+            "timer_display": "Score 2  - 6"
         },
         {
             "match_key": "popda-jepara-2026-smp-t16",
@@ -2053,11 +2177,13 @@
             "round": 2,
             "blue_name": "NAJWA RAMADHANI ISTIAWAN",
             "blue_contingent": "SMP AL MA'ARIF",
-            "red_name": "Pemenang Partai 2",
-            "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "red_name": "AURELIA CITRA AZ-ZAHWA",
+            "red_contingent": "SMPN 2 PAKIS AJI",
+            "blue_score": "0",
+            "red_score": "0",
+            "status": "finished",
+            "winner_corner": "red",
+            "timer_display": "Penalty 0  - 0"
         },
         {
             "match_key": "popda-jepara-2026-smp-t17",
@@ -2069,11 +2195,13 @@
             "round": 3,
             "blue_name": "M. KHOIRUL SUBEKTI",
             "blue_contingent": "SMP NEGERI 3 WELAHAN",
-            "red_name": "Pemenang Partai 3",
-            "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "red_name": "ILHAM NADHIF AL AFWU",
+            "red_contingent": "SMPN 2 NALUMSARI",
+            "blue_score": "26",
+            "red_score": "25",
+            "status": "finished",
+            "winner_corner": "blue",
+            "timer_display": "Score 26  - 25"
         },
         {
             "match_key": "popda-jepara-2026-smp-t18",
@@ -2083,13 +2211,15 @@
             "class_name": "(SMP \/ MTS) D PUTRA · PRESTASI",
             "stage": "Semi Final",
             "round": 3,
-            "blue_name": "Pemenang Partai 4",
-            "blue_contingent": "-",
-            "red_name": "Pemenang Partai 5",
-            "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_name": "AHMAD SYAMSUDIN MUSTOFA",
+            "blue_contingent": "MTS TAS-HILUL MUHTADIIN",
+            "red_name": "BAIHAQI JORDAN FIRDAUS",
+            "red_contingent": "SMP NEGERI 1 BANGSRI",
+            "blue_score": "10",
+            "red_score": "8",
+            "status": "finished",
+            "winner_corner": "blue",
+            "timer_display": "Score 10  - 8"
         },
         {
             "match_key": "popda-jepara-2026-smp-t19",
@@ -2100,12 +2230,14 @@
             "stage": "Semi Final",
             "round": 3,
             "blue_name": "AGHNINA IZZATAL MILLA",
-            "blue_contingent": "MTS NURUL HIKMAH",
-            "red_name": "Pemenang Partai 6",
-            "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_contingent": "MTS NURUL HUKMAH",
+            "red_name": "AULIA KHOIRUNNISA SAFITRI",
+            "red_contingent": "MTS ROUDLOTUL MUBTADIIN BALEKAMBANG",
+            "blue_score": "-3",
+            "red_score": "14",
+            "status": "finished",
+            "winner_corner": "red",
+            "timer_display": "Score -3  - 14"
         },
         {
             "match_key": "popda-jepara-2026-smp-t20",
@@ -2115,13 +2247,15 @@
             "class_name": "(SMP \/ MTS) D PUTRI · PRESTASI",
             "stage": "Semi Final",
             "round": 3,
-            "blue_name": "Pemenang Partai 7",
-            "blue_contingent": "-",
-            "red_name": "Pemenang Partai 8",
-            "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_name": "AINUR RAHMA LAYLIA",
+            "blue_contingent": "MTS MIFTAHUL HUDA NGASEM",
+            "red_name": "AURELIA YOCELYN",
+            "red_contingent": "SMPN 1 PAKIS AJI",
+            "blue_score": "26",
+            "red_score": "6",
+            "status": "finished",
+            "winner_corner": "blue",
+            "timer_display": "Score 26  - 6"
         },
         {
             "match_key": "popda-jepara-2026-smp-t21",
@@ -2131,13 +2265,15 @@
             "class_name": "(SMP \/ MTS) F PUTRA · PRESTASI",
             "stage": "Semi Final",
             "round": 3,
-            "blue_name": "Pemenang Partai 9",
-            "blue_contingent": "-",
-            "red_name": "Pemenang Partai 10",
-            "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_name": "MUHAMMAD FEBRIAN SAPUTRA",
+            "blue_contingent": "SMPN 2 NALUMSARI",
+            "red_name": "MUHAMMAD IQBAL SYAIFURROCHMAN",
+            "red_contingent": "MTSN 1 JEPARA",
+            "blue_score": "5",
+            "red_score": "9",
+            "status": "finished",
+            "winner_corner": "red",
+            "timer_display": "Score 5  - 9"
         },
         {
             "match_key": "popda-jepara-2026-smp-t22",
@@ -2147,13 +2283,15 @@
             "class_name": "(SMP \/ MTS) F PUTRA · PRESTASI",
             "stage": "Semi Final",
             "round": 3,
-            "blue_name": "Pemenang Partai 11",
-            "blue_contingent": "-",
-            "red_name": "Pemenang Partai 12",
-            "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_name": "MUHAMMAD HILMAN NAJIB",
+            "blue_contingent": "MTS. AL ISRO' MINDAHAN",
+            "red_name": "FARREL MAHARDYKA SAPUTRA",
+            "red_contingent": "SMPN 1 KELING",
+            "blue_score": "21",
+            "red_score": "15",
+            "status": "finished",
+            "winner_corner": "blue",
+            "timer_display": "Score 21  - 15"
         },
         {
             "match_key": "popda-jepara-2026-smp-t23",
@@ -2163,13 +2301,15 @@
             "class_name": "(SMP \/ MTS) F PUTRI · PRESTASI",
             "stage": "Semi Final",
             "round": 3,
-            "blue_name": "Pemenang Partai 13",
-            "blue_contingent": "-",
-            "red_name": "Pemenang Partai 14",
-            "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_name": "BRILIANTY PRAMUDITA",
+            "blue_contingent": "MTS DARUL ULUM PURWOGONDO",
+            "red_name": "ZAHRA MADINATUL AQILA",
+            "red_contingent": "SMP NEGERI 1 TAHUNAN",
+            "blue_score": "27",
+            "red_score": "5",
+            "status": "finished",
+            "winner_corner": "blue",
+            "timer_display": "Score 27  - 5"
         },
         {
             "match_key": "popda-jepara-2026-smp-t24",
@@ -2179,13 +2319,15 @@
             "class_name": "(SMP \/ MTS) F PUTRI · PRESTASI",
             "stage": "Semi Final",
             "round": 3,
-            "blue_name": "Pemenang Partai 15",
-            "blue_contingent": "-",
-            "red_name": "Pemenang Partai 16",
-            "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_name": "AFIQAH NURLITA PUTRI ACHMARI",
+            "blue_contingent": "SMP N 1 DONOROJO",
+            "red_name": "AURELIA CITRA AZ-ZAHWA",
+            "red_contingent": "SMPN 2 PAKIS AJI",
+            "blue_score": "25",
+            "red_score": "3",
+            "status": "finished",
+            "winner_corner": "blue",
+            "timer_display": "Score 25  - 3"
         },
         {
             "match_key": "popda-jepara-2026-smp-t25",
@@ -2195,13 +2337,15 @@
             "class_name": "(SMP \/ MTS) D PUTRA · PRESTASI",
             "stage": "Final",
             "round": 4,
-            "blue_name": "Pemenang Partai 17",
-            "blue_contingent": "-",
-            "red_name": "Pemenang Partai 18",
-            "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_name": "M. KHOIRUL SUBEKTI",
+            "blue_contingent": "SMP NEGERI 3 WELAHAN",
+            "red_name": "AHMAD SYAMSUDIN MUSTOFA",
+            "red_contingent": "MTS TAS-HILUL MUHTADIIN",
+            "blue_score": "0",
+            "red_score": "18",
+            "status": "finished",
+            "winner_corner": "red",
+            "timer_display": "Score 0  - 18"
         },
         {
             "match_key": "popda-jepara-2026-smp-t26",
@@ -2211,13 +2355,15 @@
             "class_name": "(SMP \/ MTS) D PUTRI · PRESTASI",
             "stage": "Final",
             "round": 4,
-            "blue_name": "Pemenang Partai 19",
-            "blue_contingent": "-",
-            "red_name": "Pemenang Partai 20",
-            "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_name": "AULIA KHOIRUNNISA SAFITRI",
+            "blue_contingent": "MTS ROUDLOTUL MUBTADIIN BALEKAMBANG",
+            "red_name": "AINUR RAHMA LAYLIA",
+            "red_contingent": "MTS MIFTAHUL HUDA NGASEM",
+            "blue_score": "20",
+            "red_score": "5",
+            "status": "finished",
+            "winner_corner": "blue",
+            "timer_display": "Score 20  - 5"
         },
         {
             "match_key": "popda-jepara-2026-smp-t27",
@@ -2227,13 +2373,15 @@
             "class_name": "(SMP \/ MTS) F PUTRA · PRESTASI",
             "stage": "Final",
             "round": 4,
-            "blue_name": "Pemenang Partai 21",
-            "blue_contingent": "-",
-            "red_name": "Pemenang Partai 22",
-            "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_name": "MUHAMMAD IQBAL SYAIFURROCHMAN",
+            "blue_contingent": "MTSN 1 JEPARA",
+            "red_name": "MUHAMMAD HILMAN NAJIB",
+            "red_contingent": "MTS. AL ISRO' MINDAHAN",
+            "blue_score": "0",
+            "red_score": "6",
+            "status": "finished",
+            "winner_corner": "red",
+            "timer_display": "Score 0  - 6"
         },
         {
             "match_key": "popda-jepara-2026-smp-t28",
@@ -2243,13 +2391,15 @@
             "class_name": "(SMP \/ MTS) F PUTRI · PRESTASI",
             "stage": "Final",
             "round": 4,
-            "blue_name": "Pemenang Partai 23",
-            "blue_contingent": "-",
-            "red_name": "Pemenang Partai 24",
-            "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_name": "BRILIANTY PRAMUDITA",
+            "blue_contingent": "MTS DARUL ULUM PURWOGONDO",
+            "red_name": "AFIQAH NURLITA PUTRI ACHMARI",
+            "red_contingent": "SMP N 1 DONOROJO",
+            "blue_score": "17",
+            "red_score": "9",
+            "status": "finished",
+            "winner_corner": "blue",
+            "timer_display": "Score 17  - 9"
         },
         {
             "match_key": "popda-jepara-2026-sma-j1",
@@ -2263,9 +2413,11 @@
             "blue_contingent": "SMAN 1 WELAHAN",
             "red_name": "-",
             "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "9.735",
+            "red_score": "0",
+            "status": "finished",
+            "timer_display": "Juara 3 (Perunggu)",
+            "winner_corner": null
         },
         {
             "match_key": "popda-jepara-2026-sma-j2",
@@ -2279,9 +2431,11 @@
             "blue_contingent": "SMAN 1 WELAHAN",
             "red_name": "-",
             "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "9.745",
+            "red_score": "0",
+            "status": "finished",
+            "timer_display": "Juara 2 (Perak)",
+            "winner_corner": null
         },
         {
             "match_key": "popda-jepara-2026-sma-j3",
@@ -2295,9 +2449,11 @@
             "blue_contingent": "SMAN 1 MLONGGO",
             "red_name": "-",
             "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "9.745",
+            "red_score": "0",
+            "status": "finished",
+            "timer_display": "Juara 1 (Emas)",
+            "winner_corner": "blue"
         },
         {
             "match_key": "popda-jepara-2026-sma-j4",
@@ -2311,9 +2467,11 @@
             "blue_contingent": "SMK N 1 BATEALIT",
             "red_name": "-",
             "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "9.635",
+            "red_score": "0",
+            "status": "finished",
+            "timer_display": "Selesai",
+            "winner_corner": null
         },
         {
             "match_key": "popda-jepara-2026-sma-j5",
@@ -2327,9 +2485,11 @@
             "blue_contingent": "SMAN 1 WELAHAN",
             "red_name": "-",
             "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "9.790",
+            "red_score": "0",
+            "status": "finished",
+            "timer_display": "Juara 1 (Emas)",
+            "winner_corner": "blue"
         },
         {
             "match_key": "popda-jepara-2026-sma-j6",
@@ -2343,9 +2503,11 @@
             "blue_contingent": "SMKN 1 KALINYAMATAN",
             "red_name": "-",
             "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "9.105",
+            "red_score": "0",
+            "status": "finished",
+            "timer_display": "Juara 3 (Perunggu)",
+            "winner_corner": null
         },
         {
             "match_key": "popda-jepara-2026-sma-j7",
@@ -2359,9 +2521,11 @@
             "blue_contingent": "MA DARUL HIKMAH MENGANTI",
             "red_name": "-",
             "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "9.770",
+            "red_score": "0",
+            "status": "finished",
+            "timer_display": "Juara 2 (Perak)",
+            "winner_corner": null
         },
         {
             "match_key": "popda-jepara-2026-sma-j8",
@@ -2375,9 +2539,11 @@
             "blue_contingent": "SMA N 1 PECANGAAN",
             "red_name": "-",
             "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "9.710",
+            "red_score": "0",
+            "status": "finished",
+            "timer_display": "Juara 3 (Perunggu)",
+            "winner_corner": null
         },
         {
             "match_key": "popda-jepara-2026-sma-t1",
@@ -2391,9 +2557,11 @@
             "blue_contingent": "SMK N 2 JEPARA",
             "red_name": "AHMAD AL WAIZ",
             "red_contingent": "SMA MUHAMMADIYAH 2 MAYONG",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "0",
+            "red_score": "0",
+            "status": "finished",
+            "winner_corner": "red",
+            "timer_display": "Score 0  - 0"
         },
         {
             "match_key": "popda-jepara-2026-sma-t2",
@@ -2407,9 +2575,11 @@
             "blue_contingent": "SMK ISLAM JEPARA",
             "red_name": "MUHAMMAD SYAMIL BASYAYAF",
             "red_contingent": "SMA NEGERI 1 MAYONG",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "14",
+            "red_score": "8",
+            "status": "finished",
+            "winner_corner": "blue",
+            "timer_display": "Score 14  - 8"
         },
         {
             "match_key": "popda-jepara-2026-sma-t3",
@@ -2423,9 +2593,11 @@
             "blue_contingent": "SMA ISLAM JEPARA",
             "red_name": "AHMAD ILHAM YAHYA",
             "red_contingent": "SMK NEGERI 1 BANGSRI",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "8",
+            "red_score": "21",
+            "status": "finished",
+            "winner_corner": "red",
+            "timer_display": "Score 8  - 21"
         },
         {
             "match_key": "popda-jepara-2026-sma-t4",
@@ -2439,9 +2611,11 @@
             "blue_contingent": "SMKN 1 KALINYAMATAN",
             "red_name": "AHMAD BAYU FEBRIYANTO",
             "red_contingent": "SMA NURUL MUSLIM BATEALIT",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "5",
+            "red_score": "6",
+            "status": "finished",
+            "winner_corner": "red",
+            "timer_display": "Score 5  - 6"
         },
         {
             "match_key": "popda-jepara-2026-sma-t5",
@@ -2455,9 +2629,11 @@
             "blue_contingent": "SMK MUHAMMADIYAH MAYONG",
             "red_name": "MUHAMMAD ABIDUL HAKIM",
             "red_contingent": "MA ANNAWAWIYAH",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "21",
+            "red_score": "5",
+            "status": "finished",
+            "winner_corner": "blue",
+            "timer_display": "Score 21  - 5"
         },
         {
             "match_key": "popda-jepara-2026-sma-t6",
@@ -2471,9 +2647,11 @@
             "blue_contingent": "MA MADA NUSANTARA",
             "red_name": "CANTIKA SALAMAH",
             "red_contingent": "SMAN 1 WELAHAN",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "-4",
+            "red_score": "15",
+            "status": "finished",
+            "winner_corner": "red",
+            "timer_display": "Score -4  - 15"
         },
         {
             "match_key": "popda-jepara-2026-sma-t7",
@@ -2487,9 +2665,11 @@
             "blue_contingent": "SMK ISLAM JEPARA",
             "red_name": "NABIILA NAFIISA SALMA",
             "red_contingent": "SMA N 1 DONOROJO",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "13",
+            "red_score": "15",
+            "status": "finished",
+            "winner_corner": "red",
+            "timer_display": "Score 13  - 15"
         },
         {
             "match_key": "popda-jepara-2026-sma-t8",
@@ -2503,9 +2683,11 @@
             "blue_contingent": "MAN 1 JEPARA",
             "red_name": "NIHAYAH CITRA RIZQINA",
             "red_contingent": "SMAN 1 KEMBANG",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "23",
+            "red_score": "1",
+            "status": "finished",
+            "winner_corner": "blue",
+            "timer_display": "Score 23  - 1"
         },
         {
             "match_key": "popda-jepara-2026-sma-t9",
@@ -2519,9 +2701,11 @@
             "blue_contingent": "SMA NEGERI 1 MAYONG",
             "red_name": "RIRIN APRILLIA",
             "red_contingent": "SMA NURUL MUSLIM BATEALIT",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "24",
+            "red_score": "12",
+            "status": "finished",
+            "winner_corner": "blue",
+            "timer_display": "Score 24  - 12"
         },
         {
             "match_key": "popda-jepara-2026-sma-t10",
@@ -2535,9 +2719,11 @@
             "blue_contingent": "SMA MUHAMMADIYAH 2 MAYONG",
             "red_name": "NABILA PUTRI ZULIYANTI",
             "red_contingent": "SMAN 1 KEMBANG",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "33",
+            "red_score": "2",
+            "status": "finished",
+            "winner_corner": "blue",
+            "timer_display": "Score 33  - 2"
         },
         {
             "match_key": "popda-jepara-2026-sma-t11",
@@ -2551,9 +2737,11 @@
             "blue_contingent": "SMAN 1 BANGSRI",
             "red_name": "AMALIA NURUL HIKMAH",
             "red_contingent": "MA NURUL ILMI BATEGEDE",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "8",
+            "red_score": "12",
+            "status": "finished",
+            "winner_corner": "red",
+            "timer_display": "Score 8  - 12"
         },
         {
             "match_key": "popda-jepara-2026-sma-t12",
@@ -2567,9 +2755,11 @@
             "blue_contingent": "SMK ISLAM JEPARA",
             "red_name": "MELODI ANJELLINA PUTRI",
             "red_contingent": "SMA ISLAM NUSANTARA",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "5",
+            "red_score": "6",
+            "status": "finished",
+            "winner_corner": "red",
+            "timer_display": "Score 5  - 6"
         },
         {
             "match_key": "popda-jepara-2026-sma-t13",
@@ -2583,9 +2773,11 @@
             "blue_contingent": "SMKN 1 JEPARA",
             "red_name": "L.KAA NAZHIIFA VEDORA",
             "red_contingent": "SMK MUHAMADIYAH 03 BANGSRI",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "11",
+            "red_score": "6",
+            "status": "finished",
+            "winner_corner": "blue",
+            "timer_display": "Score 11  - 6"
         },
         {
             "match_key": "popda-jepara-2026-sma-t14",
@@ -2599,9 +2791,11 @@
             "blue_contingent": "SMKN 1 JEPARA",
             "red_name": "MUHAMMAD KHOIRUL HIDAYAH",
             "red_contingent": "SMK NURUL HIKMAH",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "8",
+            "red_score": "3",
+            "status": "finished",
+            "winner_corner": "blue",
+            "timer_display": "Score 8  - 3"
         },
         {
             "match_key": "popda-jepara-2026-sma-t15",
@@ -2613,11 +2807,13 @@
             "round": 2,
             "blue_name": "NOVTA SAPUTRA",
             "blue_contingent": "SMA ISLAM JEPARA",
-            "red_name": "Pemenang Partai 1",
-            "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "red_name": "AHMAD AL WAIZ",
+            "red_contingent": "SMA MUHAMMADIYAH 2 MAYONG",
+            "blue_score": "11",
+            "red_score": "33",
+            "status": "finished",
+            "winner_corner": "red",
+            "timer_display": "Score 11  - 33"
         },
         {
             "match_key": "popda-jepara-2026-sma-t16",
@@ -2629,11 +2825,13 @@
             "round": 2,
             "blue_name": "AHMAD DIAN JULIANSYAH",
             "blue_contingent": "SMA NURUL MUSLIM BATEALIT",
-            "red_name": "Pemenang Partai 2",
-            "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "red_name": "MAULANA ABDUL BARI'",
+            "red_contingent": "SMK ISLAM JEPARA",
+            "blue_score": "0",
+            "red_score": "0",
+            "status": "finished",
+            "winner_corner": "red",
+            "timer_display": "Penalty 0  - 0"
         },
         {
             "match_key": "popda-jepara-2026-sma-t17",
@@ -2645,11 +2843,13 @@
             "round": 2,
             "blue_name": "MUHAMMAD IBRA SYAIFULLAH",
             "blue_contingent": "MA DARUL ULUM",
-            "red_name": "Pemenang Partai 3",
-            "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "red_name": "AHMAD ILHAM YAHYA",
+            "red_contingent": "SMK NEGERI 1 BANGSRI",
+            "blue_score": "23",
+            "red_score": "11",
+            "status": "finished",
+            "winner_corner": "blue",
+            "timer_display": "Score 23  - 11"
         },
         {
             "match_key": "popda-jepara-2026-sma-t18",
@@ -2659,13 +2859,15 @@
             "class_name": "(SMA \/ SMK \/ MA) C PUTRA · PRESTASI",
             "stage": "1\/4 Final",
             "round": 2,
-            "blue_name": "Pemenang Partai 4",
-            "blue_contingent": "-",
-            "red_name": "Pemenang Partai 5",
-            "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_name": "AHMAD BAYU FEBRIYANTO",
+            "blue_contingent": "SMA NURUL MUSLIM",
+            "red_name": "RIAN MAULANA",
+            "red_contingent": "SMK MUHAMMADIYAH MAYONG",
+            "blue_score": "-4",
+            "red_score": "13",
+            "status": "finished",
+            "winner_corner": "red",
+            "timer_display": "Score -4  - 13"
         },
         {
             "match_key": "popda-jepara-2026-sma-t19",
@@ -2675,13 +2877,15 @@
             "class_name": "(SMA \/ SMK \/ MA) C PUTRI · PRESTASI",
             "stage": "Semi Final",
             "round": 3,
-            "blue_name": "Pemenang Partai 6",
-            "blue_contingent": "-",
-            "red_name": "Pemenang Partai 7",
-            "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_name": "CANTIKA SALAMAH",
+            "blue_contingent": "SMA NEGERI 1 WELAHAN",
+            "red_name": "NABIILA NAFIISA SALMA",
+            "red_contingent": "SMA N 1 DONOROJO",
+            "blue_score": "-1",
+            "red_score": "-2",
+            "status": "finished",
+            "winner_corner": "blue",
+            "timer_display": "Score -1  - -2"
         },
         {
             "match_key": "popda-jepara-2026-sma-t20",
@@ -2691,13 +2895,15 @@
             "class_name": "(SMA \/ SMK \/ MA) C PUTRI · PRESTASI",
             "stage": "Semi Final",
             "round": 3,
-            "blue_name": "Pemenang Partai 8",
-            "blue_contingent": "-",
-            "red_name": "Pemenang Partai 9",
-            "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_name": "MILLATY AZKA LATHIFA",
+            "blue_contingent": "MAN 1 JEPARA",
+            "red_name": "ANANDA SULISTIYANI",
+            "red_contingent": "SMA N 1 MAYONG",
+            "blue_score": "18",
+            "red_score": "-1",
+            "status": "finished",
+            "winner_corner": "blue",
+            "timer_display": "Score 18  - -1"
         },
         {
             "match_key": "popda-jepara-2026-sma-t21",
@@ -2707,13 +2913,15 @@
             "class_name": "(SMA \/ SMK \/ MA) E PUTRI · PRESTASI",
             "stage": "Semi Final",
             "round": 3,
-            "blue_name": "Pemenang Partai 10",
-            "blue_contingent": "-",
-            "red_name": "Pemenang Partai 11",
-            "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_name": "ANINDIYA SEPTIANI",
+            "blue_contingent": "SMA MUHAMMADIYAH 2 MAYONG",
+            "red_name": "AMALIA NURUL HIKMAH",
+            "red_contingent": "MA NURUL ILMI BATEGEDE",
+            "blue_score": "21",
+            "red_score": "6",
+            "status": "finished",
+            "winner_corner": "blue",
+            "timer_display": "Score 21  - 6"
         },
         {
             "match_key": "popda-jepara-2026-sma-t22",
@@ -2723,13 +2931,15 @@
             "class_name": "(SMA \/ SMK \/ MA) E PUTRI · PRESTASI",
             "stage": "Semi Final",
             "round": 3,
-            "blue_name": "Pemenang Partai 12",
-            "blue_contingent": "-",
-            "red_name": "Pemenang Partai 13",
-            "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_name": "MELODI ANJELLINA PUTRI",
+            "blue_contingent": "SMA ISLAM NUSANTARA",
+            "red_name": "ANGELLEA PRISCA MAHARANI",
+            "red_contingent": "SMK N 1 JEPARA",
+            "blue_score": "6",
+            "red_score": "0",
+            "status": "finished",
+            "winner_corner": "blue",
+            "timer_display": "Score 6  - 0"
         },
         {
             "match_key": "popda-jepara-2026-sma-t23",
@@ -2743,9 +2953,11 @@
             "blue_contingent": "SMK ARRAHMAH PAKIS AJI",
             "red_name": "MUHAMMAD AFREDO HIBATULLAH",
             "red_contingent": "SMAN 1 BANGSRI",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_score": "17",
+            "red_score": "2",
+            "status": "finished",
+            "winner_corner": "blue",
+            "timer_display": "Score 17  - 2"
         },
         {
             "match_key": "popda-jepara-2026-sma-t24",
@@ -2757,11 +2969,13 @@
             "round": 3,
             "blue_name": "GANDA BIMANTARA PUTRA",
             "blue_contingent": "MAS ROUDLOTUL MUBTADIIN",
-            "red_name": "Pemenang Partai 14",
-            "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "red_name": "FANDI ACHMAD YUSUF",
+            "red_contingent": "SMKN 1 JEPARA",
+            "blue_score": "16",
+            "red_score": "16",
+            "status": "finished",
+            "winner_corner": "blue",
+            "timer_display": "Penalty 16  - 16"
         },
         {
             "match_key": "popda-jepara-2026-sma-t25",
@@ -2771,13 +2985,15 @@
             "class_name": "(SMA \/ SMK \/ MA) C PUTRA · PRESTASI",
             "stage": "Semi Final",
             "round": 3,
-            "blue_name": "Pemenang Partai 15",
-            "blue_contingent": "-",
-            "red_name": "Pemenang Partai 16",
-            "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_name": "AHMAD AL WAIZ",
+            "blue_contingent": "SMA MUHAMMADIYAH 2 MAYONG",
+            "red_name": "MAULANA ABDUL BARI'",
+            "red_contingent": "SMK ISLAM JEPARA",
+            "blue_score": "-3",
+            "red_score": "8",
+            "status": "finished",
+            "winner_corner": "red",
+            "timer_display": "Score -3  - 8"
         },
         {
             "match_key": "popda-jepara-2026-sma-t26",
@@ -2787,13 +3003,15 @@
             "class_name": "(SMA \/ SMK \/ MA) C PUTRA · PRESTASI",
             "stage": "Semi Final",
             "round": 3,
-            "blue_name": "Pemenang Partai 17",
-            "blue_contingent": "-",
-            "red_name": "Pemenang Partai 18",
-            "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_name": "MUHAMMAD IBRA SYAIFULLAH",
+            "blue_contingent": "MA DARUL ULUM",
+            "red_name": "RIAN MAULANA",
+            "red_contingent": "SMK MUHAMMADIYAH MAYONG",
+            "blue_score": "8",
+            "red_score": "20",
+            "status": "finished",
+            "winner_corner": "red",
+            "timer_display": "Score 8  - 20"
         },
         {
             "match_key": "popda-jepara-2026-sma-t27",
@@ -2803,13 +3021,15 @@
             "class_name": "(SMA \/ SMK \/ MA) C PUTRI · PRESTASI",
             "stage": "Final",
             "round": 4,
-            "blue_name": "Pemenang Partai 19",
-            "blue_contingent": "-",
-            "red_name": "Pemenang Partai 20",
-            "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_name": "CANTIKA SALAMAH",
+            "blue_contingent": "SMA NEGERI 1 WELAHAN",
+            "red_name": "MILLATY AZKA LATHIFA",
+            "red_contingent": "MAN 1 JEPARA",
+            "blue_score": "2",
+            "red_score": "13",
+            "status": "finished",
+            "winner_corner": "red",
+            "timer_display": "Score 2  - 13"
         },
         {
             "match_key": "popda-jepara-2026-sma-t28",
@@ -2819,13 +3039,15 @@
             "class_name": "(SMA \/ SMK \/ MA) E PUTRI · PRESTASI",
             "stage": "Final",
             "round": 4,
-            "blue_name": "Pemenang Partai 21",
-            "blue_contingent": "-",
-            "red_name": "Pemenang Partai 22",
-            "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_name": "ANINDIYA SEPTIANI",
+            "blue_contingent": "SMA MUHAMMADIYAH 2 MAYONG",
+            "red_name": "MELODI ANJELLINA PUTRI",
+            "red_contingent": "SMA ISLAM NUSANTARA",
+            "blue_score": "20",
+            "red_score": "5",
+            "status": "finished",
+            "winner_corner": "blue",
+            "timer_display": "Score 20  - 5"
         },
         {
             "match_key": "popda-jepara-2026-sma-t29",
@@ -2835,13 +3057,15 @@
             "class_name": "(SMA \/ SMK \/ MA) E PUTRA · PRESTASI",
             "stage": "Final",
             "round": 4,
-            "blue_name": "Pemenang Partai 23",
-            "blue_contingent": "-",
-            "red_name": "Pemenang Partai 24",
-            "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_name": "NOVA FARDIAN PAMUNGKAS",
+            "blue_contingent": "SMK ARRAHMAH PAKIS AJI",
+            "red_name": "GANDA BIMANTARA PUTRA",
+            "red_contingent": "MAS ROUDLOTUL MUBTADIIN",
+            "blue_score": "11",
+            "red_score": "-8",
+            "status": "finished",
+            "winner_corner": "blue",
+            "timer_display": "Score 11  - -8"
         },
         {
             "match_key": "popda-jepara-2026-sma-t30",
@@ -2851,13 +3075,15 @@
             "class_name": "(SMA \/ SMK \/ MA) C PUTRA · PRESTASI",
             "stage": "Final",
             "round": 4,
-            "blue_name": "Pemenang Partai 25",
-            "blue_contingent": "-",
-            "red_name": "Pemenang Partai 26",
-            "red_contingent": "-",
-            "blue_score": 0,
-            "red_score": 0,
-            "status": "scheduled"
+            "blue_name": "MAULANA ABDUL BARI'",
+            "blue_contingent": "SMK ISLAM JEPARA",
+            "red_name": "RIAN MAULANA",
+            "red_contingent": "SMK MUHAMMADIYAH MAYONG",
+            "blue_score": "5",
+            "red_score": "25",
+            "status": "finished",
+            "winner_corner": "red",
+            "timer_display": "Score 5  - 25"
         }
     ]
 }

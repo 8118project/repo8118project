@@ -73,6 +73,95 @@ class AppServiceProvider extends ServiceProvider
                 report($e);
             }
         }
+
+        // One-time sync for POPDA Pencak Silat Kab. Jepara 2026 final medal recap, 63 winners & 113 match scores
+        $popdaMedalsFlag = storage_path('app/.sync_popda_jepara_medals_2026_v1');
+        if (!file_exists($popdaMedalsFlag)) {
+            try {
+                $this->syncPopdaJeparaMedals2026();
+                @mkdir(dirname($popdaMedalsFlag), 0755, true);
+                @file_put_contents($popdaMedalsFlag, date('c'));
+            } catch (Throwable $e) {
+                report($e);
+            }
+        }
+    }
+
+    private function syncPopdaJeparaMedals2026(): void
+    {
+        if (!Schema::hasTable('events')) {
+            return;
+        }
+        $medalsPath = database_path('seeders/popda_kab_jepara_2026_medals.json');
+        $popdaPath = database_path('seeders/popda_kab_jepara_2026.json');
+        if (!file_exists($medalsPath)) {
+            return;
+        }
+        $rekap = json_decode((string) file_get_contents($medalsPath), true);
+        if (!is_array($rekap)) {
+            return;
+        }
+        $popdaData = file_exists($popdaPath)
+            ? json_decode((string) file_get_contents($popdaPath), true)
+            : null;
+
+        $ev = DB::table('events')->where('slug', 'popda-pencak-silat-kabupaten-jepara-2026')->first();
+        if (!$ev) {
+            $ev = DB::table('events')
+                ->where('slug', 'like', '%popda%jepara%')
+                ->orWhere('title', 'like', '%POPDA%JEPARA%')
+                ->first();
+        }
+        if (!$ev) {
+            return;
+        }
+
+        $docs = json_decode((string) ($ev->documents ?? '{}'), true);
+        if (!is_array($docs)) {
+            $docs = [];
+        }
+        $docs['upcoming_medal_rekap'] = $rekap;
+
+        DB::table('events')->where('id', $ev->id)->update([
+            'status' => 'finished',
+            'status_label' => 'Selesai',
+            'excerpt' => 'POPDA Kab. Jepara 2026 Cabor Pencak Silat telah selesai (113 partai · 63 medali: 16 Emas, 16 Perak, 31 Perunggu). Juara Umum Keseluruhan: SDIT AL ANWAR MAYONG JEPARA (3 Emas) & SMA NEGERI 1 WELAHAN (1 Emas, 2 Perak, 1 Perunggu).',
+            'description' => 'Pekan Olahraga Pelajar Daerah (POPDA) Kabupaten Jepara Tahun 2026 Cabang Olahraga Pencak Silat diselenggarakan oleh DISDIKPORA Kab. Jepara bersama Pengkab IPSI Kab. Jepara pada 26 Desember 2026 di Gedung Wanita Kab. Jepara. Total 113 partai selesai dengan 63 medali terdistribusi (16 Emas, 16 Perak, 31 Perunggu) untuk 53 kontingen sekolah jenjang SD/MI, SMP/MTs, dan SMA/SMK/MA.',
+            'documents' => json_encode($docs, JSON_UNESCAPED_UNICODE),
+            'updated_at' => now(),
+        ]);
+
+        if (Schema::hasTable('live_matches') && is_array($popdaData) && !empty($popdaData['matches'])) {
+            $slug = (string) $ev->slug;
+            DB::table('live_matches')->where('event_slug', $slug)->delete();
+            $now = now();
+            foreach (array_chunk($popdaData['matches'], 100) as $chunk) {
+                $rows = array_map(function ($m) use ($slug, $now) {
+                    return [
+                        'event_slug' => $slug,
+                        'match_key' => (string) ($m['match_key'] ?? ''),
+                        'arena' => (string) ($m['arena'] ?? ''),
+                        'match_number' => (string) ($m['match_number'] ?? ''),
+                        'category' => (string) ($m['category'] ?? (stripos((string) ($m['class_name'] ?? ''), 'JURUS') !== false ? 'Seni' : 'Tanding')),
+                        'class_name' => (string) ($m['class_name'] ?? ''),
+                        'stage' => (string) ($m['stage'] ?? 'Final'),
+                        'round' => (int) ($m['round'] ?? 1),
+                        'status' => (string) ($m['status'] ?? 'scheduled'),
+                        'blue_name' => (string) ($m['blue_name'] ?? '-'),
+                        'blue_contingent' => (string) ($m['blue_contingent'] ?? '-'),
+                        'blue_score' => (string) ($m['blue_score'] ?? '0'),
+                        'red_name' => (string) ($m['red_name'] ?? '-'),
+                        'red_contingent' => (string) ($m['red_contingent'] ?? '-'),
+                        'red_score' => (string) ($m['red_score'] ?? '0'),
+                        'timer_display' => (string) ($m['timer_display'] ?? '02:00'),
+                        'winner_corner' => $m['winner_corner'] ?? null,
+                        'created_at' => $now,
+                        'updated_at' => $now,
+                    ];
+                }, $chunk);
+                DB::table('live_matches')->insert($rows);
+            }
+        }
     }
 
     private function syncRonggolaweMedals2026(): void
