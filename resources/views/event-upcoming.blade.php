@@ -120,7 +120,7 @@
         @endphp
 
         <!-- Navigation Tabs -->
-        <ul class="nav nav-pills gap-2 mb-4 flex-nowrap overflow-auto pb-2" role="tablist">
+        <ul class="nav nav-pills gap-2 mb-4 flex-wrap" role="tablist">
             @if ($hasMedalRekap)
                 <li class="nav-item"><button class="nav-link {{ $medalDefaultActive ? 'active' : '' }} rounded-3 px-3 text-nowrap" data-bs-toggle="pill" data-bs-target="#up-medali" type="button"><i class="fa-solid fa-trophy me-1"></i>Rekap Medali &amp; Juara Umum</button></li>
             @endif

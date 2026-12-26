@@ -39,7 +39,7 @@
         @include('partials.event-extra-docs', ['event' => $event])
 
         <!-- 5 Navigation Tabs -->
-        <ul class="nav nav-pills gap-2 mb-4 flex-nowrap overflow-auto pb-2" role="tablist">
+        <ul class="nav nav-pills gap-2 mb-4 flex-wrap" role="tablist">
             <li class="nav-item"><button class="nav-link active rounded-3 px-3 text-nowrap" data-bs-toggle="pill" data-bs-target="#hist-stats" type="button"><i class="fa-solid fa-chart-pie me-1"></i>1. Statistik</button></li>
             <li class="nav-item"><button class="nav-link rounded-3 px-3 text-nowrap" data-bs-toggle="pill" data-bs-target="#hist-juara" type="button"><i class="fa-solid fa-trophy me-1"></i>2. Daftar Juara ({{ count($winners) }})</button></li>
             <li class="nav-item"><button class="nav-link rounded-3 px-3 text-nowrap" data-bs-toggle="pill" data-bs-target="#hist-medali" type="button"><i class="fa-solid fa-medal me-1"></i>3. Rekapan Medali ({{ count($medals) }})</button></li>
