@@ -1011,7 +1011,9 @@
         </div>
     </div>
 </section>
+@endsection
 
+@push('modals')
 <!-- Modal Edit Atlet (Official & Super Admin) -->
 @if ($isOfficial || $isSuper)
 <div class="modal fade" id="modalEditAthlete" tabindex="-1" aria-hidden="true">
@@ -1120,7 +1122,7 @@
     </div>
 </div>
 @endif
-@endsection
+@endpush
 
 @push('scripts')
 <script>
