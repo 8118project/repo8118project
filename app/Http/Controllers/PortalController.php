@@ -1362,17 +1362,14 @@ class PortalController extends Controller
         /** @var User $user */
         $user = Auth::user();
 
+        if (!$user->isSuperAdmin() && !$user->isEventAdmin()) {
+            abort(403, 'Cetak ID Card hanya dapat diakses oleh Super Admin atau Admin Event.');
+        }
+
         $q = Registration::query()->orderBy('contingent')->orderBy('name');
 
         if ($user->isEventAdmin()) {
             $q->where('event_slug', $user->assigned_event_slug ?? '__none__');
-        } elseif ($user->isOfficial()) {
-            $q->where(function ($sub) use ($user) {
-                $sub->where('user_id', $user->id);
-                if (!empty($user->contingent)) {
-                    $sub->orWhere('contingent', $user->contingent);
-                }
-            });
         }
 
         if ($request->filled('id')) {

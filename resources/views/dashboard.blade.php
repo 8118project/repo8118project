@@ -108,8 +108,8 @@
                 @if ($isSuper)
                     <a href="{{ route('dashboard.publisher') }}" class="btn btn-crimson btn-sm rounded-pill px-3"><i class="fa-solid fa-cloud-arrow-up me-1" aria-hidden="true"></i>Upload Event &amp; Rekapan Instan</a>
                 @endif
-                <a href="{{ route('dashboard.id-cards', $eventFilter !== 'all' ? ['event' => $eventFilter] : []) }}" target="_blank" class="btn btn-outline-warning btn-sm rounded-pill px-3"><i class="fa-solid fa-id-card me-1"></i>Cetak ID Card</a>
                 @if ($canVerify)
+                    <a href="{{ route('dashboard.id-cards', $eventFilter !== 'all' ? ['event' => $eventFilter] : []) }}" target="_blank" class="btn btn-outline-warning btn-sm rounded-pill px-3"><i class="fa-solid fa-id-card me-1"></i>Cetak ID Card</a>
                     <a href="{{ route('dashboard.export.csv', $exportParams) }}" class="btn btn-outline-light-custom btn-sm rounded-pill px-3"><i class="fa-solid fa-file-csv me-1"></i>Export CSV</a>
                 @endif
                 <a href="{{ route('kejuaraan') }}" class="btn btn-outline-light-custom btn-sm rounded-pill px-3">Direktori Event</a>
@@ -285,7 +285,9 @@
                                     <tr data-text="{{ strtolower($r->name . ' ' . $r->contingent . ' ' . $r->class_name . ' ' . $r->category . ' ' . $r->jenjang . ' ' . $r->qr_code) }}">
                                         <td>
                                             <div class="font-mono small text-info fw-bold">{{ $r->qr_code }}</div>
-                                            <a href="{{ route('dashboard.id-cards', ['id' => $r->id]) }}" target="_blank" class="btn btn-sm btn-outline-warning rounded-pill px-2 py-0 mt-1" style="font-size:0.7rem;" title="Cetak ID Card Atlet"><i class="fa-solid fa-id-card me-1"></i>ID Card</a>
+                                            @if ($canVerify)
+                                                <a href="{{ route('dashboard.id-cards', ['id' => $r->id]) }}" target="_blank" class="btn btn-sm btn-outline-warning rounded-pill px-2 py-0 mt-1" style="font-size:0.7rem;" title="Cetak ID Card Atlet"><i class="fa-solid fa-id-card me-1"></i>ID Card</a>
+                                            @endif
                                         </td>
                                         <td>
                                             <div class="fw-bold">{{ $r->name }}</div>
@@ -636,7 +638,9 @@
                                                         @foreach ($cs['proofs'] as $idx => $prf)
                                                             <a href="{{ asset($prf) }}" target="_blank" rel="noopener" class="badge bg-info text-dark text-decoration-none"><i class="fa-solid fa-receipt me-1"></i>Bukti #{{ $idx + 1 }}</a>
                                                         @endforeach
-                                                        <a href="{{ route('dashboard.id-cards', ['event' => $cs['event_slug'], 'contingent' => $cs['contingent']]) }}" target="_blank" class="badge bg-warning text-dark text-decoration-none"><i class="fa-solid fa-id-card me-1"></i>ID Card ({{ $cs['athletes_count'] }})</a>
+                                                        @if ($canVerify)
+                                                            <a href="{{ route('dashboard.id-cards', ['event' => $cs['event_slug'], 'contingent' => $cs['contingent']]) }}" target="_blank" class="badge bg-warning text-dark text-decoration-none"><i class="fa-solid fa-id-card me-1"></i>ID Card ({{ $cs['athletes_count'] }})</a>
+                                                        @endif
                                                     </div>
                                                     @if ($cs['payment_note'])
                                                         <div class="small text-muted-custom mt-1" style="font-size:0.7rem;">{{ $cs['payment_note'] }}</div>
