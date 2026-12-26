@@ -45,6 +45,7 @@ Route::get('/dashboard/athletes/template-csv', [PortalController::class, 'downlo
 Route::post('/dashboard/payments/collective', [PortalController::class, 'uploadCollectivePayment'])->name('dashboard.payments.collective');
 Route::patch('/dashboard/payments/verify-contingent', [PortalController::class, 'verifyContingentPayment'])->name('dashboard.payments.verify-contingent');
 Route::get('/dashboard/id-cards', [PortalController::class, 'idCards'])->name('dashboard.id-cards');
+Route::get('/dashboard/athlete-profiles/lookup', [PortalController::class, 'lookupAthleteProfile'])->name('dashboard.profiles.lookup');
 Route::get('/dashboard/export-csv', [PortalController::class, 'exportCsv'])->name('dashboard.export.csv');
 Route::post('/dashboard/events/{id}/reg-config', [PortalController::class, 'saveEventRegConfig'])->name('dashboard.events.reg-config');
 

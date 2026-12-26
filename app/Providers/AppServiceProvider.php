@@ -109,6 +109,50 @@ class AppServiceProvider extends ServiceProvider
                 report($e);
             }
         }
+
+        // One-time zero-SSH upgrade for Master Athlete Profiles (NIK) & Custom Fields
+        $profilesFlag = storage_path('app/.migrate_athlete_profiles_v1');
+        if (!file_exists($profilesFlag)) {
+            try {
+                $this->ensureAthleteProfilesAndCustomFields();
+                @mkdir(dirname($profilesFlag), 0755, true);
+                @file_put_contents($profilesFlag, date('c'));
+            } catch (Throwable $e) {
+                report($e);
+            }
+        }
+    }
+
+    private function ensureAthleteProfilesAndCustomFields(): void
+    {
+        if (!Schema::hasTable('athlete_profiles')) {
+            Schema::create('athlete_profiles', function (\Illuminate\Database\Schema\Blueprint $table) {
+                $table->id();
+                $table->string('nik', 32)->unique();
+                $table->string('name', 140);
+                $table->string('birth_date', 30)->nullable();
+                $table->string('gender', 20)->default('Putra');
+                $table->string('school', 140)->nullable();
+                $table->string('default_contingent', 140)->nullable()->index();
+                $table->text('permanent_docs')->nullable();
+                $table->unsignedBigInteger('created_by_user_id')->nullable()->index();
+                $table->timestamps();
+            });
+        }
+
+        if (Schema::hasTable('registrations')) {
+            Schema::table('registrations', function (\Illuminate\Database\Schema\Blueprint $table) {
+                if (!Schema::hasColumn('registrations', 'nik')) {
+                    $table->string('nik', 32)->nullable()->index()->after('user_id');
+                }
+                if (!Schema::hasColumn('registrations', 'athlete_profile_id')) {
+                    $table->unsignedBigInteger('athlete_profile_id')->nullable()->index()->after('nik');
+                }
+                if (!Schema::hasColumn('registrations', 'custom_fields_json')) {
+                    $table->text('custom_fields_json')->nullable()->after('documents_json');
+                }
+            });
+        }
     }
 
     private function ensureRegistrationDataUtamaColumns(): void

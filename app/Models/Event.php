@@ -272,6 +272,14 @@ class Event extends Model
                 ],
             ],
             'required_docs' => ['photo', 'akta', 'ktp', 'health', 'parent_consent'],
+            'doc_requirements' => [
+                ['key' => 'photo', 'label' => 'Pas Foto 3×4 (ID Card)', 'required' => false, 'scope' => 'permanent'],
+                ['key' => 'ktp', 'label' => 'KTP / KIA / Kartu Pelajar', 'required' => false, 'scope' => 'permanent'],
+                ['key' => 'akta', 'label' => 'Akta Kelahiran / KK', 'required' => false, 'scope' => 'permanent'],
+                ['key' => 'health', 'label' => 'Surat Keterangan Sehat', 'required' => false, 'scope' => 'per_event'],
+                ['key' => 'parent_consent', 'label' => 'Surat Izin Orang Tua / Wali', 'required' => false, 'scope' => 'per_event'],
+            ],
+            'custom_fields' => [],
         ];
 
         if (!$cfg) {
@@ -306,11 +314,60 @@ class Event extends Model
             (array) ($cfg['required_docs'] ?? $default['required_docs'])
         ));
 
+        // Normalize custom doc_requirements
+        $docReqs = [];
+        if (isset($cfg['doc_requirements']) && is_array($cfg['doc_requirements'])) {
+            foreach ($cfg['doc_requirements'] as $dr) {
+                if (!is_array($dr)) continue;
+                $lbl = trim((string) ($dr['label'] ?? ''));
+                $key = preg_replace('/[^a-z0-9_]/', '_', strtolower(trim((string) ($dr['key'] ?? $lbl))));
+                $key = trim((string) preg_replace('/_+/', '_', (string) $key), '_');
+                if ($key === '' || $lbl === '') continue;
+                $docReqs[] = [
+                    'key' => substr($key, 0, 40),
+                    'label' => $lbl,
+                    'required' => (bool) ($dr['required'] ?? false),
+                    'scope' => (($dr['scope'] ?? 'per_event') === 'permanent') ? 'permanent' : 'per_event',
+                ];
+            }
+        } else {
+            foreach ($default['doc_requirements'] as $dr) {
+                if (in_array($dr['key'], $requiredDocs, true)) {
+                    $docReqs[] = $dr;
+                }
+            }
+        }
+
+        // Normalize custom_fields
+        $allowedTypes = ['digits', 'alpha', 'alphanumeric', 'text', 'date', 'select'];
+        $customFields = [];
+        foreach ((array) ($cfg['custom_fields'] ?? []) as $cf) {
+            if (!is_array($cf)) continue;
+            $lbl = trim((string) ($cf['label'] ?? ''));
+            $key = preg_replace('/[^a-z0-9_]/', '_', strtolower(trim((string) ($cf['key'] ?? $lbl))));
+            $key = trim((string) preg_replace('/_+/', '_', (string) $key), '_');
+            if ($key === '' || $lbl === '') continue;
+            $itype = in_array((string) ($cf['input_type'] ?? 'text'), $allowedTypes, true)
+                ? (string) $cf['input_type']
+                : 'text';
+            $opts = array_values(array_filter(array_map('trim', (array) ($cf['options'] ?? []))));
+            $customFields[] = [
+                'key' => substr($key, 0, 40),
+                'label' => $lbl,
+                'input_type' => $itype,
+                'required' => (bool) ($cf['required'] ?? false),
+                'options' => $opts,
+                'placeholder' => trim((string) ($cf['placeholder'] ?? '')),
+            ];
+        }
+
         return [
             'jenjang' => !empty($jenjang) ? $jenjang : $default['jenjang'],
             'competition_types' => !empty($compTypes) ? $compTypes : $default['competition_types'],
             'categories' => !empty($categories) ? $categories : $default['categories'],
             'required_docs' => $requiredDocs,
+            'doc_requirements' => $docReqs,
+            'custom_fields' => $customFields,
         ];
     }
 

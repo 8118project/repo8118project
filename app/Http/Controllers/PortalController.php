@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\AthleteProfile;
 use App\Models\Event;
 use App\Models\Registration;
 use App\Models\User;
@@ -390,6 +391,37 @@ class PortalController extends Controller
 
         $users = $user->isSuperAdmin() ? User::orderByRaw("CASE role WHEN 'super_admin' THEN 1 WHEN 'event_admin' THEN 2 ELSE 3 END")->orderByDesc('id')->get() : collect();
 
+        // Master Athlete Profiles accessible to this user for 1-click re-registration across events
+        $myProfiles = collect();
+        if (\Illuminate\Support\Facades\Schema::hasTable('athlete_profiles')) {
+            $pq = AthleteProfile::query()->orderBy('name');
+            if ($user->isOfficial()) {
+                $pq->where(function ($sub) use ($user) {
+                    $sub->where('created_by_user_id', $user->id);
+                    if (!empty($user->contingent)) {
+                        $sub->orWhereRaw('UPPER(TRIM(default_contingent)) = ?', [strtoupper(trim($user->contingent))]);
+                    }
+                });
+            }
+            $myProfiles = $pq->limit(200)->get()->map(function (AthleteProfile $p) {
+                $docUrls = [];
+                foreach ($p->docs as $dk => $dpath) {
+                    $docUrls[$dk] = asset($dpath);
+                }
+                return [
+                    'id' => $p->id,
+                    'nik' => $p->nik,
+                    'name' => $p->name,
+                    'birth_date' => $p->birth_date,
+                    'gender' => $p->gender,
+                    'school' => $p->school,
+                    'default_contingent' => $p->default_contingent,
+                    'permanent_docs' => $p->docs,
+                    'permanent_doc_urls' => $docUrls,
+                ];
+            })->values();
+        }
+
         return view('dashboard', [
             'user' => $user,
             'assignedEvent' => $assignedEvent,
@@ -412,8 +444,181 @@ class PortalController extends Controller
             'contingentSummary' => $contingentSummary,
             'eventConfigs' => $eventConfigs,
             'myBillingByEvent' => $myBillingByEvent,
+            'myProfiles' => $myProfiles,
             'activeTab' => (string) $request->query('tab', 'reg'),
         ]);
+    }
+
+    public function lookupAthleteProfile(Request $request)
+    {
+        if (!Auth::check()) {
+            return response()->json(['found' => false], 401);
+        }
+        $nik = preg_replace('/[^0-9]/', '', (string) $request->query('nik', ''));
+        if (strlen($nik) < 6 || !\Illuminate\Support\Facades\Schema::hasTable('athlete_profiles')) {
+            return response()->json(['found' => false]);
+        }
+
+        $p = AthleteProfile::where('nik', $nik)->first();
+        if (!$p) {
+            return response()->json(['found' => false]);
+        }
+
+        $docUrls = [];
+        foreach ($p->docs as $dk => $dpath) {
+            $docUrls[$dk] = asset($dpath);
+        }
+
+        return response()->json([
+            'found' => true,
+            'profile' => [
+                'id' => $p->id,
+                'nik' => $p->nik,
+                'name' => $p->name,
+                'birth_date' => $p->birth_date,
+                'gender' => $p->gender,
+                'school' => $p->school,
+                'default_contingent' => $p->default_contingent,
+                'permanent_docs' => $p->docs,
+                'permanent_doc_urls' => $docUrls,
+            ],
+        ]);
+    }
+
+    private function validateCustomFields(Request $request, array $regCfg): array
+    {
+        $raw = (array) $request->input('custom_fields', []);
+        $clean = [];
+        $errors = [];
+
+        foreach ((array) ($regCfg['custom_fields'] ?? []) as $cf) {
+            $key = (string) ($cf['key'] ?? '');
+            $label = (string) ($cf['label'] ?? $key);
+            $type = (string) ($cf['input_type'] ?? 'text');
+            $req = (bool) ($cf['required'] ?? false);
+            $val = trim((string) ($raw[$key] ?? ''));
+
+            if ($val === '') {
+                if ($req) {
+                    $errors["custom_fields.{$key}"] = "Kolom \"{$label}\" wajib diisi.";
+                }
+                continue;
+            }
+
+            if ($type === 'digits' && !preg_match('/^[0-9]+$/', $val)) {
+                $errors["custom_fields.{$key}"] = "Kolom \"{$label}\" hanya boleh berisi angka (0-9).";
+            } elseif ($type === 'alpha' && !preg_match('/^[A-Za-z\s.\'\-]+$/u', $val)) {
+                $errors["custom_fields.{$key}"] = "Kolom \"{$label}\" hanya boleh berisi abjad / huruf.";
+            } elseif ($type === 'alphanumeric' && !preg_match('/^[A-Za-z0-9\s\-\/\.]+$/', $val)) {
+                $errors["custom_fields.{$key}"] = "Kolom \"{$label}\" hanya boleh berisi angka dan abjad.";
+            }
+
+            $clean[$key] = $val;
+        }
+
+        if (!empty($errors)) {
+            throw \Illuminate\Validation\ValidationException::withMessages($errors);
+        }
+
+        return $clean;
+    }
+
+    private function processDynamicDocsAndProfile(
+        Request $request,
+        Event $ev,
+        ?string $nik,
+        array $profileInfo,
+        array $existingRegDocs,
+        int $userId
+    ): array {
+        $regCfg = $ev->registrationConfig();
+        $docReqs = (array) ($regCfg['doc_requirements'] ?? []);
+        $scopeByKey = [];
+        foreach ($docReqs as $dr) {
+            $scopeByKey[$dr['key']] = $dr['scope'] ?? 'per_event';
+        }
+
+        $profile = null;
+        $profileDocs = [];
+        if ($nik !== null && $nik !== '' && \Illuminate\Support\Facades\Schema::hasTable('athlete_profiles')) {
+            $profile = AthleteProfile::where('nik', $nik)->first();
+            if ($profile) {
+                $profileDocs = $profile->docs;
+            }
+        }
+
+        $docsMap = $existingRegDocs;
+
+        // 1. Auto-reuse permanent docs from AthleteProfile if not already present on registration
+        foreach ($profileDocs as $pk => $ppath) {
+            if (empty($docsMap[$pk]) && (($scopeByKey[$pk] ?? 'permanent') === 'permanent')) {
+                $docsMap[$pk] = $ppath;
+            }
+        }
+
+        // 2. Accept newly uploaded dynamic doc_files[{key}]
+        $uploadedFiles = $request->file('doc_files', []);
+        if (is_array($uploadedFiles)) {
+            foreach ($uploadedFiles as $dk => $file) {
+                $safeKey = preg_replace('/[^a-z0-9_]/', '_', strtolower((string) $dk));
+                if ($safeKey === '' || !$file || !$file->isValid()) continue;
+                $ext = strtolower((string) $file->getClientOriginalExtension());
+                if (!in_array($ext, ['jpg', 'jpeg', 'png', 'webp', 'pdf'], true)) continue;
+                if (($file->getSize() ?: 0) > 4 * 1024 * 1024) continue;
+                $dir = public_path('assets/uploads/docs');
+                if (!is_dir($dir)) @mkdir($dir, 0755, true);
+                $fname = $safeKey . '_' . time() . '_' . Str::random(6) . '.' . $ext;
+                $file->move($dir, $fname);
+                $rel = 'assets/uploads/docs/' . $fname;
+                $docsMap[$safeKey] = $rel;
+                if (($scopeByKey[$safeKey] ?? 'per_event') === 'permanent') {
+                    $profileDocs[$safeKey] = $rel;
+                }
+            }
+        }
+
+        // 3. Also support legacy named fields (doc_photo, doc_akta, doc_ktp, doc_health, doc_parent_consent)
+        foreach (['photo' => 'doc_photo', 'akta' => 'doc_akta', 'ktp' => 'doc_ktp', 'health' => 'doc_health', 'parent_consent' => 'doc_parent_consent'] as $key => $field) {
+            $path = $this->storeUploadedFile($request, $field, 'docs', $key);
+            if ($path) {
+                $docsMap[$key] = $path;
+                if (($scopeByKey[$key] ?? 'permanent') === 'permanent') {
+                    $profileDocs[$key] = $path;
+                }
+            }
+        }
+
+        // 4. Validate required docs AFTER auto-reusing permanent docs from NIK profile
+        $docErrors = [];
+        foreach ($docReqs as $dr) {
+            if (!empty($dr['required']) && empty($docsMap[$dr['key']])) {
+                $docErrors['doc_files.' . $dr['key']] = 'Dokumen "' . $dr['label'] . '" wajib diunggah.';
+            }
+        }
+        if (!empty($docErrors)) {
+            throw \Illuminate\Validation\ValidationException::withMessages($docErrors);
+        }
+
+        // 5. Upsert Master AthleteProfile when NIK is provided
+        if ($nik !== null && $nik !== '' && \Illuminate\Support\Facades\Schema::hasTable('athlete_profiles')) {
+            $profile = AthleteProfile::updateOrCreate(
+                ['nik' => $nik],
+                [
+                    'name' => $profileInfo['name'],
+                    'birth_date' => $profileInfo['birth_date'] ?: ($profile->birth_date ?? null),
+                    'gender' => $profileInfo['gender'],
+                    'school' => $profileInfo['school'] ?: ($profile->school ?? null),
+                    'default_contingent' => $profileInfo['contingent'] ?: ($profile->default_contingent ?? null),
+                    'permanent_docs' => !empty($profileDocs) ? $profileDocs : ($profile->permanent_docs ?? null),
+                    'created_by_user_id' => $profile ? $profile->created_by_user_id : $userId,
+                ]
+            );
+        }
+
+        return [
+            'docs' => $docsMap,
+            'profile_id' => $profile ? $profile->id : null,
+        ];
     }
 
     private function storeUploadedFile(Request $request, string $field, string $subdir, string $prefix): ?string
@@ -446,6 +651,7 @@ class PortalController extends Controller
         }
 
         $data = $request->validate([
+            'nik' => 'nullable|regex:/^[0-9]{6,20}$/',
             'name' => 'required|string|max:120',
             'event_slug' => 'required|string|exists:events,slug',
             'category' => 'required|string|max:80',
@@ -460,12 +666,9 @@ class PortalController extends Controller
             'school' => 'nullable|string|max:140',
             'contingent' => 'nullable|string|max:140',
             'payment_proof' => 'nullable|file|mimes:jpg,jpeg,png,webp,pdf|max:4096',
-            'doc_photo' => 'nullable|file|mimes:jpg,jpeg,png,webp|max:4096',
-            'doc_akta' => 'nullable|file|mimes:jpg,jpeg,png,webp,pdf|max:4096',
-            'doc_ktp' => 'nullable|file|mimes:jpg,jpeg,png,webp,pdf|max:4096',
-            'doc_health' => 'nullable|file|mimes:jpg,jpeg,png,webp,pdf|max:4096',
-            'doc_parent_consent' => 'nullable|file|mimes:jpg,jpeg,png,webp,pdf|max:4096',
             'mark_paid' => 'nullable|boolean',
+        ], [
+            'nik.regex' => 'NIK hanya boleh berisi angka (6–20 digit, standar 16 digit).',
         ]);
 
         $ev = Event::where('slug', $data['event_slug'])->firstOrFail();
@@ -473,19 +676,32 @@ class PortalController extends Controller
             return redirect()->route('dashboard')->with('toast', 'Pendaftaran untuk event ini sudah ditutup.');
         }
 
-        $proofPath = $this->storeUploadedFile($request, 'payment_proof', 'proofs', 'proof');
-
-        $docsMap = [];
-        foreach (['photo' => 'doc_photo', 'akta' => 'doc_akta', 'ktp' => 'doc_ktp', 'health' => 'doc_health', 'parent_consent' => 'doc_parent_consent'] as $key => $field) {
-            $path = $this->storeUploadedFile($request, $field, 'docs', $key);
-            if ($path) {
-                $docsMap[$key] = $path;
-            }
-        }
+        $regCfg = $ev->registrationConfig();
+        $customFieldsClean = $this->validateCustomFields($request, $regCfg);
 
         $contingentName = $user->isOfficial() && !empty($user->contingent)
             ? $user->contingent
             : trim((string) ($data['contingent'] ?: 'Kontingen 818'));
+
+        $nikClean = isset($data['nik']) ? preg_replace('/[^0-9]/', '', (string) $data['nik']) : null;
+        if ($nikClean === '') $nikClean = null;
+
+        $docResult = $this->processDynamicDocsAndProfile(
+            $request,
+            $ev,
+            $nikClean,
+            [
+                'name' => strtoupper(trim($data['name'])),
+                'birth_date' => $data['birth_date'] ?? null,
+                'gender' => $data['gender'],
+                'school' => $data['school'] ?? null,
+                'contingent' => strtoupper($contingentName),
+            ],
+            [],
+            $user->id
+        );
+
+        $proofPath = $this->storeUploadedFile($request, 'payment_proof', 'proofs', 'proof');
 
         $ageVal = trim((string) ($data['age'] ?? ''));
         if ($ageVal === '' && !empty($data['birth_date']) && ($ts = strtotime($data['birth_date'])) !== false) {
@@ -499,6 +715,8 @@ class PortalController extends Controller
 
         Registration::create([
             'user_id' => $user->id,
+            'nik' => $nikClean,
+            'athlete_profile_id' => $docResult['profile_id'],
             'qr_code' => '818-' . strtoupper(Str::random(6)),
             'name' => strtoupper(trim($data['name'])),
             'contingent' => strtoupper($contingentName),
@@ -518,7 +736,8 @@ class PortalController extends Controller
             'fee_amount' => $feeAmount,
             'paid_amount' => $paidAmount,
             'payment_status' => $paymentStatus,
-            'documents_json' => !empty($docsMap) ? $docsMap : null,
+            'documents_json' => !empty($docResult['docs']) ? $docResult['docs'] : null,
+            'custom_fields_json' => !empty($customFieldsClean) ? $customFieldsClean : null,
             'status' => $user->isSuperAdmin() ? 'Terverifikasi' : 'Menunggu Verifikasi',
             'verified_by' => $user->isSuperAdmin() ? $user->name : null,
             'verified_at' => $user->isSuperAdmin() ? now() : null,
@@ -856,12 +1075,51 @@ class PortalController extends Controller
         $allowedDocs = ['photo', 'akta', 'ktp', 'health', 'parent_consent'];
         $requiredDocs = array_values(array_intersect($allowedDocs, (array) ($decoded['required_docs'] ?? [])));
 
+        $docReqs = [];
+        foreach ((array) ($decoded['doc_requirements'] ?? []) as $dr) {
+            if (!is_array($dr)) continue;
+            $lbl = trim((string) ($dr['label'] ?? ''));
+            $key = preg_replace('/[^a-z0-9_]/', '_', strtolower(trim((string) ($dr['key'] ?? $lbl))));
+            $key = trim((string) preg_replace('/_+/', '_', (string) $key), '_');
+            if ($key === '' || $lbl === '') continue;
+            $docReqs[] = [
+                'key' => substr($key, 0, 40),
+                'label' => $lbl,
+                'required' => (bool) ($dr['required'] ?? false),
+                'scope' => (($dr['scope'] ?? 'per_event') === 'permanent') ? 'permanent' : 'per_event',
+            ];
+        }
+
+        $allowedTypes = ['digits', 'alpha', 'alphanumeric', 'text', 'date', 'select'];
+        $customFields = [];
+        foreach ((array) ($decoded['custom_fields'] ?? []) as $cf) {
+            if (!is_array($cf)) continue;
+            $lbl = trim((string) ($cf['label'] ?? ''));
+            $key = preg_replace('/[^a-z0-9_]/', '_', strtolower(trim((string) ($cf['key'] ?? $lbl))));
+            $key = trim((string) preg_replace('/_+/', '_', (string) $key), '_');
+            if ($key === '' || $lbl === '') continue;
+            $itype = in_array((string) ($cf['input_type'] ?? 'text'), $allowedTypes, true)
+                ? (string) $cf['input_type']
+                : 'text';
+            $opts = array_values(array_filter(array_map('trim', (array) ($cf['options'] ?? []))));
+            $customFields[] = [
+                'key' => substr($key, 0, 40),
+                'label' => $lbl,
+                'input_type' => $itype,
+                'required' => (bool) ($cf['required'] ?? false),
+                'options' => $opts,
+                'placeholder' => trim((string) ($cf['placeholder'] ?? '')),
+            ];
+        }
+
         $docs = is_array($ev->documents) ? $ev->documents : [];
         $docs['reg_config'] = [
             'jenjang' => $jenjang,
             'competition_types' => !empty($compTypes) ? $compTypes : ['PEMASALAN', 'PRESTASI'],
             'categories' => $categories,
             'required_docs' => $requiredDocs,
+            'doc_requirements' => $docReqs,
+            'custom_fields' => $customFields,
         ];
 
         $updates = ['documents' => $docs];
@@ -1108,12 +1366,21 @@ class PortalController extends Controller
         return response()->stream(function () use ($rows) {
             $out = fopen('php://output', 'w');
             fprintf($out, chr(0xEF) . chr(0xBB) . chr(0xBF));
-            fputcsv($out, ['NO', 'KONTINGEN', 'NAMA', 'TGL LAHIR', 'UMUR', 'TINGGI', 'BERAT', 'JENIS KELAMIN', 'KATEGORI TINGKAT PENDIDIKAN', 'KATEGORI LOMBA', 'KATEGORI KELAS', 'PEMASALAN/PRESTASI', 'QR CODE', 'EVENT', 'BIAYA (RP)', 'TERBAYAR (RP)', 'KURANG (RP)', 'STATUS BAYAR', 'STATUS VERIFIKASI', 'CATATAN']);
+            fputcsv($out, ['NO', 'NIK', 'KONTINGEN', 'NAMA', 'TGL LAHIR', 'UMUR', 'TINGGI', 'BERAT', 'JENIS KELAMIN', 'KATEGORI TINGKAT PENDIDIKAN', 'KATEGORI LOMBA', 'KATEGORI KELAS', 'PEMASALAN/PRESTASI', 'DATA CUSTOM', 'QR CODE', 'EVENT', 'BIAYA (RP)', 'TERBAYAR (RP)', 'KURANG (RP)', 'STATUS BAYAR', 'STATUS VERIFIKASI', 'CATATAN']);
             foreach ($rows as $idx => $r) {
                 $rem = max(0, (int) $r->fee_amount - (int) $r->paid_amount);
                 $jk = strcasecmp((string) $r->gender, 'Putri') === 0 ? 'PEREMPUAN' : 'LAKI - LAKI';
+                $cfStr = '';
+                if (!empty($r->custom_fields)) {
+                    $parts = [];
+                    foreach ($r->custom_fields as $ck => $cv) {
+                        $parts[] = strtoupper($ck) . ': ' . $cv;
+                    }
+                    $cfStr = implode(' | ', $parts);
+                }
                 fputcsv($out, [
                     $idx + 1,
+                    $r->nik ? "'" . $r->nik : '',
                     $r->contingent,
                     $r->name,
                     $r->birth_date,
@@ -1125,6 +1392,7 @@ class PortalController extends Controller
                     $r->category,
                     $r->class_name,
                     $r->competition_type ?: 'PEMASALAN',
+                    $cfStr,
                     $r->qr_code,
                     $r->event_name,
                     $r->fee_amount,

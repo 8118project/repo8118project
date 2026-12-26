@@ -288,6 +288,7 @@
                                         </td>
                                         <td>
                                             <div class="fw-bold">{{ $r->name }}</div>
+                                            @if ($r->nik)<div class="small font-mono text-info" style="font-size:0.7rem;">NIK: {{ $r->nik }}</div>@endif
                                             <div class="small">
                                                 <span style="color: {{ $isPutri ? '#f472b6' : '#38bdf8' }};"><i class="fa-solid {{ $isPutri ? 'fa-venus' : 'fa-mars' }} me-1"></i>{{ $r->gender }}</span>
                                                 <span class="text-muted-custom"> · {{ $r->jenjang }}</span>
@@ -299,6 +300,13 @@
                                                 @if ($r->birth_date)<span> · {{ $r->birth_date }}</span>@endif
                                             </div>
                                             @if ($r->school)<div class="small text-muted-custom">{{ $r->school }}</div>@endif
+                                            @if (!empty($r->custom_fields))
+                                                <div class="d-flex flex-wrap gap-1 mt-1">
+                                                    @foreach ($r->custom_fields as $cfk => $cfv)
+                                                        <span class="badge bg-dark border border-secondary text-light" style="font-size:0.65rem;">{{ strtoupper(str_replace('_', ' ', $cfk)) }}: {{ $cfv }}</span>
+                                                    @endforeach
+                                                </div>
+                                            @endif
                                             @if (!empty($docs))
                                                 <div class="d-flex flex-wrap gap-1 mt-1">
                                                     @foreach ($docs as $dk => $dpath)
@@ -417,9 +425,32 @@
                                         @endforeach
                                     </select>
                                 </div>
+
+                                <!-- Master Atlet (NIK) Auto-Fill & Auto-Reuse Dokumen Permanen -->
+                                <div class="col-12">
+                                    <div class="p-3 rounded-3" style="background:rgba(56,189,248,0.07);border:1px solid rgba(56,189,248,0.3);">
+                                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                                            <span class="small font-mono text-info fw-bold"><i class="fa-solid fa-id-card-clip me-1"></i>NIK ATLET (ARSIP LINTAS EVENT — KTP/AKTA/FOTO OTOMATIS)</span>
+                                            @if (isset($myProfiles) && $myProfiles->count() > 0)
+                                                <select id="pickSavedProfile" class="form-select form-select-sm bg-dark text-white border-info" style="max-width:260px;">
+                                                    <option value="">— Pilih dari Arsip Atlet ({{ $myProfiles->count() }}) —</option>
+                                                    @foreach ($myProfiles as $mp)
+                                                        <option value="{{ $mp['nik'] }}">{{ $mp['name'] }} ({{ $mp['nik'] }})</option>
+                                                    @endforeach
+                                                </select>
+                                            @endif
+                                        </div>
+                                        <div class="input-group input-group-sm">
+                                            <input type="text" name="nik" id="addNik" inputmode="numeric" pattern="[0-9]{6,20}" maxlength="20" class="form-control bg-transparent text-reset border-secondary font-mono" placeholder="Masukkan 16 digit NIK (angka saja) — opsional, agar dokumen tersimpan lintas event">
+                                            <button type="button" id="btnLookupNik" class="btn btn-outline-info px-3"><i class="fa-solid fa-magnifying-glass me-1"></i>Cek Arsip NIK</button>
+                                        </div>
+                                        <div id="nikFoundBanner" class="alert alert-success py-2 px-3 small mt-2 mb-0" style="display:none;"></div>
+                                    </div>
+                                </div>
+
                                 <div class="col-md-6">
                                     <label class="small font-mono text-muted-custom">NAMA LENGKAP ATLET</label>
-                                    <input type="text" name="name" required class="form-control bg-transparent text-reset border-secondary" placeholder="Sesuai KK / Akta Kelahiran">
+                                    <input type="text" name="name" id="addName" required class="form-control bg-transparent text-reset border-secondary" placeholder="Sesuai KK / Akta Kelahiran">
                                 </div>
                                 <div class="col-md-4">
                                     <label class="small font-mono text-muted-custom">TANGGAL LAHIR</label>
@@ -432,7 +463,7 @@
                                 @if ($isSuper)
                                     <div class="col-12">
                                         <label class="small font-mono text-muted-custom">KONTINGEN</label>
-                                        <input type="text" name="contingent" required class="form-control bg-transparent text-reset border-secondary" placeholder="Nama kontingen / perguruan / sekolah">
+                                        <input type="text" name="contingent" id="addContingent" required class="form-control bg-transparent text-reset border-secondary" placeholder="Nama kontingen / perguruan / sekolah">
                                     </div>
                                 @endif
                                 <div class="col-md-4">
@@ -445,7 +476,7 @@
                                 </div>
                                 <div class="col-md-4">
                                     <label class="small font-mono text-muted-custom">JENIS KELAMIN</label>
-                                    <select name="gender" required class="form-select bg-dark text-white border-secondary">
+                                    <select name="gender" id="addGender" required class="form-select bg-dark text-white border-secondary">
                                         <option value="Putra">Laki - Laki (Putra)</option>
                                         <option value="Putri">Perempuan (Putri)</option>
                                     </select>
@@ -471,37 +502,22 @@
                                 </div>
                                 <div class="col-12">
                                     <label class="small font-mono text-muted-custom">SEKOLAH / INSTANSI (OPSIONAL)</label>
-                                    <input type="text" name="school" class="form-control bg-transparent text-reset border-secondary" placeholder="mis. SMPN 1 Jepara / Universitas ...">
+                                    <input type="text" name="school" id="addSchool" class="form-control bg-transparent text-reset border-secondary" placeholder="mis. SMPN 1 Jepara / Universitas ...">
                                 </div>
 
-                                <!-- Dokumen Persyaratan per Atlet -->
+                                <!-- Kolom Tambahan Custom (Dinamis per Event) -->
+                                <div class="col-12 pt-2 border-top border-secondary border-opacity-25" id="addCustomFieldsSection" style="display:none;">
+                                    <div class="small font-mono text-warning fw-bold mb-2"><i class="fa-solid fa-list-check me-1"></i>KOLOM TAMBAHAN KHUSUS EVENT</div>
+                                    <div class="row g-2" id="addCustomFieldsWrap"></div>
+                                </div>
+
+                                <!-- Dokumen Persyaratan Custom per Event -->
                                 <div class="col-12 pt-2 border-top border-secondary border-opacity-25">
-                                    <div class="small font-mono text-info fw-bold mb-2"><i class="fa-solid fa-folder-open me-1"></i>DOKUMEN PERSYARATAN ATLET (OPSIONAL · JPG/PNG/PDF maks 4 MB)</div>
-                                    <div class="row g-2" id="addDocsGrid">
-                                        <div class="col-md-6" data-doc="photo">
-                                            <label class="small text-muted-custom">Pas Foto 3×4 (untuk ID Card)</label>
-                                            <input type="file" name="doc_photo" accept=".jpg,.jpeg,.png,.webp" class="form-control form-control-sm bg-transparent text-reset border-secondary">
-                                        </div>
-                                        <div class="col-md-6" data-doc="akta">
-                                            <label class="small text-muted-custom">Akta Kelahiran / KK</label>
-                                            <input type="file" name="doc_akta" accept=".jpg,.jpeg,.png,.webp,.pdf" class="form-control form-control-sm bg-transparent text-reset border-secondary">
-                                        </div>
-                                        <div class="col-md-6" data-doc="ktp">
-                                            <label class="small text-muted-custom">KTP / KIA / Kartu Pelajar</label>
-                                            <input type="file" name="doc_ktp" accept=".jpg,.jpeg,.png,.webp,.pdf" class="form-control form-control-sm bg-transparent text-reset border-secondary">
-                                        </div>
-                                        <div class="col-md-6" data-doc="health">
-                                            <label class="small text-muted-custom">Surat Keterangan Sehat</label>
-                                            <input type="file" name="doc_health" accept=".jpg,.jpeg,.png,.webp,.pdf" class="form-control form-control-sm bg-transparent text-reset border-secondary">
-                                        </div>
-                                        <div class="col-md-6" data-doc="parent_consent">
-                                            <label class="small text-muted-custom">Surat Izin Orang Tua / Wali</label>
-                                            <input type="file" name="doc_parent_consent" accept=".jpg,.jpeg,.png,.webp,.pdf" class="form-control form-control-sm bg-transparent text-reset border-secondary">
-                                        </div>
-                                        <div class="col-md-6">
-                                            <label class="small text-muted-custom">Bukti Transfer (bisa kolektif di Tab Tagihan)</label>
-                                            <input type="file" name="payment_proof" accept=".jpg,.jpeg,.png,.webp,.pdf" class="form-control form-control-sm bg-transparent text-reset border-secondary">
-                                        </div>
+                                    <div class="small font-mono text-info fw-bold mb-2"><i class="fa-solid fa-folder-open me-1"></i>DOKUMEN PERSYARATAN ATLET (JPG/PNG/PDF maks 4 MB)</div>
+                                    <div class="row g-2" id="addDocsGrid"></div>
+                                    <div class="mt-2">
+                                        <label class="small text-muted-custom">Bukti Transfer Individual (opsional — bisa kolektif di Tab Tagihan)</label>
+                                        <input type="file" name="payment_proof" accept=".jpg,.jpeg,.png,.webp,.pdf" class="form-control form-control-sm bg-transparent text-reset border-secondary">
                                     </div>
                                 </div>
 
@@ -812,17 +828,28 @@
                             <div id="cfgCategoriesWrap" class="row g-3"></div>
                         </div>
 
-                        <!-- 3. Dokumen Persyaratan -->
+                        <!-- 3. Dokumen Persyaratan Custom (Permanen Lintas Event vs Per Event) -->
                         <div class="mb-4">
-                            <label class="small font-mono text-gold fw-bold d-block mb-2">3. DOKUMEN PERSYARATAN YANG DITAMPILKAN DI FORM</label>
-                            <div class="d-flex flex-wrap gap-3" id="cfgDocsChecks">
-                                @foreach ($docLabels as $dk => $dl)
-                                    <label class="form-check form-check-inline small">
-                                        <input class="form-check-input cfg-doc-chk" type="checkbox" value="{{ $dk }}">
-                                        <span class="form-check-label"><i class="fa-solid {{ $dl[1] }} me-1 text-info"></i>{{ $dl[0] }}</span>
-                                    </label>
-                                @endforeach
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <div>
+                                    <label class="small font-mono text-gold fw-bold mb-0">3. UPLOAD DOKUMEN PERSYARATAN CUSTOM</label>
+                                    <div class="small text-muted-custom">Dokumen bertipe <strong>Permanen</strong> (seperti KTP, Akta, Foto) otomatis dipakai lagi di event berikutnya lewat NIK tanpa perlu upload ulang!</div>
+                                </div>
+                                <button type="button" id="btnAddDocReq" class="btn btn-sm btn-outline-info rounded-pill px-3"><i class="fa-solid fa-plus me-1"></i>Tambah Dokumen</button>
                             </div>
+                            <div id="cfgDocsWrap" class="row g-2"></div>
+                        </div>
+
+                        <!-- 4. Kolom Tambahan Custom (Dinamis + Validasi Tipe Input) -->
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <div>
+                                    <label class="small font-mono text-gold fw-bold mb-0">4. KOLOM TAMBAHAN CUSTOM (DINAMIS &amp; VALIDASI INPUT)</label>
+                                    <div class="small text-muted-custom">Tambahkan kolom khusus (mis. NISN, No. BPJS, Ukuran Kaos, Nama Pelatih) beserta aturan input: Angka saja, Abjad saja, Angka &amp; Abjad, Tanggal, atau Dropdown.</div>
+                                </div>
+                                <button type="button" id="btnAddCustomField" class="btn btn-sm btn-outline-warning rounded-pill px-3"><i class="fa-solid fa-plus me-1"></i>Tambah Kolom Custom</button>
+                            </div>
+                            <div id="cfgCustomFieldsWrap" class="row g-2"></div>
                         </div>
 
                         <div class="d-flex justify-content-end">
@@ -1100,8 +1127,12 @@
 (function () {
     const EVENT_CONFIGS = @json($eventConfigs);
     const MY_BILLING = @json($myBillingByEvent);
+    const MY_PROFILES = @json($myProfiles ?? []);
+    const LOOKUP_NIK_URL = @json(route('dashboard.profiles.lookup'));
     const REG_CONFIG_URL_BASE = @json(url('/dashboard/events'));
     const CSV_TPL_URL = @json(route('dashboard.athletes.template'));
+    let activeProfileDocs = {};
+    let activeProfileDocUrls = {};
 
     function fmtRp(n) {
         return 'Rp ' + (parseInt(n || 0, 10)).toLocaleString('id-ID');
@@ -1234,11 +1265,162 @@
             ).join('');
         }
 
-        // Toggle required docs visibility
-        const reqDocs = (meta.config && meta.config.required_docs) ? meta.config.required_docs : ['photo', 'akta', 'ktp', 'health', 'parent_consent'];
-        document.querySelectorAll('#addDocsGrid [data-doc]').forEach(function (box) {
-            const dk = box.getAttribute('data-doc');
-            box.style.display = reqDocs.includes(dk) ? '' : 'none';
+        // Render dynamic custom fields & custom docs for this event
+        renderAddCustomFields(meta.config || {});
+        renderAddDocs(meta.config || {});
+    }
+
+    function renderAddCustomFields(cfg) {
+        const sec = document.getElementById('addCustomFieldsSection');
+        const wrap = document.getElementById('addCustomFieldsWrap');
+        if (!sec || !wrap) return;
+        const fields = Array.isArray(cfg.custom_fields) ? cfg.custom_fields : [];
+        if (fields.length === 0) {
+            sec.style.display = 'none';
+            wrap.innerHTML = '';
+            return;
+        }
+        sec.style.display = '';
+        wrap.innerHTML = '';
+        const typeHints = {
+            digits: 'Angka saja',
+            alpha: 'Abjad saja',
+            alphanumeric: 'Angka & Abjad',
+            text: 'Teks bebas',
+            date: 'Tanggal',
+            select: 'Pilihan'
+        };
+        fields.forEach(function (cf) {
+            const col = document.createElement('div');
+            col.className = 'col-md-6';
+            const reqMark = cf.required ? ' <span class="text-danger">*</span>' : '';
+            const hint = typeHints[cf.input_type] || 'Teks';
+            let inputHtml = '';
+            const nm = 'custom_fields[' + cf.key + ']';
+            const reqAttr = cf.required ? ' required' : '';
+            if (cf.input_type === 'select') {
+                const opts = (cf.options || []).map(o => '<option value="' + o.replace(/"/g, '&quot;') + '">' + o + '</option>').join('');
+                inputHtml = '<select name="' + nm + '"' + reqAttr + ' class="form-select form-select-sm bg-dark text-white border-secondary"><option value="">— Pilih ' + cf.label + ' —</option>' + opts + '</select>';
+            } else if (cf.input_type === 'date') {
+                inputHtml = '<input type="date" name="' + nm + '"' + reqAttr + ' class="form-control form-control-sm bg-transparent text-reset border-secondary">';
+            } else {
+                const im = cf.input_type === 'digits' ? ' inputmode="numeric"' : '';
+                const ph = (cf.placeholder || ('Masukkan ' + cf.label)).replace(/"/g, '&quot;');
+                inputHtml = '<input type="text" name="' + nm + '"' + im + reqAttr + ' data-ctype="' + cf.input_type + '" class="form-control form-control-sm bg-transparent text-reset border-secondary dyn-cf-input" placeholder="' + ph + '">';
+            }
+            col.innerHTML = '<label class="small text-muted-custom d-flex justify-content-between"><span>' + cf.label + reqMark + '</span><span class="badge bg-dark border border-secondary text-info" style="font-size:0.62rem;">' + hint + '</span></label>' + inputHtml;
+            wrap.appendChild(col);
+        });
+        wrap.querySelectorAll('.dyn-cf-input').forEach(function (inp) {
+            inp.addEventListener('input', function () {
+                const t = this.dataset.ctype;
+                if (t === 'digits') this.value = this.value.replace(/[^0-9]/g, '');
+                else if (t === 'alpha') this.value = this.value.replace(/[^A-Za-z\s.'\-]/g, '');
+                else if (t === 'alphanumeric') this.value = this.value.replace(/[^A-Za-z0-9\s\-\/\.]/g, '');
+            });
+        });
+    }
+
+    function renderAddDocs(cfg) {
+        const grid = document.getElementById('addDocsGrid');
+        if (!grid) return;
+        const docs = Array.isArray(cfg.doc_requirements) ? cfg.doc_requirements : [];
+        grid.innerHTML = '';
+        docs.forEach(function (dr) {
+            const isPerm = dr.scope === 'permanent';
+            const hasArchived = isPerm && activeProfileDocs && activeProfileDocs[dr.key];
+            const archivedUrl = hasArchived ? (activeProfileDocUrls[dr.key] || '') : '';
+            const mustUploadNow = dr.required && !hasArchived;
+            const col = document.createElement('div');
+            col.className = 'col-md-6';
+            const scopeBadge = isPerm
+                ? '<span class="badge bg-info text-dark ms-1" style="font-size:0.6rem;">Permanen</span>'
+                : '<span class="badge bg-secondary ms-1" style="font-size:0.6rem;">Per Event</span>';
+            const reqBadge = dr.required
+                ? '<span class="badge bg-danger ms-1" style="font-size:0.6rem;">Wajib</span>'
+                : '';
+            const archivedNote = hasArchived
+                ? '<div class="small text-success fw-semibold mb-1" style="font-size:0.72rem;"><i class="fa-solid fa-circle-check me-1"></i>Sudah tersedia di Arsip NIK' + (archivedUrl ? ' · <a href="' + archivedUrl + '" target="_blank" class="text-info">Lihat File</a>' : '') + ' <span class="text-muted-custom fw-normal">(opsional ganti)</span></div>'
+                : '';
+            col.innerHTML =
+                '<div class="p-2 rounded-3 h-100" style="background:rgba(15,23,42,0.45);border:1px solid ' + (hasArchived ? 'rgba(34,197,94,0.45)' : 'rgba(255,255,255,0.1)') + ';">' +
+                '<label class="small text-light d-block mb-1">' + dr.label + scopeBadge + reqBadge + '</label>' +
+                archivedNote +
+                '<input type="file" name="doc_files[' + dr.key + ']" accept=".jpg,.jpeg,.png,.webp,.pdf"' + (mustUploadNow ? ' required' : '') + ' class="form-control form-control-sm bg-transparent text-reset border-secondary">' +
+                '</div>';
+            grid.appendChild(col);
+        });
+    }
+
+    function applyProfileToAddForm(p) {
+        if (!p) return;
+        const setVal = (id, v) => { const el = document.getElementById(id); if (el && v) el.value = v; };
+        setVal('addNik', p.nik);
+        setVal('addName', p.name);
+        setVal('addBirthDate', p.birth_date);
+        if (p.birth_date) {
+            const ageVal = calcAgeFromDob(p.birth_date);
+            if (ageVal) setVal('addAge', ageVal);
+        }
+        setVal('addGender', p.gender);
+        setVal('addSchool', p.school);
+        setVal('addContingent', p.default_contingent);
+
+        activeProfileDocs = p.permanent_docs || {};
+        activeProfileDocUrls = p.permanent_doc_urls || {};
+        const docCount = Object.keys(activeProfileDocs).length;
+        const banner = document.getElementById('nikFoundBanner');
+        if (banner) {
+            banner.style.display = '';
+            banner.innerHTML = '<i class="fa-solid fa-circle-check me-1"></i><strong>Arsip NIK ditemukan:</strong> ' + p.name + ' · <strong>' + docCount + ' dokumen permanen</strong> otomatis tertaut (tidak perlu upload ulang).';
+        }
+        if (addEv && EVENT_CONFIGS[addEv.value]) {
+            renderAddDocs(EVENT_CONFIGS[addEv.value].config || {});
+        }
+    }
+
+    const addNikInp = document.getElementById('addNik');
+    const btnLookupNik = document.getElementById('btnLookupNik');
+    const pickProfileSel = document.getElementById('pickSavedProfile');
+
+    function doLookupNik() {
+        if (!addNikInp) return;
+        const nik = addNikInp.value.replace(/[^0-9]/g, '');
+        addNikInp.value = nik;
+        if (nik.length < 6) {
+            activeProfileDocs = {}; activeProfileDocUrls = {};
+            const b = document.getElementById('nikFoundBanner');
+            if (b) b.style.display = 'none';
+            if (addEv && EVENT_CONFIGS[addEv.value]) renderAddDocs(EVENT_CONFIGS[addEv.value].config || {});
+            return;
+        }
+        fetch(LOOKUP_NIK_URL + '?nik=' + encodeURIComponent(nik), { headers: { 'Accept': 'application/json' } })
+            .then(r => r.json())
+            .then(res => {
+                if (res && res.found && res.profile) {
+                    applyProfileToAddForm(res.profile);
+                } else {
+                    activeProfileDocs = {}; activeProfileDocUrls = {};
+                    const b = document.getElementById('nikFoundBanner');
+                    if (b) b.style.display = 'none';
+                    if (addEv && EVENT_CONFIGS[addEv.value]) renderAddDocs(EVENT_CONFIGS[addEv.value].config || {});
+                }
+            }).catch(() => {});
+    }
+
+    if (addNikInp) {
+        addNikInp.addEventListener('input', function () {
+            this.value = this.value.replace(/[^0-9]/g, '');
+            if (this.value.length === 16) doLookupNik();
+        });
+        addNikInp.addEventListener('blur', doLookupNik);
+    }
+    if (btnLookupNik) btnLookupNik.addEventListener('click', doLookupNik);
+    if (pickProfileSel) {
+        pickProfileSel.addEventListener('change', function () {
+            const nik = this.value;
+            const found = MY_PROFILES.find(p => p.nik === nik);
+            if (found) applyProfileToAddForm(found);
         });
     }
 
@@ -1384,9 +1566,78 @@
             cWrap.appendChild(col);
         });
 
-        document.querySelectorAll('.cfg-doc-chk').forEach(function (chk) {
-            chk.checked = (cfgState.required_docs || []).includes(chk.value);
-        });
+        // Render Custom Doc Requirements Builder
+        const dWrap = document.getElementById('cfgDocsWrap');
+        if (dWrap) {
+            dWrap.innerHTML = '';
+            (cfgState.doc_requirements || []).forEach(function (dr, idx) {
+                const col = document.createElement('div');
+                col.className = 'col-md-6';
+                col.innerHTML =
+                    '<div class="p-2 px-3 rounded-3 d-flex flex-wrap align-items-center gap-2" style="background:rgba(15,23,42,0.55);border:1px solid rgba(255,255,255,0.12);">' +
+                    '<input type="text" class="form-control form-control-sm bg-transparent text-white border-secondary flex-grow-1 cfg-dr-label" style="min-width:140px;" value="' + (dr.label || '').replace(/"/g, '&quot;') + '" placeholder="Nama dokumen">' +
+                    '<select class="form-select form-select-sm bg-dark text-white border-secondary cfg-dr-scope" style="width:auto;">' +
+                    '<option value="permanent"' + (dr.scope === 'permanent' ? ' selected' : '') + '>Permanen (Lintas Event)</option>' +
+                    '<option value="per_event"' + (dr.scope !== 'permanent' ? ' selected' : '') + '>Khusus Per Event</option>' +
+                    '</select>' +
+                    '<label class="form-check form-check-inline small m-0"><input type="checkbox" class="form-check-input cfg-dr-req"' + (dr.required ? ' checked' : '') + '> Wajib</label>' +
+                    '<button type="button" class="btn btn-sm btn-outline-danger rounded-pill px-2 cfg-dr-del"><i class="fa-solid fa-trash"></i></button>' +
+                    '</div>';
+                col.querySelector('.cfg-dr-label').addEventListener('input', function () {
+                    cfgState.doc_requirements[idx].label = this.value;
+                    if (!dr._lockedKey) {
+                        cfgState.doc_requirements[idx].key = this.value.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') || ('doc_' + idx);
+                    }
+                });
+                col.querySelector('.cfg-dr-scope').addEventListener('change', function () { cfgState.doc_requirements[idx].scope = this.value; });
+                col.querySelector('.cfg-dr-req').addEventListener('change', function () { cfgState.doc_requirements[idx].required = this.checked; });
+                col.querySelector('.cfg-dr-del').addEventListener('click', function () { cfgState.doc_requirements.splice(idx, 1); renderConfigBuilder(); });
+                dWrap.appendChild(col);
+            });
+        }
+
+        // Render Custom Fields Builder
+        const cfWrap = document.getElementById('cfgCustomFieldsWrap');
+        if (cfWrap) {
+            cfWrap.innerHTML = '';
+            (cfgState.custom_fields || []).forEach(function (cf, idx) {
+                const col = document.createElement('div');
+                col.className = 'col-md-6';
+                col.innerHTML =
+                    '<div class="p-3 rounded-3" style="background:rgba(15,23,42,0.55);border:1px solid rgba(255,255,255,0.12);">' +
+                    '<div class="d-flex gap-2 align-items-center mb-2">' +
+                    '<input type="text" class="form-control form-control-sm bg-transparent text-white border-secondary fw-semibold cfg-cf-label" value="' + (cf.label || '').replace(/"/g, '&quot;') + '" placeholder="Nama Kolom (mis. NISN / Ukuran Kaos)">' +
+                    '<select class="form-select form-select-sm bg-dark text-white border-secondary cfg-cf-type" style="max-width:170px;">' +
+                    '<option value="digits"' + (cf.input_type === 'digits' ? ' selected' : '') + '>Angka Saja (0-9)</option>' +
+                    '<option value="alpha"' + (cf.input_type === 'alpha' ? ' selected' : '') + '>Abjad Saja (A-Z)</option>' +
+                    '<option value="alphanumeric"' + (cf.input_type === 'alphanumeric' ? ' selected' : '') + '>Angka &amp; Abjad</option>' +
+                    '<option value="text"' + (cf.input_type === 'text' ? ' selected' : '') + '>Teks Bebas</option>' +
+                    '<option value="date"' + (cf.input_type === 'date' ? ' selected' : '') + '>Tanggal</option>' +
+                    '<option value="select"' + (cf.input_type === 'select' ? ' selected' : '') + '>Dropdown Pilihan</option>' +
+                    '</select>' +
+                    '<button type="button" class="btn btn-sm btn-outline-danger rounded-pill px-2 cfg-cf-del"><i class="fa-solid fa-trash"></i></button>' +
+                    '</div>' +
+                    '<div class="d-flex gap-2 align-items-center">' +
+                    '<input type="text" class="form-control form-control-sm bg-transparent text-white border-secondary cfg-cf-opts" style="display:' + (cf.input_type === 'select' ? '' : 'none') + ';" value="' + (cf.options || []).join(', ').replace(/"/g, '&quot;') + '" placeholder="Opsi dropdown dipisah koma (mis. S, M, L, XL)">' +
+                    '<label class="form-check form-check-inline small m-0 text-nowrap"><input type="checkbox" class="form-check-input cfg-cf-req"' + (cf.required ? ' checked' : '') + '> Wajib diisi</label>' +
+                    '</div>' +
+                    '</div>';
+                col.querySelector('.cfg-cf-label').addEventListener('input', function () {
+                    cfgState.custom_fields[idx].label = this.value;
+                    cfgState.custom_fields[idx].key = this.value.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') || ('field_' + idx);
+                });
+                col.querySelector('.cfg-cf-type').addEventListener('change', function () {
+                    cfgState.custom_fields[idx].input_type = this.value;
+                    col.querySelector('.cfg-cf-opts').style.display = this.value === 'select' ? '' : 'none';
+                });
+                col.querySelector('.cfg-cf-opts').addEventListener('input', function () {
+                    cfgState.custom_fields[idx].options = this.value.split(',').map(s => s.trim()).filter(Boolean);
+                });
+                col.querySelector('.cfg-cf-req').addEventListener('change', function () { cfgState.custom_fields[idx].required = this.checked; });
+                col.querySelector('.cfg-cf-del').addEventListener('click', function () { cfgState.custom_fields.splice(idx, 1); renderConfigBuilder(); });
+                cfWrap.appendChild(col);
+            });
+        }
     }
 
     function loadEventConfigToBuilder(slug) {
@@ -1394,6 +1645,9 @@
         if (!meta || !cfgForm) return;
         cfgForm.action = REG_CONFIG_URL_BASE + '/' + meta.id + '/reg-config';
         cfgState = JSON.parse(JSON.stringify(meta.config));
+        if (!Array.isArray(cfgState.doc_requirements)) cfgState.doc_requirements = [];
+        if (!Array.isArray(cfgState.custom_fields)) cfgState.custom_fields = [];
+        cfgState.doc_requirements.forEach(d => { d._lockedKey = true; });
         renderConfigBuilder();
     }
 
@@ -1422,13 +1676,23 @@
             });
         }
 
-        document.querySelectorAll('.cfg-doc-chk').forEach(function (chk) {
-            chk.addEventListener('change', function () {
-                const set = new Set(cfgState.required_docs || []);
-                if (this.checked) set.add(this.value); else set.delete(this.value);
-                cfgState.required_docs = Array.from(set);
+        const btnAddDoc = document.getElementById('btnAddDocReq');
+        if (btnAddDoc) {
+            btnAddDoc.addEventListener('click', function () {
+                if (!Array.isArray(cfgState.doc_requirements)) cfgState.doc_requirements = [];
+                cfgState.doc_requirements.push({ key: 'dokumen_baru_' + Date.now(), label: 'Dokumen Baru', required: false, scope: 'per_event' });
+                renderConfigBuilder();
             });
-        });
+        }
+
+        const btnAddCf = document.getElementById('btnAddCustomField');
+        if (btnAddCf) {
+            btnAddCf.addEventListener('click', function () {
+                if (!Array.isArray(cfgState.custom_fields)) cfgState.custom_fields = [];
+                cfgState.custom_fields.push({ key: 'kolom_' + Date.now(), label: 'Kolom Baru', input_type: 'digits', required: false, options: [], placeholder: '' });
+                renderConfigBuilder();
+            });
+        }
 
         // Presets
         const pIpsi = document.getElementById('btnPresetIpsi');
