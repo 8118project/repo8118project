@@ -78,7 +78,7 @@
                                     @endif
                                     @if (count($scheduleFiles) > 0)
                                         <button type="button" onclick="document.querySelector('[data-bs-target=\'#up-jadwal\']')?.click(); document.getElementById('up-jadwal')?.scrollIntoView({behavior:'smooth'});" class="btn btn-sm btn-outline-info rounded-pill px-3 fw-semibold">
-                                            <i class="fa-solid fa-calendar-days me-1"></i>Jadwal Pertandingan ({{ count($scheduleFiles) }} File)
+                                            <i class="fa-solid {{ $isFinished ? 'fa-scoreboard' : 'fa-calendar-days' }} me-1"></i>{{ $isFinished ? 'Hasil Skor & Jadwal' : 'Jadwal Pertandingan' }} ({{ $isFinished && $matches->count() > 0 ? $matches->count() . ' Partai' : count($scheduleFiles) . ' File' }})
                                         </button>
                                     @endif
                                     @if (count($medalFiles) > 0)
@@ -130,7 +130,7 @@
                 <li class="nav-item"><button class="nav-link rounded-3 px-3 text-nowrap" data-bs-toggle="pill" data-bs-target="#up-kelas" type="button"><i class="fa-solid fa-layer-group me-1"></i>3. Kelas &amp; Kategori ({{ count($categories) }})</button></li>
             @endif
             @if ($hasJadwalTab)
-                <li class="nav-item"><button class="nav-link rounded-3 px-3 text-nowrap" data-bs-toggle="pill" data-bs-target="#up-jadwal" type="button"><i class="fa-solid fa-calendar-days me-1"></i>4. Jadwal Pertandingan @if ($matches->count() > 0)({{ $matches->count() }})@elseif (count($scheduleFiles) > 0)({{ count($scheduleFiles) }} File)@endif</button></li>
+                <li class="nav-item"><button class="nav-link rounded-3 px-3 text-nowrap" data-bs-toggle="pill" data-bs-target="#up-jadwal" type="button"><i class="fa-solid {{ $isFinished ? 'fa-list-ol' : 'fa-calendar-days' }} me-1"></i>{{ $isFinished ? '4. Hasil Skor & Jadwal' : '4. Jadwal Pertandingan' }} @if ($matches->count() > 0)({{ $matches->count() }})@elseif (count($scheduleFiles) > 0)({{ count($scheduleFiles) }} File)@endif</button></li>
             @endif
             @if (!empty($proposal))
                 <li class="nav-item"><button class="nav-link rounded-3 px-3 text-nowrap" data-bs-toggle="pill" data-bs-target="#up-proposal" type="button"><i class="fa-solid fa-file-contract me-1"></i>Proposal &amp; Info Panitia</button></li>
@@ -648,10 +648,10 @@
                     <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
                         <div class="d-flex flex-wrap align-items-center gap-2">
                             <button type="button" class="btn btn-crimson rounded-pill px-4 fw-semibold up-sched-tab" data-target="sched-tanding">
-                                <i class="fa-solid fa-fist-raised me-1"></i> Jadwal Tanding ({{ number_format($tandingTotal ?? 0) }})
+                                <i class="fa-solid fa-fist-raised me-1"></i> {{ $isFinished ? 'Hasil Skor Tanding' : 'Jadwal Tanding' }} ({{ number_format($tandingTotal ?? 0) }})
                             </button>
                             <button type="button" class="btn btn-outline-warning rounded-pill px-4 fw-semibold up-sched-tab" data-target="sched-jurus">
-                                <i class="fa-solid fa-yin-yang me-1"></i> Jadwal Jurus / Seni ({{ number_format($jurusTotal ?? 0) }})
+                                <i class="fa-solid fa-yin-yang me-1"></i> {{ $isFinished ? 'Hasil Skor Jurus / Seni' : 'Jadwal Jurus / Seni' }} ({{ number_format($jurusTotal ?? 0) }})
                             </button>
                         </div>
                         <div class="d-flex flex-wrap align-items-center gap-2">
@@ -691,7 +691,12 @@
                                                 @php $partaiInt = (int)ltrim((string)$m->match_number, '0') ?: (int)$m->match_number; @endphp
                                                 <tr class="up-match-row" data-text="{{ strtolower($partaiInt . ' ' . $m->match_number . ' ' . $m->class_name . ' ' . $m->stage . ' ' . $m->blue_name . ' ' . $m->blue_contingent . ' ' . $m->red_name . ' ' . $m->red_contingent) }}">
                                                     <td class="text-center font-mono fw-bold text-gold">{{ $partaiInt }}</td>
-                                                    <td class="text-center small font-mono">{{ $m->stage }}</td>
+                                                    <td class="text-center small font-mono">
+                                                        <div>{{ $m->stage }}</div>
+                                                        @if ($m->status === 'finished' && !empty($m->timer_display))
+                                                            <div class="text-muted-custom" style="font-size:0.68rem;">{{ $m->timer_display }}</div>
+                                                        @endif
+                                                    </td>
                                                     <td class="text-center">
                                                         <div class="fw-bold text-info">
                                                             {{ $m->blue_name }}
