@@ -27,6 +27,8 @@ Route::get('/media/file/{id}/{filename?}', [EventMediaController::class, 'show']
 // Portal Terpadu (Super Admin, Admin 1 Event, Official Kontingen)
 Route::get('/login', [PortalController::class, 'showLogin'])->name('login');
 Route::post('/login', [PortalController::class, 'login'])->name('login.post');
+Route::get('/auth/google', [PortalController::class, 'redirectToGoogle'])->name('auth.google');
+Route::get('/auth/google/callback', [PortalController::class, 'handleGoogleCallback'])->name('auth.google.callback');
 Route::get('/register', [PortalController::class, 'showRegister'])->name('register');
 Route::post('/register', [PortalController::class, 'register'])->name('register.post');
 Route::get('/lupa-kata-sandi', [PortalController::class, 'showForgotPassword'])->name('password.request');

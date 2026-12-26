@@ -25,14 +25,26 @@ class PortalController extends Controller
         return view('auth.login');
     }
 
+    private function normalizePhone(string $raw): string
+    {
+        $digits = preg_replace('/[^0-9]/', '', trim($raw));
+        if (str_starts_with($digits, '62')) {
+            $digits = '0' . substr($digits, 2);
+        }
+        return $digits;
+    }
+
     public function login(Request $request)
     {
         $credentials = $request->validate([
-            'email' => 'required|email',
+            'email' => 'required|string|max:140',
             'password' => 'required|string',
+        ], [
+            'email.required' => 'Masukkan Email atau Nomor HP / WhatsApp Anda.',
         ]);
 
-        $throttleKey = 'login:' . strtolower(trim($credentials['email'])) . '|' . $request->ip();
+        $loginInput = trim($credentials['email']);
+        $throttleKey = 'login:' . strtolower($loginInput) . '|' . $request->ip();
         if (RateLimiter::tooManyAttempts($throttleKey, 5)) {
             $seconds = RateLimiter::availableIn($throttleKey);
             return back()
@@ -40,16 +52,131 @@ class PortalController extends Controller
                 ->withInput($request->only('email'));
         }
 
-        if (Auth::attempt($credentials, true)) {
+        $remember = $request->boolean('remember', true);
+        $user = null;
+
+        if (str_contains($loginInput, '@')) {
+            $user = User::whereRaw('LOWER(email) = ?', [strtolower($loginInput)])->first();
+        } else {
+            $norm = $this->normalizePhone($loginInput);
+            if (strlen($norm) >= 8) {
+                $alt62 = str_starts_with($norm, '0') ? ('62' . substr($norm, 1)) : $norm;
+                $candidates = User::whereNotNull('phone')->get();
+                foreach ($candidates as $cand) {
+                    $cNorm = $this->normalizePhone((string) $cand->phone);
+                    if ($cNorm !== '' && ($cNorm === $norm || $cNorm === $alt62)) {
+                        $user = $cand;
+                        break;
+                    }
+                }
+            }
+        }
+
+        if ($user && Hash::check($credentials['password'], $user->password)) {
             RateLimiter::clear($throttleKey);
+            Auth::login($user, $remember);
             $request->session()->regenerate();
-            $this->syncSessionUser(Auth::user());
-            return redirect()->route('dashboard')->with('toast', 'Selamat datang, ' . Auth::user()->name . '!');
+            $this->syncSessionUser($user);
+            return redirect()->route('dashboard')->with('toast', 'Selamat datang, ' . $user->name . '!');
         }
 
         RateLimiter::hit($throttleKey, 60);
 
-        return back()->withErrors(['email' => 'Email atau kata sandi tidak sesuai.'])->withInput($request->only('email'));
+        return back()->withErrors(['email' => 'Email / No. HP atau kata sandi tidak sesuai.'])->withInput($request->only('email'));
+    }
+
+    public function redirectToGoogle(Request $request)
+    {
+        $clientId = trim((string) config('services.google.client_id'));
+        $clientSecret = trim((string) config('services.google.client_secret'));
+        if ($clientId === '' || $clientSecret === '') {
+            return redirect()->route('login')->withErrors([
+                'email' => 'Login dengan Google (Gmail) belum diaktifkan oleh admin (GOOGLE_CLIENT_ID belum dikonfigurasi di server).',
+            ]);
+        }
+
+        $redirectUri = trim((string) config('services.google.redirect')) ?: route('auth.google.callback');
+        $state = Str::random(40);
+        $request->session()->put('google_oauth_state', $state);
+
+        $query = http_build_query([
+            'client_id' => $clientId,
+            'redirect_uri' => $redirectUri,
+            'response_type' => 'code',
+            'scope' => 'openid email profile',
+            'state' => $state,
+            'prompt' => 'select_account',
+        ]);
+
+        return redirect()->away('https://accounts.google.com/o/oauth2/v2/auth?' . $query);
+    }
+
+    public function handleGoogleCallback(Request $request)
+    {
+        $expectedState = (string) $request->session()->pull('google_oauth_state', '');
+        $givenState = (string) $request->query('state', '');
+        $code = (string) $request->query('code', '');
+
+        if ($code === '' || $expectedState === '' || !hash_equals($expectedState, $givenState)) {
+            return redirect()->route('login')->withErrors(['email' => 'Sesi login Google tidak valid atau dibatalkan. Silakan coba lagi.']);
+        }
+
+        $clientId = trim((string) config('services.google.client_id'));
+        $clientSecret = trim((string) config('services.google.client_secret'));
+        $redirectUri = trim((string) config('services.google.redirect')) ?: route('auth.google.callback');
+
+        try {
+            $tokenRes = \Illuminate\Support\Facades\Http::asForm()->timeout(12)->post('https://oauth2.googleapis.com/token', [
+                'client_id' => $clientId,
+                'client_secret' => $clientSecret,
+                'redirect_uri' => $redirectUri,
+                'grant_type' => 'authorization_code',
+                'code' => $code,
+            ]);
+
+            if (!$tokenRes->ok() || empty($tokenRes->json('access_token'))) {
+                return redirect()->route('login')->withErrors(['email' => 'Gagal memverifikasi akun Google. Silakan coba lagi.']);
+            }
+
+            $userRes = \Illuminate\Support\Facades\Http::withToken($tokenRes->json('access_token'))
+                ->timeout(12)
+                ->get('https://www.googleapis.com/oauth2/v3/userinfo');
+
+            if (!$userRes->ok() || empty($userRes->json('email'))) {
+                return redirect()->route('login')->withErrors(['email' => 'Gagal mengambil data email dari Google.']);
+            }
+
+            $gEmail = strtolower(trim((string) $userRes->json('email')));
+            $gName = trim((string) ($userRes->json('name') ?: explode('@', $gEmail)[0]));
+
+            $user = User::whereRaw('LOWER(email) = ?', [$gEmail])->first();
+            $isNew = false;
+
+            if (!$user) {
+                $user = User::create([
+                    'name' => $gName,
+                    'email' => $gEmail,
+                    'password' => Hash::make(Str::random(24)),
+                    'role' => 'official',
+                    'contingent' => 'KONTINGEN ' . strtoupper($gName),
+                    'phone' => null,
+                ]);
+                $isNew = true;
+            }
+
+            Auth::login($user, true);
+            $request->session()->regenerate();
+            $this->syncSessionUser($user);
+
+            $toast = $isNew
+                ? 'Akun Official berhasil dibuat via Google! Silakan lengkapi Nama Kontingen & No. WhatsApp di menu Edit Profil.'
+                : 'Selamat datang kembali, ' . $user->name . '!';
+
+            return redirect()->route('dashboard')->with('toast', $toast);
+        } catch (Throwable $e) {
+            report($e);
+            return redirect()->route('login')->withErrors(['email' => 'Terjadi kendala koneksi saat masuk dengan Google. Silakan coba lagi.']);
+        }
     }
 
     public function showRegister()
