@@ -113,6 +113,7 @@
                     <a href="{{ route('dashboard.export.csv', $exportParams) }}" class="btn btn-outline-light-custom btn-sm rounded-pill px-3"><i class="fa-solid fa-file-csv me-1"></i>Export CSV</a>
                 @endif
                 <a href="{{ route('kejuaraan') }}" class="btn btn-outline-light-custom btn-sm rounded-pill px-3">Direktori Event</a>
+                <button type="button" class="btn btn-outline-info btn-sm rounded-pill px-3" data-bs-toggle="modal" data-bs-target="#modalChangeOwnPass"><i class="fa-solid fa-key me-1"></i>Ganti Sandi</button>
                 <a href="{{ route('logout') }}" class="btn btn-outline-danger btn-sm rounded-pill px-3"><i class="fa-solid fa-right-from-bracket me-1"></i>Keluar</a>
             </div>
         </div>
@@ -1014,6 +1015,37 @@
 @endsection
 
 @push('modals')
+<!-- Modal Ganti Kata Sandi Sendiri (Official, Admin Event, Super Admin) -->
+<div class="modal fade" id="modalChangeOwnPass" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <form method="post" action="{{ route('dashboard.password.update') }}" class="modal-content bg-dark text-white border border-secondary">
+            @csrf @method('PATCH')
+            <div class="modal-header border-secondary border-opacity-50">
+                <h5 class="modal-title font-combat fs-4"><i class="fa-solid fa-key text-info me-2"></i>GANTI KATA SANDI SAYA</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button>
+            </div>
+            <div class="modal-body d-grid gap-3">
+                <div>
+                    <label class="form-label small font-mono text-muted-custom">KATA SANDI SAAT INI</label>
+                    <input type="password" name="current_password" required class="form-control bg-transparent text-white border-secondary" placeholder="Masukkan kata sandi lama">
+                </div>
+                <div>
+                    <label class="form-label small font-mono text-muted-custom">KATA SANDI BARU (MIN. 8 KARAKTER)</label>
+                    <input type="password" name="new_password" required minlength="8" class="form-control bg-transparent text-white border-secondary" placeholder="Minimal 8 karakter">
+                </div>
+                <div>
+                    <label class="form-label small font-mono text-muted-custom">KONFIRMASI KATA SANDI BARU</label>
+                    <input type="password" name="new_password_confirmation" required minlength="8" class="form-control bg-transparent text-white border-secondary" placeholder="Ulangi kata sandi baru">
+                </div>
+            </div>
+            <div class="modal-footer border-secondary border-opacity-50">
+                <button type="button" class="btn btn-outline-light btn-sm rounded-3" data-bs-dismiss="modal">Batal</button>
+                <button type="submit" class="btn btn-crimson btn-sm fw-bold rounded-3 px-4"><i class="fa-solid fa-floppy-disk me-1"></i>Simpan Sandi Baru</button>
+            </div>
+        </form>
+    </div>
+</div>
+
 <!-- Modal Edit Atlet (Official & Super Admin) -->
 @if ($isOfficial || $isSuper)
 <div class="modal fade" id="modalEditAthlete" tabindex="-1" aria-hidden="true">

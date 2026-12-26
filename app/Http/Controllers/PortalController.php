@@ -204,6 +204,33 @@ class PortalController extends Controller
         return redirect()->route('login')->with('toast', 'Anda telah keluar dari Portal 818.');
     }
 
+    public function changeOwnPassword(Request $request)
+    {
+        if (!Auth::check()) {
+            return redirect()->route('login');
+        }
+
+        /** @var User $user */
+        $user = Auth::user();
+
+        $data = $request->validate([
+            'current_password' => 'required|string',
+            'new_password' => 'required|string|min:8|max:60|confirmed',
+        ], [
+            'current_password.required' => 'Kata sandi saat ini wajib diisi.',
+            'new_password.min' => 'Kata sandi baru minimal 8 karakter.',
+            'new_password.confirmed' => 'Konfirmasi kata sandi baru tidak cocok.',
+        ]);
+
+        if (!Hash::check($data['current_password'], $user->password)) {
+            return back()->withErrors(['current_password' => 'Kata sandi saat ini tidak sesuai.']);
+        }
+
+        $user->update(['password' => Hash::make($data['new_password'])]);
+
+        return redirect()->route('dashboard')->with('toast', 'Kata sandi akun Anda berhasil diperbarui!');
+    }
+
     public function dashboard(Request $request)
     {
         if (!Auth::check()) {
