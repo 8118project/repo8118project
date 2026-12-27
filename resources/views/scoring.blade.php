@@ -11,7 +11,7 @@
             </div>
             <div class="d-flex flex-wrap flex-sm-nowrap align-items-center gap-2 scoring-toolbar">
                 <label for="arenaSelect" class="visually-hidden">Pilih Arena</label>
-                <select id="arenaSelect" class="form-select form-select-sm rounded-3 px-3 flex-grow-1 flex-sm-grow-0" style="min-width:0; max-width:100%;">
+                <select id="arenaSelect" class="form-select form-select-sm rounded-3 ps-3 pe-5 flex-grow-1 flex-sm-grow-0" style="width:auto; min-width:0; max-width:100%;">
                     <option value="ARENA A · PARTAI 024">ARENA A · PARTAI 024 (Final Remaja E Putra)</option>
                     <option value="ARENA B · PARTAI 019">ARENA B · PARTAI 019 (Semifinal Dewasa C Putra)</option>
                 </select>
@@ -19,14 +19,14 @@
             </div>
         </div>
 
-        <ul class="nav nav-pills gap-2 mb-3 mb-md-4 flex-nowrap overflow-auto pb-2 scoring-tabs-bar" id="scoringTabs" role="tablist">
-            <li class="nav-item"><button class="nav-link active rounded-pill fw-bold px-3 text-nowrap small" data-bs-toggle="pill" data-bs-target="#tab-display-tanding" type="button"><i class="fa-solid fa-tv me-1"></i>1. Display Tanding</button></li>
-            <li class="nav-item"><button class="nav-link rounded-pill fw-bold px-3 text-nowrap small" data-bs-toggle="pill" data-bs-target="#tab-juri-tanding" type="button"><i class="fa-solid fa-tablet-screen-button me-1"></i>2. Penilaian Juri</button></li>
-            <li class="nav-item"><button class="nav-link rounded-pill fw-bold px-3 text-nowrap small" data-bs-toggle="pill" data-bs-target="#tab-kp-dewan" type="button"><i class="fa-solid fa-gavel me-1"></i>3. Penilaian KP / Dewan</button></li>
-            <li class="nav-item"><button class="nav-link rounded-pill fw-bold px-3 text-nowrap small" data-bs-toggle="pill" data-bs-target="#tab-var" type="button" id="varTabBtn"><i class="fa-solid fa-video me-1"></i>4. VAR 4-Kamera</button></li>
-            <li class="nav-item"><button class="nav-link rounded-pill fw-bold px-3 text-nowrap small" data-bs-toggle="pill" data-bs-target="#tab-seni-juri" type="button"><i class="fa-solid fa-hand-sparkles me-1"></i>5. Juri &amp; KP Seni</button></li>
-            <li class="nav-item"><button class="nav-link rounded-pill fw-bold px-3 text-nowrap small" data-bs-toggle="pill" data-bs-target="#tab-display-seni" type="button"><i class="fa-solid fa-star me-1"></i>6. Display Seni</button></li>
-            <li class="nav-item"><button class="nav-link rounded-pill fw-bold px-3 text-nowrap small" data-bs-toggle="pill" data-bs-target="#tab-rekap" type="button"><i class="fa-solid fa-medal me-1"></i>7. Bagan &amp; Rekapan</button></li>
+        <ul class="nav nav-pills gap-2 mb-3 mb-md-4 flex-wrap scoring-tabs-bar" id="scoringTabs" role="tablist">
+            <li class="nav-item"><button class="nav-link active rounded-pill fw-bold text-nowrap small" data-bs-toggle="pill" data-bs-target="#tab-display-tanding" type="button"><i class="fa-solid fa-tv me-1"></i>1. Display Tanding</button></li>
+            <li class="nav-item"><button class="nav-link rounded-pill fw-bold text-nowrap small" data-bs-toggle="pill" data-bs-target="#tab-juri-tanding" type="button"><i class="fa-solid fa-tablet-screen-button me-1"></i>2. Penilaian Juri</button></li>
+            <li class="nav-item"><button class="nav-link rounded-pill fw-bold text-nowrap small" data-bs-toggle="pill" data-bs-target="#tab-kp-dewan" type="button"><i class="fa-solid fa-gavel me-1"></i>3. Penilaian KP / Dewan</button></li>
+            <li class="nav-item"><button class="nav-link rounded-pill fw-bold text-nowrap small" data-bs-toggle="pill" data-bs-target="#tab-var" type="button" id="varTabBtn"><i class="fa-solid fa-video me-1"></i>4. VAR 4-Kamera</button></li>
+            <li class="nav-item"><button class="nav-link rounded-pill fw-bold text-nowrap small" data-bs-toggle="pill" data-bs-target="#tab-seni-juri" type="button"><i class="fa-solid fa-hand-sparkles me-1"></i>5. Juri &amp; KP Seni</button></li>
+            <li class="nav-item"><button class="nav-link rounded-pill fw-bold text-nowrap small" data-bs-toggle="pill" data-bs-target="#tab-display-seni" type="button"><i class="fa-solid fa-star me-1"></i>6. Display Seni</button></li>
+            <li class="nav-item"><button class="nav-link rounded-pill fw-bold text-nowrap small" data-bs-toggle="pill" data-bs-target="#tab-rekap" type="button"><i class="fa-solid fa-medal me-1"></i>7. Bagan &amp; Rekapan</button></li>
         </ul>
 
         <div class="tab-content">

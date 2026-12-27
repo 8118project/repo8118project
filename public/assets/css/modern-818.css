@@ -1551,9 +1551,22 @@ main#mainContent,
 .p818-hex-num { font-size: 1.6rem; font-weight: 800; line-height: 1; }
 .p818-timer-txt { font-size: 1.9rem; }
 .p818-indicators-col { display: flex; flex-direction: column; justify-content: space-between; gap: 4px; }
-.scoring-tabs-bar { -webkit-overflow-scrolling: touch; scrollbar-width: none; scroll-snap-type: x proximity; }
-.scoring-tabs-bar::-webkit-scrollbar { display: none; }
-.scoring-tabs-bar .nav-item { scroll-snap-align: start; }
+.scoring-tabs-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem !important;
+}
+.scoring-tabs-bar .nav-link {
+    padding: 0.48rem 0.78rem;
+    font-size: 0.8rem;
+    line-height: 1.25;
+}
+@media (max-width: 767.98px) {
+    .scoring-tabs-bar .nav-link {
+        padding: 0.42rem 0.65rem;
+        font-size: 0.76rem;
+    }
+}
 
 @media (max-width: 767.98px) {
     .p818-center-logo { height: 30px; }
