@@ -67,6 +67,8 @@
 
 @php
     $user = session('user_818');
+    $isAdminSession = is_array($user) && in_array($user['role'] ?? '', ['super_admin', 'event_admin'], true);
+    $dashboardHomeUrl = $isAdminSession ? route('dashboard.events') : route('dashboard');
     $waUrl = 'https://wa.me/' . config('silat.wa') . '?text=' . rawurlencode('Halo 818project, saya ingin konsultasi mengenai layanan Pencak Silat Digital Scoring & VAR.');
 @endphp
 
@@ -101,8 +103,8 @@
                 <i class="fa-solid fa-moon theme-icon-moon" aria-hidden="true"></i>
             </button>
             @if ($user)
-                <a href="{{ route('dashboard') }}" class="btn btn-crimson btn-sm rounded-3 px-3 py-2 d-none d-sm-inline-flex align-items-center gap-2">
-                    <i class="fa-solid fa-gauge-high" aria-hidden="true"></i><span>Dashboard</span>
+                <a href="{{ $dashboardHomeUrl }}" class="btn btn-crimson btn-sm rounded-3 px-3 py-2 d-none d-sm-inline-flex align-items-center gap-2">
+                    <i class="fa-solid {{ $isAdminSession ? 'fa-calendar-days' : 'fa-gauge-high' }}" aria-hidden="true"></i><span>{{ $isAdminSession ? 'Kelola Event' : 'Dashboard' }}</span>
                 </a>
             @else
                 <a href="{{ route('login') }}" class="btn btn-outline-light-custom btn-sm rounded-3 px-3 py-2 d-none d-md-inline-flex align-items-center gap-2">
@@ -175,8 +177,8 @@
             </a>
         </nav>
         <div class="pt-2 mt-2 border-top border-secondary border-opacity-25 d-grid gap-2">
-            <a href="{{ $user ? route('dashboard') : route('login') }}" class="btn btn-crimson fw-bold rounded-3 py-2 small">
-                <i class="fa-solid {{ $user ? 'fa-gauge-high' : 'fa-right-to-bracket' }} me-2"></i>{{ $user ? 'Dashboard Kontingen' : 'Masuk Portal Kontingen' }}
+            <a href="{{ $user ? $dashboardHomeUrl : route('login') }}" class="btn btn-crimson fw-bold rounded-3 py-2 small">
+                <i class="fa-solid {{ $user ? ($isAdminSession ? 'fa-calendar-days' : 'fa-gauge-high') : 'fa-right-to-bracket' }} me-2"></i>{{ $user ? ($isAdminSession ? 'Kelola Event' : 'Dashboard Kontingen') : 'Masuk Portal Kontingen' }}
             </a>
             <a href="{{ $waUrl }}" target="_blank" rel="noopener" class="btn btn-outline-light-custom fw-semibold rounded-3 py-2 small">
                 <i class="fa-brands fa-whatsapp text-success me-2"></i>Konsultasi Event via WhatsApp

@@ -12,8 +12,8 @@
         <!-- Header -->
         <div class="bento-card p-4 mb-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
             <div>
-                <a href="{{ route('dashboard') }}" class="small font-mono text-muted-custom text-decoration-none d-inline-block mb-1">
-                    <i class="fa-solid fa-arrow-left me-1" aria-hidden="true"></i>Kembali ke Dashboard
+                <a href="{{ route('dashboard.events') }}" class="small font-mono text-muted-custom text-decoration-none d-inline-block mb-1">
+                    <i class="fa-solid fa-arrow-left me-1" aria-hidden="true"></i>Kembali ke Kelola Event
                 </a>
                 <h1 class="font-combat fs-1 mb-0" style="color: var(--text-primary); line-height: 1.04;">
                     UPLOAD EVENT &amp; REKAPAN INSTAN

@@ -17,10 +17,17 @@ use Throwable;
 
 class PortalController extends Controller
 {
+    private function homeRouteFor(User $user): string
+    {
+        return ($user->isSuperAdmin() || $user->isEventAdmin())
+            ? 'dashboard.events'
+            : 'dashboard';
+    }
+
     public function showLogin()
     {
         if (Auth::check()) {
-            return redirect()->route('dashboard');
+            return redirect()->route($this->homeRouteFor(Auth::user()));
         }
         return view('auth.login');
     }
@@ -77,7 +84,7 @@ class PortalController extends Controller
             Auth::login($user, $remember);
             $request->session()->regenerate();
             $this->syncSessionUser($user);
-            return redirect()->route('dashboard')->with('toast', 'Selamat datang, ' . $user->name . '!');
+            return redirect()->route($this->homeRouteFor($user))->with('toast', 'Selamat datang, ' . $user->name . '!');
         }
 
         RateLimiter::hit($throttleKey, 60);
@@ -172,7 +179,7 @@ class PortalController extends Controller
                 ? 'Akun Official berhasil dibuat via Google! Silakan lengkapi Nama Kontingen & No. WhatsApp di menu Edit Profil.'
                 : 'Selamat datang kembali, ' . $user->name . '!';
 
-            return redirect()->route('dashboard')->with('toast', $toast);
+            return redirect()->route($this->homeRouteFor($user))->with('toast', $toast);
         } catch (Throwable $e) {
             report($e);
             return redirect()->route('login')->withErrors(['email' => 'Terjadi kendala koneksi saat masuk dengan Google. Silakan coba lagi.']);
@@ -182,7 +189,7 @@ class PortalController extends Controller
     public function showRegister()
     {
         if (Auth::check()) {
-            return redirect()->route('dashboard');
+            return redirect()->route($this->homeRouteFor(Auth::user()));
         }
         return view('auth.register');
     }
@@ -226,7 +233,7 @@ class PortalController extends Controller
     public function showForgotPassword()
     {
         if (Auth::check()) {
-            return redirect()->route('dashboard');
+            return redirect()->route($this->homeRouteFor(Auth::user()));
         }
         return view('auth.forgot-password');
     }
@@ -384,7 +391,8 @@ class PortalController extends Controller
             ? 'Data profil & kata sandi Anda berhasil diperbarui!'
             : 'Data profil akun Anda berhasil diperbarui!';
 
-        return redirect()->route('dashboard')->with('toast', $msg);
+        $redirectTo = $request->input('redirect_to') === 'events' ? 'dashboard.events' : 'dashboard';
+        return redirect()->route($redirectTo)->with('toast', $msg);
     }
 
     public function changeOwnPassword(Request $request)
@@ -414,6 +422,81 @@ class PortalController extends Controller
         return redirect()->route('dashboard')->with('toast', 'Kata sandi akun Anda berhasil diperbarui!');
     }
 
+    public function events(Request $request)
+    {
+        if (!Auth::check()) {
+            return redirect()->route('login');
+        }
+
+        /** @var User $user */
+        $user = Auth::user();
+        $this->syncSessionUser($user);
+
+        if ($user->isOfficial()) {
+            return redirect()->route('dashboard');
+        }
+
+        $statusFilter = trim((string) $request->query('status', 'all'));
+        if (!in_array($statusFilter, ['all', 'live', 'open', 'upcoming', 'finished'], true)) {
+            $statusFilter = 'all';
+        }
+        $q = trim((string) $request->query('q', ''));
+
+        $allEvents = Event::orderByDesc('id')->get();
+
+        // Single grouped query for per-event registration stats
+        $regStats = Registration::query()
+            ->selectRaw("event_slug, COUNT(*) as total, SUM(CASE WHEN status = 'Terverifikasi' THEN 1 ELSE 0 END) as verified, SUM(CASE WHEN status = 'Menunggu Verifikasi' THEN 1 ELSE 0 END) as pending, COUNT(DISTINCT contingent) as contingents")
+            ->groupBy('event_slug')
+            ->get()
+            ->keyBy('event_slug');
+
+        $filteredEvents = $allEvents;
+        if ($q !== '') {
+            $needle = mb_strtolower($q);
+            $filteredEvents = $filteredEvents->filter(function (Event $e) use ($needle) {
+                $hay = mb_strtolower(implode(' ', [
+                    (string) $e->title,
+                    (string) $e->city,
+                    (string) $e->venue,
+                    (string) $e->organizer,
+                    (string) $e->level,
+                    (string) $e->date_display,
+                ]));
+                return str_contains($hay, $needle);
+            })->values();
+        }
+
+        $liveEvents = $filteredEvents->where('status', 'live')->values();
+        $openEvents = $filteredEvents->where('status', 'open')->values();
+        $upcomingEvents = $filteredEvents->where('status', 'upcoming')->values();
+        $finishedEvents = $filteredEvents->where('status', 'finished')->values();
+
+        $assignedEvent = $user->isEventAdmin()
+            ? $allEvents->firstWhere('slug', $user->assigned_event_slug)
+            : null;
+
+        return view('dashboard-events', [
+            'user' => $user,
+            'assignedEvent' => $assignedEvent,
+            'allEvents' => $allEvents,
+            'liveEvents' => $liveEvents,
+            'openEvents' => $openEvents,
+            'upcomingEvents' => $upcomingEvents,
+            'finishedEvents' => $finishedEvents,
+            'regStats' => $regStats,
+            'statusFilter' => $statusFilter,
+            'q' => $q,
+            'counts' => [
+                'all' => $allEvents->count(),
+                'live' => $allEvents->where('status', 'live')->count(),
+                'open' => $allEvents->where('status', 'open')->count(),
+                'upcoming' => $allEvents->where('status', 'upcoming')->count(),
+                'finished' => $allEvents->where('status', 'finished')->count(),
+            ],
+        ]);
+    }
+
     public function dashboard(Request $request)
     {
         if (!Auth::check()) {
@@ -423,6 +506,11 @@ class PortalController extends Controller
         /** @var User $user */
         $user = Auth::user();
         $this->syncSessionUser($user);
+
+        // Redirect legacy ?tab=events link to dedicated Kelola Event page
+        if ($request->query('tab') === 'events' && ($user->isSuperAdmin() || $user->isEventAdmin())) {
+            return redirect()->route('dashboard.events');
+        }
 
         $allEvents = Event::orderByRaw("CASE status WHEN 'open' THEN 1 WHEN 'upcoming' THEN 2 WHEN 'live' THEN 3 ELSE 4 END")
             ->orderByDesc('id')
@@ -1709,7 +1797,7 @@ class PortalController extends Controller
             'requirements' => ['Kartu Identitas / KK', 'Surat Keterangan Sehat', 'Surat Izin Orang Tua / Wali'],
         ]);
 
-        return redirect()->route('dashboard')->with('toast', 'Event baru "' . strtoupper($data['title']) . '" berhasil ditambahkan!');
+        return redirect()->route('dashboard.events')->with('toast', 'Event baru "' . strtoupper($data['title']) . '" berhasil ditambahkan!');
     }
 
     public function updateEventStatus(Request $request, int $id)
@@ -1729,7 +1817,7 @@ class PortalController extends Controller
             'status_label' => $statusLabels[$data['status']],
         ]);
 
-        return redirect()->route('dashboard')->with('toast', 'Status event "' . $ev->title . '" diubah ke: ' . $statusLabels[$data['status']]);
+        return redirect()->route('dashboard.events')->with('toast', 'Status event "' . $ev->title . '" diubah ke: ' . $statusLabels[$data['status']]);
     }
 
     public function deleteEvent(int $id)
@@ -1738,7 +1826,7 @@ class PortalController extends Controller
         $ev = Event::findOrFail($id);
         $title = $ev->title;
         $ev->delete();
-        return redirect()->route('dashboard')->with('toast', 'Event "' . $title . '" dihapus.');
+        return redirect()->route('dashboard.events')->with('toast', 'Event "' . $title . '" dihapus.');
     }
 
     public function storeUser(Request $request)

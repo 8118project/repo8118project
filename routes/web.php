@@ -38,6 +38,7 @@ Route::post('/reset-kata-sandi', [PortalController::class, 'resetPassword'])->na
 Route::get('/logout', [PortalController::class, 'logout'])->name('logout');
 
 Route::get('/dashboard', [PortalController::class, 'dashboard'])->name('dashboard');
+Route::get('/dashboard/events', [PortalController::class, 'events'])->name('dashboard.events');
 Route::patch('/dashboard/profile', [PortalController::class, 'updateProfile'])->name('dashboard.profile.update');
 Route::patch('/dashboard/password', [PortalController::class, 'changeOwnPassword'])->name('dashboard.password.update');
 Route::post('/dashboard/athletes', [PortalController::class, 'storeAthlete'])->name('dashboard.athletes.store');

@@ -33,8 +33,9 @@
     ];
     $tabCount = 2 // Data Pendaftaran + Tagihan & Pembayaran
         + (($isOfficial || $isSuper) ? 1 : 0) // Daftarkan Atlet
-        + ($isSuper ? 3 : 0); // Atur Kelas & Biaya + Kelola Event + Kelola Akun
+        + ($isSuper ? 2 : 0); // Atur Kelas & Biaya + Kelola Akun (Kelola Event dipisah di halaman sendiri)
     $tabColsMd = ($tabCount === 4) ? 2 : min(3, $tabCount);
+    $activeEventObj = ($isSuper && $eventFilter !== 'all') ? $allEvents->firstWhere('slug', $eventFilter) : null;
     $curTab = $activeTab ?? 'reg';
     $rp = fn ($n) => 'Rp ' . number_format((int) $n, 0, ',', '.');
     $exportParams = array_filter([
@@ -93,21 +94,37 @@
         <!-- Header -->
         <div class="bento-card p-4 mb-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
             <div>
-                <span class="badge {{ $isSuper ? 'bg-danger' : ($isEvAdmin ? 'bg-primary' : 'bg-success') }} font-mono mb-1">{{ strtoupper($user->roleLabel()) }}</span>
+                @if ($canVerify)
+                    <a href="{{ route('dashboard.events') }}" class="small font-mono text-info text-decoration-none d-inline-block mb-1">
+                        <i class="fa-solid fa-arrow-left me-1"></i>Kembali ke Kelola Event
+                    </a>
+                @endif
+                <div>
+                    <span class="badge {{ $isSuper ? 'bg-danger' : ($isEvAdmin ? 'bg-primary' : 'bg-success') }} font-mono mb-1">{{ strtoupper($user->roleLabel()) }}</span>
+                    @if ($activeEventObj)
+                        <span class="badge {{ $statusLabelMap[$activeEventObj->status][1] ?? 'bg-secondary' }} font-mono mb-1 ms-1">{{ $statusLabelMap[$activeEventObj->status][0] ?? $activeEventObj->status }}</span>
+                    @endif
+                </div>
                 <h2 class="font-display fw-bold fs-2 mb-0">
                     @if ($isOfficial) {{ $user->contingent }}
                     @elseif ($isEvAdmin) {{ $assignedEvent->title ?? 'Belum ada event ditugaskan' }}
-                    @else Panel Kendali Super Admin
+                    @elseif ($activeEventObj) {{ $activeEventObj->title }}
+                    @else Panel Pendaftaran &amp; Keuangan
                     @endif
                 </h2>
-                <div class="small text-muted-custom">Login sebagai <strong>{{ $user->name }}</strong> ({{ $user->email }})</div>
+                <div class="small text-muted-custom">
+                    Login sebagai <strong>{{ $user->name }}</strong> ({{ $user->email }})
+                    @if ($activeEventObj)
+                        · <a href="{{ route('dashboard') }}" class="text-warning text-decoration-none">Tampilkan Semua Event</a>
+                    @endif
+                </div>
                 @if ($isEvAdmin)
                     <div class="small text-info font-mono mt-1"><i class="fa-solid fa-lock me-1"></i>Akses terbatas: memantau, memverifikasi peserta &amp; pembayaran event ini.</div>
                 @endif
             </div>
             <div class="d-flex flex-wrap gap-2">
-                @if ($isSuper)
-                    <a href="{{ route('dashboard.publisher') }}" class="btn btn-crimson btn-sm rounded-pill px-3"><i class="fa-solid fa-cloud-arrow-up me-1" aria-hidden="true"></i>Upload Event &amp; Rekapan Instan</a>
+                @if ($canVerify)
+                    <a href="{{ route('dashboard.events') }}" class="btn btn-crimson btn-sm rounded-pill px-3"><i class="fa-solid fa-calendar-days me-1"></i>Kelola Event</a>
                 @endif
                 @if ($canVerify)
                     <a href="{{ route('dashboard.id-cards', $eventFilter !== 'all' ? ['event' => $eventFilter] : []) }}" target="_blank" class="btn btn-outline-warning btn-sm rounded-pill px-3"><i class="fa-solid fa-id-card me-1"></i>Cetak ID Card</a>
@@ -181,7 +198,6 @@
             <li class="nav-item"><button class="nav-link {{ $curTab === 'billing' ? 'active' : '' }} rounded-3" data-bs-toggle="pill" data-bs-target="#tab-billing" type="button"><i class="fa-solid fa-money-bill-wave"></i><span>Tagihan &amp; Pembayaran ({{ count($contingentSummary) }})</span></button></li>
             @if ($isSuper)
                 <li class="nav-item"><button class="nav-link {{ $curTab === 'reg-config' ? 'active' : '' }} rounded-3" data-bs-toggle="pill" data-bs-target="#tab-reg-config" type="button"><i class="fa-solid fa-sliders"></i><span>Atur Kelas &amp; Biaya</span></button></li>
-                <li class="nav-item"><button class="nav-link {{ $curTab === 'events' ? 'active' : '' }} rounded-3" data-bs-toggle="pill" data-bs-target="#tab-events" type="button"><i class="fa-solid fa-calendar-plus"></i><span>Kelola Event ({{ $allEvents->count() }})</span></button></li>
                 <li class="nav-item"><button class="nav-link {{ $curTab === 'users' ? 'active' : '' }} rounded-3" data-bs-toggle="pill" data-bs-target="#tab-users" type="button"><i class="fa-solid fa-users-gear"></i><span>Kelola Akun ({{ $users->count() }})</span></button></li>
             @endif
         </ul>
@@ -428,7 +444,7 @@
                                     <label class="small font-mono text-muted-custom">EVENT TUJUAN</label>
                                     <select name="event_slug" id="addEventSlug" required class="form-select bg-dark text-white border-secondary">
                                         @foreach ($formEvents as $e)
-                                            <option value="{{ $e->slug }}">{{ $e->title }} — {{ $e->status_label }}</option>
+                                            <option value="{{ $e->slug }}" @selected($eventFilter === $e->slug)>{{ $e->title }} — {{ $e->status_label }}</option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -807,7 +823,7 @@
                             <label class="small font-mono text-muted-custom">PILIH EVENT:</label>
                             <select id="cfgEventSelect" class="form-select bg-dark text-white border-warning">
                                 @foreach ($allEvents as $e)
-                                    <option value="{{ $e->slug }}" data-id="{{ $e->id }}">{{ $e->title }} ({{ $statusLabelMap[$e->status][0] ?? $e->status }})</option>
+                                    <option value="{{ $e->slug }}" data-id="{{ $e->id }}" @selected($eventFilter === $e->slug)>{{ $e->title }} ({{ $statusLabelMap[$e->status][0] ?? $e->status }})</option>
                                 @endforeach
                             </select>
                         </div>
@@ -876,86 +892,8 @@
             </div>
             @endif
 
-            <!-- TAB 5: KELOLA EVENT (Super Admin) -->
+            <!-- TAB 5: KELOLA AKUN (Super Admin) -->
             @if ($isSuper)
-            <div class="tab-pane fade {{ $curTab === 'events' ? 'show active' : '' }}" id="tab-events">
-                <div class="row g-4">
-                    <div class="col-lg-8">
-                        <div class="bento-card overflow-hidden">
-                            <div class="p-3 px-4 border-bottom border-secondary border-opacity-25"><h5 class="font-display fw-bold fs-4 mb-0">DAFTAR EVENT</h5></div>
-                            <div class="table-responsive">
-                                <table class="table table-818 align-middle mb-0">
-                                    <thead><tr><th>Event</th><th>Status</th><th class="text-end">Aksi</th></tr></thead>
-                                    <tbody>
-                                        @foreach ($allEvents as $e)
-                                            @php
-                                                $evThumb = $e->has_custom_logo ? $e->logo_url : ($e->poster_image_url ?: $e->logo_url);
-                                                $evIsPoster = !$e->has_custom_logo && !empty($e->poster_image_url);
-                                            @endphp
-                                            <tr>
-                                                <td>
-                                                    <div class="d-flex align-items-center gap-2">
-                                                        <img src="{{ $evThumb }}" alt="" style="width:40px;height:40px;object-fit:{{ $evIsPoster ? 'cover' : 'contain' }};background:#fff;border-radius:8px;padding:{{ $evIsPoster ? '0' : '2px' }};">
-                                                        <div>
-                                                            <div class="fw-bold small">{{ \Illuminate\Support\Str::limit($e->title, 52) }}</div>
-                                                            <div class="small text-muted-custom font-mono">{{ $e->date_display }} · {{ $e->city }}</div>
-                                                        </div>
-                                                    </div>
-                                                </td>
-                                                <td><span class="badge {{ $statusLabelMap[$e->status][1] ?? 'bg-secondary' }}">{{ $statusLabelMap[$e->status][0] ?? $e->status }}</span></td>
-                                                <td class="text-end" style="min-width:260px;">
-                                                    <form method="post" action="{{ route('dashboard.events.status', $e->id) }}" class="d-inline-flex gap-1">
-                                                        @csrf @method('PATCH')
-                                                        <select name="status" class="form-select form-select-sm bg-dark text-white border-secondary" style="width:auto;">
-                                                            @foreach ($statusLabelMap as $sv => $sl)
-                                                                <option value="{{ $sv }}" @selected($e->status === $sv)>{{ $sl[0] }}</option>
-                                                            @endforeach
-                                                        </select>
-                                                        <button class="btn btn-sm btn-crimson rounded-pill px-2" title="Simpan Status"><i class="fa-solid fa-check"></i></button>
-                                                    </form>
-                                                    <a href="{{ route('dashboard.publisher', ['tab' => 'edit', 'slug' => $e->slug]) }}" class="btn btn-sm btn-outline-info rounded-pill px-2" title="Edit Event &amp; Upload Dokumen"><i class="fa-solid fa-pen-to-square"></i></a>
-                                                    <form method="post" action="{{ route('dashboard.events.destroy', $e->id) }}" class="d-inline" onsubmit="return confirm('Hapus event beserta data tampilannya?');">
-                                                        @csrf @method('DELETE')
-                                                        <button class="btn btn-sm btn-outline-danger rounded-pill px-2"><i class="fa-solid fa-trash"></i></button>
-                                                    </form>
-                                                </td>
-                                            </tr>
-                                        @endforeach
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-4">
-                        <div class="bento-card p-4">
-                            <h5 class="font-display fw-bold fs-5 mb-3">TAMBAH EVENT BARU</h5>
-                            <form method="post" action="{{ route('dashboard.events.store') }}" enctype="multipart/form-data" class="d-grid gap-2">
-                                @csrf
-                                <input type="text" name="title" required class="form-control form-control-sm bg-transparent text-reset border-secondary" placeholder="Nama event">
-                                <input type="text" name="organizer" required class="form-control form-control-sm bg-transparent text-reset border-secondary" placeholder="Penyelenggara">
-                                <input type="text" name="level" required class="form-control form-control-sm bg-transparent text-reset border-secondary" placeholder="Tingkat (Nasional / Provinsi / ...)">
-                                <select name="status" class="form-select form-select-sm bg-dark text-white border-secondary">
-                                    @foreach ($statusLabelMap as $sv => $sl)<option value="{{ $sv }}" @selected($sv === 'open')>{{ $sl[0] }}</option>@endforeach
-                                </select>
-                                <input type="text" name="date_display" required class="form-control form-control-sm bg-transparent text-reset border-secondary" placeholder="Tanggal (mis. 10 – 12 Januari 2027)">
-                                <input type="text" name="venue" required class="form-control form-control-sm bg-transparent text-reset border-secondary" placeholder="Lokasi / GOR">
-                                <div class="row g-2">
-                                    <div class="col-7"><input type="text" name="city" required class="form-control form-control-sm bg-transparent text-reset border-secondary" placeholder="Kota"></div>
-                                    <div class="col-5"><input type="number" name="arenas" min="1" max="12" value="2" required class="form-control form-control-sm bg-transparent text-reset border-secondary" placeholder="Gelanggang"></div>
-                                    <div class="col-6"><input type="number" name="fee_tanding" min="0" class="form-control form-control-sm bg-transparent text-reset border-secondary" placeholder="Biaya Tanding"></div>
-                                    <div class="col-6"><input type="number" name="fee_seni" min="0" class="form-control form-control-sm bg-transparent text-reset border-secondary" placeholder="Biaya Seni"></div>
-                                </div>
-                                <textarea name="excerpt" rows="2" required class="form-control form-control-sm bg-transparent text-reset border-secondary" placeholder="Deskripsi singkat"></textarea>
-                                <label class="small font-mono text-muted-custom mb-0">Logo event (opsional)</label>
-                                <input type="file" name="logo" accept="image/*" class="form-control form-control-sm bg-transparent text-reset border-secondary">
-                                <button type="submit" class="btn btn-crimson btn-sm rounded-pill fw-bold mt-1">Simpan Event</button>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- TAB 6: KELOLA AKUN (Super Admin) -->
             <div class="tab-pane fade {{ $curTab === 'users' ? 'show active' : '' }}" id="tab-users">
                 <div class="row g-4">
                     <div class="col-lg-8">
