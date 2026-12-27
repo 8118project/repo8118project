@@ -40,6 +40,7 @@
     $rp = fn ($n) => 'Rp ' . number_format((int) $n, 0, ',', '.');
     $exportParams = array_filter([
         'event' => $eventFilter !== 'all' ? $eventFilter : null,
+        'contingent' => ($contingentFilter ?? 'all') !== 'all' ? $contingentFilter : null,
         'status' => $statusFilter !== 'all' ? $statusFilter : null,
         'payment_status' => $paymentFilter !== 'all' ? $paymentFilter : null,
         'jenjang' => $jenjangFilter !== 'all' ? $jenjangFilter : null,
@@ -75,6 +76,29 @@
         .dash-tabs-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .dash-tabs-bar .nav-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
         .dash-tabs-bar .nav-link { font-size: 0.78rem; padding: 0.55rem 0.45rem !important; }
+    }
+    .cont-group-card {
+        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 12px;
+        background: rgba(15,23,42,0.42);
+        overflow: hidden;
+    }
+    .cont-group-toggle {
+        background: transparent;
+        border: 0;
+        color: inherit;
+        text-align: left;
+        padding: 0;
+        cursor: pointer;
+    }
+    .cont-group-toggle .cont-chevron {
+        transition: transform 0.2s ease;
+    }
+    .cont-group-toggle[aria-expanded="true"] .cont-chevron {
+        transform: rotate(90deg);
+    }
+    .cont-group-header:hover {
+        background: rgba(255,255,255,0.03);
     }
 </style>
 
@@ -209,9 +233,13 @@
                     <form method="get" action="{{ route('dashboard') }}" class="p-3 px-4 border-bottom border-secondary border-opacity-25">
                         <div class="d-flex flex-wrap gap-2 align-items-center justify-content-between mb-3">
                             <h5 class="font-display fw-bold fs-4 mb-0">{{ $isOfficial ? 'ATLET KONTINGEN SAYA' : 'MONITORING PENDAFTARAN MASUK' }}</h5>
-                            <div class="d-flex flex-wrap gap-2">
+                            <div class="d-flex flex-wrap gap-2 align-items-center">
                                 <input type="text" id="regSearch" class="form-control form-control-sm bg-transparent text-reset border-secondary" style="width:220px;" placeholder="Cari nama, kontingen, kelas, QR...">
-                                @if ($eventFilter !== 'all' || $statusFilter !== 'all' || $paymentFilter !== 'all' || $jenjangFilter !== 'all' || $categoryFilter !== 'all' || $genderFilter !== 'all')
+                                @if ($canVerify && ($registrationsByContingent ?? collect())->count() > 0)
+                                    <button type="button" id="btnExpandAllCont" class="btn btn-sm btn-outline-info rounded-pill px-3"><i class="fa-solid fa-angles-down me-1"></i>Buka Semua</button>
+                                    <button type="button" id="btnCollapseAllCont" class="btn btn-sm btn-outline-secondary rounded-pill px-3"><i class="fa-solid fa-angles-up me-1"></i>Tutup Semua</button>
+                                @endif
+                                @if ($eventFilter !== 'all' || ($contingentFilter ?? 'all') !== 'all' || $statusFilter !== 'all' || $paymentFilter !== 'all' || $jenjangFilter !== 'all' || $categoryFilter !== 'all' || $genderFilter !== 'all' || ($compTypeFilter ?? 'all') !== 'all')
                                     <a href="{{ route('dashboard') }}" class="btn btn-sm btn-outline-light rounded-pill px-3"><i class="fa-solid fa-rotate-left me-1"></i>Reset Filter</a>
                                 @endif
                             </div>
@@ -223,6 +251,18 @@
                                     <option value="all">Semua Event</option>
                                     @foreach ($allEvents as $e)
                                         <option value="{{ $e->slug }}" @selected($eventFilter === $e->slug)>{{ \Illuminate\Support\Str::limit($e->title, 34) }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            @endif
+                            @if ($canVerify)
+                            <div class="col-6 col-md-4 col-xl-2">
+                                <select name="contingent" class="form-select form-select-sm bg-dark text-white border-info" onchange="this.form.submit()">
+                                    <option value="all">Semua Kontingen ({{ ($filterContingents ?? collect())->count() }})</option>
+                                    @foreach (($filterContingents ?? collect()) as $fcItem)
+                                        <option value="{{ $fcItem['name'] }}" @selected(($contingentFilter ?? 'all') === $fcItem['name'])>
+                                            {{ \Illuminate\Support\Str::limit($fcItem['name'], 26) }} ({{ $fcItem['count'] }})
+                                        </option>
                                     @endforeach
                                 </select>
                             </div>
@@ -276,6 +316,257 @@
                         </div>
                     </form>
 
+                    @if ($canVerify)
+                    <div class="p-3 p-md-4" id="contingentAccordion">
+                        @if (($registrationsByContingent ?? collect())->isEmpty())
+                            <div class="text-center text-muted-custom py-5">Belum ada data pendaftaran yang sesuai filter.</div>
+                        @else
+                            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 small text-muted-custom">
+                                <span><i class="fa-solid fa-layer-group text-info me-1"></i>Menampilkan <strong>{{ $registrationsByContingent->count() }}</strong> kontingen ({{ $registrations->count() }} atlet). Klik kontingen untuk melihat daftar atlet &amp; verifikasi.</span>
+                            </div>
+                            <div class="d-grid gap-3">
+                                @foreach ($registrationsByContingent as $gIdx => $cg)
+                                    @php
+                                        $isExpanded = (($contingentFilter ?? 'all') !== 'all');
+                                        $allVerified = $cg['total'] > 0 && $cg['verified'] === $cg['total'];
+                                    @endphp
+                                    <div class="cont-group-card" data-contingent="{{ strtolower($cg['contingent']) }}" data-group="{{ $gIdx }}">
+                                        <div class="cont-group-header p-3 d-flex flex-wrap justify-content-between align-items-center gap-3">
+                                            <button type="button" class="cont-group-toggle flex-grow-1 d-flex align-items-start gap-2 min-w-0" data-bs-toggle="collapse" data-bs-target="#contCollapse-{{ $gIdx }}" aria-expanded="{{ $isExpanded ? 'true' : 'false' }}" aria-controls="contCollapse-{{ $gIdx }}">
+                                                <i class="fa-solid fa-chevron-right cont-chevron text-info mt-1 flex-shrink-0"></i>
+                                                <div class="min-w-0 flex-grow-1">
+                                                    <div class="d-flex flex-wrap align-items-center gap-2">
+                                                        <span class="font-display fw-bold fs-5 text-white">{{ $cg['contingent'] }}</span>
+                                                        @if (!$isEvAdmin && count($cg['events']) > 0)
+                                                            @foreach (array_slice($cg['events'], 0, 2) as $evName)
+                                                                <span class="badge bg-dark border border-secondary text-muted-custom fw-normal" style="font-size:0.68rem;">{{ \Illuminate\Support\Str::limit($evName, 28) }}</span>
+                                                            @endforeach
+                                                            @if (count($cg['events']) > 2)
+                                                                <span class="badge bg-dark border border-secondary text-muted-custom fw-normal" style="font-size:0.68rem;">+{{ count($cg['events']) - 2 }} event</span>
+                                                            @endif
+                                                        @endif
+                                                    </div>
+                                                    <div class="d-flex flex-wrap gap-2 mt-2 small font-mono tabular-nums">
+                                                        <span class="badge bg-dark border border-secondary text-gold"><i class="fa-solid fa-users me-1"></i>{{ $cg['total'] }} Atlet</span>
+                                                        <span class="badge {{ $allVerified ? 'bg-success' : 'bg-dark border border-success text-success' }}"><i class="fa-solid fa-circle-check me-1"></i>{{ $cg['verified'] }} Terverifikasi</span>
+                                                        @if ($cg['pending'] > 0)
+                                                            <span class="badge bg-warning text-dark"><i class="fa-solid fa-clock me-1"></i>{{ $cg['pending'] }} Menunggu</span>
+                                                        @endif
+                                                        @if ($cg['revision'] > 0)
+                                                            <span class="badge bg-danger"><i class="fa-solid fa-triangle-exclamation me-1"></i>{{ $cg['revision'] }} Revisi/Tolak</span>
+                                                        @endif
+                                                        <span class="badge bg-dark border border-secondary text-info"><i class="fa-solid fa-wallet me-1"></i>Lunas {{ $cg['lunas_count'] }}/{{ $cg['total'] }} · {{ $rp($cg['fee_total']) }}</span>
+                                                    </div>
+                                                </div>
+                                            </button>
+                                            <div class="d-flex flex-wrap align-items-center gap-2 flex-shrink-0">
+                                                @if ($allVerified)
+                                                    <span class="btn btn-sm btn-outline-success rounded-pill px-3 disabled" style="opacity:0.85;"><i class="fa-solid fa-check-double me-1"></i>Semua Terverifikasi</span>
+                                                @else
+                                                    <form method="post" action="{{ route('dashboard.athletes.verify-bulk') }}" class="d-inline" onsubmit="return confirm('Verifikasi SEMUA {{ $cg['total'] }} atlet dari kontingen {{ addslashes($cg['contingent']) }}?');">
+                                                        @csrf @method('PATCH')
+                                                        <input type="hidden" name="mode" value="contingent_all">
+                                                        <input type="hidden" name="contingent" value="{{ $cg['contingent'] }}">
+                                                        <input type="hidden" name="event_slug" value="{{ $eventFilter !== 'all' ? $eventFilter : '' }}">
+                                                        <input type="hidden" name="status" value="Terverifikasi">
+                                                        <input type="hidden" name="payment_status" value="keep">
+                                                        <button type="submit" class="btn btn-sm btn-crimson rounded-pill px-3 fw-semibold" title="Verifikasi semua atlet kontingen ini">
+                                                            <i class="fa-solid fa-circle-check me-1"></i>Verifikasi Semua ({{ $cg['total'] }})
+                                                        </button>
+                                                    </form>
+                                                @endif
+                                                <button type="button" class="btn btn-sm btn-outline-light rounded-pill px-3" data-bs-toggle="collapse" data-bs-target="#contCollapse-{{ $gIdx }}" aria-expanded="{{ $isExpanded ? 'true' : 'false' }}">
+                                                    <i class="fa-solid fa-list me-1"></i>Lihat Atlet
+                                                </button>
+                                            </div>
+                                        </div>
+
+                                        <div class="collapse {{ $isExpanded ? 'show' : '' }}" id="contCollapse-{{ $gIdx }}" data-group="{{ $gIdx }}">
+                                            <!-- Bulk Verification Toolbar (Sebagian & All) -->
+                                            <form method="post" action="{{ route('dashboard.athletes.verify-bulk') }}" id="bulkVerifyForm-{{ $gIdx }}" class="p-3 border-top border-bottom border-secondary border-opacity-25 d-flex flex-wrap align-items-center justify-content-between gap-2" style="background:rgba(30,41,59,0.55);">
+                                                @csrf @method('PATCH')
+                                                <input type="hidden" name="mode" value="selected">
+                                                <input type="hidden" name="contingent" value="{{ $cg['contingent'] }}">
+                                                <input type="hidden" name="event_slug" value="{{ $eventFilter !== 'all' ? $eventFilter : '' }}">
+                                                <div class="bulk-hidden-ids d-none"></div>
+
+                                                <div class="d-flex flex-wrap align-items-center gap-2">
+                                                    <span class="badge bg-info text-dark font-mono bulk-sel-count" data-group="{{ $gIdx }}">0 dipilih</span>
+                                                    <select name="status" class="form-select form-select-sm bg-dark text-white border-secondary" style="width:auto;font-size:0.78rem;">
+                                                        @foreach (array_keys($statusColors) as $st)
+                                                            <option value="{{ $st }}" @selected($st === 'Terverifikasi')>{{ $st }}</option>
+                                                        @endforeach
+                                                    </select>
+                                                    <select name="payment_status" class="form-select form-select-sm bg-dark text-white border-secondary" style="width:auto;font-size:0.78rem;">
+                                                        <option value="keep">Bayar: Tidak diubah</option>
+                                                        <option value="Lunas">Bayar: Lunas Semua</option>
+                                                        <option value="Belum Bayar">Bayar: Belum Bayar</option>
+                                                    </select>
+                                                    <input type="text" name="verifier_note" class="form-control form-control-sm bg-transparent text-reset border-secondary" style="width:190px;font-size:0.78rem;" placeholder="Catatan massal (opsional)">
+                                                </div>
+                                                <div class="d-flex flex-wrap align-items-center gap-2">
+                                                    <button type="button" class="btn btn-sm btn-info text-dark fw-semibold rounded-pill px-3 btn-bulk-submit" data-mode="selected" data-group="{{ $gIdx }}">
+                                                        <i class="fa-solid fa-check-double me-1"></i>Verifikasi Terpilih (Sebagian)
+                                                    </button>
+                                                    <button type="button" class="btn btn-sm btn-crimson fw-semibold rounded-pill px-3 btn-bulk-submit" data-mode="contingent_all" data-group="{{ $gIdx }}" data-total="{{ $cg['total'] }}" data-contingent="{{ $cg['contingent'] }}">
+                                                        <i class="fa-solid fa-circle-check me-1"></i>Terapkan ke Semua ({{ $cg['total'] }})
+                                                    </button>
+                                                </div>
+                                            </form>
+
+                                            <div class="table-responsive">
+                                                <table class="table table-818 align-middle mb-0 cont-ath-table" data-group="{{ $gIdx }}">
+                                                    <thead>
+                                                        <tr>
+                                                            <th style="width:36px;">
+                                                                <input type="checkbox" class="form-check-input chk-group-all" data-group="{{ $gIdx }}" title="Pilih semua atlet di kontingen ini">
+                                                            </th>
+                                                            <th>QR / ID</th>
+                                                            <th>Atlet &amp; Berkas</th>
+                                                            @unless ($isEvAdmin)<th>Event</th>@endunless
+                                                            <th>Kategori / Kelas</th>
+                                                            <th>Biaya &amp; Pembayaran</th>
+                                                            <th>Verifikasi</th>
+                                                            <th class="text-end">Aksi</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        @foreach ($cg['athletes'] as $r)
+                                                            @php
+                                                                $isPutri = strcasecmp((string)$r->gender, 'Putri') === 0;
+                                                                $pStatus = $r->payment_status ?: 'Belum Bayar';
+                                                                $rem = $r->remaining_amount;
+                                                                $docs = $r->docs;
+                                                                $canEditThis = $isSuper;
+                                                            @endphp
+                                                            <tr data-text="{{ strtolower($r->name . ' ' . $r->contingent . ' ' . $r->class_name . ' ' . $r->category . ' ' . $r->jenjang . ' ' . $r->qr_code) }}">
+                                                                <td>
+                                                                    <input type="checkbox" class="form-check-input chk-group-item" data-group="{{ $gIdx }}" value="{{ $r->id }}" aria-label="Pilih {{ $r->name }}">
+                                                                </td>
+                                                                <td>
+                                                                    <div class="font-mono small text-info fw-bold">{{ $r->qr_code }}</div>
+                                                                    <a href="{{ route('dashboard.id-cards', ['id' => $r->id]) }}" target="_blank" class="btn btn-sm btn-outline-warning rounded-pill px-2 py-0 mt-1" style="font-size:0.7rem;" title="Cetak ID Card Atlet"><i class="fa-solid fa-id-card me-1"></i>ID Card</a>
+                                                                </td>
+                                                                <td>
+                                                                    <div class="fw-bold">{{ $r->name }}</div>
+                                                                    @if ($r->nik)<div class="small font-mono text-info" style="font-size:0.7rem;">NIK: {{ $r->nik }}</div>@endif
+                                                                    <div class="small">
+                                                                        <span style="color: {{ $isPutri ? '#f472b6' : '#38bdf8' }};"><i class="fa-solid {{ $isPutri ? 'fa-venus' : 'fa-mars' }} me-1"></i>{{ $r->gender }}</span>
+                                                                        <span class="text-muted-custom"> · {{ $r->jenjang }}</span>
+                                                                    </div>
+                                                                    <div class="small text-muted-custom font-mono" style="font-size:0.72rem;">
+                                                                        @if ($r->age)<span>{{ $r->age }}</span>@endif
+                                                                        @if ($r->height)<span> · TB {{ $r->height }}</span>@endif
+                                                                        @if ($r->weight)<span> · BB {{ $r->weight }}</span>@endif
+                                                                        @if ($r->birth_date)<span> · {{ $r->birth_date }}</span>@endif
+                                                                    </div>
+                                                                    @if ($r->school)<div class="small text-muted-custom">{{ $r->school }}</div>@endif
+                                                                    @if (!empty($r->custom_fields))
+                                                                        <div class="d-flex flex-wrap gap-1 mt-1">
+                                                                            @foreach ($r->custom_fields as $cfk => $cfv)
+                                                                                <span class="badge bg-dark border border-secondary text-light" style="font-size:0.65rem;">{{ strtoupper(str_replace('_', ' ', $cfk)) }}: {{ $cfv }}</span>
+                                                                            @endforeach
+                                                                        </div>
+                                                                    @endif
+                                                                    @if (!empty($docs))
+                                                                        <div class="d-flex flex-wrap gap-1 mt-1">
+                                                                            @foreach ($docs as $dk => $dpath)
+                                                                                <a href="{{ asset($dpath) }}" target="_blank" rel="noopener" class="badge bg-dark border border-secondary text-info text-decoration-none" style="font-size:0.65rem;">
+                                                                                    <i class="fa-solid {{ $docLabels[$dk][1] ?? 'fa-file' }} me-1"></i>{{ $docLabels[$dk][0] ?? $dk }}
+                                                                                </a>
+                                                                            @endforeach
+                                                                        </div>
+                                                                    @endif
+                                                                </td>
+                                                                @unless ($isEvAdmin)<td class="small">{{ \Illuminate\Support\Str::limit($r->event_name, 34) }}</td>@endunless
+                                                                <td>
+                                                                    <span class="badge {{ stripos($r->category, 'seni') !== false || stripos($r->category, 'jurus') !== false || stripos($r->category, 'solo') !== false || stripos($r->category, 'tunggal') !== false ? 'bg-warning text-dark' : 'bg-primary' }} font-mono">{{ $r->category }}</span>
+                                                                    <span class="badge {{ strtoupper((string)$r->competition_type) === 'PRESTASI' ? 'bg-danger' : 'bg-secondary' }} font-mono" style="font-size:0.65rem;">{{ $r->competition_type ?: 'PEMASALAN' }}</span>
+                                                                    <div class="small text-muted-custom mt-1">{{ $r->class_name }}</div>
+                                                                </td>
+                                                                <td class="tabular-nums">
+                                                                    <div class="small fw-bold text-gold">{{ $rp($r->fee_amount) }}</div>
+                                                                    <span class="badge {{ $payColors[$pStatus] ?? 'bg-secondary' }}" style="font-size:0.68rem;">{{ $pStatus }}</span>
+                                                                    @if ($rem > 0 && $r->paid_amount > 0)
+                                                                        <div class="small text-warning" style="font-size:0.7rem;">Bayar: {{ $rp($r->paid_amount) }} · Kurang: {{ $rp($rem) }}</div>
+                                                                    @endif
+                                                                    @if ($r->payment_proof)
+                                                                        <div class="mt-1"><a href="{{ asset($r->payment_proof) }}" target="_blank" rel="noopener" class="btn btn-sm btn-outline-info rounded-pill px-2 py-0" style="font-size:0.68rem;"><i class="fa-solid fa-receipt me-1"></i>Bukti</a></div>
+                                                                    @endif
+                                                                    @if ($r->payment_note)
+                                                                        <div class="small text-muted-custom mt-1" style="font-size:0.66rem;max-width:170px;">{{ $r->payment_note }}</div>
+                                                                    @endif
+                                                                </td>
+                                                                <td>
+                                                                    <span class="badge {{ $statusColors[$r->status] ?? 'bg-secondary' }}">{{ $r->status }}</span>
+                                                                    @if ($r->verifier_note)<div class="small text-muted-custom mt-1" style="max-width:170px;">&ldquo;{{ $r->verifier_note }}&rdquo;</div>@endif
+                                                                    @if ($r->verified_by)<div class="small font-mono text-muted-custom" style="font-size:0.64rem;">oleh {{ $r->verified_by }}</div>@endif
+                                                                </td>
+                                                                <td class="text-end" style="min-width:240px;">
+                                                                    <form method="post" action="{{ route('dashboard.athletes.verify', $r->id) }}" class="d-flex flex-column gap-1 align-items-end mb-1">
+                                                                        @csrf @method('PATCH')
+                                                                        <div class="d-flex gap-1">
+                                                                            <select name="status" class="form-select form-select-sm bg-dark text-white border-secondary" style="width:auto;font-size:0.75rem;">
+                                                                                @foreach (array_keys($statusColors) as $st)
+                                                                                    <option value="{{ $st }}" @selected($r->status === $st)>{{ $st }}</option>
+                                                                                @endforeach
+                                                                            </select>
+                                                                            <select name="payment_status" class="form-select form-select-sm bg-dark text-white border-secondary" style="width:auto;font-size:0.75rem;">
+                                                                                @foreach (array_keys($payColors) as $ps)
+                                                                                    <option value="{{ $ps }}" @selected($pStatus === $ps)>{{ $ps }}</option>
+                                                                                @endforeach
+                                                                            </select>
+                                                                            <button type="submit" class="btn btn-sm btn-crimson rounded-pill px-2" title="Simpan verifikasi &amp; bayar"><i class="fa-solid fa-check"></i></button>
+                                                                        </div>
+                                                                        <div class="d-flex gap-1 w-100">
+                                                                            <input type="number" name="paid_amount" value="{{ $r->paid_amount }}" min="0" class="form-control form-control-sm bg-transparent text-reset border-secondary" style="max-width:110px;font-size:0.74rem;" placeholder="Terbayar Rp" title="Nominal terbayar (Rp)">
+                                                                            <input type="text" name="verifier_note" value="{{ $r->verifier_note }}" class="form-control form-control-sm bg-transparent text-reset border-secondary" style="font-size:0.74rem;" placeholder="Catatan panitia">
+                                                                        </div>
+                                                                    </form>
+                                                                    <div class="d-inline-flex gap-1">
+                                                                        @if ($canEditThis)
+                                                                            <button type="button" class="btn btn-sm btn-outline-info rounded-pill px-2 btn-edit-athlete"
+                                                                                    data-bs-toggle="modal" data-bs-target="#modalEditAthlete"
+                                                                                    data-action="{{ route('dashboard.athletes.update', $r->id) }}"
+                                                                                    data-event="{{ $r->event_slug }}"
+                                                                                    data-nik="{{ $r->nik }}"
+                                                                                    data-name="{{ $r->name }}"
+                                                                                    data-category="{{ $r->category }}"
+                                                                                    data-gender="{{ $r->gender }}"
+                                                                                    data-jenjang="{{ $r->jenjang }}"
+                                                                                    data-class="{{ $r->class_name }}"
+                                                                                    data-comptype="{{ $r->competition_type ?: 'PEMASALAN' }}"
+                                                                                    data-weight="{{ $r->weight }}"
+                                                                                    data-height="{{ $r->height }}"
+                                                                                    data-age="{{ $r->age }}"
+                                                                                    data-birth="{{ $r->birth_date }}"
+                                                                                    data-school="{{ $r->school }}"
+                                                                                    data-customfields='@json($r->custom_fields)'
+                                                                                    data-docs='@json(collect($r->docs)->map(fn($p) => asset($p)))'
+                                                                                    title="Edit data atlet &amp; berkas">
+                                                                                <i class="fa-solid fa-pen"></i>
+                                                                            </button>
+                                                                        @endif
+                                                                        @if (!$isEvAdmin)
+                                                                            <form method="post" action="{{ route('dashboard.athletes.destroy', $r->id) }}" class="d-inline" onsubmit="return confirm('Hapus data atlet ini?');">
+                                                                                @csrf @method('DELETE')
+                                                                                <button type="submit" class="btn btn-sm btn-outline-danger rounded-pill px-2" title="Hapus"><i class="fa-solid fa-trash"></i></button>
+                                                                            </form>
+                                                                        @endif
+                                                                    </div>
+                                                                </td>
+                                                            </tr>
+                                                        @endforeach
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                @endforeach
+                            </div>
+                        @endif
+                    </div>
+                    @else
                     <div class="table-responsive">
                         <table class="table table-818 align-middle mb-0" id="regTable">
                             <thead>
@@ -424,6 +715,7 @@
                             </tbody>
                         </table>
                     </div>
+                    @endif
                 </div>
             </div>
 
@@ -1157,12 +1449,124 @@
         return 'Rp ' + (parseInt(n || 0, 10)).toLocaleString('id-ID');
     }
 
-    // 1. Search table
+    // 1. Search table (Official flat table & Admin contingent accordion)
     var s = document.getElementById('regSearch');
     if (s) s.addEventListener('input', function () {
         var q = this.value.trim().toLowerCase();
+        // Official flat table
         document.querySelectorAll('#regTable tbody tr[data-text]').forEach(function (tr) {
             tr.style.display = (!q || tr.getAttribute('data-text').indexOf(q) !== -1) ? '' : 'none';
+        });
+        // Admin contingent accordion
+        document.querySelectorAll('#contingentAccordion .cont-group-card').forEach(function (card) {
+            var contName = card.getAttribute('data-contingent') || '';
+            var contMatched = q !== '' && contName.indexOf(q) !== -1;
+            var rows = card.querySelectorAll('tbody tr[data-text]');
+            var visibleRows = 0;
+            rows.forEach(function (tr) {
+                var show = (!q || contMatched || (tr.getAttribute('data-text') || '').indexOf(q) !== -1);
+                tr.style.display = show ? '' : 'none';
+                if (show) visibleRows++;
+            });
+            card.style.display = (!q || contMatched || visibleRows > 0) ? '' : 'none';
+            if (q && (contMatched || visibleRows > 0)) {
+                var colEl = card.querySelector('.collapse');
+                if (colEl && window.bootstrap && bootstrap.Collapse) {
+                    bootstrap.Collapse.getOrCreateInstance(colEl, { toggle: false }).show();
+                }
+            }
+        });
+    });
+
+    // 1b. Expand / Collapse All Contingent Accordions
+    var btnExpAll = document.getElementById('btnExpandAllCont');
+    var btnColAll = document.getElementById('btnCollapseAllCont');
+    if (btnExpAll) btnExpAll.addEventListener('click', function () {
+        document.querySelectorAll('#contingentAccordion .collapse').forEach(function (el) {
+            if (window.bootstrap && bootstrap.Collapse) {
+                bootstrap.Collapse.getOrCreateInstance(el, { toggle: false }).show();
+            }
+        });
+    });
+    if (btnColAll) btnColAll.addEventListener('click', function () {
+        document.querySelectorAll('#contingentAccordion .collapse').forEach(function (el) {
+            if (window.bootstrap && bootstrap.Collapse) {
+                bootstrap.Collapse.getOrCreateInstance(el, { toggle: false }).hide();
+            }
+        });
+    });
+
+    // 1c. Per-contingent Select All & Selected Counter + Bulk Verify Submit
+    function updateGroupSelectedCount(gIdx) {
+        var items = Array.from(document.querySelectorAll('.chk-group-item[data-group="' + gIdx + '"]'));
+        var checked = items.filter(function (c) { return c.checked; });
+        var badge = document.querySelector('.bulk-sel-count[data-group="' + gIdx + '"]');
+        if (badge) {
+            badge.textContent = checked.length + ' dipilih';
+            badge.classList.toggle('bg-warning', checked.length > 0);
+            badge.classList.toggle('bg-info', checked.length === 0);
+        }
+        var master = document.querySelector('.chk-group-all[data-group="' + gIdx + '"]');
+        if (master) {
+            master.checked = items.length > 0 && checked.length === items.length;
+            master.indeterminate = checked.length > 0 && checked.length < items.length;
+        }
+    }
+
+    document.querySelectorAll('.chk-group-all').forEach(function (master) {
+        master.addEventListener('change', function () {
+            var gIdx = this.getAttribute('data-group');
+            var state = this.checked;
+            document.querySelectorAll('.chk-group-item[data-group="' + gIdx + '"]').forEach(function (chk) {
+                var tr = chk.closest('tr');
+                if (!tr || tr.style.display !== 'none') {
+                    chk.checked = state;
+                }
+            });
+            updateGroupSelectedCount(gIdx);
+        });
+    });
+
+    document.querySelectorAll('.chk-group-item').forEach(function (chk) {
+        chk.addEventListener('change', function () {
+            updateGroupSelectedCount(this.getAttribute('data-group'));
+        });
+    });
+
+    document.querySelectorAll('.btn-bulk-submit').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var gIdx = this.getAttribute('data-group');
+            var mode = this.getAttribute('data-mode');
+            var form = document.getElementById('bulkVerifyForm-' + gIdx);
+            if (!form) return;
+            var modeInput = form.querySelector('input[name="mode"]');
+            var idsWrap = form.querySelector('.bulk-hidden-ids');
+            if (!modeInput || !idsWrap) return;
+
+            modeInput.value = mode;
+            idsWrap.innerHTML = '';
+
+            if (mode === 'selected') {
+                var checked = Array.from(document.querySelectorAll('.chk-group-item[data-group="' + gIdx + '"]:checked'));
+                if (checked.length === 0) {
+                    alert('Pilih minimal 1 atlet terlebih dahulu untuk verifikasi sebagian.');
+                    return;
+                }
+                checked.forEach(function (c) {
+                    var inp = document.createElement('input');
+                    inp.type = 'hidden';
+                    inp.name = 'athlete_ids[]';
+                    inp.value = c.value;
+                    idsWrap.appendChild(inp);
+                });
+                form.submit();
+            } else {
+                var total = this.getAttribute('data-total') || 'semua';
+                var contName = this.getAttribute('data-contingent') || '';
+                if (confirm('Terapkan status ini ke SEMUA ' + total + ' atlet dari kontingen ' + contName + '?')) {
+                    form.submit();
+                }
+            }
         });
     });
 

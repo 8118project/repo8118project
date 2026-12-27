@@ -556,7 +556,11 @@ class PortalController extends Controller
         $categoryFilter = trim((string) $request->query('category', 'all'));
         $genderFilter = trim((string) $request->query('gender', 'all'));
         $compTypeFilter = trim((string) $request->query('competition_type', 'all'));
+        $contingentFilter = trim((string) $request->query('contingent', 'all'));
 
+        if (!$user->isOfficial() && $contingentFilter !== 'all' && $contingentFilter !== '') {
+            $regQuery->whereRaw('UPPER(TRIM(contingent)) = ?', [strtoupper($contingentFilter)]);
+        }
         if ($statusFilter !== 'all' && $statusFilter !== '') {
             $regQuery->where('status', $statusFilter);
         }
@@ -615,6 +619,35 @@ class PortalController extends Controller
         // Distinct filter dropdown options from scoped registrations
         $filterJenjangs = $allScopedRegs->pluck('jenjang')->filter()->unique()->sort()->values();
         $filterCategories = $allScopedRegs->pluck('category')->filter()->unique()->sort()->values();
+        $filterContingents = $allScopedRegs
+            ->groupBy(fn ($r) => strtoupper(trim((string) ($r->contingent ?: 'TANPA KONTINGEN'))))
+            ->map(fn ($g, $name) => ['name' => $name, 'count' => $g->count()])
+            ->sortKeys()
+            ->values();
+
+        // Grouped registrations by contingent (for Super Admin & Admin Event accordion view)
+        $registrationsByContingent = $registrations
+            ->groupBy(fn ($r) => strtoupper(trim((string) ($r->contingent ?: 'TANPA KONTINGEN'))))
+            ->map(function ($grp, $name) {
+                $feeSum = (int) $grp->sum('fee_amount');
+                $paidSum = (int) $grp->sum('paid_amount');
+                return [
+                    'contingent' => $name,
+                    'athletes' => $grp->values(),
+                    'total' => $grp->count(),
+                    'verified' => $grp->where('status', 'Terverifikasi')->count(),
+                    'pending' => $grp->where('status', 'Menunggu Verifikasi')->count(),
+                    'revision' => $grp->whereIn('status', ['Perlu Revisi', 'Ditolak'])->count(),
+                    'fee_total' => $feeSum,
+                    'paid_total' => $paidSum,
+                    'remaining_total' => max(0, $feeSum - $paidSum),
+                    'lunas_count' => $grp->where('payment_status', 'Lunas')->count(),
+                    'events' => $grp->pluck('event_name')->filter()->unique()->values()->all(),
+                    'event_slugs' => $grp->pluck('event_slug')->filter()->unique()->values()->all(),
+                ];
+            })
+            ->sortKeys()
+            ->values();
 
         // Distribution summary by Jenjang and by Category
         $distJenjang = $allScopedRegs->groupBy(fn ($r) => $r->jenjang ?: 'Lainnya')->map(fn ($g) => [
@@ -739,8 +772,11 @@ class PortalController extends Controller
             'categoryFilter' => $categoryFilter,
             'genderFilter' => $genderFilter,
             'compTypeFilter' => $compTypeFilter,
+            'contingentFilter' => $contingentFilter,
             'filterJenjangs' => $filterJenjangs,
             'filterCategories' => $filterCategories,
+            'filterContingents' => $filterContingents,
+            'registrationsByContingent' => $registrationsByContingent,
             'distJenjang' => $distJenjang,
             'distCategory' => $distCategory,
             'contingentSummary' => $contingentSummary,
@@ -1207,7 +1243,79 @@ class PortalController extends Controller
             'verified_at' => now(),
         ]);
 
-        return redirect()->route('dashboard')->with('toast', 'Status & pembayaran ' . $reg->name . ' diperbarui (' . $data['status'] . ' · ' . $payStatus . ').');
+        return back()->with('toast', 'Status & pembayaran ' . $reg->name . ' diperbarui (' . $data['status'] . ' · ' . $payStatus . ').');
+    }
+
+    public function verifyBulk(Request $request)
+    {
+        if (!Auth::check()) return redirect()->route('login');
+        /** @var User $user */
+        $user = Auth::user();
+
+        if (!$user->isSuperAdmin() && !$user->isEventAdmin()) {
+            abort(403, 'Hanya Super Admin atau Admin Event yang dapat memverifikasi pendaftaran.');
+        }
+
+        $data = $request->validate([
+            'mode' => 'required|in:selected,contingent_all',
+            'athlete_ids' => 'required_if:mode,selected|array',
+            'athlete_ids.*' => 'integer',
+            'contingent' => 'required_if:mode,contingent_all|nullable|string|max:160',
+            'event_slug' => 'nullable|string|max:160',
+            'status' => 'required|in:Menunggu Verifikasi,Terverifikasi,Perlu Revisi,Ditolak',
+            'payment_status' => 'nullable|in:keep,Belum Bayar,Lunas',
+            'verifier_note' => 'nullable|string|max:500',
+        ]);
+
+        $q = Registration::query();
+        if ($user->isEventAdmin()) {
+            $q->where('event_slug', $user->assigned_event_slug ?? '__none__');
+        } elseif (!empty($data['event_slug']) && $data['event_slug'] !== 'all') {
+            $q->where('event_slug', $data['event_slug']);
+        }
+
+        if ($data['mode'] === 'selected') {
+            $ids = array_values(array_filter(array_map('intval', (array) ($data['athlete_ids'] ?? []))));
+            if (empty($ids)) {
+                return back()->withErrors(['athlete_ids' => 'Pilih minimal 1 atlet terlebih dahulu untuk verifikasi sebagian.']);
+            }
+            $q->whereIn('id', $ids);
+        } else {
+            $q->whereRaw('UPPER(TRIM(contingent)) = ?', [strtoupper(trim((string) $data['contingent']))]);
+        }
+
+        $regs = $q->get();
+        if ($regs->isEmpty()) {
+            return back()->with('toast', 'Tidak ada data atlet yang cocok untuk diverifikasi.');
+        }
+
+        $note = trim((string) ($data['verifier_note'] ?? ''));
+        $payMode = $data['payment_status'] ?? 'keep';
+
+        foreach ($regs as $r) {
+            $updates = [
+                'status' => $data['status'],
+                'verified_by' => $user->name,
+                'verified_at' => now(),
+            ];
+            if ($note !== '') {
+                $updates['verifier_note'] = $note;
+            }
+            if ($payMode === 'Lunas') {
+                $updates['payment_status'] = 'Lunas';
+                $updates['paid_amount'] = (int) $r->fee_amount;
+            } elseif ($payMode === 'Belum Bayar') {
+                $updates['payment_status'] = 'Belum Bayar';
+                $updates['paid_amount'] = 0;
+            }
+            $r->update($updates);
+        }
+
+        $msg = $data['mode'] === 'contingent_all'
+            ? 'Verifikasi SEMUA (' . $regs->count() . ' atlet) kontingen ' . strtoupper(trim((string) $data['contingent'])) . ' diperbarui -> ' . $data['status'] . '.'
+            : 'Verifikasi SEBAGIAN (' . $regs->count() . ' atlet terpilih) diperbarui -> ' . $data['status'] . '.';
+
+        return back()->with('toast', $msg);
     }
 
     public function uploadCollectivePayment(Request $request)
@@ -1677,6 +1785,10 @@ class PortalController extends Controller
             if ($val !== 'all' && $val !== '') {
                 $q->where($flt, $val);
             }
+        }
+        $contCsv = trim((string) $request->query('contingent', 'all'));
+        if (!$user->isOfficial() && $contCsv !== 'all' && $contCsv !== '') {
+            $q->whereRaw('UPPER(TRIM(contingent)) = ?', [strtoupper($contCsv)]);
         }
 
         $rows = $q->get();

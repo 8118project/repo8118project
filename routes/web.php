@@ -42,6 +42,7 @@ Route::get('/dashboard/events', [PortalController::class, 'events'])->name('dash
 Route::patch('/dashboard/profile', [PortalController::class, 'updateProfile'])->name('dashboard.profile.update');
 Route::patch('/dashboard/password', [PortalController::class, 'changeOwnPassword'])->name('dashboard.password.update');
 Route::post('/dashboard/athletes', [PortalController::class, 'storeAthlete'])->name('dashboard.athletes.store');
+Route::patch('/dashboard/athletes/verify-bulk', [PortalController::class, 'verifyBulk'])->name('dashboard.athletes.verify-bulk');
 Route::patch('/dashboard/athletes/{id}', [PortalController::class, 'updateAthlete'])->name('dashboard.athletes.update');
 Route::patch('/dashboard/athletes/{id}/verify', [PortalController::class, 'verifyAthlete'])->name('dashboard.athletes.verify');
 Route::delete('/dashboard/athletes/{id}', [PortalController::class, 'deleteAthlete'])->name('dashboard.athletes.destroy');
