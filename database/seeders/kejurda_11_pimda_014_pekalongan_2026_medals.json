@@ -1,0 +1,848 @@
+{
+    "title": "REKAPITULASI PEROLEHAN MEDALI KONTINGEN — KEJURDA 11 TAPAK SUCI PIMDA 014 KAB. PEKALONGAN 2026",
+    "established_date": "26 Desember 2026",
+    "printed_at": "26 Desember 2026, 21:35 WIB",
+    "venue": "Kab. Pekalongan, Jawa Tengah",
+    "jenjang_list": [
+        "Usia Dini",
+        "Pra Remaja",
+        "Remaja",
+        "Dewasa"
+    ],
+    "categories": [
+        {
+            "key": "gabungan",
+            "label": "Keseluruhan (4 Jenjang)",
+            "full_title": "REKAPITULASI PEROLEHAN MEDALI KONTINGEN — KESELURUHAN (4 JENJANG)",
+            "subtitle": "Gabungan Seluruh Jenjang (Usia Dini, Pra Remaja, Remaja & Dewasa)",
+            "printed_at": "26 Desember 2026, 21:35 WIB",
+            "pdf_totals": {
+                "gold": 73,
+                "silver": 73,
+                "bronze": 123,
+                "total": 269
+            },
+            "rows": [
+                {
+                    "rank": 1,
+                    "contingent": "SDM TANJUNGKULON",
+                    "gold": 10,
+                    "silver": 5,
+                    "bronze": 5
+                },
+                {
+                    "rank": 2,
+                    "contingent": "IMBS MIFTAHUL ULUM",
+                    "gold": 8,
+                    "silver": 12,
+                    "bronze": 6
+                },
+                {
+                    "rank": 3,
+                    "contingent": "MUHAMKA TEAM",
+                    "gold": 5,
+                    "silver": 4,
+                    "bronze": 2
+                },
+                {
+                    "rank": 4,
+                    "contingent": "TS SEGITIGA",
+                    "gold": 5,
+                    "silver": 3,
+                    "bronze": 3
+                },
+                {
+                    "rank": 5,
+                    "contingent": "BN SPEMGO TEAM",
+                    "gold": 5,
+                    "silver": 1,
+                    "bronze": 3
+                },
+                {
+                    "rank": 6,
+                    "contingent": "SDM AMBOKEMBANG",
+                    "gold": 4,
+                    "silver": 5,
+                    "bronze": 2
+                },
+                {
+                    "rank": 7,
+                    "contingent": "TAPAK SUCI CABANG SRAGI",
+                    "gold": 4,
+                    "silver": 4,
+                    "bronze": 11
+                },
+                {
+                    "rank": 8,
+                    "contingent": "SD MUHAMMADIYAH 01 PENCONGAN",
+                    "gold": 3,
+                    "silver": 7,
+                    "bronze": 4
+                },
+                {
+                    "rank": 9,
+                    "contingent": "SDM KAJEN",
+                    "gold": 3,
+                    "silver": 3,
+                    "bronze": 6
+                },
+                {
+                    "rank": 10,
+                    "contingent": "TAPAK SUCI TANJUNGSARI",
+                    "gold": 3,
+                    "silver": 3,
+                    "bronze": 5
+                },
+                {
+                    "rank": 11,
+                    "contingent": "SMP MUHAMMADIYAH PEKAJANGAN",
+                    "gold": 3,
+                    "silver": 3,
+                    "bronze": 2
+                },
+                {
+                    "rank": 12,
+                    "contingent": "SMK MUHAMMADIYAH BLIGO",
+                    "gold": 3,
+                    "silver": 2,
+                    "bronze": 5
+                },
+                {
+                    "rank": 13,
+                    "contingent": "SD MUHAMMADIYAH BLIGO 01",
+                    "gold": 3,
+                    "silver": 1,
+                    "bronze": 3
+                },
+                {
+                    "rank": 14,
+                    "contingent": "MIM DELEGTUKANG",
+                    "gold": 2,
+                    "silver": 2,
+                    "bronze": 3
+                },
+                {
+                    "rank": 15,
+                    "contingent": "SMK MUHAMMADIYAH KARANGANYAR",
+                    "gold": 2,
+                    "silver": 2,
+                    "bronze": 2
+                },
+                {
+                    "rank": 16,
+                    "contingent": "MTS MUHAMKA",
+                    "gold": 2,
+                    "silver": 0,
+                    "bronze": 3
+                },
+                {
+                    "rank": 17,
+                    "contingent": "SD MTQ WONOKERTO",
+                    "gold": 1,
+                    "silver": 1,
+                    "bronze": 6
+                },
+                {
+                    "rank": 18,
+                    "contingent": "SD MUHAMMADIYAH PAESAN",
+                    "gold": 1,
+                    "silver": 1,
+                    "bronze": 6
+                },
+                {
+                    "rank": 19,
+                    "contingent": "TKS FIGHTER",
+                    "gold": 1,
+                    "silver": 1,
+                    "bronze": 2
+                },
+                {
+                    "rank": 20,
+                    "contingent": "SDM 4 PEKAJANGAN",
+                    "gold": 1,
+                    "silver": 1,
+                    "bronze": 1
+                },
+                {
+                    "rank": 21,
+                    "contingent": "MTS MUHAMMADIYAH WIRADESA",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 7
+                },
+                {
+                    "rank": 22,
+                    "contingent": "SMP MTQ WONOKERTO",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 3
+                },
+                {
+                    "rank": 23,
+                    "contingent": "CABANG PEKAJANGAN",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 2
+                },
+                {
+                    "rank": 24,
+                    "contingent": "BARA NAGA",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 25,
+                    "contingent": "TS BUNTEK WONOKERTO",
+                    "gold": 0,
+                    "silver": 2,
+                    "bronze": 4
+                },
+                {
+                    "rank": 26,
+                    "contingent": "SMP MUHAMMADIYAH WIRADESA",
+                    "gold": 0,
+                    "silver": 2,
+                    "bronze": 0
+                },
+                {
+                    "rank": 27,
+                    "contingent": "WONOPRINGGO RAYA",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 4
+                },
+                {
+                    "rank": 28,
+                    "contingent": "SD MUHAMMADIYAH 3 PEKAJANGAN",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 3
+                },
+                {
+                    "rank": 29,
+                    "contingent": "TAPAK SUCI BATANG",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 3
+                },
+                {
+                    "rank": 30,
+                    "contingent": "MIM KEDUNGJARAN",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 2
+                },
+                {
+                    "rank": 31,
+                    "contingent": "MIM DONOWANGUN 1",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 1
+                },
+                {
+                    "rank": 32,
+                    "contingent": "SMA MUH 1 PEKAJANGAN PEKALONGAN",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 1
+                },
+                {
+                    "rank": 33,
+                    "contingent": "SMK MUHAMMADIYAH PENCONGAN",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 1
+                },
+                {
+                    "rank": 34,
+                    "contingent": "MTS MUHAMADIYAH TALUN",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 35,
+                    "contingent": "CABANG BLIGO",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 3
+                },
+                {
+                    "rank": 36,
+                    "contingent": "GAGAK RIMANG CLUB",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 2
+                },
+                {
+                    "rank": 37,
+                    "contingent": "SMK MUH KEDUNGWUNI",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 2
+                },
+                {
+                    "rank": 38,
+                    "contingent": "MTQ SABILURRAHMAN",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 39,
+                    "contingent": "SD IT FAJRUL ISLAM",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 40,
+                    "contingent": "SD MUHAMMADIYAH 2 PEKAJANGAN",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 41,
+                    "contingent": "SMPN 2 BOJONG",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 42,
+                    "contingent": "SMK MUSI",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 43,
+                    "contingent": "TAPAK SUCI",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 44,
+                    "contingent": "TRENMUDA",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 0
+                }
+            ]
+        },
+        {
+            "key": "usia-dini",
+            "label": "Usia Dini",
+            "full_title": "REKAPITULASI PEROLEHAN MEDALI KONTINGEN — JENJANG USIA DINI (SEMUA PERTANDINGAN)",
+            "printed_at": "26 Desember 2026, 16:33 WIB",
+            "pdf_totals": {
+                "gold": 32,
+                "silver": 32,
+                "bronze": 54,
+                "total": 118
+            },
+            "rows": [
+                {
+                    "rank": 1,
+                    "contingent": "SDM TANJUNGKULON",
+                    "gold": 10,
+                    "silver": 5,
+                    "bronze": 5
+                },
+                {
+                    "rank": 2,
+                    "contingent": "SDM AMBOKEMBANG",
+                    "gold": 4,
+                    "silver": 5,
+                    "bronze": 2
+                },
+                {
+                    "rank": 3,
+                    "contingent": "SD MUHAMMADIYAH 01 PENCONGAN",
+                    "gold": 3,
+                    "silver": 7,
+                    "bronze": 4
+                },
+                {
+                    "rank": 4,
+                    "contingent": "SDM KAJEN",
+                    "gold": 3,
+                    "silver": 3,
+                    "bronze": 6
+                },
+                {
+                    "rank": 5,
+                    "contingent": "SD MUHAMMADIYAH BLIGO 01",
+                    "gold": 3,
+                    "silver": 1,
+                    "bronze": 3
+                },
+                {
+                    "rank": 6,
+                    "contingent": "TAPAK SUCI TANJUNGSARI",
+                    "gold": 3,
+                    "silver": 1,
+                    "bronze": 2
+                },
+                {
+                    "rank": 7,
+                    "contingent": "MIM DELEGTUKANG",
+                    "gold": 2,
+                    "silver": 2,
+                    "bronze": 3
+                },
+                {
+                    "rank": 8,
+                    "contingent": "SD MTQ WONOKERTO",
+                    "gold": 1,
+                    "silver": 1,
+                    "bronze": 6
+                },
+                {
+                    "rank": 9,
+                    "contingent": "SD MUHAMMADIYAH PAESAN",
+                    "gold": 1,
+                    "silver": 1,
+                    "bronze": 5
+                },
+                {
+                    "rank": 10,
+                    "contingent": "SDM 4 PEKAJANGAN",
+                    "gold": 1,
+                    "silver": 1,
+                    "bronze": 1
+                },
+                {
+                    "rank": 11,
+                    "contingent": "CABANG PEKAJANGAN",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 12,
+                    "contingent": "SD MUHAMMADIYAH 3 PEKAJANGAN",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 3
+                },
+                {
+                    "rank": 13,
+                    "contingent": "MIM KEDUNGJARAN",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 2
+                },
+                {
+                    "rank": 14,
+                    "contingent": "TS BUNTEK WONOKERTO",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 2
+                },
+                {
+                    "rank": 15,
+                    "contingent": "MIM DONOWANGUN 1",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 1
+                },
+                {
+                    "rank": 16,
+                    "contingent": "TAPAK SUCI BATANG",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 1
+                },
+                {
+                    "rank": 17,
+                    "contingent": "CABANG BLIGO",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 3
+                },
+                {
+                    "rank": 18,
+                    "contingent": "TAPAK SUCI CABANG SRAGI",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 2
+                },
+                {
+                    "rank": 19,
+                    "contingent": "SD IT FAJRUL ISLAM",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 20,
+                    "contingent": "SD MUHAMMADIYAH 2 PEKAJANGAN",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 21,
+                    "contingent": "SMK MUH KEDUNGWUNI",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 22,
+                    "contingent": "TAPAK SUCI",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 23,
+                    "contingent": "TKS FIGHTER",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 0
+                }
+            ]
+        },
+        {
+            "key": "pra-remaja",
+            "label": "Pra Remaja",
+            "full_title": "REKAPITULASI PEROLEHAN MEDALI KONTINGEN — JENJANG PRA REMAJA (SEMUA PERTANDINGAN)",
+            "printed_at": "26 Desember 2026, 19:41 WIB",
+            "pdf_totals": {
+                "gold": 21,
+                "silver": 21,
+                "bronze": 38,
+                "total": 80
+            },
+            "rows": [
+                {
+                    "rank": 1,
+                    "contingent": "IMBS MIFTAHUL ULUM",
+                    "gold": 5,
+                    "silver": 6,
+                    "bronze": 3
+                },
+                {
+                    "rank": 2,
+                    "contingent": "BN SPEMGO TEAM",
+                    "gold": 5,
+                    "silver": 1,
+                    "bronze": 3
+                },
+                {
+                    "rank": 3,
+                    "contingent": "TAPAK SUCI CABANG SRAGI",
+                    "gold": 3,
+                    "silver": 4,
+                    "bronze": 7
+                },
+                {
+                    "rank": 4,
+                    "contingent": "SMP MUHAMMADIYAH PEKAJANGAN",
+                    "gold": 3,
+                    "silver": 3,
+                    "bronze": 2
+                },
+                {
+                    "rank": 5,
+                    "contingent": "MTS MUHAMKA",
+                    "gold": 2,
+                    "silver": 0,
+                    "bronze": 3
+                },
+                {
+                    "rank": 6,
+                    "contingent": "MTS MUHAMMADIYAH WIRADESA",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 7
+                },
+                {
+                    "rank": 7,
+                    "contingent": "SMP MTQ WONOKERTO",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 3
+                },
+                {
+                    "rank": 8,
+                    "contingent": "TS SEGITIGA",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 2
+                },
+                {
+                    "rank": 9,
+                    "contingent": "SMP MUHAMMADIYAH WIRADESA",
+                    "gold": 0,
+                    "silver": 2,
+                    "bronze": 0
+                },
+                {
+                    "rank": 10,
+                    "contingent": "TKS FIGHTER",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 2
+                },
+                {
+                    "rank": 11,
+                    "contingent": "WONOPRINGGO RAYA",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 2
+                },
+                {
+                    "rank": 12,
+                    "contingent": "TAPAK SUCI TANJUNGSARI",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 1
+                },
+                {
+                    "rank": 13,
+                    "contingent": "TS BUNTEK WONOKERTO",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 1
+                },
+                {
+                    "rank": 14,
+                    "contingent": "MTS MUHAMADIYAH TALUN",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 15,
+                    "contingent": "SD MUHAMMADIYAH PAESAN",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 16,
+                    "contingent": "SMPN 2 BOJONG",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 17,
+                    "contingent": "GAGAK RIMANG CLUB",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 0
+                }
+            ]
+        },
+        {
+            "key": "remaja",
+            "label": "Remaja",
+            "full_title": "REKAPITULASI PEROLEHAN MEDALI KONTINGEN — JENJANG REMAJA (SEMUA PERTANDINGAN)",
+            "printed_at": "26 Desember 2026, 21:34 WIB",
+            "pdf_totals": {
+                "gold": 15,
+                "silver": 15,
+                "bronze": 30,
+                "total": 60
+            },
+            "rows": [
+                {
+                    "rank": 1,
+                    "contingent": "MUHAMKA TEAM",
+                    "gold": 5,
+                    "silver": 3,
+                    "bronze": 2
+                },
+                {
+                    "rank": 2,
+                    "contingent": "SMK MUHAMMADIYAH BLIGO",
+                    "gold": 3,
+                    "silver": 2,
+                    "bronze": 5
+                },
+                {
+                    "rank": 3,
+                    "contingent": "SMK MUHAMMADIYAH KARANGANYAR",
+                    "gold": 2,
+                    "silver": 2,
+                    "bronze": 2
+                },
+                {
+                    "rank": 4,
+                    "contingent": "IMBS MIFTAHUL ULUM",
+                    "gold": 1,
+                    "silver": 3,
+                    "bronze": 3
+                },
+                {
+                    "rank": 5,
+                    "contingent": "TS SEGITIGA",
+                    "gold": 1,
+                    "silver": 3,
+                    "bronze": 1
+                },
+                {
+                    "rank": 6,
+                    "contingent": "TAPAK SUCI CABANG SRAGI",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 2
+                },
+                {
+                    "rank": 7,
+                    "contingent": "BARA NAGA",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 8,
+                    "contingent": "TKS FIGHTER",
+                    "gold": 1,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 9,
+                    "contingent": "SMA MUH 1 PEKAJANGAN PEKALONGAN",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 1
+                },
+                {
+                    "rank": 10,
+                    "contingent": "SMK MUHAMMADIYAH PENCONGAN",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 1
+                },
+                {
+                    "rank": 11,
+                    "contingent": "GAGAK RIMANG CLUB",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 2
+                },
+                {
+                    "rank": 12,
+                    "contingent": "SMK MUH KEDUNGWUNI",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 2
+                },
+                {
+                    "rank": 13,
+                    "contingent": "TAPAK SUCI BATANG",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 2
+                },
+                {
+                    "rank": 14,
+                    "contingent": "TAPAK SUCI TANJUNGSARI",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 2
+                },
+                {
+                    "rank": 15,
+                    "contingent": "WONOPRINGGO RAYA",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 2
+                },
+                {
+                    "rank": 16,
+                    "contingent": "MTQ SABILURRAHMAN",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 17,
+                    "contingent": "TS BUNTEK WONOKERTO",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                },
+                {
+                    "rank": 18,
+                    "contingent": "CABANG PEKAJANGAN",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 19,
+                    "contingent": "SMK MUSI",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 20,
+                    "contingent": "TRENMUDA",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 0
+                }
+            ]
+        },
+        {
+            "key": "dewasa",
+            "label": "Dewasa",
+            "full_title": "REKAPITULASI PEROLEHAN MEDALI KONTINGEN — JENJANG DEWASA (SEMUA PERTANDINGAN)",
+            "printed_at": "26 Desember 2026, 21:35 WIB",
+            "pdf_totals": {
+                "gold": 5,
+                "silver": 5,
+                "bronze": 1,
+                "total": 11
+            },
+            "rows": [
+                {
+                    "rank": 1,
+                    "contingent": "TS SEGITIGA",
+                    "gold": 3,
+                    "silver": 0,
+                    "bronze": 0
+                },
+                {
+                    "rank": 2,
+                    "contingent": "IMBS MIFTAHUL ULUM",
+                    "gold": 2,
+                    "silver": 3,
+                    "bronze": 0
+                },
+                {
+                    "rank": 3,
+                    "contingent": "MUHAMKA TEAM",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 4,
+                    "contingent": "TAPAK SUCI TANJUNGSARI",
+                    "gold": 0,
+                    "silver": 1,
+                    "bronze": 0
+                },
+                {
+                    "rank": 5,
+                    "contingent": "CABANG PEKAJANGAN",
+                    "gold": 0,
+                    "silver": 0,
+                    "bronze": 1
+                }
+            ]
+        }
+    ]
+}

@@ -86,6 +86,30 @@ class AppServiceProvider extends ServiceProvider
             }
         }
 
+        // One-time sync for Kejurda 11 Tapak Suci PIMDA 014 Kab. Pekalongan 2026 medal recap (4 jenjang)
+        $kejurda11Flag = storage_path('app/.sync_kejurda11_pimda014_medals_2026_v1');
+        if (!file_exists($kejurda11Flag)) {
+            try {
+                $this->syncKejurda11Pimda014Medals2026();
+                @mkdir(dirname($kejurda11Flag), 0755, true);
+                @file_put_contents($kejurda11Flag, date('c'));
+            } catch (Throwable $e) {
+                report($e);
+            }
+        }
+
+        // One-time sync for Piala Bupati SH Cup 4 Cabang Demak 2026 medal recap (4 jenjang)
+        $pshtDemakFlag = storage_path('app/.sync_psht_cup_4_demak_medals_2026_v1');
+        if (!file_exists($pshtDemakFlag)) {
+            try {
+                $this->syncPshtCup4DemakMedals2026();
+                @mkdir(dirname($pshtDemakFlag), 0755, true);
+                @file_put_contents($pshtDemakFlag, date('c'));
+            } catch (Throwable $e) {
+                report($e);
+            }
+        }
+
         // One-time zero-SSH column upgrade for registrations (billing, payment status & athlete documents)
         $regBillingFlag = storage_path('app/.migrate_reg_billing_docs_v1');
         if (!file_exists($regBillingFlag)) {
@@ -275,6 +299,168 @@ class AppServiceProvider extends ServiceProvider
                 DB::table('live_matches')->insert($rows);
             }
         }
+    }
+
+    private function syncKejurda11Pimda014Medals2026(): void
+    {
+        if (!Schema::hasTable('events')) {
+            return;
+        }
+        $jsonPath = database_path('seeders/kejurda_11_pimda_014_pekalongan_2026_medals.json');
+        if (!file_exists($jsonPath)) {
+            return;
+        }
+        $rekap = json_decode((string) file_get_contents($jsonPath), true);
+        if (!is_array($rekap)) {
+            return;
+        }
+
+        $overallRows = $rekap['categories'][0]['rows'] ?? [];
+        $contingentCount = count($overallRows);
+
+        $ev = DB::table('events')
+            ->where('slug', 'kejurda-11-tapak-suci-pimda-014-pekalongan-2026')
+            ->orWhere('slug', 'like', '%014%')
+            ->orWhere('title', 'like', '%PIMDA%014%')
+            ->orWhere('title', 'like', '%KEJURDA%11%PEKALONGAN%')
+            ->orWhere('title', 'like', '%TAPAK SUCI%014%')
+            ->first();
+
+        if ($ev) {
+            $docs = json_decode((string) ($ev->documents ?? '{}'), true);
+            if (!is_array($docs)) {
+                $docs = [];
+            }
+            $docs['archive_medal_rekap'] = $rekap;
+
+            $updates = [
+                'status' => 'finished',
+                'status_label' => 'Selesai',
+                'documents' => json_encode($docs, JSON_UNESCAPED_UNICODE),
+                'updated_at' => now(),
+            ];
+            if ((int) ($ev->contingents_count ?? 0) <= 0 && $contingentCount > 0) {
+                $updates['contingents_count'] = $contingentCount;
+            }
+            DB::table('events')->where('id', $ev->id)->update($updates);
+            return;
+        }
+
+        DB::table('events')->insert([
+            'slug' => 'kejurda-11-tapak-suci-pimda-014-pekalongan-2026',
+            'title' => 'KEJURDA 11 TAPAK SUCI PIMDA 014 KAB. PEKALONGAN 2026',
+            'organizer' => 'PIMDA 014 Tapak Suci Putera Muhammadiyah Kab. Pekalongan',
+            'level' => 'Kabupaten · Kejurda Tapak Suci',
+            'status' => 'finished',
+            'status_label' => 'Selesai',
+            'date_display' => '26 Desember 2026',
+            'reg_deadline' => '2026-12-26 08:00:00',
+            'reg_deadline_display' => '24 Desember 2026',
+            'tm_date' => '25 Desember 2026',
+            'venue' => 'Kab. Pekalongan, Jawa Tengah',
+            'city' => 'Kab. Pekalongan',
+            'athletes_count' => 269,
+            'contingents_count' => $contingentCount,
+            'arenas' => 2,
+            'rules' => 'Peraturan Pertandingan Tapak Suci / IPSI · Digital Scoring & VAR 818project',
+            'fee_tanding' => 0,
+            'fee_seni' => 0,
+            'fee_kontingen' => 0,
+            'bank_name' => 'Panitia Kejurda 11 PIMDA 014',
+            'bank_acc' => '-',
+            'bank_holder' => 'PIMDA 014 Kab. Pekalongan',
+            'poster_accent' => 'linear-gradient(135deg, #7f1d1d 0%, #0f172a 55%, #b45309 100%)',
+            'excerpt' => 'Kejurda 11 Tapak Suci PIMDA 014 Kab. Pekalongan 2026 telah selesai (4 jenjang · 269 medali: 73 Emas, 73 Perak, 123 Perunggu). Juara Umum 1: SDM TANJUNGKULON (10 Emas, 5 Perak, 5 Perunggu), #2 IMBS MIFTAHUL ULUM (8 Emas, 12 Perak, 6 Perunggu), #3 MUHAMKA TEAM (5 Emas, 4 Perak, 2 Perunggu).',
+            'description' => 'Kejuaraan Daerah (Kejurda) 11 Tapak Suci Putera Muhammadiyah PIMDA 014 Kabupaten Pekalongan Tahun 2026 telah resmi selesai diselenggarakan pada 26 Desember 2026 meliputi 4 jenjang pertandingan (Usia Dini, Pra Remaja, Remaja, dan Dewasa) dengan total 269 medali terdistribusi (73 Emas, 73 Perak, 123 Perunggu).',
+            'documents' => json_encode(['archive_medal_rekap' => $rekap], JSON_UNESCAPED_UNICODE),
+            'requirements' => json_encode([
+                'Kejuaraan telah selesai dilaksanakan pada 26 Desember 2026.',
+                'Total medali resmi: 73 Emas, 73 Perak, dan 123 Perunggu (269 Medali) pada 4 jenjang pertandingan.',
+            ], JSON_UNESCAPED_UNICODE),
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+    }
+
+    private function syncPshtCup4DemakMedals2026(): void
+    {
+        if (!Schema::hasTable('events')) {
+            return;
+        }
+        $jsonPath = database_path('seeders/psht_cup_4_demak_2026_medals.json');
+        if (!file_exists($jsonPath)) {
+            return;
+        }
+        $rekap = json_decode((string) file_get_contents($jsonPath), true);
+        if (!is_array($rekap)) {
+            return;
+        }
+
+        $overallRows = $rekap['categories'][0]['rows'] ?? [];
+        $contingentCount = count($overallRows);
+
+        $ev = DB::table('events')
+            ->where('slug', 'piala-bupati-sh-cup-4-cabang-demak-2026')
+            ->orWhere('slug', 'like', '%sh-cup%demak%')
+            ->orWhere('slug', 'like', '%psht%demak%')
+            ->orWhere('title', 'like', '%SH CUP%DEMAK%')
+            ->orWhere('title', 'like', '%PSHT%DEMAK%')
+            ->first();
+
+        if ($ev) {
+            $docs = json_decode((string) ($ev->documents ?? '{}'), true);
+            if (!is_array($docs)) {
+                $docs = [];
+            }
+            $docs['archive_medal_rekap'] = $rekap;
+
+            $updates = [
+                'status' => 'finished',
+                'status_label' => 'Selesai',
+                'documents' => json_encode($docs, JSON_UNESCAPED_UNICODE),
+                'updated_at' => now(),
+            ];
+            if ((int) ($ev->contingents_count ?? 0) <= 0 && $contingentCount > 0) {
+                $updates['contingents_count'] = $contingentCount;
+            }
+            DB::table('events')->where('id', $ev->id)->update($updates);
+            return;
+        }
+
+        DB::table('events')->insert([
+            'slug' => 'piala-bupati-sh-cup-4-cabang-demak-2026',
+            'title' => 'KEJUARAAN PENCAK SILAT PIALA BUPATI SH CUP 4 CABANG DEMAK 2026',
+            'organizer' => 'PSHT Cabang Demak · Pengkab IPSI Demak',
+            'level' => 'Kabupaten · Piala Bupati Demak',
+            'status' => 'finished',
+            'status_label' => 'Selesai',
+            'date_display' => '26 – 27 Desember 2026',
+            'reg_deadline' => '2026-12-25 23:59:59',
+            'reg_deadline_display' => '24 Desember 2026',
+            'tm_date' => '25 Desember 2026',
+            'venue' => 'GOR Kalijaga Demak',
+            'city' => 'Demak',
+            'athletes_count' => 165,
+            'contingents_count' => $contingentCount,
+            'arenas' => 2,
+            'rules' => 'Peraturan Pertandingan IPSI · Digital Scoring & VAR 818project',
+            'fee_tanding' => 0,
+            'fee_seni' => 0,
+            'fee_kontingen' => 0,
+            'bank_name' => 'Panitia SH Cup 4 Demak',
+            'bank_acc' => '-',
+            'bank_holder' => 'PSHT Cabang Demak',
+            'poster_accent' => 'linear-gradient(135deg, #0f172a 0%, #991b1b 55%, #b45309 100%)',
+            'excerpt' => 'Kejuaraan Pencak Silat Piala Bupati SH Cup 4 Cabang Demak 2026 di GOR Kalijaga Demak telah selesai (4 jenjang · 165 medali: 78 Emas, 57 Perak, 30 Perunggu). Juara Umum 1: TANGKIS (16 Emas, 9 Perak, 3 Perunggu), #2 SH TERATE SMA NEGERI 3 PATI (13 Emas, 1 Perak), #3 SASANA SATRIA TERATE (10 Emas, 9 Perak).',
+            'description' => 'Kejuaraan Pencak Silat Piala Bupati SH Cup 4 Cabang Demak Tahun 2026 telah resmi selesai diselenggarakan pada 26 – 27 Desember 2026 di GOR Kalijaga Demak meliputi 4 jenjang pertandingan (Usia Dini, Pra Remaja, Remaja, dan Dewasa) dengan 25 kontingen peraih medali (78 Emas, 57 Perak, 30 Perunggu).',
+            'documents' => json_encode(['archive_medal_rekap' => $rekap], JSON_UNESCAPED_UNICODE),
+            'requirements' => json_encode([
+                'Kejuaraan telah selesai dilaksanakan pada 26 – 27 Desember 2026 di GOR Kalijaga Demak.',
+                'Total medali resmi: 78 Emas, 57 Perak, dan 30 Perunggu (165 Medali) pada 4 jenjang pertandingan.',
+            ], JSON_UNESCAPED_UNICODE),
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
     }
 
     private function syncRonggolaweMedals2026(): void

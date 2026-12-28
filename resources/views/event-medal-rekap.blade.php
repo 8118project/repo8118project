@@ -88,7 +88,7 @@
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                 <div>
                     <h5 class="font-combat fw-bold fs-4 mb-0"><i class="fa-solid fa-medal text-gold me-2"></i>KLASIFIKASI PEROLEHAN MEDALI PER JENJANG</h5>
-                    <div class="small text-muted-custom">Pilih tab di bawah untuk melihat klasemen Grand Champions (14 Jenjang) atau masing-masing jenjang pertandingan.</div>
+                    <div class="small text-muted-custom">Pilih tab di bawah untuk melihat klasemen keseluruhan ({{ count($jenjangList) }} Jenjang) atau masing-masing jenjang pertandingan.</div>
                 </div>
             </div>
             <div class="d-flex flex-wrap gap-2" id="rekapCatPills">
@@ -223,7 +223,7 @@
         <!-- Daftar Jenjang Tercakup -->
         @if (!empty($jenjangList))
         <div class="bento-card p-4">
-            <h6 class="font-combat fw-bold fs-5 mb-2"><i class="fa-solid fa-layer-group text-info me-2"></i>14 JENJANG PERTANDINGAN TERCAKUP</h6>
+            <h6 class="font-combat fw-bold fs-5 mb-2"><i class="fa-solid fa-layer-group text-info me-2"></i>{{ count($jenjangList) }} JENJANG PERTANDINGAN TERCAKUP</h6>
             <div class="d-flex flex-wrap gap-2">
                 @foreach ($jenjangList as $j)
                     <span class="badge bg-dark border border-secondary px-3 py-2 font-mono">{{ $j }}</span>
