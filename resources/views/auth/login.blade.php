@@ -42,7 +42,7 @@
                 </div>
 
                 <div class="form-check">
-                    <input class="form-check-input" type="checkbox" name="remember" value="1" id="rememberMe" checked>
+                    <input class="form-check-input" type="checkbox" name="remember" value="1" id="rememberMe">
                     <label class="form-check-label small text-muted-custom" for="rememberMe">Ingat saya</label>
                 </div>
 

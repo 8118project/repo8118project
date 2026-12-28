@@ -12,7 +12,9 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rules\Password;
 use Throwable;
 
 class PortalController extends Controller
@@ -51,7 +53,14 @@ class PortalController extends Controller
         ]);
 
         $loginInput = trim($credentials['email']);
-        $throttleKey = 'login:' . strtolower($loginInput) . '|' . $request->ip();
+        $isEmailLogin = str_contains($loginInput, '@');
+        $normalizedId = $isEmailLogin
+            ? strtolower($loginInput)
+            : ($this->normalizePhone($loginInput) ?: strtolower($loginInput));
+
+        $throttleKey = 'login:' . $normalizedId . '|' . $request->ip();
+        $ipThrottleKey = 'login-ip:' . $request->ip();
+
         if (RateLimiter::tooManyAttempts($throttleKey, 5)) {
             $seconds = RateLimiter::availableIn($throttleKey);
             return back()
@@ -59,16 +68,27 @@ class PortalController extends Controller
                 ->withInput($request->only('email'));
         }
 
-        $remember = $request->boolean('remember', true);
+        if (RateLimiter::tooManyAttempts($ipThrottleKey, 20)) {
+            $seconds = RateLimiter::availableIn($ipThrottleKey);
+            return back()
+                ->withErrors(['email' => "Terlalu banyak percobaan login dari jaringan Anda. Silakan coba lagi dalam {$seconds} detik."])
+                ->withInput($request->only('email'));
+        }
+
+        $remember = $request->boolean('remember', false);
         $user = null;
 
-        if (str_contains($loginInput, '@')) {
+        if ($isEmailLogin) {
             $user = User::whereRaw('LOWER(email) = ?', [strtolower($loginInput)])->first();
         } else {
             $norm = $this->normalizePhone($loginInput);
             if (strlen($norm) >= 8) {
                 $alt62 = str_starts_with($norm, '0') ? ('62' . substr($norm, 1)) : $norm;
-                $candidates = User::whereNotNull('phone')->get();
+                $tail = substr($norm, -8);
+                $candidates = User::whereNotNull('phone')
+                    ->whereRaw("REPLACE(REPLACE(REPLACE(REPLACE(phone, '-', ''), ' ', ''), '+', ''), '.', '') LIKE ?", ['%' . $tail])
+                    ->limit(50)
+                    ->get();
                 foreach ($candidates as $cand) {
                     $cNorm = $this->normalizePhone((string) $cand->phone);
                     if ($cNorm !== '' && ($cNorm === $norm || $cNorm === $alt62)) {
@@ -87,7 +107,8 @@ class PortalController extends Controller
             return redirect()->route($this->homeRouteFor($user))->with('toast', 'Selamat datang, ' . $user->name . '!');
         }
 
-        RateLimiter::hit($throttleKey, 60);
+        RateLimiter::hit($throttleKey, 120);
+        RateLimiter::hit($ipThrottleKey, 300);
 
         return back()->withErrors(['email' => 'Email / No. HP atau kata sandi tidak sesuai.'])->withInput($request->only('email'));
     }
@@ -209,18 +230,20 @@ class PortalController extends Controller
             'contingent' => 'required|string|max:140',
             'phone' => 'required|string|max:30',
             'email' => 'required|email|unique:users,email',
-            'password' => 'required|string|min:8|confirmed',
+            'password' => ['required', 'string', 'confirmed', Password::min(8)->letters()->numbers()],
+        ], [
+            'password.min' => 'Kata sandi minimal 8 karakter dan wajib mengandung kombinasi huruf serta angka.',
         ]);
 
         RateLimiter::hit($regKey, 600);
 
         $user = User::create([
-            'name' => $data['name'],
-            'email' => $data['email'],
+            'name' => trim($data['name']),
+            'email' => strtolower(trim($data['email'])),
             'password' => Hash::make($data['password']),
             'role' => 'official',
-            'contingent' => $data['contingent'],
-            'phone' => $data['phone'],
+            'contingent' => trim($data['contingent']),
+            'phone' => trim($data['phone']),
         ]);
 
         Auth::login($user);
@@ -255,8 +278,20 @@ class PortalController extends Controller
 
         $email = strtolower(trim($data['email']));
         $user = User::whereRaw('LOWER(email) = ?', [$email])->first();
+
+        $mailer = (string) config('mail.default', 'log');
+        $smtpHost = (string) config('mail.mailers.smtp.host', '');
+        $mailConfigured = !in_array($mailer, ['log', 'array'], true) && $smtpHost !== '' && $smtpHost !== '127.0.0.1';
+
         if (!$user) {
-            return back()->withErrors(['email' => 'Email tersebut belum terdaftar di Portal 818project.'])->withInput();
+            if ($mailConfigured) {
+                return back()->with('reset_status', 'Jika email ' . $email . ' terdaftar di Portal 818project, link reset kata sandi telah dikirim (berlaku 60 menit). Silakan cek Inbox atau folder Spam.');
+            }
+
+            return back()
+                ->withInput()
+                ->with('reset_wa_fallback', $email)
+                ->with('reset_status', 'Permintaan reset untuk ' . $email . ' tercatat. Karena pengiriman email otomatis sedang nonaktif, silakan klik tombol WhatsApp Admin di bawah agar Super Admin mereset sandi Anda secara instan.');
         }
 
         $plainToken = Str::random(64);
@@ -266,9 +301,6 @@ class PortalController extends Controller
         );
 
         $resetUrl = route('password.reset', ['token' => $plainToken, 'email' => $user->email]);
-        $mailer = (string) config('mail.default', 'log');
-        $smtpHost = (string) config('mail.mailers.smtp.host', '');
-        $mailConfigured = !in_array($mailer, ['log', 'array'], true) && $smtpHost !== '' && $smtpHost !== '127.0.0.1';
 
         if ($mailConfigured) {
             try {
@@ -279,7 +311,7 @@ class PortalController extends Controller
                     }
                 );
 
-                return back()->with('reset_status', 'Link reset kata sandi telah dikirim ke email ' . $user->email . ' (berlaku 60 menit). Silakan cek Inbox atau folder Spam.');
+                return back()->with('reset_status', 'Jika email ' . $email . ' terdaftar di Portal 818project, link reset kata sandi telah dikirim (berlaku 60 menit). Silakan cek Inbox atau folder Spam.');
             } catch (Throwable $e) {
                 report($e);
             }
@@ -288,8 +320,8 @@ class PortalController extends Controller
         // Fallback when SMTP is not yet configured: guide cleanly to Admin WhatsApp with pre-filled email
         return back()
             ->withInput()
-            ->with('reset_wa_fallback', $user->email)
-            ->with('reset_status', 'Permintaan reset untuk ' . $user->email . ' tercatat. Karena pengiriman email otomatis sedang nonaktif, silakan klik tombol WhatsApp Admin di bawah agar Super Admin mereset sandi Anda secara instan.');
+            ->with('reset_wa_fallback', $email)
+            ->with('reset_status', 'Permintaan reset untuk ' . $email . ' tercatat. Karena pengiriman email otomatis sedang nonaktif, silakan klik tombol WhatsApp Admin di bawah agar Super Admin mereset sandi Anda secara instan.');
     }
 
     public function showResetPassword(Request $request, string $token)
@@ -302,14 +334,23 @@ class PortalController extends Controller
 
     public function resetPassword(Request $request)
     {
+        $resetSubmitKey = 'pwd-reset-submit:' . $request->ip();
+        if (RateLimiter::tooManyAttempts($resetSubmitKey, 5)) {
+            $seconds = RateLimiter::availableIn($resetSubmitKey);
+            return back()
+                ->withErrors(['email' => "Terlalu banyak percobaan reset kata sandi. Silakan coba lagi dalam {$seconds} detik."])
+                ->withInput($request->only('email'));
+        }
+
         $data = $request->validate([
             'token' => 'required|string',
             'email' => 'required|email',
-            'password' => 'required|string|min:8|confirmed',
+            'password' => ['required', 'string', 'confirmed', Password::min(8)->letters()->numbers()],
         ]);
 
         $record = DB::table('password_reset_tokens')->where('email', $data['email'])->first();
         if (!$record || !Hash::check($data['token'], $record->token)) {
+            RateLimiter::hit($resetSubmitKey, 300);
             return back()->withErrors(['email' => 'Token reset kata sandi tidak valid atau sudah digunakan.'])->withInput($request->only('email'));
         }
 
@@ -320,11 +361,14 @@ class PortalController extends Controller
 
         $user = User::where('email', $data['email'])->first();
         if (!$user) {
-            return back()->withErrors(['email' => 'Akun tidak ditemukan.']);
+            RateLimiter::hit($resetSubmitKey, 300);
+            return back()->withErrors(['email' => 'Token reset kata sandi tidak valid atau sudah digunakan.']);
         }
 
         $user->update(['password' => Hash::make($data['password'])]);
+        $this->invalidateUserSessions($user);
         DB::table('password_reset_tokens')->where('email', $data['email'])->delete();
+        RateLimiter::clear($resetSubmitKey);
 
         return redirect()->route('login')->with('toast', 'Kata sandi berhasil diperbarui! Silakan masuk dengan kata sandi baru Anda.');
     }
@@ -353,7 +397,7 @@ class PortalController extends Controller
             'phone' => 'nullable|string|max:30',
             'contingent' => 'nullable|string|max:140',
             'current_password' => 'nullable|string',
-            'new_password' => 'nullable|string|min:8|max:60|confirmed',
+            'new_password' => ['nullable', 'string', 'max:60', 'confirmed', Password::min(8)->letters()->numbers()],
         ], [
             'email.unique' => 'Email tersebut sudah digunakan oleh akun lain.',
             'new_password.min' => 'Kata sandi baru minimal 8 karakter.',
@@ -385,6 +429,10 @@ class PortalController extends Controller
         }
 
         $user->update($updates);
+        if ($changedPass) {
+            $request->session()->regenerate();
+            $this->invalidateUserSessions($user, $request->session()->getId());
+        }
         $this->syncSessionUser($user->fresh());
 
         $msg = $changedPass
@@ -406,7 +454,7 @@ class PortalController extends Controller
 
         $data = $request->validate([
             'current_password' => 'required|string',
-            'new_password' => 'required|string|min:8|max:60|confirmed',
+            'new_password' => ['required', 'string', 'max:60', 'confirmed', Password::min(8)->letters()->numbers()],
         ], [
             'current_password.required' => 'Kata sandi saat ini wajib diisi.',
             'new_password.min' => 'Kata sandi baru minimal 8 karakter.',
@@ -418,6 +466,8 @@ class PortalController extends Controller
         }
 
         $user->update(['password' => Hash::make($data['new_password'])]);
+        $request->session()->regenerate();
+        $this->invalidateUserSessions($user, $request->session()->getId());
 
         return redirect()->route('dashboard')->with('toast', 'Kata sandi akun Anda berhasil diperbarui!');
     }
@@ -1977,16 +2027,17 @@ class PortalController extends Controller
         if (!Auth::check() || !Auth::user()->isSuperAdmin()) abort(403);
 
         $data = $request->validate([
-            'new_password' => 'nullable|string|min:8|max:60',
+            'new_password' => ['nullable', 'string', 'max:60', Password::min(8)->letters()->numbers()],
         ]);
 
         $target = User::findOrFail($id);
         $plainPass = trim((string) ($data['new_password'] ?? ''));
         if ($plainPass === '') {
-            $plainPass = '818-' . strtoupper(Str::random(6));
+            $plainPass = '818-' . Str::password(10, true, true, false, false);
         }
 
         $target->update(['password' => Hash::make($plainPass)]);
+        $this->invalidateUserSessions($target, Auth::id() === $target->id ? $request->session()->getId() : null);
 
         return redirect()
             ->route('dashboard')
@@ -2001,6 +2052,27 @@ class PortalController extends Controller
         }
         User::where('id', $id)->delete();
         return redirect()->route('dashboard')->with('toast', 'Akun pengguna dihapus.');
+    }
+
+    private function invalidateUserSessions(User $user, ?string $exceptSessionId = null): void
+    {
+        $user->setRememberToken(Str::random(60));
+        $user->save();
+
+        if (config('session.driver') === 'database') {
+            try {
+                $table = (string) config('session.table', 'sessions');
+                if (Schema::hasTable($table)) {
+                    $query = DB::table($table)->where('user_id', $user->id);
+                    if ($exceptSessionId !== null && $exceptSessionId !== '') {
+                        $query->where('id', '!=', $exceptSessionId);
+                    }
+                    $query->delete();
+                }
+            } catch (Throwable $e) {
+                report($e);
+            }
+        }
     }
 
     private function syncSessionUser(User $user): void
