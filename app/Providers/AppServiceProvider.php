@@ -110,6 +110,18 @@ class AppServiceProvider extends ServiceProvider
             }
         }
 
+        // One-time sync for Bekasi Championship 3 2026 official multi-jenjang medal recap (Overall + 4 Jenjang)
+        $bekasi3Flag = storage_path('app/.sync_bekasi_championship_3_medals_2026_v1');
+        if (!file_exists($bekasi3Flag)) {
+            try {
+                $this->syncBekasiChampionship3Medals2026();
+                @mkdir(dirname($bekasi3Flag), 0755, true);
+                @file_put_contents($bekasi3Flag, date('c'));
+            } catch (Throwable $e) {
+                report($e);
+            }
+        }
+
         // One-time zero-SSH column upgrade for registrations (billing, payment status & athlete documents)
         $regBillingFlag = storage_path('app/.migrate_reg_billing_docs_v1');
         if (!file_exists($regBillingFlag)) {
@@ -501,6 +513,48 @@ class AppServiceProvider extends ServiceProvider
             'documents' => json_encode($docs, JSON_UNESCAPED_UNICODE),
             'updated_at' => now(),
         ]);
+    }
+
+    private function syncBekasiChampionship3Medals2026(): void
+    {
+        if (!Schema::hasTable('events')) {
+            return;
+        }
+        $jsonPath = database_path('seeders/bekasi_championship_3_2026_medals.json');
+        if (!file_exists($jsonPath)) {
+            return;
+        }
+        $rekap = json_decode((string) file_get_contents($jsonPath), true);
+        if (!is_array($rekap)) {
+            return;
+        }
+
+        $ev = DB::table('events')
+            ->where('slug', 'bekasi-championship-3-2026')
+            ->orWhere('title', 'like', '%BEKASI CHAMPIONSHIP 3%')
+            ->first();
+        if (!$ev) {
+            return;
+        }
+
+        $docs = json_decode((string) ($ev->documents ?? '{}'), true);
+        if (!is_array($docs)) {
+            $docs = [];
+        }
+        $docs['archive_medal_rekap'] = $rekap;
+
+        $contingentCount = count($rekap['categories'][0]['rows'] ?? []);
+        $updates = [
+            'status' => 'finished',
+            'status_label' => 'Selesai',
+            'documents' => json_encode($docs, JSON_UNESCAPED_UNICODE),
+            'updated_at' => now(),
+        ];
+        if ($contingentCount > 0) {
+            $updates['contingents_count'] = $contingentCount;
+        }
+
+        DB::table('events')->where('id', $ev->id)->update($updates);
     }
 
     private function syncPopdaJepara2026(): void

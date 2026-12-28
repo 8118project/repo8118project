@@ -792,6 +792,27 @@ class DatabaseSeeder extends Seeder
             }
         }
 
+        // 4k. Import Official Multi-Jenjang Medal Rekap for BEKASI CHAMPIONSHIP 3 2026
+        $bekasi3MedalPath = database_path('seeders/bekasi_championship_3_2026_medals.json');
+        if (file_exists($bekasi3MedalPath)) {
+            $bc3Data = json_decode(file_get_contents($bekasi3MedalPath), true);
+            $bc3Ev = Event::where('slug', 'bekasi-championship-3-2026')->first();
+            if ($bc3Ev && is_array($bc3Data)) {
+                $docs = is_array($bc3Ev->documents) ? $bc3Ev->documents : [];
+                $docs['archive_medal_rekap'] = $bc3Data;
+                $bc3Contingents = count($bc3Data['categories'][0]['rows'] ?? []);
+                $updates = [
+                    'status' => 'finished',
+                    'status_label' => 'Selesai',
+                    'documents' => $docs,
+                ];
+                if ($bc3Contingents > 0) {
+                    $updates['contingents_count'] = $bc3Contingents;
+                }
+                $bc3Ev->update($updates);
+            }
+        }
+
         // 5. Akun Portal (RBAC): Super Admin, Admin 1 Event, Official — GANTI KATA SANDI SEBELUM PRODUKSI!
         $accounts = [
             ['name' => 'Super Admin 818', 'email' => 'superadmin@818project.com', 'password' => 'Super818#2026', 'role' => 'super_admin', 'phone' => '081575998118'],
