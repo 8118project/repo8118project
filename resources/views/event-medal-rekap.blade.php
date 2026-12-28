@@ -1,5 +1,5 @@
 @extends('layouts.app')
-@section('title', 'Rekap Medali Resmi — ' . $event->title)
+@section('title', 'Rekap Medali — ' . $event->title)
 
 @section('content')
 @php
@@ -27,7 +27,7 @@
                 </div>
                 <div class="flex-grow-1 min-w-0">
                     <div class="d-flex flex-wrap gap-2 mb-2">
-                        <span class="badge bg-success rounded-pill px-3 py-1 font-mono"><i class="fa-solid fa-flag-checkered me-1"></i>EVENT SELESAI · REKAP MEDALI RESMI</span>
+                        <span class="badge bg-success rounded-pill px-3 py-1 font-mono"><i class="fa-solid fa-flag-checkered me-1"></i>EVENT SELESAI · REKAP MEDALI</span>
                         <span class="badge bg-dark bg-opacity-75 font-mono px-2 py-1">{{ $event->level }}</span>
                     </div>
                     <h1 class="font-combat fw-bold fs-1 mb-1">{{ $event->title }}</h1>
@@ -160,7 +160,7 @@
                             <input type="text" class="form-control form-control-sm rekap-search" data-target="tbl-{{ $cat['key'] }}" style="max-width:230px;" placeholder="Cari nama kontingen...">
                             @if (!empty($cat['pdf_path']))
                                 <a href="{{ asset($cat['pdf_path']) }}" target="_blank" class="btn btn-sm btn-crimson rounded-3 text-nowrap">
-                                    <i class="fa-solid fa-file-pdf me-1"></i> Unduh PDF Resmi
+                                    <i class="fa-solid fa-file-pdf me-1"></i> Unduh PDF
                                 </a>
                             @endif
                         </div>

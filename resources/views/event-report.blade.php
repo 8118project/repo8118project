@@ -30,7 +30,7 @@
                 </div>
                 <div class="min-w-0">
                     <div class="d-flex flex-wrap gap-2 mb-2">
-                        <span class="badge bg-success rounded-pill px-3 py-1 font-mono"><i class="fa-solid fa-flag-checkered me-1"></i>EVENT SELESAI · REKAP RESMI</span>
+                        <span class="badge bg-success rounded-pill px-3 py-1 font-mono"><i class="fa-solid fa-flag-checkered me-1"></i>EVENT SELESAI · REKAP</span>
                         <span class="badge bg-dark bg-opacity-75 font-mono px-2 py-1">{{ $event->level }}</span>
                     </div>
                     <h1 class="font-combat fw-bold fs-1 mb-1">{{ $event->title }}</h1>
@@ -42,7 +42,7 @@
                     @if (!empty($reportPdf))
                         <div class="mt-3">
                             <a href="{{ asset($reportPdf) }}" target="_blank" rel="noopener" class="btn btn-sm btn-outline-light rounded-3 px-3 fw-semibold">
-                                <i class="fa-solid fa-file-pdf me-1" aria-hidden="true"></i>Unduh Report Resmi (PDF)
+                                <i class="fa-solid fa-file-pdf me-1" aria-hidden="true"></i>Unduh Report (PDF)
                             </a>
                         </div>
                     @endif
@@ -163,7 +163,7 @@
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                 <div>
                     <h2 class="font-combat fs-3 mb-0"><i class="fa-solid fa-trophy text-gold me-2" aria-hidden="true"></i>KLASEMEN MEDALI &amp; JUARA UMUM</h2>
-                    <div class="small text-muted-custom">Pilih jenjang untuk melihat perolehan medali Emas, Perak, dan Perunggu resmi.</div>
+                    <div class="small text-muted-custom">Pilih jenjang untuk melihat perolehan medali Emas, Perak, dan Perunggu.</div>
                 </div>
             </div>
             <div class="d-flex flex-wrap gap-2 mb-4" id="rptMedalTabs">

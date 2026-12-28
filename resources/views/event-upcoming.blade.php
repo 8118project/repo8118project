@@ -1,6 +1,6 @@
 @extends('layouts.app')
 @php $isFinished = ($event->status === 'finished'); @endphp
-@section('title', $event->title . ($isFinished ? ' — Laporan & Rekap Resmi' : ' — Pendaftaran Ditutup'))
+@section('title', $event->title . ($isFinished ? ' — Laporan & Rekap' : ' — Pendaftaran Ditutup'))
 
 @section('content')
 @php
@@ -49,7 +49,7 @@
                         <div class="min-w-0">
                             <div class="d-flex flex-wrap gap-2 mb-2">
                                 @if ($isFinished)
-                                    <span class="badge bg-success rounded-pill px-3 py-1 font-mono fw-bold"><i class="fa-solid fa-flag-checkered me-1"></i>EVENT SELESAI · REPORT DATA &amp; REKAP RESMI</span>
+                                    <span class="badge bg-success rounded-pill px-3 py-1 font-mono fw-bold"><i class="fa-solid fa-flag-checkered me-1"></i>EVENT SELESAI · REPORT DATA &amp; REKAP</span>
                                 @else
                                     <span class="badge bg-info text-dark rounded-pill px-3 py-1 font-mono fw-bold"><i class="fa-solid fa-lock me-1"></i>PENDAFTARAN DITUTUP · MENUNGGU PELAKSANAAN</span>
                                 @endif
@@ -191,7 +191,7 @@
                     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                         <div>
                             <h2 class="font-combat fs-3 mb-0"><i class="fa-solid fa-trophy text-gold me-2" aria-hidden="true"></i>KLASEMEN MEDALI &amp; JUARA UMUM</h2>
-                            <div class="small text-muted-custom">Pilih kategori Juara Favorit atau jenjang usia untuk melihat perolehan medali Emas, Perak, dan Perunggu resmi.</div>
+                            <div class="small text-muted-custom">Pilih kategori Juara Favorit atau jenjang usia untuk melihat perolehan medali Emas, Perak, dan Perunggu.</div>
                         </div>
                         <input type="text" id="upMedalSearch" class="form-control form-control-sm bg-transparent text-reset border-secondary" style="max-width:260px;" placeholder="Cari nama kontingen..." aria-label="Cari nama kontingen di rekap medali">
                     </div>
@@ -278,7 +278,7 @@
                     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                         <div>
                             <h2 class="font-combat fs-3 mb-0"><i class="fa-solid fa-medal text-gold me-2" aria-hidden="true"></i>DAFTAR PERAIH MEDALI ({{ count($rekapWinners) }} ATLET)</h2>
-                            <div class="small text-muted-custom">Rekap resmi juara Emas, Perak, dan Perunggu per kelas pertandingan.</div>
+                            <div class="small text-muted-custom">Rekap juara Emas, Perak, dan Perunggu per kelas pertandingan.</div>
                         </div>
                         <div class="d-flex flex-wrap gap-2">
                             <select id="upWinnerJenjang" class="form-select form-select-sm bg-dark text-white border-secondary" style="width:auto;min-width:160px;">
