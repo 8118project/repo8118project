@@ -813,6 +813,30 @@ class DatabaseSeeder extends Seeder
             }
         }
 
+        // 4l. Import Official Multi-Jenjang Medal Rekap for DANDIM CUP II KAB. JEPARA 2026
+        $dandimMedalPath = database_path('seeders/dandim_cup_jepara_2026_medals.json');
+        if (file_exists($dandimMedalPath)) {
+            $djData = json_decode(file_get_contents($dandimMedalPath), true);
+            $djEv = Event::where('slug', 'dandim-cup-jepara-ii-2026')->first();
+            if ($djEv && is_array($djData)) {
+                $docs = is_array($djEv->documents) ? $djEv->documents : [];
+                $docs['archive_medal_rekap'] = $djData;
+                $djContingents = count($djData['categories'][0]['rows'] ?? []);
+                $updates = [
+                    'status' => 'finished',
+                    'status_label' => 'Selesai',
+                    'date_display' => '26 – 29 Desember 2026',
+                    'excerpt' => 'Kejuaraan Pencak Silat Dandim Cup II Kab. Jepara 2026 di Gedung Wanita Jepara telah selesai (5 jenjang · 1.165 medali: 356 Emas, 347 Perak, 462 Perunggu). Juara Umum 1: PSHT CABANG JEPARA (89 Emas, 59 Perak, 81 Perunggu), #2 SMI KOMWIL JEPARA (88 Emas, 73 Perak, 66 Perunggu), #3 PAGAR NUSA JEPARA (51 Emas, 40 Perak, 59 Perunggu).',
+                    'description' => 'Kejuaraan Pencak Silat Dandim Cup II Kabupaten Jepara Tahun 2026 telah resmi selesai diselenggarakan pada 26 – 29 Desember 2026 di Gedung Wanita, Kabupaten Jepara meliputi 5 jenjang pertandingan (Pra Usia Dini, Usia Dini 1, Usia Dini 2, Pre Remaja, dan Remaja) dengan 14 kontingen dan total 1.165 medali terdistribusi (356 Emas, 347 Perak, 462 Perunggu).',
+                    'documents' => $docs,
+                ];
+                if ($djContingents > 0) {
+                    $updates['contingents_count'] = $djContingents;
+                }
+                $djEv->update($updates);
+            }
+        }
+
         // 5. Akun Portal (RBAC): Super Admin, Admin 1 Event, Official — GANTI KATA SANDI SEBELUM PRODUKSI!
         $accounts = [
             ['name' => 'Super Admin 818', 'email' => 'superadmin@818project.com', 'password' => 'Super818#2026', 'role' => 'super_admin', 'phone' => '081575998118'],

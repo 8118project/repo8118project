@@ -122,6 +122,18 @@ class AppServiceProvider extends ServiceProvider
             }
         }
 
+        // One-time sync for Dandim Cup II Kab. Jepara 2026 official multi-jenjang medal recap (Overall + 3 Kategori Jenjang)
+        $dandimJeparaFlag = storage_path('app/.sync_dandim_cup_jepara_medals_2026_v1');
+        if (!file_exists($dandimJeparaFlag)) {
+            try {
+                $this->syncDandimCupJeparaMedals2026();
+                @mkdir(dirname($dandimJeparaFlag), 0755, true);
+                @file_put_contents($dandimJeparaFlag, date('c'));
+            } catch (Throwable $e) {
+                report($e);
+            }
+        }
+
         // One-time zero-SSH column upgrade for registrations (billing, payment status & athlete documents)
         $regBillingFlag = storage_path('app/.migrate_reg_billing_docs_v1');
         if (!file_exists($regBillingFlag)) {
@@ -547,6 +559,51 @@ class AppServiceProvider extends ServiceProvider
         $updates = [
             'status' => 'finished',
             'status_label' => 'Selesai',
+            'documents' => json_encode($docs, JSON_UNESCAPED_UNICODE),
+            'updated_at' => now(),
+        ];
+        if ($contingentCount > 0) {
+            $updates['contingents_count'] = $contingentCount;
+        }
+
+        DB::table('events')->where('id', $ev->id)->update($updates);
+    }
+
+    private function syncDandimCupJeparaMedals2026(): void
+    {
+        if (!Schema::hasTable('events')) {
+            return;
+        }
+        $jsonPath = database_path('seeders/dandim_cup_jepara_2026_medals.json');
+        if (!file_exists($jsonPath)) {
+            return;
+        }
+        $rekap = json_decode((string) file_get_contents($jsonPath), true);
+        if (!is_array($rekap)) {
+            return;
+        }
+
+        $ev = DB::table('events')
+            ->where('slug', 'dandim-cup-jepara-ii-2026')
+            ->orWhere('title', 'like', '%DANDIM CUP%JEPARA%')
+            ->first();
+        if (!$ev) {
+            return;
+        }
+
+        $docs = json_decode((string) ($ev->documents ?? '{}'), true);
+        if (!is_array($docs)) {
+            $docs = [];
+        }
+        $docs['archive_medal_rekap'] = $rekap;
+
+        $contingentCount = count($rekap['categories'][0]['rows'] ?? []);
+        $updates = [
+            'status' => 'finished',
+            'status_label' => 'Selesai',
+            'date_display' => '26 – 29 Desember 2026',
+            'excerpt' => 'Kejuaraan Pencak Silat Dandim Cup II Kab. Jepara 2026 di Gedung Wanita Jepara telah selesai (5 jenjang · 1.165 medali: 356 Emas, 347 Perak, 462 Perunggu). Juara Umum 1: PSHT CABANG JEPARA (89 Emas, 59 Perak, 81 Perunggu), #2 SMI KOMWIL JEPARA (88 Emas, 73 Perak, 66 Perunggu), #3 PAGAR NUSA JEPARA (51 Emas, 40 Perak, 59 Perunggu).',
+            'description' => 'Kejuaraan Pencak Silat Dandim Cup II Kabupaten Jepara Tahun 2026 telah resmi selesai diselenggarakan pada 26 – 29 Desember 2026 di Gedung Wanita, Kabupaten Jepara meliputi 5 jenjang pertandingan (Pra Usia Dini, Usia Dini 1, Usia Dini 2, Pre Remaja, dan Remaja) dengan 14 kontingen dan total 1.165 medali terdistribusi (356 Emas, 347 Perak, 462 Perunggu).',
             'documents' => json_encode($docs, JSON_UNESCAPED_UNICODE),
             'updated_at' => now(),
         ];

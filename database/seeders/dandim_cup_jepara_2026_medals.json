@@ -1,0 +1,127 @@
+{
+    "title": "REKAPITULASI PEROLEHAN MEDALI KONTINGEN — KEJUARAAN PENCAK SILAT DANDIM CUP II KAB. JEPARA 2026",
+    "established_date": "29 Desember 2026",
+    "printed_at": "29 Desember 2026, 12:29 WIB",
+    "venue": "Gedung Wanita Kab. Jepara",
+    "jenjang_list": [
+        "Pra Usia Dini",
+        "Usia Dini 1",
+        "Usia Dini 2",
+        "Pre Remaja",
+        "Remaja"
+    ],
+    "categories": [
+        {
+            "key": "overall",
+            "label": "Keseluruhan (Overall)",
+            "full_title": "REKAPITULASI PEROLEHAN MEDALI KONTINGEN — KESELURUHAN (OVERALL)",
+            "subtitle": "Gabungan Seluruh Jenjang (Pra Usia Dini, Usia Dini 1, Usia Dini 2, Pre Remaja & Remaja)",
+            "printed_at": "29 Desember 2026, 12:29 WIB",
+            "pdf_totals": {
+                "gold": 356,
+                "silver": 347,
+                "bronze": 462,
+                "total": 1165
+            },
+            "rows": [
+                {"rank": 1, "contingent": "PSHT CABANG JEPARA", "gold": 89, "silver": 59, "bronze": 81},
+                {"rank": 2, "contingent": "SMI KOMWIL JEPARA", "gold": 88, "silver": 73, "bronze": 66},
+                {"rank": 3, "contingent": "PAGAR NUSA JEPARA", "gold": 51, "silver": 40, "bronze": 59},
+                {"rank": 4, "contingent": "TAPAK SUCI 146 JEPARA", "gold": 33, "silver": 30, "bronze": 63},
+                {"rank": 5, "contingent": "PSCP JEPARA", "gold": 31, "silver": 57, "bronze": 61},
+                {"rank": 6, "contingent": "KEMBANG SETAMAN", "gold": 29, "silver": 26, "bronze": 37},
+                {"rank": 7, "contingent": "BHAYU MANUNGGAL", "gold": 14, "silver": 23, "bronze": 41},
+                {"rank": 8, "contingent": "IKS PI KERA SAKTI", "gold": 5, "silver": 3, "bronze": 12},
+                {"rank": 9, "contingent": "ASAD", "gold": 5, "silver": 3, "bronze": 2},
+                {"rank": 10, "contingent": "LGBR", "gold": 4, "silver": 9, "bronze": 8},
+                {"rank": 11, "contingent": "PANCA WARNA", "gold": 4, "silver": 2, "bronze": 4},
+                {"rank": 12, "contingent": "PERISAI DIRI JEPARA", "gold": 2, "silver": 8, "bronze": 13},
+                {"rank": 13, "contingent": "PH CABANG JEPARA", "gold": 1, "silver": 5, "bronze": 5},
+                {"rank": 14, "contingent": "PELITA SAKTI", "gold": 0, "silver": 5, "bronze": 7}
+            ]
+        },
+        {
+            "key": "usia-dini",
+            "label": "Usia Dini (3 Jenjang)",
+            "full_title": "REKAPITULASI PEROLEHAN MEDALI KONTINGEN — GABUNGAN PRA USIA DINI, USIA DINI 1 & USIA DINI 2",
+            "subtitle": "3 Jenjang Terpilih (Semua Pertandingan)",
+            "printed_at": "29 Desember 2026, 09:04 WIB",
+            "pdf_totals": {
+                "gold": 125,
+                "silver": 121,
+                "bronze": 112,
+                "total": 358
+            },
+            "rows": [
+                {"rank": 1, "contingent": "SMI KOMWIL JEPARA", "gold": 36, "silver": 36, "bronze": 12},
+                {"rank": 2, "contingent": "PSHT CABANG JEPARA", "gold": 30, "silver": 14, "bronze": 24},
+                {"rank": 3, "contingent": "PAGAR NUSA JEPARA", "gold": 19, "silver": 14, "bronze": 25},
+                {"rank": 4, "contingent": "TAPAK SUCI 146 JEPARA", "gold": 12, "silver": 11, "bronze": 18},
+                {"rank": 5, "contingent": "KEMBANG SETAMAN", "gold": 10, "silver": 7, "bronze": 6},
+                {"rank": 6, "contingent": "PSCP JEPARA", "gold": 8, "silver": 17, "bronze": 17},
+                {"rank": 7, "contingent": "BHAYU MANUNGGAL", "gold": 7, "silver": 14, "bronze": 7},
+                {"rank": 8, "contingent": "ASAD", "gold": 2, "silver": 0, "bronze": 0},
+                {"rank": 9, "contingent": "PANCA WARNA", "gold": 1, "silver": 1, "bronze": 1},
+                {"rank": 10, "contingent": "PELITA SAKTI", "gold": 0, "silver": 2, "bronze": 2},
+                {"rank": 11, "contingent": "IKS PI KERA SAKTI", "gold": 0, "silver": 1, "bronze": 0},
+                {"rank": 12, "contingent": "PERISAI DIRI JEPARA", "gold": 0, "silver": 1, "bronze": 0}
+            ]
+        },
+        {
+            "key": "pre-remaja",
+            "label": "Pre Remaja",
+            "full_title": "REKAPITULASI PEROLEHAN MEDALI KONTINGEN — JENJANG PRE REMAJA (SEMUA PERTANDINGAN)",
+            "printed_at": "29 Desember 2026, 09:53 WIB",
+            "pdf_totals": {
+                "gold": 141,
+                "silver": 136,
+                "bronze": 212,
+                "total": 489
+            },
+            "rows": [
+                {"rank": 1, "contingent": "PSHT CABANG JEPARA", "gold": 34, "silver": 30, "bronze": 34},
+                {"rank": 2, "contingent": "SMI KOMWIL JEPARA", "gold": 31, "silver": 20, "bronze": 29},
+                {"rank": 3, "contingent": "PAGAR NUSA JEPARA", "gold": 21, "silver": 17, "bronze": 21},
+                {"rank": 4, "contingent": "KEMBANG SETAMAN", "gold": 15, "silver": 13, "bronze": 23},
+                {"rank": 5, "contingent": "PSCP JEPARA", "gold": 13, "silver": 26, "bronze": 23},
+                {"rank": 6, "contingent": "TAPAK SUCI 146 JEPARA", "gold": 13, "silver": 11, "bronze": 34},
+                {"rank": 7, "contingent": "BHAYU MANUNGGAL", "gold": 5, "silver": 6, "bronze": 25},
+                {"rank": 8, "contingent": "PERISAI DIRI JEPARA", "gold": 2, "silver": 2, "bronze": 8},
+                {"rank": 9, "contingent": "IKS PI KERA SAKTI", "gold": 2, "silver": 1, "bronze": 3},
+                {"rank": 10, "contingent": "PANCA WARNA", "gold": 2, "silver": 0, "bronze": 0},
+                {"rank": 11, "contingent": "PH CABANG JEPARA", "gold": 1, "silver": 4, "bronze": 5},
+                {"rank": 12, "contingent": "LGBR", "gold": 1, "silver": 1, "bronze": 2},
+                {"rank": 13, "contingent": "ASAD", "gold": 1, "silver": 1, "bronze": 1},
+                {"rank": 14, "contingent": "PELITA SAKTI", "gold": 0, "silver": 3, "bronze": 1}
+            ]
+        },
+        {
+            "key": "remaja",
+            "label": "Remaja",
+            "full_title": "REKAPITULASI PEROLEHAN MEDALI KONTINGEN — JENJANG REMAJA (SEMUA PERTANDINGAN)",
+            "printed_at": "29 Desember 2026, 12:28 WIB",
+            "pdf_totals": {
+                "gold": 90,
+                "silver": 90,
+                "bronze": 138,
+                "total": 318
+            },
+            "rows": [
+                {"rank": 1, "contingent": "PSHT CABANG JEPARA", "gold": 25, "silver": 15, "bronze": 23},
+                {"rank": 2, "contingent": "SMI KOMWIL JEPARA", "gold": 21, "silver": 17, "bronze": 25},
+                {"rank": 3, "contingent": "PAGAR NUSA JEPARA", "gold": 11, "silver": 9, "bronze": 13},
+                {"rank": 4, "contingent": "PSCP JEPARA", "gold": 10, "silver": 14, "bronze": 21},
+                {"rank": 5, "contingent": "TAPAK SUCI 146 JEPARA", "gold": 8, "silver": 8, "bronze": 11},
+                {"rank": 6, "contingent": "KEMBANG SETAMAN", "gold": 4, "silver": 6, "bronze": 8},
+                {"rank": 7, "contingent": "LGBR", "gold": 3, "silver": 8, "bronze": 6},
+                {"rank": 8, "contingent": "IKS PI KERA SAKTI", "gold": 3, "silver": 1, "bronze": 9},
+                {"rank": 9, "contingent": "BHAYU MANUNGGAL", "gold": 2, "silver": 3, "bronze": 9},
+                {"rank": 10, "contingent": "ASAD", "gold": 2, "silver": 2, "bronze": 1},
+                {"rank": 11, "contingent": "PANCA WARNA", "gold": 1, "silver": 1, "bronze": 3},
+                {"rank": 12, "contingent": "PERISAI DIRI JEPARA", "gold": 0, "silver": 5, "bronze": 5},
+                {"rank": 13, "contingent": "PH CABANG JEPARA", "gold": 0, "silver": 1, "bronze": 0},
+                {"rank": 14, "contingent": "PELITA SAKTI", "gold": 0, "silver": 0, "bronze": 4}
+            ]
+        }
+    ]
+}
