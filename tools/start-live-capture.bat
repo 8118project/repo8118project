@@ -1,5 +1,5 @@
 @echo off
-title 818project Auto-Capture Live Display (192.168.0.60 -> 818-project.com)
+title 818project Auto-Capture Live Display (192.168.0.60 ke 818-project.com)
 
 REM ============================================================
 REM Jalankan file ini di LAPTOP (Background Auto-Capture)

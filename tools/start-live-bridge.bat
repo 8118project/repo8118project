@@ -1,5 +1,5 @@
 @echo off
-title 818project Live Display Bridge (Laptop -> 192.168.0.60 -> 818-project.com)
+title 818project Live Display Bridge (Laptop ke 192.168.0.60 ke 818-project.com)
 
 REM ============================================================
 REM Jalankan file ini di LAPTOP yang punya akses LAN GOR + Internet
