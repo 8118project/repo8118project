@@ -2,6 +2,10 @@
 @section('title', 'Live Schedule — ' . $event->title)
 
 @section('content')
+@php
+    $sessUser = session('user_818');
+    $isAdminUser = is_array($sessUser) && in_array($sessUser['role'] ?? '', ['super_admin', 'event_admin'], true);
+@endphp
 <section class="py-4">
     <div class="container-1440">
         <!-- Back + Multi-Event Quick Switcher -->
@@ -38,9 +42,11 @@
                         <option value="Arena D">Arena D</option>
                     </select>
                     <span class="badge bg-dark border border-success text-success font-mono py-2 px-3" id="lastSyncBadge">Sync: {{ now()->format('H:i:s') }}</span>
-                    <button type="button" class="btn btn-gold btn-sm rounded-3 px-3 fw-bold" id="btnTestPushSync">
-                        <i class="fa-solid fa-bolt me-1"></i>Simulasi Push Skor
-                    </button>
+                    @if ($isAdminUser)
+                        <button type="button" class="btn btn-gold btn-sm rounded-3 px-3 fw-bold" id="btnTestPushSync">
+                            <i class="fa-solid fa-bolt me-1"></i>Simulasi Push Skor
+                        </button>
+                    @endif
                 </div>
             </div>
         </div>
@@ -99,22 +105,24 @@
             @endforeach
         </div>
 
-        <!-- Event-Specific API Sync Box -->
-        <div class="bento-card p-4">
-            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
-                <h5 class="font-combat fw-bold fs-4 mb-0">INTEGRASI API SINKRONISASI UNTUK EVENT INI</h5>
-                <button type="button" class="btn btn-sm btn-outline-light-custom rounded-3 px-3" data-copy-text="{{ $apiKey }}">Salin API Key</button>
+        @if ($isAdminUser)
+            <!-- Event-Specific API Sync Box (Admin Only) -->
+            <div class="bento-card p-4">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+                    <h5 class="font-combat fw-bold fs-4 mb-0">INTEGRASI API SINKRONISASI UNTUK EVENT INI</h5>
+                    <button type="button" class="btn btn-sm btn-outline-light-custom rounded-3 px-3" data-copy-text="{{ $apiKey }}">Salin API Key</button>
+                </div>
+                <div class="small font-mono text-muted-custom mb-1">
+                    Live Capture (Auto-Screenshot): kirim <code>event_slug: "{{ $event->slug }}"</code> + file <code>image</code> ke <code>POST {{ url('/api/v1/sync/display-capture') }}</code> (Header <code>X-API-KEY</code>).
+                </div>
+                <div class="small font-mono text-muted-custom mb-1">
+                    Live Display Bridge (GOR): kirim <code>event_slug: "{{ $event->slug }}"</code> ke <code>POST {{ url('/api/v1/sync/display') }}</code> (Header <code>X-API-KEY</code>).
+                </div>
+                <div class="small font-mono text-muted-custom mb-0">
+                    Jadwal &amp; Skor Partai: <code>POST {{ url('/api/v1/sync/schedule') }}</code> atau <code>POST {{ url('/api/v1/sync/score') }}</code>.
+                </div>
             </div>
-            <div class="small font-mono text-muted-custom mb-1">
-                Live Capture (Auto-Screenshot): kirim <code>event_slug: "{{ $event->slug }}"</code> + file <code>image</code> ke <code>POST {{ url('/api/v1/sync/display-capture') }}</code> (Header <code>X-API-KEY</code>).
-            </div>
-            <div class="small font-mono text-muted-custom mb-1">
-                Live Display Bridge (GOR): kirim <code>event_slug: "{{ $event->slug }}"</code> ke <code>POST {{ url('/api/v1/sync/display') }}</code> (Header <code>X-API-KEY</code>).
-            </div>
-            <div class="small font-mono text-muted-custom mb-0">
-                Jadwal &amp; Skor Partai: <code>POST {{ url('/api/v1/sync/schedule') }}</code> atau <code>POST {{ url('/api/v1/sync/score') }}</code>.
-            </div>
-        </div>
+        @endif
     </div>
 </section>
 @endsection
@@ -174,18 +182,23 @@
         });
     }
 
+    @if ($isAdminUser)
     var demoBlue = 24, demoRed = 21;
-    document.getElementById('btnTestPushSync').addEventListener('click', function () {
-        demoBlue += 2; demoRed += 1;
-        fetch((window.APP_BASE_URL || '') + '/api/v1/sync/score', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'X-API-KEY': @json($apiKey) },
-            body: JSON.stringify({ match_key: firstMatchKey, round: 2, status: 'live', blue_score: demoBlue, red_score: demoRed, timer_display: '01:08' })
-        }).then(function () {
-            pollSchedule();
-            showToast818('Push API sukses untuk ' + firstMatchKey + ' (' + demoBlue + ' - ' + demoRed + ')');
+    var btnTestPush = document.getElementById('btnTestPushSync');
+    if (btnTestPush) {
+        btnTestPush.addEventListener('click', function () {
+            demoBlue += 2; demoRed += 1;
+            fetch((window.APP_BASE_URL || '') + '/api/v1/sync/score', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'X-API-KEY': @json($apiKey) },
+                body: JSON.stringify({ match_key: firstMatchKey, round: 2, status: 'live', blue_score: demoBlue, red_score: demoRed, timer_display: '01:08' })
+            }).then(function () {
+                pollSchedule();
+                showToast818('Push API sukses untuk ' + firstMatchKey + ' (' + demoBlue + ' - ' + demoRed + ')');
+            });
         });
-    });
+    }
+    @endif
 })();
 </script>
 @endpush
