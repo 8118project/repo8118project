@@ -7,6 +7,7 @@ use App\Models\Event;
 use App\Models\LiveMatch;
 use App\Models\NewsArticle;
 use App\Models\VarLog;
+use App\Services\LiveDisplayService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -277,6 +278,20 @@ class WebController extends Controller
             'otherLiveEvents' => $otherLiveEvents,
             'matches' => $matches,
             'apiKey' => config('silat.api_sync_key'),
+        ]);
+    }
+
+    public function liveDisplay(string $slug, LiveDisplayService $service)
+    {
+        $event = Event::where('slug', $slug)->first();
+        $initialState = $service->getState($slug, $event);
+        $captureInfo = $service->getCaptureInfo($slug);
+
+        return view('live-display', [
+            'slug' => $slug,
+            'event' => $event,
+            'initialState' => $initialState,
+            'captureInfo' => $captureInfo,
         ]);
     }
 

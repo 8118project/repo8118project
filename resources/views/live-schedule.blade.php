@@ -33,8 +33,8 @@
                             $total = $cnt ? (int)$cnt->total : 0;
                         @endphp
                         <div class="col-md-6">
-                            <a href="{{ route('live-schedule.event', $ev->slug) }}" class="bento-card glass-card-hover text-decoration-none text-reset d-flex flex-column h-100 overflow-hidden" style="border-color: rgba(225, 29, 72, 0.45);">
-                                <div class="p-4 text-white position-relative" style="background: {{ $ev->poster_accent }};">
+                            <div class="bento-card glass-card-hover d-flex flex-column h-100 overflow-hidden" style="border-color: rgba(225, 29, 72, 0.45);">
+                                <a href="{{ route('live-schedule.event', $ev->slug) }}" class="p-4 text-white position-relative text-decoration-none d-block" style="background: {{ $ev->poster_accent }};">
                                     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                                         <span class="badge bg-danger rounded-pill px-3 py-2 font-mono">
                                             <span class="live-dot me-2" style="background:#fff"></span>SEDANG BERJALAN
@@ -50,18 +50,23 @@
                                             <div class="small opacity-75"><i class="fa-solid fa-location-dot text-gold me-1"></i>{{ $ev->venue }} &middot; {{ $ev->date_display }}</div>
                                         </div>
                                     </div>
-                                </div>
-                                <div class="p-4 d-flex justify-content-between align-items-center flex-wrap gap-3">
+                                </a>
+                                <div class="p-4 d-flex justify-content-between align-items-center flex-wrap gap-3 mt-auto">
                                     <div class="d-flex gap-3 small font-mono tabular-nums">
                                         <span><strong class="text-crimson">{{ $running }}</strong> Partai Live</span>
                                         <span><strong class="text-gold">{{ $total }}</strong> Partai Terjadwal</span>
                                         <span><strong>{{ number_format($ev->athletes_count) }}</strong> Atlet</span>
                                     </div>
-                                    <span class="btn btn-crimson btn-sm rounded-3 px-3">
-                                        Buka Live Schedule &rarr;
-                                    </span>
+                                    <div class="d-flex flex-wrap gap-2">
+                                        <a href="{{ route('live-schedule.display', $ev->slug) }}" target="_blank" class="btn btn-outline-light-custom btn-sm rounded-3 px-3">
+                                            <i class="fa-solid fa-tv me-1"></i>Live Display
+                                        </a>
+                                        <a href="{{ route('live-schedule.event', $ev->slug) }}" class="btn btn-crimson btn-sm rounded-3 px-3">
+                                            Buka Live Schedule &rarr;
+                                        </a>
+                                    </div>
                                 </div>
-                            </a>
+                            </div>
                         </div>
                     @endforeach
                 </div>

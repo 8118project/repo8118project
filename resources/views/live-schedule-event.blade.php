@@ -47,6 +47,34 @@
 
         @include('partials.event-extra-docs', ['event' => $event])
 
+        <!-- LIVE DISPLAY ARENA (EXACT DISPLAY_APP/DISPLAY REALTIME) -->
+        <div class="bento-card overflow-hidden mb-4" style="border-color: rgba(225, 29, 72, 0.45);">
+            <div class="px-4 py-3 d-flex flex-wrap justify-content-between align-items-center gap-2" style="background: rgba(15, 23, 42, 0.92); border-bottom: 1px solid rgba(255,255,255,0.08);">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="live-dot"></span>
+                    <h2 class="font-combat fw-bold fs-4 mb-0 text-white">LIVE DISPLAY PERTANDINGAN (REALTIME)</h2>
+                    <span class="badge bg-danger bg-opacity-75 font-mono" style="font-size:0.7rem;">SYNC 1.5 DETIK</span>
+                </div>
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                    <button type="button" class="btn btn-sm btn-outline-light rounded-3 px-3" id="btnReloadLiveDisplay">
+                        <i class="fa-solid fa-rotate me-1"></i>Refresh Layar
+                    </button>
+                    <a href="{{ route('live-schedule.display', $event->slug) }}" target="_blank" class="btn btn-sm btn-crimson rounded-3 px-3 fw-bold">
+                        <i class="fa-solid fa-up-right-from-square me-1"></i>Buka Layar Penuh
+                    </a>
+                </div>
+            </div>
+            <div class="ratio ratio-16x9 bg-dark">
+                <iframe
+                    id="liveDisplayIframe"
+                    src="{{ route('live-schedule.display', $event->slug) }}"
+                    title="Live Display {{ $event->title }}"
+                    allowfullscreen
+                    style="border:0; width:100%; height:100%; background:#0b0f19;">
+                </iframe>
+            </div>
+        </div>
+
         <!-- Live Match Grid -->
         <div class="row g-3 mb-5" id="liveScheduleGrid">
             @foreach ($matches as $m)
@@ -77,7 +105,15 @@
                 <h5 class="font-combat fw-bold fs-4 mb-0">INTEGRASI API SINKRONISASI UNTUK EVENT INI</h5>
                 <button type="button" class="btn btn-sm btn-outline-light-custom rounded-3 px-3" data-copy-text="{{ $apiKey }}">Salin API Key</button>
             </div>
-            <div class="small font-mono text-muted-custom mb-2">Kirim <code>event_slug: "{{ $event->slug }}"</code> dari aplikasi scoring lokal ke <code>POST {{ url('/api/v1/sync/schedule') }}</code> atau <code>POST {{ url('/api/v1/sync/score') }}</code>.</div>
+            <div class="small font-mono text-muted-custom mb-1">
+                Live Capture (Auto-Screenshot): kirim <code>event_slug: "{{ $event->slug }}"</code> + file <code>image</code> ke <code>POST {{ url('/api/v1/sync/display-capture') }}</code> (Header <code>X-API-KEY</code>).
+            </div>
+            <div class="small font-mono text-muted-custom mb-1">
+                Live Display Bridge (GOR): kirim <code>event_slug: "{{ $event->slug }}"</code> ke <code>POST {{ url('/api/v1/sync/display') }}</code> (Header <code>X-API-KEY</code>).
+            </div>
+            <div class="small font-mono text-muted-custom mb-0">
+                Jadwal &amp; Skor Partai: <code>POST {{ url('/api/v1/sync/schedule') }}</code> atau <code>POST {{ url('/api/v1/sync/score') }}</code>.
+            </div>
         </div>
     </div>
 </section>
@@ -129,6 +165,14 @@
 
     if (filter) filter.addEventListener('change', pollSchedule);
     setInterval(pollSchedule, 5000);
+
+    var btnReloadDisplay = document.getElementById('btnReloadLiveDisplay');
+    var liveDisplayIframe = document.getElementById('liveDisplayIframe');
+    if (btnReloadDisplay && liveDisplayIframe) {
+        btnReloadDisplay.addEventListener('click', function () {
+            liveDisplayIframe.src = liveDisplayIframe.src;
+        });
+    }
 
     var demoBlue = 24, demoRed = 21;
     document.getElementById('btnTestPushSync').addEventListener('click', function () {

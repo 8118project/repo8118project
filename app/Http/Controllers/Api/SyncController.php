@@ -4,8 +4,10 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\ContactMessage;
+use App\Models\Event;
 use App\Models\LiveMatch;
 use App\Models\VarLog;
+use App\Services\LiveDisplayService;
 use Illuminate\Http\Request;
 
 class SyncController extends Controller
@@ -108,6 +110,113 @@ class SyncController extends Controller
         ], fn ($v) => $v !== null));
 
         return response()->json(['ok' => true, 'match' => $match]);
+    }
+
+    /**
+     * Public Real-Time Display Feed (exact display_app/display data)
+     * GET /api/v1/live-display/{slug}
+     */
+    public function liveDisplay(string $slug, LiveDisplayService $service)
+    {
+        $event = Event::where('slug', $slug)->first();
+        $state = $service->getState($slug, $event);
+
+        return response()
+            ->json([
+                'ok' => true,
+                'server_time' => now()->format('H:i:s'),
+                'timestamp' => $state['updated_at'] ?? time(),
+                'data' => $state,
+            ])
+            ->header('Cache-Control', 'no-store, no-cache, must-revalidate');
+    }
+
+    /**
+     * Push Real-Time Display Config + Arena Box States from Local GOR Bridge
+     * POST /api/v1/sync/display  (Header: X-API-KEY)
+     */
+    public function syncDisplay(Request $request, LiveDisplayService $service)
+    {
+        if (!$this->validApiKey($request)) {
+            return response()->json(['ok' => false, 'message' => 'Invalid X-API-KEY'], 401);
+        }
+
+        $slug = trim((string)($request->input('event_slug') ?: 'piala-panglima-nusantara-cup-2026'));
+        $payload = $request->all();
+
+        // Also support JSON string in `payload` field (compatible with display_app form-encoded push)
+        if (!empty($payload['payload']) && is_string($payload['payload'])) {
+            $decoded = json_decode($payload['payload'], true);
+            if (is_array($decoded)) {
+                $payload = array_merge($payload, $decoded);
+            }
+        }
+
+        $state = $service->saveFromPush($slug, $payload);
+
+        return response()->json([
+            'ok' => true,
+            'event_slug' => $slug,
+            'boxes_count' => count($state['boxes'] ?? []),
+            'timestamp' => $state['updated_at'],
+            'server_time' => now()->format('H:i:s'),
+        ]);
+    }
+
+    /**
+     * Public Real-Time Display Capture Metadata (auto-screenshot mode)
+     * GET /api/v1/live-capture/{slug}
+     */
+    public function liveCapture(string $slug, LiveDisplayService $service)
+    {
+        $info = $service->getCaptureInfo($slug);
+
+        return response()
+            ->json(array_merge(['ok' => true], $info))
+            ->header('Cache-Control', 'no-store, no-cache, must-revalidate');
+    }
+
+    /**
+     * Receive Live Display Screenshot Capture from Laptop
+     * POST /api/v1/sync/display-capture  (Header: X-API-KEY)
+     */
+    public function syncDisplayCapture(Request $request, LiveDisplayService $service)
+    {
+        if (!$this->validApiKey($request)) {
+            return response()->json(['ok' => false, 'message' => 'Invalid X-API-KEY'], 401);
+        }
+
+        $slug = trim((string)($request->input('event_slug') ?: 'default'));
+        $rawBytes = null;
+        $ext = 'jpg';
+
+        if ($request->hasFile('image') && $request->file('image')->isValid()) {
+            $file = $request->file('image');
+            $ext = strtolower($file->getClientOriginalExtension() ?: 'jpg');
+            $rawBytes = @file_get_contents($file->getRealPath());
+        } elseif ($request->filled('image_base64')) {
+            $b64 = (string)$request->input('image_base64');
+            if (preg_match('#^data:image/(png|jpeg|jpg|webp);base64,(.+)$#si', $b64, $m)) {
+                $ext = strtolower($m[1]);
+                $rawBytes = base64_decode($m[2], true);
+            } else {
+                $rawBytes = base64_decode($b64, true);
+            }
+        }
+
+        if (!is_string($rawBytes) || $rawBytes === '') {
+            return response()->json(['ok' => false, 'message' => 'Gambar capture kosong atau tidak valid'], 422);
+        }
+        if (strlen($rawBytes) > 5 * 1024 * 1024) {
+            return response()->json(['ok' => false, 'message' => 'Ukuran gambar maksimal 5 MB'], 422);
+        }
+
+        $info = $service->saveCaptureBytes($slug, $rawBytes, $ext);
+
+        return response()->json(array_merge([
+            'ok' => true,
+            'event_slug' => $slug,
+        ], $info));
     }
 
     /**
