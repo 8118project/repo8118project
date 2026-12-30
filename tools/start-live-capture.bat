@@ -15,5 +15,5 @@ set PHP_BIN=php
 if exist "C:\xampp\php\php.exe" set PHP_BIN=C:\xampp\php\php.exe
 if exist "C:\laragon\bin\php\php-8.3.37-Win32-vs16-x64\php.exe" set PHP_BIN=C:\laragon\bin\php\php-8.3.37-Win32-vs16-x64\php.exe
 
-"%PHP_BIN%" "%~dp0live-capture-bridge.php" --url="%DISPLAY_URL%" --target="%TARGET_URL%" --key="%API_KEY%" --event="%EVENT_SLUG%" --width=1280 --height=720 --quality=80 --wait=3500 --interval=2000
+"%PHP_BIN%" "%~dp0live-capture-bridge.php" --url="%DISPLAY_URL%" --target="%TARGET_URL%" --key="%API_KEY%" --event="%EVENT_SLUG%" --width=1920 --height=1080 --quality=78 --wait=3500 --interval=2000
 pause
