@@ -94,7 +94,7 @@ echo "Tekan Ctrl+C untuk berhenti.\n\n";
 function uploadCapture(string $targetUrl, string $apiKey, string $eventSlug, string $filePath): array
 {
     $start = microtime(true);
-    $mime = str_ends_with($filePath, '.jpg') ? 'image/jpeg' : 'image/png';
+    $mime = strtolower(pathinfo($filePath, PATHINFO_EXTENSION)) === 'jpg' ? 'image/jpeg' : 'image/png';
     $ch = curl_init($targetUrl);
     curl_setopt_array($ch, [
         CURLOPT_POST => true,
