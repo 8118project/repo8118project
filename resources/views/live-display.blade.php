@@ -685,10 +685,7 @@
             src="{{ !empty($captureInfo['image_url']) ? $captureInfo['image_url'] : '' }}"
             alt="Live Display Capture"
             style="width:100%;height:100%;object-fit:contain;display:block;background:#0b0f19;">
-        <div style="position:fixed;right:12px;bottom:12px;display:flex;align-items:center;gap:8px;z-index:60;">
-            <span id="live-capture-badge" style="background:rgba(15,23,42,0.85);color:#34d399;border:1px solid rgba(52,211,153,0.4);border-radius:999px;padding:4px 10px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;backdrop-filter:blur(6px);">
-                ● LIVE {{ $captureInfo['server_time'] ?? '' }}
-            </span>
+        <div style="position:fixed;right:10px;bottom:8px;display:flex;align-items:center;gap:6px;z-index:60;">
             <button type="button" id="btn-capture-fullscreen" title="Layar Penuh (F)" class="ctrl-btn">
                 <i class="fa-solid fa-expand"></i>
             </button>
@@ -753,13 +750,23 @@
         var days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
         var months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
 
+        function getLocalTzLabel() {
+            var offsetMin = -new Date().getTimezoneOffset();
+            if (offsetMin === 420) return 'WIB';
+            if (offsetMin === 480) return 'WITA';
+            if (offsetMin === 540) return 'WIT';
+            var sign = offsetMin >= 0 ? '+' : '-';
+            var hrs = Math.floor(Math.abs(offsetMin) / 60);
+            return 'UTC' + sign + hrs;
+        }
+
         function updateClock() {
             var now = new Date();
             var h = String(now.getHours()).padStart(2, '0');
             var m = String(now.getMinutes()).padStart(2, '0');
             var s = String(now.getSeconds()).padStart(2, '0');
             var d = String(now.getDate()).padStart(2, '0');
-            document.getElementById('live-time').textContent = h + ':' + m + ':' + s + ' WIB';
+            document.getElementById('live-time').textContent = h + ':' + m + ':' + s + ' ' + getLocalTzLabel();
             document.getElementById('live-date').textContent = days[now.getDay()] + ', ' + d + ' ' + months[now.getMonth()] + ' ' + now.getFullYear();
         }
         setInterval(updateClock, 1000);
@@ -1141,7 +1148,6 @@
                 var json = await res.json();
                 var layer = document.getElementById('live-capture-layer');
                 var imgEl = document.getElementById('live-capture-img');
-                var badgeEl = document.getElementById('live-capture-badge');
                 if (json && json.ok && json.has_capture && json.image_url) {
                     if (layer) layer.style.display = 'flex';
                     if (json.updated_at !== lastCaptureTs || !imgEl.getAttribute('src')) {
@@ -1150,9 +1156,6 @@
                         pre.onload = function () {
                             imgEl.src = nextUrl;
                             lastCaptureTs = json.updated_at;
-                            if (badgeEl && json.server_time) {
-                                badgeEl.textContent = '● LIVE ' + json.server_time;
-                            }
                         };
                         pre.src = nextUrl;
                     }

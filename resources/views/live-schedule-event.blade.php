@@ -159,6 +159,17 @@
         }).join('');
     }
 
+    function formatLocalTimeNow() {
+        var now = new Date();
+        var h = String(now.getHours()).padStart(2, '0');
+        var m = String(now.getMinutes()).padStart(2, '0');
+        var s = String(now.getSeconds()).padStart(2, '0');
+        var off = -now.getTimezoneOffset();
+        var tz = off === 420 ? 'WIB' : (off === 480 ? 'WITA' : (off === 540 ? 'WIT' : ''));
+        return h + ':' + m + ':' + s + (tz ? ' ' + tz : '');
+    }
+    if (badge) badge.textContent = 'Sync: ' + formatLocalTimeNow();
+
     function pollSchedule() {
         var arena = filter ? filter.value : 'all';
         fetch((window.APP_BASE_URL || '') + '/api/v1/live-schedule?event=' + encodeURIComponent(eventSlug) + '&arena=' + encodeURIComponent(arena))
@@ -166,7 +177,7 @@
             .then(function (res) {
                 if (res && res.ok) {
                     renderMatches(res.matches);
-                    if (badge) badge.textContent = 'Sync: ' + res.server_time;
+                    if (badge) badge.textContent = 'Sync: ' + formatLocalTimeNow();
                 }
             });
     }
