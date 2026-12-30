@@ -87,7 +87,8 @@
         <!-- Centered Clean Links -->
         <nav class="d-none d-xl-flex align-items-center gap-1">
             <a href="{{ route('home') }}" class="nav-item-link {{ request()->routeIs('home') ? 'active' : '' }}">Beranda</a>
-            <a href="{{ route('live-schedule') }}" class="nav-item-link nav-live-pill {{ request()->routeIs('live-schedule') ? 'active' : '' }}"><span class="live-dot"></span>Live Schedule</a>
+            <a href="{{ route('live-display.active') }}" class="nav-item-link nav-live-pill {{ request()->routeIs('live-display.active', 'live-schedule.event', 'live-schedule.display') ? 'active' : '' }}"><span class="live-dot"></span>Live Partai</a>
+            <a href="{{ route('live-schedule') }}" class="nav-item-link {{ request()->routeIs('live-schedule') ? 'active' : '' }}">Live Schedule</a>
             <a href="{{ route('scoring') }}" class="nav-item-link {{ request()->routeIs('scoring') ? 'active' : '' }}">Scoring &amp; VAR</a>
             <a href="{{ route('fitur') }}" class="nav-item-link {{ request()->routeIs('fitur') ? 'active' : '' }}">Fitur</a>
             <a href="{{ route('kejuaraan') }}" class="nav-item-link {{ request()->routeIs('kejuaraan', 'event.detail') ? 'active' : '' }}">Kejuaraan</a>
@@ -140,7 +141,12 @@
                 <span class="flex-grow-1">Beranda</span>
                 <i class="fa-solid fa-chevron-right drawer-chevron"></i>
             </a>
-            <a href="{{ route('live-schedule') }}" class="drawer-link {{ request()->routeIs('live-schedule*') ? 'active' : '' }}">
+            <a href="{{ route('live-display.active') }}" class="drawer-link {{ request()->routeIs('live-display.active', 'live-schedule.event', 'live-schedule.display') ? 'active' : '' }}">
+                <span class="drawer-icon"><i class="fa-solid fa-tower-broadcast text-danger"></i></span>
+                <span class="flex-grow-1">Live Partai (Display)</span>
+                <i class="fa-solid fa-chevron-right drawer-chevron"></i>
+            </a>
+            <a href="{{ route('live-schedule') }}" class="drawer-link {{ request()->routeIs('live-schedule') ? 'active' : '' }}">
                 <span class="drawer-icon"><i class="fa-solid fa-calendar-check"></i></span>
                 <span class="flex-grow-1">Live Schedule</span>
                 <i class="fa-solid fa-chevron-right drawer-chevron"></i>

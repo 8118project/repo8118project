@@ -46,9 +46,18 @@ class WebController extends Controller
         return view('scoring', compact('varLogs', 'medals'));
     }
 
-    public function liveSchedule()
+    public function liveSchedule(LiveDisplayService $displayService)
     {
-        $liveEvents = Event::where('status', 'live')->orderBy('id')->get();
+        $activeCaptures = $displayService->listActiveCaptures(86400);
+        $captureSlugs = array_values(array_unique(array_filter(array_column($activeCaptures, 'event_slug'))));
+
+        $liveEvents = Event::where('status', 'live')
+            ->when(!empty($captureSlugs), fn ($q) => $q->orWhereIn('slug', $captureSlugs))
+            ->orderBy('id')
+            ->get()
+            ->unique('id')
+            ->values();
+
         $historyEvents = Event::where('status', 'finished')
             ->get()
             ->sortByDesc(fn (Event $e) => sprintf('%012d-%012d-%06d', $e->eventEndTimestamp(), $e->updated_at?->timestamp ?? 0, $e->id))
@@ -60,11 +69,34 @@ class WebController extends Controller
             ->get()
             ->keyBy('event_slug');
 
+        $eventsBySlug = Event::whereIn('slug', $captureSlugs)->get()->keyBy('slug');
+
         return view('live-schedule', [
             'liveEvents' => $liveEvents,
             'historyEvents' => $historyEvents,
             'matchCounts' => $matchCounts,
+            'activeCaptures' => $activeCaptures,
+            'eventsBySlug' => $eventsBySlug,
         ]);
+    }
+
+    public function liveDisplayActive(LiveDisplayService $displayService)
+    {
+        $activeCaptures = $displayService->listActiveCaptures(86400);
+        if (!empty($activeCaptures[0]['event_slug'])) {
+            $slug = $activeCaptures[0]['event_slug'];
+            if (Event::where('slug', $slug)->exists()) {
+                return redirect()->route('live-schedule.event', $slug);
+            }
+            return redirect()->route('live-schedule.display', $slug);
+        }
+
+        $liveEvent = Event::where('status', 'live')->orderBy('id')->first();
+        if ($liveEvent) {
+            return redirect()->route('live-schedule.event', $liveEvent->slug);
+        }
+
+        return redirect()->route('live-schedule');
     }
 
     public function liveScheduleEvent(string $slug)

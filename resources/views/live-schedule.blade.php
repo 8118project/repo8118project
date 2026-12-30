@@ -5,12 +5,49 @@
 <section class="py-5">
     <div class="container-1440">
         <!-- Header -->
-        <div class="mb-5">
+        <div class="mb-4">
             <h1 class="font-combat display-3 mb-2" style="color: var(--text-primary); line-height: 0.98;">LIVE SCHEDULE &amp; HISTORY EVENT</h1>
             <p class="text-muted-custom mb-0" style="font-size: 1.05rem; max-width: 62ch;">
                 Pantau jadwal partai dan skor kejuaraan yang sedang berlangsung secara langsung, atau buka arsip <strong>History Event</strong> untuk melihat statistik peserta, daftar juara, dan rekap medali.
             </p>
         </div>
+
+        @if (!empty($activeCaptures))
+            @php
+                $primaryCap = $activeCaptures[0];
+                $capSlug = $primaryCap['event_slug'];
+                $capEvent = isset($eventsBySlug) ? $eventsBySlug->get($capSlug) : null;
+                $capTitle = $capEvent ? $capEvent->title : strtoupper(str_replace('-', ' ', $capSlug));
+            @endphp
+            <!-- SECTION 0: LIVE DISPLAY PERTANDINGAN LANGSUNG -->
+            <div class="bento-card overflow-hidden mb-5" style="border-color: rgba(225, 29, 72, 0.55);">
+                <div class="px-4 py-3 d-flex flex-wrap justify-content-between align-items-center gap-2" style="background: rgba(15, 23, 42, 0.94); border-bottom: 1px solid rgba(255,255,255,0.08);">
+                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                        <span class="live-dot"></span>
+                        <h2 class="font-combat fw-bold fs-4 mb-0 text-white">LIVE PARTAI — {{ $capTitle }}</h2>
+                        <span class="badge bg-danger bg-opacity-75 font-mono" style="font-size:0.7rem;">REALTIME</span>
+                    </div>
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                        @if ($capEvent)
+                            <a href="{{ route('live-schedule.event', $capEvent->slug) }}" class="btn btn-sm btn-outline-light rounded-3 px-3">
+                                <i class="fa-solid fa-list-ol me-1"></i>Detail Jadwal
+                            </a>
+                        @endif
+                        <a href="{{ route('live-schedule.display', $capSlug) }}" target="_blank" class="btn btn-sm btn-crimson rounded-3 px-3 fw-bold">
+                            <i class="fa-solid fa-expand me-1"></i>Buka Layar Penuh
+                        </a>
+                    </div>
+                </div>
+                <div class="ratio ratio-16x9 bg-dark">
+                    <iframe
+                        src="{{ route('live-schedule.display', $capSlug) }}"
+                        title="Live Partai {{ $capTitle }}"
+                        allowfullscreen
+                        style="border:0; width:100%; height:100%; background:#0b0f19;">
+                    </iframe>
+                </div>
+            </div>
+        @endif
 
         <!-- SECTION 1: EVENT SEDANG BERJALAN (LIVE) -->
         <div class="mb-5">

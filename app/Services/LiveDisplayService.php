@@ -531,4 +531,41 @@ class LiveDisplayService
             'image_url' => '/uploads/live-capture/' . $filename . '?v=' . $ts,
         ];
     }
+
+    /**
+     * List all active live captures (updated within $maxAgeSeconds, newest first).
+     */
+    public function listActiveCaptures(int $maxAgeSeconds = 86400): array
+    {
+        $dir = $this->storageDir();
+        $files = @glob($dir . DIRECTORY_SEPARATOR . '*_capture.json') ?: [];
+        $now = time();
+        $items = [];
+
+        foreach ($files as $metaPath) {
+            $meta = json_decode((string)@file_get_contents($metaPath), true);
+            if (!is_array($meta) || empty($meta['filename'])) {
+                continue;
+            }
+            $full = public_path('uploads/live-capture/' . $meta['filename']);
+            if (!is_file($full)) {
+                continue;
+            }
+            $ts = (int)($meta['updated_at'] ?? filemtime($full));
+            if ($maxAgeSeconds > 0 && ($now - $ts) > $maxAgeSeconds) {
+                continue;
+            }
+            $slug = (string)($meta['event_slug'] ?? preg_replace('/_capture\.json$/', '', basename($metaPath)));
+            $items[] = [
+                'event_slug' => $slug,
+                'updated_at' => $ts,
+                'server_time' => $meta['server_time'] ?? date('H:i:s', $ts),
+                'size_kb' => (int)($meta['size_kb'] ?? round(filesize($full) / 1024)),
+                'image_url' => '/uploads/live-capture/' . $meta['filename'] . '?v=' . $ts,
+            ];
+        }
+
+        usort($items, fn (array $a, array $b) => $b['updated_at'] <=> $a['updated_at']);
+        return $items;
+    }
 }

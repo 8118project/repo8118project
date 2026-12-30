@@ -10,6 +10,7 @@ Route::get('/', [WebController::class, 'home'])->name('home');
 Route::get('/fitur', [WebController::class, 'fitur'])->name('fitur');
 Route::get('/scoring', [WebController::class, 'scoring'])->name('scoring');
 Route::get('/live-schedule', [WebController::class, 'liveSchedule'])->name('live-schedule');
+Route::get('/live-display', [WebController::class, 'liveDisplayActive'])->name('live-display.active');
 Route::get('/live-schedule/{slug}', [WebController::class, 'liveScheduleEvent'])->name('live-schedule.event');
 Route::get('/live-schedule/{slug}/display', [WebController::class, 'liveDisplay'])->name('live-schedule.display');
 Route::get('/kejuaraan', [WebController::class, 'kejuaraan'])->name('kejuaraan');
