@@ -14,6 +14,7 @@ Route::prefix('v1')->group(function () {
     Route::post('/sync/score', [SyncController::class, 'syncScore']);
     Route::post('/sync/display', [SyncController::class, 'syncDisplay']);
     Route::post('/sync/display-capture', [SyncController::class, 'syncDisplayCapture']);
+    Route::post('/sync/display-capture/stop', [SyncController::class, 'stopDisplayCapture']);
 
     // Interactive web endpoints
     Route::post('/var-logs', [SyncController::class, 'storeVarLog']);

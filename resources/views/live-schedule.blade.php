@@ -2,8 +2,18 @@
 @section('title', 'Live Schedule & History Event')
 
 @section('content')
+@php
+    $sessUser = session('user_818');
+    $isAdminUser = is_array($sessUser) && in_array($sessUser['role'] ?? '', ['super_admin', 'event_admin'], true);
+@endphp
 <section class="py-5">
     <div class="container-1440">
+        @if (session('status'))
+            <div class="alert alert-success border-0 rounded-3 mb-4 d-flex align-items-center justify-content-between">
+                <span><i class="fa-solid fa-circle-check me-2"></i>{{ session('status') }}</span>
+            </div>
+        @endif
+
         <!-- Header -->
         <div class="mb-4">
             <h1 class="font-combat display-3 mb-2" style="color: var(--text-primary); line-height: 0.98;">LIVE SCHEDULE &amp; HISTORY EVENT</h1>
@@ -36,6 +46,14 @@
                         <a href="{{ route('live-schedule.display', $capSlug) }}" target="_blank" class="btn btn-sm btn-crimson rounded-3 px-3 fw-bold">
                             <i class="fa-solid fa-expand me-1"></i>Buka Layar Penuh
                         </a>
+                        @if ($isAdminUser)
+                            <form method="POST" action="{{ route('live-schedule.display.stop', $capSlug) }}" onsubmit="return confirm('Tutup Live Display ini dari halaman web?');" class="d-inline m-0">
+                                @csrf
+                                <button type="submit" class="btn btn-sm btn-warning text-dark rounded-3 px-3 fw-bold">
+                                    <i class="fa-solid fa-power-off me-1"></i>Tutup Live Display
+                                </button>
+                            </form>
+                        @endif
                     </div>
                 </div>
                 <div class="ratio ratio-16x9 bg-dark">

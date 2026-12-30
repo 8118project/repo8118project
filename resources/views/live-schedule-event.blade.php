@@ -68,6 +68,14 @@
                     <a href="{{ route('live-schedule.display', $event->slug) }}" target="_blank" class="btn btn-sm btn-crimson rounded-3 px-3 fw-bold">
                         <i class="fa-solid fa-up-right-from-square me-1"></i>Buka Layar Penuh
                     </a>
+                    @if ($isAdminUser)
+                        <form method="POST" action="{{ route('live-schedule.display.stop', $event->slug) }}" onsubmit="return confirm('Tutup Live Display ini dari halaman web?');" class="d-inline m-0">
+                            @csrf
+                            <button type="submit" class="btn btn-sm btn-warning text-dark rounded-3 px-3 fw-bold">
+                                <i class="fa-solid fa-power-off me-1"></i>Tutup Live Display
+                            </button>
+                        </form>
+                    @endif
                 </div>
             </div>
             <div class="ratio ratio-16x9 bg-dark">

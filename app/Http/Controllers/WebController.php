@@ -48,7 +48,8 @@ class WebController extends Controller
 
     public function liveSchedule(LiveDisplayService $displayService)
     {
-        $activeCaptures = $displayService->listActiveCaptures(86400);
+        // Auto-hide live capture if no new frame for 5 minutes (300s)
+        $activeCaptures = $displayService->listActiveCaptures(300);
         $captureSlugs = array_values(array_unique(array_filter(array_column($activeCaptures, 'event_slug'))));
 
         $liveEvents = Event::where('status', 'live')
@@ -82,7 +83,7 @@ class WebController extends Controller
 
     public function liveDisplayActive(LiveDisplayService $displayService)
     {
-        $activeCaptures = $displayService->listActiveCaptures(86400);
+        $activeCaptures = $displayService->listActiveCaptures(300);
         if (!empty($activeCaptures[0]['event_slug'])) {
             $slug = $activeCaptures[0]['event_slug'];
             if (Event::where('slug', $slug)->exists()) {
@@ -325,6 +326,21 @@ class WebController extends Controller
             'initialState' => $initialState,
             'captureInfo' => $captureInfo,
         ]);
+    }
+
+    public function stopLiveDisplay(string $slug, LiveDisplayService $service)
+    {
+        $user = session('user_818');
+        $isAdmin = is_array($user) && in_array($user['role'] ?? '', ['super_admin', 'event_admin'], true);
+        if (!$isAdmin) {
+            abort(403, 'Hanya admin yang dapat menutup Live Display.');
+        }
+
+        $service->clearCapture($slug);
+
+        return redirect()
+            ->route('live-schedule')
+            ->with('status', 'Live Display berhasil ditutup.');
     }
 
     public function kejuaraan(Request $request)

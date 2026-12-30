@@ -568,4 +568,36 @@ class LiveDisplayService
         usort($items, fn (array $a, array $b) => $b['updated_at'] <=> $a['updated_at']);
         return $items;
     }
+
+    /**
+     * Remove live capture files & metadata so the live display closes immediately.
+     */
+    public function clearCapture(string $slug): bool
+    {
+        $safeSlug = $this->safeSlug($slug);
+        $removed = false;
+
+        $metaPath = $this->captureMetaPath($safeSlug);
+        if (is_file($metaPath)) {
+            $meta = json_decode((string)@file_get_contents($metaPath), true);
+            if (is_array($meta) && !empty($meta['filename'])) {
+                $full = public_path('uploads/live-capture/' . basename((string)$meta['filename']));
+                if (is_file($full) && @unlink($full)) {
+                    $removed = true;
+                }
+            }
+            if (@unlink($metaPath)) {
+                $removed = true;
+            }
+        }
+
+        foreach (['jpg', 'jpeg', 'png', 'webp'] as $ext) {
+            $full = public_path('uploads/live-capture/' . $safeSlug . '.' . $ext);
+            if (is_file($full) && @unlink($full)) {
+                $removed = true;
+            }
+        }
+
+        return $removed;
+    }
 }

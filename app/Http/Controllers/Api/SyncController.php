@@ -220,6 +220,27 @@ class SyncController extends Controller
     }
 
     /**
+     * Stop / Close Live Display Capture immediately
+     * POST /api/v1/sync/display-capture/stop  (Header: X-API-KEY)
+     */
+    public function stopDisplayCapture(Request $request, LiveDisplayService $service)
+    {
+        if (!$this->validApiKey($request)) {
+            return response()->json(['ok' => false, 'message' => 'Invalid X-API-KEY'], 401);
+        }
+
+        $slug = trim((string)($request->input('event_slug') ?: 'default'));
+        $removed = $service->clearCapture($slug);
+
+        return response()->json([
+            'ok' => true,
+            'event_slug' => $slug,
+            'closed' => true,
+            'removed' => $removed,
+        ]);
+    }
+
+    /**
      * Save VAR Decision Log
      * POST /api/v1/var-logs
      */

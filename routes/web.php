@@ -13,6 +13,7 @@ Route::get('/live-schedule', [WebController::class, 'liveSchedule'])->name('live
 Route::get('/live-display', [WebController::class, 'liveDisplayActive'])->name('live-display.active');
 Route::get('/live-schedule/{slug}', [WebController::class, 'liveScheduleEvent'])->name('live-schedule.event');
 Route::get('/live-schedule/{slug}/display', [WebController::class, 'liveDisplay'])->name('live-schedule.display');
+Route::post('/live-schedule/{slug}/display/stop', [WebController::class, 'stopLiveDisplay'])->name('live-schedule.display.stop');
 Route::get('/kejuaraan', [WebController::class, 'kejuaraan'])->name('kejuaraan');
 Route::get('/kejuaraan/{slug}', [WebController::class, 'eventDetail'])->name('event.detail');
 Route::get('/peringkat', [WebController::class, 'peringkat'])->name('peringkat');
